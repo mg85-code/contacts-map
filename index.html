@@ -1451,6 +1451,153 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 
 /* --- My Contacts cards: paper + gold hairline to match the rest --- */
 .contact-card{border-radius:18px;border:1px solid #e3d6b2;box-shadow:0 1px 2px rgba(90,70,20,.05),0 10px 24px rgba(90,70,20,.08)}
+
+/* ============================================================
+   ROUND 4.9 - Header redesign + palette harmony (Mendel's pass).
+   (1) The big green title bars are gone. Every page head
+       (My Contacts, Trip Planner, Settings, Dashboard, App keys,
+       Bonuses, Driving) and both chat heads (Feedback, Ask AI)
+       are now a light paper header in the welcome screen's
+       language: deep-green serif title, a small gold ornament
+       rule under it, a gold hairline along the bottom. Sticky
+       heads keep a soft blur so scrolled content fades under.
+   (2) The main top bar (photo + The Rebbe's Waze) gets the same
+       light treatment: paper, gold hairline, green serif, gold
+       Hebrew line, green menu icon. The gold medallion stays.
+   (3) The "around to visit" strip slims down: count in gold
+       serif, label calmer, card padding tighter.
+   (4) Trip Planner top: the route illustration tucks right
+       under the new header, smaller and quieter, and the
+       duplicate "Trip planner" heading inside the panel is
+       hidden (the page header already says it).
+   (5) Contact-card actions harmonise: call = deep green,
+       WhatsApp = palette emerald (the neon green is gone
+       everywhere), directions = gold, notes = paper with a
+       green icon. The near-me list matches.
+   (6) The Add / Edit / Contact sheets get a real top bar:
+       paper with a gold hairline, sticky, tidy back link.
+   Same features, same words. Last layer on purpose: it wins.
+   ============================================================ */
+
+/* (1) Light page heads */
+.contacts-head,.drive-head{
+  background:linear-gradient(180deg,#fffdf8,#f6eeda);
+  color:var(--green);
+  border:0;
+  border-bottom:1.5px solid var(--gold);
+  border-radius:0;
+  box-shadow:0 2px 10px rgba(90,70,20,.08);
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:16px 16px 12px;
+  top:0;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.contacts-head>div>div:first-child,.drive-head>div>div:first-child{
+  color:var(--green) !important;
+  font-size:22px !important;
+  letter-spacing:.01em;
+}
+#contactsOverlay .contacts-head>div>div:first-child{font-size:22px !important}
+#tripOverlay .trip-page-title{color:var(--green) !important;font-size:22px !important}
+#contactsPageCount{color:var(--gold2) !important}
+.contacts-head>div>div:first-child::after,.drive-head>div>div:first-child::after{
+  content:"";
+  display:block;
+  width:52px;
+  height:2.5px;
+  margin:7px auto 0;
+  border-radius:2px;
+  background:linear-gradient(90deg,rgba(193,154,75,0),var(--gold) 25%,var(--gold) 75%,rgba(193,154,75,0));
+}
+/* Left-aligned heads (Settings, Dashboard, App keys, Bonuses,
+   Driving) keep the rule under the text, not forced centre */
+.contacts-head>div:first-child,.drive-head>div:first-child{flex:1;min-width:0;text-align:center}
+.contacts-head>div,.drive-head>div{min-width:0}
+.contacts-head .btn,.drive-head .btn{box-shadow:0 2px 8px rgba(90,70,20,.14)}
+/* Room below the flush light head */
+#contactsOverlay>div:nth-child(2),#contactViewOverlay>div:nth-child(2),#addOverlay>div:nth-child(2),#editOverlay>div:nth-child(2),#inboxOverlay>div:nth-child(2),#bonusesOverlay>div:nth-child(2),#settingsOverlay>div:nth-child(2){margin-top:0}
+#tripOverlayBody{margin-top:0;padding-top:8px}
+#drivingOverlay #driveMap{margin-top:12px}
+
+/* Chat heads join the same light treatment */
+.chat-head{
+  background:linear-gradient(180deg,#fffdf8,#f6eeda);
+  color:var(--green);
+  border-bottom:1.5px solid var(--gold);
+}
+.chat-head>div>div:first-child{font-family:"Playfair Display",Georgia,serif !important;color:var(--green) !important;font-size:19px !important}
+.chat-head>div>div[style*="opacity"]{color:var(--muted) !important;opacity:1 !important}
+.chat-head .btn{border:1.5px solid var(--gold) !important;box-shadow:0 2px 6px rgba(90,70,20,.12)}
+
+/* (2) Main top bar, light */
+.topbar{
+  background:linear-gradient(180deg,#fffdf8,#f5ecd4);
+  color:var(--green);
+  border:0;
+  border-bottom:1.5px solid var(--gold);
+  border-radius:0;
+  box-shadow:0 2px 10px rgba(90,70,20,.08);
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:12px 16px 11px;
+}
+.topbar .topbar-title{color:var(--green);font-size:19px}
+.topbar .topbar-title-he{color:#a07c24}
+.topbar .topbar-sub{color:var(--muted)}
+.topbar .menu-btn{color:var(--green) !important}
+.topbar-logo{border-color:var(--gold);box-shadow:0 2px 8px rgba(90,70,20,.22)}
+
+/* (3) The visit strip, slimmer */
+.top-area{padding:9px 16px;border-radius:18px}
+.hero-pin{width:21px;height:21px}
+.top-area .hero-strip .stat-num{font-family:"Playfair Display",Georgia,serif;font-size:25px;font-weight:800;color:var(--gold2)}
+.top-area .hero-strip .stat-label{font-size:15.5px;font-weight:600}
+
+/* (4) Trip Planner top: motif tucked under the header, no duplicate heading */
+.trip-motif-wrap{padding:0}
+.trip-motif{width:148px;height:auto;opacity:.92}
+#tripPanel>h2{display:none}
+#tripPanel{margin-top:8px !important}
+#tripPanel .settings-grid{margin-top:14px}
+
+/* (5) Harmonised action palette */
+.wa-btn{background:linear-gradient(180deg,#1d7a54,#12573c);border-color:#0d4730}
+.wa-btn:active{transform:scale(.96)}
+.contact-card .actions .btn-gold{background:linear-gradient(180deg,#d9b56c,#bd923f);border:1px solid rgba(122,90,26,.35);color:#241a05;box-shadow:0 2px 6px rgba(138,106,31,.22)}
+.contact-card .actions .btn-outline.icon-act{color:var(--green)}
+#nearList .near-item .btn-green{background:linear-gradient(180deg,#17604a,#0c3527);border:1px solid rgba(230,200,122,.28);color:#fff}
+.icon-badge{background:linear-gradient(180deg,#d9b56c,#bd923f);border-color:#fffdf8}
+
+/* (6) Sheet tops (Add / Edit / Contact view) get a real bar */
+.plain-topbar{
+  max-width:100%;
+  margin:0;
+  padding:10px 14px;
+  background:linear-gradient(180deg,#fffdf8,#f6eeda);
+  border-bottom:1.5px solid var(--gold);
+  box-shadow:0 2px 10px rgba(90,70,20,.08);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.plain-back{font-size:15.5px;padding:8px 10px 8px 4px}
+.plain-back .back-arrow svg{width:18px;height:18px}
+
+/* (6b) The Add sheet's content sits in a proper card again (the old
+   bare-content rule pre-dates the sheet design), and the Edit sheet's
+   moved form gets the same card so fields never float on the page */
+#addOverlay .panel{background:#fff;border:1px solid #e3d6b2;border-radius:18px;box-shadow:0 1px 2px rgba(90,70,20,.05),0 10px 24px rgba(90,70,20,.08);padding:16px}
+#editSheetBody{background:#fff;border:1px solid #e3d6b2;border-radius:18px;box-shadow:0 1px 2px rgba(90,70,20,.05),0 10px 24px rgba(90,70,20,.08);padding:16px}
+/* Form inputs without a type attribute missed the white-input rule -
+   one field colour everywhere */
+.field input{background-color:#fff}
+/* Contact-view action circles join the same palette */
+.cv-icon-wa{background:linear-gradient(180deg,#1d7a54,#12573c);border-color:#0d4730;box-shadow:0 3px 10px rgba(14,59,44,.25)}
+.cv-icon-call{background:linear-gradient(180deg,#17604a,#0c3527);border-color:#0c3527}
 </style>
 </head>
 <body>
@@ -1549,7 +1696,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 4.8</div>
+      <div class="side-version">Version 4.9</div>
     </div>
   </aside>
 
@@ -4929,7 +5076,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 4.8.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 4.9.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
