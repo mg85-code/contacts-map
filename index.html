@@ -2197,6 +2197,22 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 /* v5.4.27: light cream detour toggle, soft gold outline (on and off) */
 .detour-toggle,.detour-toggle.on{background:#fffaf0 !important;border:1.5px solid #e2cc94 !important;color:#a98a3c !important}
 .detour-toggle.on{background:#fff3d6 !important;color:#8a6a1f !important}
+
+/* v5.4.28: Trip route card (option 1). Pins on a calm solid line: From, the stops on the way, Destination. Revert = previous commit (9854df5) */
+.rt-card{background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:6px 14px 6px 12px;margin:10px 0 14px;box-shadow:0 1px 2px rgba(90,70,20,.05),0 10px 26px rgba(90,70,20,.08)}
+.rt-row{position:relative;padding-left:26px}
+.rt-row::before{content:"";position:absolute;left:3px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fffaf0;border:2px solid #c9a04a;box-sizing:border-box;z-index:1}
+.rt-row::after{content:"";position:absolute;left:7px;width:2px;top:0;bottom:0;background:#e2cc94}
+.rt-row.rt-f::after{top:50%}.rt-row.rt-d::after{bottom:50%}.rt-row.rt-f.rt-d::after{display:none}
+.rt-f::before{width:14px;height:14px;margin-top:-7px;left:1px;border:3px solid #2e9e5b}
+.rt-d::before{width:14px;height:14px;margin-top:-7px;left:1px;background:#c9a04a;border-color:#c9a04a}
+.rt-txt{padding:9px 0;border-bottom:1px solid #eadfba}
+.rt-row:last-child .rt-txt{border-bottom:0}
+.rt-lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#a07d2a;font-weight:700}
+.rt-val{font-size:15px;font-weight:600;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
+.rt-val.rt-empty{color:#9b8d68;font-weight:500}
+#tripPanel .trip-step.ts-1::before,#tripPanel .trip-step.ts-2::before,#tripPanel .trip-step.ts-1::after{content:none !important;display:none !important}
+#tripPanel .trip-step.ts-1,#tripPanel .trip-step.ts-2{padding-left:14px !important;margin-bottom:0 !important;border:1px solid var(--line) !important;border-radius:18px !important;padding-top:14px !important;padding-bottom:14px !important}
 </style>
 </head>
 <body>
@@ -2287,7 +2303,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.27</div>
+      <div class="side-version">Version 5.4.28</div>
     </div>
   </aside>
 
@@ -2520,6 +2536,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 
     <div class="panel" style="margin-top:18px" id="tripPanel">
       <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>Trip planner</h2>
+      <div id="tripRouteCard" class="rt-card" aria-label="Your route"></div>
       <div class="settings-grid">
         <div class="trip-step ts-1">
           <div style="font-weight:700;margin-bottom:8px">From</div>
@@ -4896,7 +4913,18 @@ function updateTripStep4(){
     step4.parentElement.insertBefore(hint, step4); }
   hint.style.display='';
 }
+function renderTripRouteCard(){
+  const el=$('tripRouteCard'); if(!el) return;
+  const dp=tripDestPoint();
+  const stops=contacts.filter(c=>tripStopIds.has(c.id)&&c.lat!=null&&(!dp||!dp.contact||dp.contact.id!==c.id));
+  if(tripStart) stops.sort((a,b)=>((a.lat-tripStart.lat)**2+(a.lng-tripStart.lng)**2)-((b.lat-tripStart.lat)**2+(b.lng-tripStart.lng)**2));
+  const rows=[{k:'f',lab:'From',txt:tripStart?tripStart.label:'Choose where you start',empty:!tripStart}];
+  stops.forEach((c,i)=>rows.push({k:'s',lab:'Stop '+(i+1),txt:c.name||'No name'}));
+  rows.push({k:'d',lab:'Destination',txt:dp?dp.label:'Choose where you are going',empty:!dp});
+  el.innerHTML=rows.map(r=>'<div class="rt-row rt-'+r.k+'"><div class="rt-txt"><div class="rt-lab">'+r.lab+'</div><div class="rt-val'+(r.empty?' rt-empty':'')+'">'+escapeHtml(r.txt)+'</div></div></div>').join('');
+}
 function renderTripPlanner(){
+  try{ renderTripRouteCard(); }catch(e){}
   const withPin=contacts.filter(c=>c.lat!=null&&c.lng!=null);
   if(tripDestId && !withPin.some(c=>c.id===tripDestId)) tripDestId='';
   const dest=tripDestContact();
