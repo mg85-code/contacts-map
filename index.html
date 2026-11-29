@@ -2287,6 +2287,9 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #tripStartX{position:absolute;right:6px;top:24px;transform:translateY(-50%);width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#7a6a3a;cursor:pointer}
 #tripStartX[hidden]{display:none}
 #tripDestX{top:24px !important}
+/* v5.4.45 - swap button centered horizontally on the seam between the cards */
+#tripPanel .trip-swap{right:auto !important;left:50% !important;transform:translateX(-50%)}
+#tripPanel .trip-swap:active{transform:translateX(-50%) scale(.95)}
 </style>
 </head>
 <body>
@@ -2377,7 +2380,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.44</div>
+      <div class="side-version">Version 5.4.45</div>
     </div>
   </aside>
 
