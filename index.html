@@ -1959,6 +1959,21 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .side-panel .menu-list>.menu-row,.side-panel .menu-row{padding:8px 14px !important;min-height:38px !important;font-size:14.5px !important;margin-bottom:4px}
 .side-panel .menu-row svg{width:18px;height:18px}
 .side-panel .side-version{font-size:10px !important;letter-spacing:.1em}
+
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important}
+.footer{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)) !important}
+#tripOverlayBody{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px)) !important}
+#contactsOverlay>div:nth-child(2),#contactViewOverlay>div:nth-child(2),#addOverlay>div:nth-child(2),#editOverlay>div:nth-child(2),#inboxOverlay>div:nth-child(2),#bonusesOverlay>div:nth-child(2),#settingsOverlay>div:nth-child(2),#drivingOverlay>div:last-child{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px)) !important}
+
+/* v5.4.8 settings: full-width card, centered title, never wider than the screen */
+#contactsOverlay>div:nth-child(2),#inboxOverlay>div:nth-child(2),#bonusesOverlay>div:nth-child(2),#settingsOverlay>div:nth-child(2),#tripOverlay>div:nth-child(2){width:100%;box-sizing:border-box;min-width:0}
+#settingsOverlay,#tripOverlay,#contactsOverlay{overflow-x:hidden}
+#settingsSlot,#settingsSlot #alertsPanel,#settingsSlot .sub-list,#settingsSlot .sub-item{width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+#settingsSlot select,#settingsSlot input,#settingsSlot .sound-select{max-width:100%;box-sizing:border-box}
+#settingsSlot *{min-width:0;overflow-wrap:anywhere}
+#settingsOverlay .contacts-head{position:relative;justify-content:center;text-align:center}
+#settingsOverlay .contacts-head>div:first-child{flex:0 1 auto;text-align:center}
+#settingsOverlay #closeSettingsBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
 </style>
 </head>
 <body>
@@ -2039,7 +2054,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <button type="button" id="drawerHelpBtn" class="menu-row"><span><svg class="ai-spark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiG1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285f4"/><stop offset=".5" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#aiG1)" d="M12 24A14.304 14.304 0 0 0 9.414 15.586 14.304 14.304 0 0 0 0 12a14.304 14.304 0 0 0 9.414-3.586A14.304 14.304 0 0 0 12 0a14.304 14.304 0 0 0 2.586 8.414A14.304 14.304 0 0 0 24 12a14.304 14.304 0 0 0-9.414 3.586A14.304 14.304 0 0 0 12 24Z"/></svg> Ask AI</span></button>
       <button type="button" id="drawerInboxBtn" class="menu-row" style="display:none"><span>📊 Dashboard</span></button>
       <button type="button" id="adminKeysItem" class="menu-row" style="display:none"><span>🔑 App keys - admin</span></button>
-      <button type="button" id="drawerBonusesBtn" class="menu-row"><span>🎁 Bonuses - coming soon</span></button>
+      <button type="button" id="drawerBonusesBtn" class="menu-row"><span>🎁 Bonuses</span></button>
       <div class="menu-item" data-menu="account">
         <button type="button" class="menu-row" data-menu="account" aria-expanded="false"><span>👤 My account</span><span class="chev" aria-hidden="true">▾</span></button>
         <div class="menu-body">
@@ -2056,7 +2071,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.7</div>
+      <div class="side-version">Version 5.4.8</div>
     </div>
   </aside>
 
@@ -2275,9 +2290,9 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <h2>🧭 Trip planner</h2>
       <div class="settings-grid">
         <div class="trip-step ts-1">
-          <div style="font-weight:700;margin-bottom:8px">1 · From</div>
+          <div style="font-weight:700;margin-bottom:8px">From</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <button type="button" id="tripGpsBtn" class="btn tm-locate"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span>Use my location</span></button>
+            <button type="button" id="tripGpsBtn" class="btn tm-locate"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span>My location</span></button>
           </div>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
             <div class="autocomplete" style="flex:1;min-width:200px">
@@ -2295,7 +2310,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           </div>
         </div>
         <div class="trip-step ts-2">
-          <label for="tripDestSearch" style="font-weight:700;display:block;margin-bottom:8px">2 · Destination</label>
+          <label for="tripDestSearch" style="font-weight:700;display:block;margin-bottom:8px">Destination</label>
           <div style="display:flex;gap:8px;align-items:center">
             <div class="autocomplete" style="flex:1;min-width:0">
               <input id="tripDestSearch" type="text" autocomplete="off" placeholder="Address or name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
@@ -2323,7 +2338,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           <div id="tripRouteMapWrap" style="display:none;margin-top:12px"><div id="tripRouteMap"></div></div>
         </div>
         <div class="trip-step ts-3">
-          <div style="font-weight:700;margin-bottom:8px">3 · Detour</div>
+          <div style="font-weight:700;margin-bottom:8px">Detour</div>
           <div class="dist-btns" id="tripShowBtns" role="group" aria-label="How far out of the way">
             <button type="button" class="dist-btn" data-trip-show="onway">En route</button>
             <button type="button" class="dist-btn" data-trip-show="1">1 mi</button>
@@ -2335,7 +2350,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           </div>
         </div>
         <div class="trip-step ts-4">
-          <div style="font-weight:700;margin-bottom:8px">4 · Stops</div>
+          <div style="font-weight:700;margin-bottom:8px">Stops</div>
           <label for="tripStopsSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the people list</label>
           <input id="tripStopsSearch" type="text" autocomplete="off" placeholder="Find a name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
           <div id="tripStops" class="checklist" style="max-height:300px"></div>
@@ -2348,7 +2363,6 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         </div>
         <button type="button" id="planTripBtn" class="btn btn-green btn-large">Plan trip</button>
         <button type="button" id="tripPreviewShowBtn" class="btn btn-outline btn-large tm-link" style="margin-top:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></svg><span>Preview trip</span><svg class="tm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        <div id="tripResult"></div>
         <div id="tripPreviewWrap" style="display:none;margin-top:16px;border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
             <h3 style="margin:0">Trip preview</h3>
@@ -2359,6 +2373,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
             <button type="button" id="tripPreviewHideBtn" class="btn tm-sec" style="flex:1;min-width:140px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Hide map</span></button>
           </div>
         </div>
+        <div id="tripResult"></div>
         </div>
       </div>
     </div>
@@ -4518,7 +4533,7 @@ function updateTripStep4(){
   if(ready){ step4.style.display=''; if(hint) hint.style.display='none'; return; }
   step4.style.display='none';
   if(!hint){ hint=document.createElement('div'); hint.id='tripStep4Hint'; hint.className='trip-step';
-    hint.innerHTML='<div style="font-weight:700;margin-bottom:8px">4 · Stops</div><p class="muted" style="margin:0">Set From and To first - then tick who to visit.</p>';
+    hint.innerHTML='<div style="font-weight:700;margin-bottom:8px">Stops</div><p class="muted" style="margin:0">Set From and To first - then tick who to visit.</p>';
     step4.parentElement.insertBefore(hint, step4); }
   hint.style.display='';
 }
@@ -4884,6 +4899,14 @@ function gDrawTripPreview(pts){
   });
   try{ gTripMap.fitBounds(gPaddedBounds(pts.map(p=>({lat:p.lat,lng:p.lng})),0.18)); }catch(e){}
 }
+/* Scroll so el sits `off` px below the top of the screen (clears the sticky header), whichever element scrolls. */
+function scrollNear(el,off){
+  let p=el.parentElement;
+  while(p&&p!==document.body&&p!==document.documentElement){ const cs=getComputedStyle(p); if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+4) break; p=p.parentElement; }
+  const top=el.getBoundingClientRect().top;
+  if(p&&p!==document.body&&p!==document.documentElement){ p.scrollTo({top:p.scrollTop+top-off-p.getBoundingClientRect().top,behavior:'smooth'}); }
+  else window.scrollTo({top:window.scrollY+top-off,behavior:'smooth'});
+}
 function showTripPreview(){
   const wrap=$('tripPreviewWrap'); if(!wrap) return;
   if(!tripStart){ toast('Set your start first'); return; }
@@ -4894,7 +4917,7 @@ function showTripPreview(){
   wrap.style.display='block';
   initTripPreviewMap();
   setTimeout(()=>{ try{ if(tripPreviewMap) tripPreviewMap.invalidateSize(); }catch(e){} try{ if(gTripMap) google.maps.event.trigger(gTripMap,'resize'); }catch(e){} drawTripPreview(pts); },90);
-  setTimeout(()=>{ wrap.scrollIntoView({behavior:'smooth',block:'start'}); },120);
+  setTimeout(()=>{ try{ scrollNear(wrap,90); }catch(e){} },120);
 }
 function hideTripPreview(){ const wrap=$('tripPreviewWrap'); if(wrap) wrap.style.display='none'; }
 function editFromPreview(){ hideTripPreview(); const tp=$('tripPanel'); if(tp) tp.scrollIntoView({behavior:'smooth',block:'start'}); const po=$('tripOverlay'); if(po) po.scrollTop=0; toast('Edit your trip - everything is still ticked as you left it'); }
@@ -5097,7 +5120,7 @@ const _ptb=$('planTripBtn'); if(_ptb) _ptb.addEventListener('click', ()=>{
   renderTripResult();
   /* The results land below the fold - bring them into view so it's obvious
      the trip was planned */
-  const _res=$('tripResult'); if(_res) setTimeout(()=>{ try{ _res.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },80);
+  const _res=$('tripResult'); if(_res) setTimeout(()=>{ try{ scrollNear(_res,170); }catch(e){} },80);
 });
 /* Take one person off the planned trip (the swipe): untick them in step 4 as
    well, so the plan and the tick list never disagree. */
