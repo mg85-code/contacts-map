@@ -1911,7 +1911,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.2</div>
+      <div class="side-version">Version 5.2.1</div>
     </div>
   </aside>
 
@@ -4341,15 +4341,15 @@ function renderTripPlanner(){
   /* Step 3 - "How far out of your way are you ready to go?" With a start and a
      destination it measures how far off the road each person is; with only a
      start (or only a destination) it measures from there. The destination
-     itself and anyone already ticked always stay visible, so a chosen stop
-     can never vanish from the list. */
+     itself always stays visible. Ticked people follow the filter too (they
+     stay in the trip even when the list hides them) - Mendel 2026-11-28:
+     step 4 must show only the people the step-3 choice allows. */
   document.querySelectorAll('#tripShowBtns .dist-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-trip-show')===tripShowMode));
   const limit=tripShowLimit();
   const canFilter=!!(tripStart||destPt);
   const visible=rows.filter(r=>{
     if(!canFilter||limit===Infinity) return true;
     if(dest&&r.c.id===dest.id) return true;
-    if(tripStopIds.has(r.c.id)) return true;
     const d=tripDetourDist(r);
     if(d!=null&&d<=limit) return true;
     return false;
@@ -5342,7 +5342,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 5.2.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 5.2.1.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
