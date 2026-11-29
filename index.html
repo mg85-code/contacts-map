@@ -1716,6 +1716,24 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .drive-fold .drive-fold-chev{color:var(--gold2);font-size:14px;transition:transform .15s ease}
 .drive-fold.open .drive-fold-chev{transform:rotate(180deg)}
 .drive-fold:active{opacity:.7}
+
+/* --- 5.0 continued: stop icon + pinned page footers ---
+   The stop square is a real element now, centred with its label.
+   Every main page ends with the footer at the very bottom of the
+   page (above the tab bar), with breathing room after the content. */
+.stop-ico{display:inline-block;width:.6em;height:.6em;background:currentColor;border-radius:2px;flex:none}
+.wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 78px - env(safe-area-inset-top,0px));padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.wrap>.footer{margin-top:auto}
+#contactsOverlay.open,#nearOverlay.open,#tripOverlay.open,#inboxOverlay.open,#bonusesOverlay.open,#settingsOverlay.open{display:flex;flex-direction:column}
+#contactsOverlay>.footer,#tripOverlay>.footer,#inboxOverlay>.footer,#bonusesOverlay>.footer,#settingsOverlay>.footer{margin-top:auto;flex:none}
+
+/* --- 5.0 continued: main header breathes - two lines only ---
+   The "For Rabbi Goldstein - Mivtzoim" third line is gone; the name
+   and the Hebrew line are larger and more spacious in the green band. */
+.topbar-title{font-size:23px !important;line-height:1.12}
+.topbar-title-he{font-size:17.5px !important;margin-top:5px !important;letter-spacing:.015em}
+.topbar-title-he>span{transform:scaleX(1.06)}
+@media (max-width:400px){ .topbar-title{font-size:21px !important} .topbar-title-he{font-size:16px !important} }
 </style>
 </head>
 <body>
@@ -1777,7 +1795,6 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <div class="topbar-title">The Rebbe's Waze</div>
         <div class="topbar-title-he" lang="he" dir="rtl" role="text" aria-label="נלכה באורחותיו"><span aria-hidden="true">נ</span><span aria-hidden="true">ל</span><span aria-hidden="true">כ</span><span aria-hidden="true">ה</span><span aria-hidden="true"> </span><span aria-hidden="true">ב</span><span aria-hidden="true">א</span><span aria-hidden="true">ו</span><span aria-hidden="true">ר</span><span aria-hidden="true">ח</span><span aria-hidden="true">ו</span><span aria-hidden="true">ת</span><span aria-hidden="true">י</span><span aria-hidden="true">ו</span></div>
       </div>
-      <div class="topbar-sub">For Rabbi Goldstein • Mivtzoim</div>
       </div>
     </div>
   </header>
@@ -2325,7 +2342,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 <div id="drivingOverlay" role="dialog" aria-label="Driving mode">
   <div class="drive-head">
     <div><div style="font-family:Georgia,serif;font-size:22px;line-height:1">🚗 Driving Mode</div></div>
-    <button id="stopDriving" class="btn" style="background:#fff;color:#7c1d1d;font-size:18px;padding:14px 22px">■ Stop</button>
+    <button id="stopDriving" class="btn" style="background:#fff;color:#7c1d1d;font-size:18px;padding:14px 22px;display:inline-flex;align-items:center;justify-content:center;gap:9px"><span class="stop-ico" aria-hidden="true"></span>Stop</button>
   </div>
   <div id="alertBanner" class="alert-banner"><div class="alert-top"><div id="alertAvatar"></div><div class="alert-main"><div class="alert-head-row"><span id="alertCount"></span><b>Someone nearby to visit!</b></div><div id="alertText"><span id="alertName"></span> <span id="alertDist"></span></div><div id="alertAddrLine"><span id="alertAddrInline"></span><button type="button" class="copy-addr-btn copy-inline" id="alertCopyAddr" aria-label="Copy address" title="Copy address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div></div><div class="alert-btns"><a id="alertCall" class="btn" href="#" aria-label="Call" title="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a><a id="alertDir" class="btn btn-gold" href="#" target="_blank" rel="noopener" aria-label="Directions" title="Directions"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9c-.39-.39-1.02-.39-1.41 0l-9 9c-.39.39-.39 1.02 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9c.39-.38.39-1.01 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></a><button id="dismissAlert" class="btn btn-outline">Dismiss</button><button id="dismissAllAlerts" class="btn" style="display:none">Dismiss all</button></div></div>
   <div id="driveMap"></div>
@@ -2364,7 +2381,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       </div>
       </div>
     </div>
-    <button type="button" id="stopDrivingLow" class="btn" style="display:block;width:100%;margin-top:14px;background:#b3271e;color:#fff;font-size:20px;font-weight:800;padding:17px 20px;border-radius:14px;box-shadow:0 8px 20px rgba(179,39,30,.35)">■ Stop driving</button>
+    <button type="button" id="stopDrivingLow" class="btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;background:#b3271e;color:#fff;font-size:20px;font-weight:800;padding:17px 20px;border-radius:14px;box-shadow:0 8px 20px rgba(179,39,30,.35)"><span class="stop-ico" aria-hidden="true"></span>Stop driving</button>
     <p id="wakeStatus" class="muted" style="margin-top:8px"></p>
     <p id="driveStatus" class="muted"></p>
     <h2 style="font-family:Georgia,serif;font-size:24px;margin:16px 0 0">Who’s around to visit</h2>
@@ -3811,6 +3828,7 @@ const _acdDrive=$('applyCustomDistDrive'); if(_acdDrive) _acdDrive.addEventListe
 /* Enter key in custom fields applies immediately */
 [['customDist','applyCustomDist'],['customDistDrive','applyCustomDistDrive'],['customView','applyCustomView'],['customViewDrive','applyCustomViewDrive']].forEach(([inp,btn])=>{ const el=$(inp); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$(btn); if(b) b.click(); } }); });
 document.querySelectorAll('#viewBtns .view-btn').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cv=$('customView'); if(cv) cv.value=''; const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
+(function(){ const tpl=document.querySelector('#appScreen .footer'); if(!tpl) return; ['contactsOverlay','tripOverlay','settingsOverlay','bonusesOverlay','inboxOverlay'].forEach(function(id){ const o=$(id); if(!o||o.querySelector('.footer')) return; const f=tpl.cloneNode(true); f.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); }); const btn=f.querySelector('.btn-download'); if(btn) btn.addEventListener('click',function(){ const main=$('downloadBtnMain'); if(main) main.click(); }); o.appendChild(f); }); })();
 [['driveViewToggle','driveViewBody'],['driveDistToggle','driveDistBody']].forEach(function(pair){ const tb=$(pair[0]), bb=$(pair[1]); if(tb&&bb) tb.addEventListener('click',()=>{ const open=bb.style.display==='none'; bb.style.display=open?'block':'none'; tb.setAttribute('aria-expanded',open?'true':'false'); tb.classList.toggle('open',open); }); });
 document.querySelectorAll('.drive-view').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
 $('applyCustomView').addEventListener('click',()=>{ const v=parseFloat($('customView').value); if(isNaN(v)||v<=0||v>50){ toast('Type a view radius between 0.25 and 50 miles'); return; } viewMiles=v; const cvd=$('customViewDrive'); if(cvd) cvd.value=v; updateViewUI(); zoomMapsToRadius(v); toast('Map view: '+v+' miles around you'); });
