@@ -2261,6 +2261,10 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #tripResult .trip-result-item .addr-flex>span:first-child{flex:0 1 auto !important}
 #tripResult .trip-result-item .addr-flex .trip-copy-btn,#tripResult .trip-result-item .addr-flex .copy-inline{margin:-3px 0 -3px 2px !important}
 #tripResult .trip-result-item{align-items:center !important}
+/* v5.4.38 - contact sheet X centered in its own circle; tap-outside closes instantly */
+.ps-x{display:flex !important;align-items:center;justify-content:center;width:40px !important;height:40px !important;padding:0 !important;margin:-6px -6px -6px 0;border-radius:50%;font-size:26px !important;line-height:1 !important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ps-x:active{background:rgba(0,0,0,.06)}
+.ps-back,.ps-sheet{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -2351,7 +2355,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.37</div>
+      <div class="side-version">Version 5.4.38</div>
     </div>
   </aside>
 
@@ -4593,7 +4597,7 @@ function openPersonSheet(id,meta){
   $('psMore').onclick=()=>{ closePersonSheet(); openContactView(c.id); };
   { const _pb=$('personSheetBack'), _ps=$('personSheet'); clearTimeout(window.__psT); _pb.classList.remove('psout'); _ps.classList.remove('psout'); _pb.hidden=false; _ps.hidden=false; _pb.classList.remove('psin'); _ps.classList.remove('psin'); void _ps.offsetWidth; _pb.classList.add('psin'); _ps.classList.add('psin'); }
 }
-function closePersonSheet(){ const _pb=$('personSheetBack'), _ps=$('personSheet'); setPinHighlight(null); if(_ps.hidden) return; _pb.classList.add('psout'); _ps.classList.add('psout'); clearTimeout(window.__psT); window.__psT=setTimeout(()=>{ _pb.hidden=true; _ps.hidden=true; _pb.classList.remove('psout','psin'); _ps.classList.remove('psout','psin'); },260); }
+function closePersonSheet(){ const _pb=$('personSheetBack'), _ps=$('personSheet'); setPinHighlight(null); if(_ps.hidden) return; clearTimeout(window.__psT); { _pb.hidden=true; _ps.hidden=true; _pb.classList.remove('psout','psin'); _ps.classList.remove('psout','psin'); return; } window.__psT=setTimeout(()=>{ _pb.hidden=true; _ps.hidden=true; _pb.classList.remove('psout','psin'); _ps.classList.remove('psout','psin'); },260); }
 (function(){ const b=$('personSheetBack'), x=$('personSheetClose'); if(b) b.addEventListener('click',closePersonSheet); if(x) x.addEventListener('click',closePersonSheet); })();
 const COPY_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 const PHONE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
