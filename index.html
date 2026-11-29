@@ -1383,6 +1383,74 @@ input,select{min-height:42px}
 .side-panel .menu-list>.menu-row::after{left:16px;right:16px;width:auto;background:rgba(255,255,255,.12)}
 .side-panel .menu-list>.menu-row:last-child::after{display:none}
 .side-panel .side-version{letter-spacing:.14em;color:rgba(230,200,122,.65);font-size:11.5px;text-transform:uppercase}
+
+/* ============================================================
+   ROUND 4.8 - Whole-app classy polish. Same features, same words:
+   one consistent material language (paper cards, soft shadows,
+   hairline gold edges, serif display headings, calmer buttons).
+   ============================================================ */
+
+/* --- Typography: serif display for the big headings, calmer weights --- */
+.hero-strip h1{font-family:"Playfair Display",Georgia,serif !important;font-weight:700 !important;letter-spacing:0 !important;color:var(--green)}
+.trip-step>div:first-child,.trip-step>label:first-child{font-family:"Playfair Display",Georgia,serif !important;font-weight:700 !important;font-size:17.5px !important;color:var(--green) !important;letter-spacing:.005em}
+#tripPanel>h2{font-size:24px}
+
+/* --- Cards: paper surface, hairline gold-tinted edge, layered soft shadow --- */
+.panel,.hero-strip,.near-item,.install-card{border-radius:20px;border:1px solid #e3d6b2;box-shadow:0 1px 2px rgba(90,70,20,.05),0 12px 30px rgba(90,70,20,.09)}
+.trip-step{border-radius:18px;box-shadow:0 1px 2px rgba(90,70,20,.05),0 10px 26px rgba(90,70,20,.08)}
+
+/* --- Buttons: rich gradients, soft shadows, calmer labels --- */
+.btn{font-weight:600;letter-spacing:.015em;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.975)}
+.btn-green{background:linear-gradient(180deg,#17604a,#0c3527);border:1px solid rgba(230,200,122,.28);box-shadow:0 3px 12px rgba(14,59,44,.32),inset 0 1px 0 rgba(255,255,255,.10)}
+.btn-gold,.btn-download{background:linear-gradient(180deg,#d9b56c,#bd923f);border:1px solid rgba(122,90,26,.35);box-shadow:0 3px 10px rgba(138,106,31,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-outline{background:var(--paper);border:1.5px solid #b9a86f;color:var(--green);box-shadow:0 1px 4px rgba(90,70,20,.08)}
+.btn-danger{background:linear-gradient(180deg,#a02b2b,#7c1d1d);border-color:rgba(255,255,255,.16)}
+
+/* --- Chips and distance pills --- */
+.chip{background:var(--paper);border:1.5px solid #cbb987;color:var(--green);font-weight:600;box-shadow:0 1px 3px rgba(90,70,20,.06);transition:background .12s ease,box-shadow .12s ease}
+.chip.active{background:linear-gradient(180deg,#17604a,#0c3527);color:#fff;border-color:rgba(230,200,122,.45);box-shadow:0 0 0 1.5px rgba(193,154,75,.4),0 3px 8px rgba(14,59,44,.25)}
+.dist-btn{background:var(--paper);border:1.5px solid #cbb987;color:var(--green);font-weight:600}
+.dist-btn.active{background:linear-gradient(180deg,#d9b56c,#bd923f);border-color:rgba(122,90,26,.4);color:#241a05;box-shadow:0 2px 6px rgba(138,106,31,.25)}
+.sort-bar .dist-btn.active{background:linear-gradient(180deg,#17604a,#0c3527);border-color:rgba(230,200,122,.45);color:#fff}
+
+/* --- Inputs: paper white, gold focus ring --- */
+input[type="text"],input[type="email"],input[type="password"],input[type="search"],input[type="tel"],input[type="number"],select,textarea{border-color:#d9cba6 !important;border-radius:12px !important;transition:border-color .12s ease,box-shadow .12s ease}
+input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,input[type="search"]:focus,input[type="tel"]:focus,input[type="number"]:focus,select:focus,textarea:focus{border-color:var(--gold) !important;box-shadow:0 0 0 3px rgba(193,154,75,.22);outline:none}
+::placeholder{color:#9a9174;opacity:1}
+
+/* --- Topbar: deeper green with a gold shimmer edge --- */
+.topbar{background:linear-gradient(165deg,#15523d,#0a2f22);box-shadow:0 12px 28px rgba(14,59,44,.30),inset 0 1px 0 rgba(230,200,122,.30);border-bottom:1px solid rgba(230,200,122,.35)}
+
+/* --- Bottom tab bar: gold hairline, calmer active pill --- */
+.tab-bar{border-top:1px solid rgba(230,200,122,.30);box-shadow:0 -6px 22px rgba(14,59,44,.34)}
+.tab-btn{letter-spacing:.02em;font-weight:600}
+.tab-btn.active{background:rgba(230,200,122,.14);color:#e6c87a}
+
+/* --- Driving alert banner: softer deep red, gold count pill --- */
+.alert-banner{border-radius:20px;background:linear-gradient(180deg,#9c2424,#741a1a);border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(124,29,29,.38),inset 0 1px 0 rgba(255,255,255,.14);padding:18px}
+.alert-banner b{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:.01em}
+#alertCount{background:linear-gradient(180deg,#d9b56c,#bd923f);color:#241a05;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13.5px;letter-spacing:.02em;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#alertDist{font-weight:600}
+.alert-btns .btn{box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.alert-btns .btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.75);color:#fff;box-shadow:none}
+
+/* --- Settings rows: calmer list, gold chevron --- */
+.sub-row{background:var(--paper);border:1px solid #e0d2ae;border-radius:14px;font-weight:600;font-size:15.5px;box-shadow:0 1px 3px rgba(90,70,20,.05);transition:background .12s ease}
+.sub-item.open>.sub-row{background:var(--gold-light);border-color:var(--gold)}
+
+/* --- Menu: gold-tinted icons --- */
+.side-panel .menu-list>.menu-row svg{color:#e6c87a;opacity:.92}
+.side-panel .menu-list>.menu-row svg.ai-spark{color:inherit;opacity:1}
+
+/* --- Chat sheets (Feedback / Ask AI): softer bubbles, refined composer --- */
+.chat-input{background:#fff;border-radius:22px}
+.chat-input:focus{border-color:var(--gold) !important;box-shadow:0 0 0 3px rgba(193,154,75,.22)}
+.chat-send{background:linear-gradient(180deg,#17604a,#0c3527);box-shadow:0 3px 10px rgba(14,59,44,.32)}
+.feedback-item{border-radius:16px;box-shadow:0 1px 3px rgba(90,70,20,.06)}
+
+/* --- My Contacts cards: paper + gold hairline to match the rest --- */
+.contact-card{border-radius:18px;border:1px solid #e3d6b2;box-shadow:0 1px 2px rgba(90,70,20,.05),0 10px 24px rgba(90,70,20,.08)}
 </style>
 </head>
 <body>
@@ -1481,7 +1549,7 @@ input,select{min-height:42px}
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 4.7</div>
+      <div class="side-version">Version 4.8</div>
     </div>
   </aside>
 
@@ -4861,7 +4929,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 4.7.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 4.8.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
