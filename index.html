@@ -2234,7 +2234,6 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 @media (prefers-reduced-motion:reduce){.ps-sheet,.ps-back,.chat-window,.side-panel,.side-backdrop{animation:none !important;transition:none !important}}
 
 /* v5.4.31: the route card is the only Trip top graphic (old arc motif hidden, kept in the DOM) */
-.trip-motif-wrap{display:none !important}
 
 /* v5.4.31: Trip rail back beside From/Destination (solid line); route card hidden. Map pop-up X centered in its own tap target */
 .leaflet-popup-close-button{top:3px !important;right:3px !important;width:28px !important;height:28px !important;padding:0 !important;font-size:18px !important;line-height:28px !important;text-align:center !important}
@@ -2339,7 +2338,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.34</div>
+      <div class="side-version">Version 5.4.35</div>
     </div>
   </aside>
 
@@ -2644,7 +2643,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
         <div class="trip-step ts-final">
         <div class="trip-options">
           <div class="trip-options-title">Trip options</div>
-          <div class="trip-opt-row"><span class="trip-opt-label">Return to start<small>Adds the drive back to your start</small></span><label class="switch"><input id="tripReturn" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
+          <div class="trip-opt-row"><span class="trip-opt-label">Return to start<small>Adds the drive back to your start</small></span><label class="switch"><input id="tripReturn" type="checkbox"><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
           <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Time per visit<small>Minutes at each stop</small></label><span class="trip-min-wrap"><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"><span>min</span></span></div>
         </div>
         <button type="button" id="planTripBtn" class="btn btn-green btn-large">Plan trip</button>
@@ -5303,10 +5302,19 @@ function tripMeShown(pts){ return !!(myLoc&&!(tripStart&&haversineMiles(myLoc.la
 /* v5.4.14: "+0.3 mi" detour labels - a dashed gold line from the route to each nearby contact, with a small dark pill */
 
 /* v5.4.24: keep route-map detour labels apart from each other and from the start/destination pins */
+function routeViewSpan(){
+  try{
+    if(mapEngine==='google'){ if(gRouteMap){ const b=gRouteMap.getBounds(); if(b){ const sp=b.toSpan(); return {la:sp.lat(),ln:sp.lng()}; } } }
+    else if(tripRouteMap){ const b=tripRouteMap.getBounds(); return {la:b.getNorth()-b.getSouth(),ln:b.getEast()-b.getWest()}; }
+  }catch(e){}
+  return null;
+}
 function thinDetourLinks(links,keepPts){
   if(!links.length) return links;
   let la=keepPts.map(p=>p.lat), ln=keepPts.map(p=>p.lng);
-  const sLa=Math.max(1e-4,(Math.max.apply(null,la)-Math.min.apply(null,la))*1.3), sLn=Math.max(1e-4,(Math.max.apply(null,ln)-Math.min.apply(null,ln))*1.3);
+  let sLa=Math.max(1e-4,(Math.max.apply(null,la)-Math.min.apply(null,la))*1.3), sLn=Math.max(1e-4,(Math.max.apply(null,ln)-Math.min.apply(null,ln))*1.3);
+  /* v5.4.35: once the map is showing its own view (zoomed in, toggled, moved), space the labels by what is on screen, not by the whole route (a long route hid every label) */
+  if(window.__noFit){ const v=routeViewSpan(); if(v&&v.la>0&&v.ln>0){ sLa=v.la; sLn=v.ln; } }
   const taken=keepPts.map(p=>({lat:p.lat,lng:p.lng})); const out=[];
   links.forEach(l=>{ const bad=taken.some(t=>Math.abs(t.lng-l.mid.lng)/sLn<0.22&&Math.abs(t.lat-l.mid.lat)/sLa<0.09); if(bad) return; taken.push(l.mid); out.push(l); });
   return out;
@@ -5460,6 +5468,12 @@ const _tpmb=$('tripPreviewMainBtn'); if(_tpmb) _tpmb.addEventListener('click', (
    map above, which keeps working exactly as before. */
 let tripRouteMap=null, tripRouteLine=null, tripRouteMarkers=[];
 let gRouteMap=null, gRouteMarkers=[], gRouteLineObj=null, gRouteInfo=null;
+let _rvT=null, _rvBusy=false;
+function routeViewRedraw(){
+  if(_rvBusy) return; clearTimeout(_rvT);
+  _rvT=setTimeout(()=>{ const w=$('tripRouteMapWrap'); if(!w||w.style.display==='none'||!tripStart||!tripDestPoint()) return;
+    _rvBusy=true; const prev=window.__noFit; window.__noFit=true; try{ drawTripRouteMap(); }catch(e){} window.__noFit=prev; setTimeout(()=>{ _rvBusy=false; },300); },350);
+}
 function initTripRouteMap(){
   if(mapEngine==='google'){
     if(gRouteMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gRouteMap,'resize'); }catch(e){} },80); return; }
@@ -5467,6 +5481,7 @@ function initTripRouteMap(){
     gRouteMap=new google.maps.Map($('tripRouteMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
     gRouteInfo=new google.maps.InfoWindow({maxWidth:264});
     attachRecenterGoogle(gRouteMap,'route'); updateUserDots();
+    gRouteMap.addListener('idle',()=>routeViewRedraw());
     return;
   }
   if(tripRouteMap){ setTimeout(()=>{ try{tripRouteMap.invalidateSize();}catch(e){} },80); return; }
@@ -5474,6 +5489,7 @@ function initTripRouteMap(){
   tripRouteMap=L.map('tripRouteMap').setView([40.68,-73.95],11);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(tripRouteMap);
   attachRecenterLeaflet(tripRouteMap,'route'); updateUserDots();
+  tripRouteMap.on('zoomend moveend',()=>routeViewRedraw());
 }
 function drawTripRouteMap(){
   if(mapEngine==='google'){ gDrawTripRouteMap(); return; }
