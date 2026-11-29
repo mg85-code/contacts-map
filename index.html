@@ -2213,6 +2213,25 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .rt-val.rt-empty{color:#9b8d68;font-weight:500}
 #tripPanel .trip-step.ts-1::before,#tripPanel .trip-step.ts-2::before,#tripPanel .trip-step.ts-1::after{content:none !important;display:none !important}
 #tripPanel .trip-step.ts-1,#tripPanel .trip-step.ts-2{padding-left:14px !important;margin-bottom:0 !important;border:1px solid var(--line) !important;border-radius:18px !important;padding-top:14px !important;padding-bottom:14px !important}
+
+/* v5.4.30: smoother slides. Transform and opacity only, gentle ease-out about 300 ms, backdrop fades with it */
+.side-panel{will-change:transform;transform:translate3d(-105%,0,0);transition:transform .3s cubic-bezier(.22,1,.36,1) !important;backface-visibility:hidden}
+.side-panel.open{transform:translate3d(0,0,0)}
+.side-backdrop{transition:opacity .3s ease-out !important;will-change:opacity}
+@keyframes psUp{from{transform:translate3d(-50%,100%,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes psDown{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(-50%,100%,0)}}
+@keyframes cwUp{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes cwDown{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(0,26px,0)}}
+.ps-sheet{will-change:transform;backface-visibility:hidden}
+.ps-back{will-change:opacity}
+.ps-sheet.psin{animation:psUp .3s cubic-bezier(.22,1,.36,1) both}
+.ps-sheet.psout{animation:psDown .24s cubic-bezier(.4,0,1,1) both}
+.ps-back.psin{animation:psFadeIn .3s ease-out both}
+.ps-back.psout{animation:psFadeOut .24s ease-in both}
+.chat-window{will-change:transform,opacity}
+.chat-window.open{animation:cwUp .3s cubic-bezier(.22,1,.36,1) both}
+.chat-window.closing{animation:cwDown .24s cubic-bezier(.4,0,1,1) both}
+@media (prefers-reduced-motion:reduce){.ps-sheet,.ps-back,.chat-window,.side-panel,.side-backdrop{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -2303,7 +2322,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.29</div>
+      <div class="side-version">Version 5.4.30</div>
     </div>
   </aside>
 
@@ -4535,7 +4554,7 @@ function openPersonSheet(id,meta){
   $('psMore').onclick=()=>{ closePersonSheet(); openContactView(c.id); };
   { const _pb=$('personSheetBack'), _ps=$('personSheet'); clearTimeout(window.__psT); _pb.classList.remove('psout'); _ps.classList.remove('psout'); _pb.hidden=false; _ps.hidden=false; _pb.classList.remove('psin'); _ps.classList.remove('psin'); void _ps.offsetWidth; _pb.classList.add('psin'); _ps.classList.add('psin'); }
 }
-function closePersonSheet(){ const _pb=$('personSheetBack'), _ps=$('personSheet'); setPinHighlight(null); if(_ps.hidden) return; _pb.classList.add('psout'); _ps.classList.add('psout'); clearTimeout(window.__psT); window.__psT=setTimeout(()=>{ _pb.hidden=true; _ps.hidden=true; _pb.classList.remove('psout','psin'); _ps.classList.remove('psout','psin'); },200); }
+function closePersonSheet(){ const _pb=$('personSheetBack'), _ps=$('personSheet'); setPinHighlight(null); if(_ps.hidden) return; _pb.classList.add('psout'); _ps.classList.add('psout'); clearTimeout(window.__psT); window.__psT=setTimeout(()=>{ _pb.hidden=true; _ps.hidden=true; _pb.classList.remove('psout','psin'); _ps.classList.remove('psout','psin'); },260); }
 (function(){ const b=$('personSheetBack'), x=$('personSheetClose'); if(b) b.addEventListener('click',closePersonSheet); if(x) x.addEventListener('click',closePersonSheet); })();
 const COPY_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 const PHONE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
@@ -6167,7 +6186,7 @@ function setHelpOpen(open){
   const w=$('helpWindow'); if(!w) return;
   if(!open) stopSpeaking();
   if(!open && typeof helpRecordIsActive==='function' && helpRecordIsActive()){ try{ stopHelpVoiceRecord('discard'); }catch(e){} }
-  if(open){ clearTimeout(w.__t); w.classList.remove('closing'); w.classList.add('open'); } else if(w.classList.contains('open')){ w.classList.add('closing'); clearTimeout(w.__t); w.__t=setTimeout(()=>{ w.classList.remove('open','closing'); },200); }
+  if(open){ clearTimeout(w.__t); w.classList.remove('closing'); w.classList.add('open'); } else if(w.classList.contains('open')){ w.classList.add('closing'); clearTimeout(w.__t); w.__t=setTimeout(()=>{ w.classList.remove('open','closing'); },260); }
   if(open){ if(typeof setChatOpen==='function') setChatOpen(false); renderHelpThread(); const inp=$('helpInput'); if(inp) setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(e){} },150); }
 }
 /* GEMINI CALLS - one place that talks to Google's Gemini API with the saved
