@@ -1107,8 +1107,7 @@ input,select{min-height:42px}
 .trip-step.ts-2,.trip-step.ts-3{background:#fff}
 .trip-step.ts-4{border:1px solid var(--line)}
 /* (E) The plan controls leave the white box: the final
-   "step" is no longer a card at all - "Come back to the
-   start", "Minutes at each visit", "Plan my trip" and
+   "step" is no longer a card at all - "Return to start", "Minutes per visit", "Plan trip" and
    "Show trip on map" all sit directly on the page */
 .trip-step.ts-final{background:transparent;border:0;box-shadow:none;border-radius:0;padding:6px 2px 0}
 /* (F) Room around the Trip Planner title: more space
@@ -1247,8 +1246,7 @@ input,select{min-height:42px}
    big gold number. The duplicate "Who's near me now?"
    heading is out (the button below it stays).
    (8) Trip Planner: a small map-and-route motif under the
-   banner, and "Come back to the start" + "Minutes at each
-   visit" get their own tidy Trip options card.
+   banner, and "Return to start" + "Minutes per visit" get their own tidy Trip options card.
    (9) The side Menu rows sit a little closer, with a short
    faint divider between options. "Feedback dashboard" is
    renamed "Dashboard". The form's Save / Discard bar sits
@@ -1814,6 +1812,22 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .side-panel .side-version{color:var(--muted) !important;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 /* Header: Hebrew line sits closer under the English (width and letter spread already match) */
 .topbar-title-he{margin-top:1px !important}
+
+/* ===== v5.3 (2026-11-28) - approved mock bundle: arrow icon buttons, stop
+   cards, trip action buttons, swipe-layer rim fix ===== */
+.btn-gold-arrow{flex:none;width:46px;height:46px;min-height:46px;border-radius:13px;border:none;background:linear-gradient(180deg,#f0d492,#d9ae55);color:#241a05;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(122,90,26,.28);cursor:pointer;padding:0}
+.btn-gold-arrow:active{transform:scale(.96)}
+#tripResult .trip-result-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px}
+#tripResult .trip-result-item strong{display:block;font-size:15.5px;line-height:1.25}
+#tripResult .trip-result-item .muted{font-size:12.5px;line-height:1.4;margin-top:1px}
+#tripResult .trip-result-item .trip-num{width:30px;height:30px;min-width:30px;font-size:13.5px;background:linear-gradient(180deg,#e6c87a,#c19a4b);color:#241a05;border:1px solid rgba(122,90,26,.35)}
+#tripResult .call-trip{width:42px !important;height:42px !important;min-height:42px !important;border-radius:50% !important;background:linear-gradient(180deg,#4da07c,#35805f) !important;border:none !important;color:#fff !important;box-shadow:0 2px 6px rgba(14,59,44,.22) !important;display:inline-flex !important;align-items:center;justify-content:center;padding:0 !important}
+#tripResult .call-trip svg{width:19px;height:19px;color:#fff}
+.trip-swipe-delete,.fb-swipe-delete{inset:1px;border-radius:11px}
+#tripResult .tripbtn-gmaps{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(180deg,#14523d,#0e3b2c);color:#f4dcaa;font-size:15.5px;font-weight:800;box-shadow:0 4px 12px rgba(14,59,44,.30);text-decoration:none;font-family:Manrope,Inter,sans-serif;box-sizing:border-box}
+#tripResult .tripbtn-row{display:flex;gap:10px;margin-top:10px}
+#tripResult .tripbtn-half{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:12px;background:#f3e9cf;border:1.5px solid rgba(122,90,26,.30);color:#4a3a1c;font-size:14.5px;font-weight:800;font-family:Manrope,Inter,sans-serif;cursor:pointer}
+#tripResult .tripbtn-exit{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:6px;border:none;background:transparent;color:#8a7a5c;font-size:13px;font-weight:700;font-family:Manrope,Inter,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1911,7 +1925,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.2.2</div>
+      <div class="side-version">Version 5.3</div>
     </div>
   </aside>
 
@@ -1972,10 +1986,10 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
                 <button class="dist-btn" data-miles="10">10 miles</button>
               </div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
-                <label for="customDist" style="font-weight:600;font-size:14px">Custom distance:</label>
+                <label for="customDist" style="font-weight:600;font-size:14px">Custom:</label>
                 <input id="customDist" type="number" min="0.5" max="50" step="0.5" placeholder="e.g. 3" style="width:110px;padding:10px;border-radius:10px;border:1.5px solid var(--line)">
                 <span class="muted">miles</span>
-                <button id="applyCustomDist" class="btn btn-gold btn-small">Use this distance</button>
+                <button id="applyCustomDist" class="btn btn-gold btn-small">Save</button>
               </div>
               </div>
             </div>
@@ -2133,16 +2147,16 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <h2>🧭 Trip planner</h2>
       <div class="settings-grid">
         <div class="trip-step ts-1">
-          <div style="font-weight:700;margin-bottom:8px">1 · Where are you starting from?</div>
+          <div style="font-weight:700;margin-bottom:8px">1 · From</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button type="button" id="tripGpsBtn" class="btn btn-green">📍 Current location</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
             <div class="autocomplete" style="flex:1;min-width:200px">
-              <input id="tripStartAddr" type="text" autocomplete="off" placeholder="Address or name - e.g. 770 Eastern Pkwy or Cohen" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
+              <input id="tripStartAddr" type="text" autocomplete="off" placeholder="Address or name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
               <div id="tripStartSuggest" class="suggest"></div>
             </div>
-            <button type="button" id="tripSetStartBtn" class="btn btn-gold">Set start</button>
+            <button type="button" id="tripSetStartBtn" class="btn-gold-arrow" title="Set start" aria-label="Set start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
           </div>
           <p id="tripStartLabel" class="muted" style="margin-top:8px"></p>
           <div style="display:none;font-weight:700;margin:12px 0 6px">- or start from one of your contacts -</div>
@@ -2153,10 +2167,13 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           </div>
         </div>
         <div class="trip-step ts-2">
-          <label for="tripDestSearch" style="font-weight:700;display:block;margin-bottom:8px">2 · Where are you going? (your main destination)</label>
-          <div class="autocomplete">
-            <input id="tripDestSearch" type="text" autocomplete="off" placeholder="Address or name - e.g. 770 Eastern Pkwy or Cohen" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
-            <div id="tripDestResults" class="suggest"></div>
+          <label for="tripDestSearch" style="font-weight:700;display:block;margin-bottom:8px">2 · To</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="autocomplete" style="flex:1;min-width:0">
+              <input id="tripDestSearch" type="text" autocomplete="off" placeholder="Address or name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
+              <div id="tripDestResults" class="suggest"></div>
+            </div>
+            <button type="button" id="tripDestSetBtn" class="btn-gold-arrow" title="Use this address" aria-label="Use this address"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
           </div>
           <div id="tripDestChosenWrap" style="display:none;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap">
             <span id="tripDestChosen" style="font-weight:700"></span>
@@ -2169,7 +2186,6 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
             <div id="tripDestSuggest" class="suggest"></div>
           </div>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <button type="button" id="tripDestSetBtn" class="btn btn-gold">Use this address</button>
             <button type="button" id="tripDestClearBtn" class="btn btn-outline" style="display:none">Clear address destination</button>
           </div>
           <p id="tripDestAddrLabel" class="muted" style="margin-top:8px"></p>
@@ -2179,7 +2195,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           <div id="tripRouteMapWrap" style="display:none;margin-top:12px"><div id="tripRouteMap"></div></div>
         </div>
         <div class="trip-step ts-3">
-          <div style="font-weight:700;margin-bottom:8px">3 · How far out of your way are you ready to go?</div>
+          <div style="font-weight:700;margin-bottom:8px">3 · Detour</div>
           <div class="dist-btns" id="tripShowBtns" role="group" aria-label="How far out of the way">
             <button type="button" class="dist-btn" data-trip-show="onway">En route</button>
             <button type="button" class="dist-btn" data-trip-show="1">1 mi</button>
@@ -2187,27 +2203,27 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
             <button type="button" class="dist-btn" data-trip-show="5">5 mi</button>
             <button type="button" class="dist-btn" data-trip-show="10">10 mi</button>
             <button type="button" class="dist-btn" data-trip-show="all">Everyone</button>
-            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Within <input id="tripShowCustom" type="number" min="0" step="0.5" value="3" aria-label="Your own number of miles" style="width:52px;padding:6px 4px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)"> mi</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Within <input id="tripShowCustom" type="number" min="0" step="0.5" placeholder="mi" aria-label="Your own number of miles" style="width:52px;padding:6px 4px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)"> mi</span>
           </div>
         </div>
         <div class="trip-step ts-4">
-          <div style="font-weight:700;margin-bottom:8px">4 · Who do you want to visit? Tick them</div>
+          <div style="font-weight:700;margin-bottom:8px">4 · Visit</div>
           <label for="tripStopsSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the people list</label>
-          <input id="tripStopsSearch" type="text" autocomplete="off" placeholder="🔍 Type a name to find someone fast…" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
+          <input id="tripStopsSearch" type="text" autocomplete="off" placeholder="Find a name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
           <div id="tripStops" class="checklist" style="max-height:300px"></div>
         </div>
         <div class="trip-step ts-final">
         <div class="trip-options">
           <div class="trip-options-title">Trip options</div>
-          <div class="trip-opt-row"><span class="trip-opt-label">Come back to the start at the end</span><label class="switch"><input id="tripReturn" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
-          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Minutes at each visit</label><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"></div>
+          <div class="trip-opt-row"><span class="trip-opt-label">Return to start</span><label class="switch"><input id="tripReturn" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
+          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Minutes per visit</label><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"></div>
         </div>
-        <button type="button" id="planTripBtn" class="btn btn-green btn-large">🧭 Plan my trip - best order</button>
+        <button type="button" id="planTripBtn" class="btn btn-green btn-large">Plan trip</button>
         <button type="button" id="tripPreviewShowBtn" class="btn btn-outline btn-large" style="margin-top:10px">🗺️ Show trip on map</button>
         <div id="tripResult"></div>
         <div id="tripPreviewWrap" style="display:none;margin-top:16px;border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-            <h3 style="margin:0">🗺️ Your trip - map preview</h3>
+            <h3 style="margin:0">Trip preview</h3>
           </div>
           <div id="tripPreviewMap" style="margin-top:12px"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
@@ -2456,7 +2472,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <label for="customDistDrive" style="font-weight:600;font-size:14px">Custom:</label>
         <input id="customDistDrive" type="number" min="0.5" max="50" step="0.5" placeholder="e.g. 3" style="width:110px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
         <span class="muted">miles</span>
-        <button id="applyCustomDistDrive" class="btn btn-gold btn-small">Use this distance</button>
+        <button id="applyCustomDistDrive" class="btn btn-gold btn-small">Save</button>
       </div>
       </div>
     </div>
@@ -3640,7 +3656,7 @@ function renderInbox(items){
 async function deleteFeedbackItem(id){
   if(!db||!id) return;
   try{ await db.collection('feedback').doc(id).delete(); toast('Feedback deleted'); }
-  catch(e){ console.error(e); toast('Could not delete that feedback - check your connection'); }
+  catch(e){ console.error(e); toast('Could not delete that feedback ('+((e&&(e.code||e.message))||'unknown error')+')'); }
 }
 /* Swipe a feedback item sideways: it slides with the finger and settles
    open with the red Delete revealed behind it (tap Delete to remove, tap
@@ -3900,7 +3916,7 @@ function updateDistUI(){
   try{ localStorage.setItem('rg_alert_miles', String(alertMiles)); }catch(e){}
   if(myLoc) renderNearList(); renderDriveList();
 }
-document.querySelectorAll('#distBtns .dist-btn').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.miles==='custom'){ const inp=$('customDist'); if(inp){ inp.focus(); inp.scrollIntoView({behavior:'smooth',block:'center'}); } toast('Type your own distance below, then tap “Use this distance”'); return; } const v=parseFloat(b.dataset.miles); $('customDist').value=''; const cdd=$('customDistDrive'); if(cdd) cdd.value=''; applyAlertDistance(v); }));
+document.querySelectorAll('#distBtns .dist-btn').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.miles==='custom'){ const inp=$('customDist'); if(inp){ inp.focus(); inp.scrollIntoView({behavior:'smooth',block:'center'}); } toast('Type your own distance below, then tap “Save”'); return; } const v=parseFloat(b.dataset.miles); $('customDist').value=''; const cdd=$('customDistDrive'); if(cdd) cdd.value=''; applyAlertDistance(v); }));
 document.querySelectorAll('.drive-dist').forEach(b=>b.addEventListener('click',()=>{ const v=parseFloat(b.dataset.miles); const cdd=$('customDistDrive'); if(cdd) cdd.value=''; applyAlertDistance(v); }));
 $('applyCustomDist').addEventListener('click',()=>{ const v=parseFloat($('customDist').value); if(isNaN(v)||v<0.5||v>50){ toast('Type a distance between 0.5 and 50 miles'); return; } const cdd=$('customDistDrive'); if(cdd) cdd.value=v; applyAlertDistance(v); });
 const _acdDrive=$('applyCustomDistDrive'); if(_acdDrive) _acdDrive.addEventListener('click',()=>{ const v=parseFloat($('customDistDrive').value); if(isNaN(v)||v<0.5||v>50){ toast('Type a distance between 0.5 and 50 miles'); return; } const cd=$('customDist'); if(cd) cd.value=v; applyAlertDistance(v); });
@@ -4261,7 +4277,10 @@ const _im=$('installModal'); if(_im) _im.addEventListener('click', e=>{ if(e.tar
 let tripStart=null, tripDestId='', tripDestCustom=null, tripStopIds=new Set(), tripLine=null;
 let tripPlanOrder=null; /* the planned trip's stop order (contact ids) once the person has arranged it - their order wins over the automatic best order */
 let tripStopsQuery='';  /* step-4 search text for the people-to-visit list */
-let tripShowMode='all', tripShowCustomMiles=3;
+let tripShowMode='all', tripShowCustomMiles=NaN; /* v5.2.3: blank Within box, no hidden default */
+try{ const _sm=JSON.parse(localStorage.getItem('tripShowV1')||'null'); if(_sm&&_sm.mode){ tripShowMode=_sm.mode; if(typeof _sm.custom==='number') tripShowCustomMiles=_sm.custom; } }catch(e){} /* v5.2.3: remember the step-3 choice */
+const _tsc0=$('tripShowCustom'); if(_tsc0&&tripShowMode==='custom'&&!isNaN(tripShowCustomMiles)) _tsc0.value=tripShowCustomMiles;
+function saveTripShow(){ try{ localStorage.setItem('tripShowV1', JSON.stringify({mode:tripShowMode, custom:tripShowCustomMiles})); }catch(e){} }
 function tripShowLimit(){
   if(tripShowMode==='onway') return 0.1;
   if(tripShowMode==='1') return 1;
@@ -4300,13 +4319,16 @@ function onTheWayInfo(c){
   if(!tripStart||!dest||c.lat==null||c.id===(dest.contact?dest.contact.id:null)) return null;
   return distToSegmentMiles({lat:c.lat,lng:c.lng},{lat:tripStart.lat,lng:tripStart.lng},{lat:dest.lat,lng:dest.lng});
 }
+const autoTickIds=new Set(); /* v5.2.3: auto-ticks recompute on every start/destination change - a stale auto-tick (e.g. from an old destination) never lingers */
 function autoTickOnWay(){
+  autoTickIds.forEach(id=>tripStopIds.delete(id)); autoTickIds.clear();
   if(!tripStart||!tripDestPoint()) return;
-  contacts.forEach(c=>{ const w=onTheWayInfo(c); if(w&&w.dist<=3) tripStopIds.add(c.id); });
+  contacts.forEach(c=>{ const w=onTheWayInfo(c); if(w&&w.dist<=3){ tripStopIds.add(c.id); autoTickIds.add(c.id); } });
 }
 function setTripDestCustom(lat,lng,label){
   tripDestCustom={lat:lat,lng:lng,label:label};
   tripDestId='';
+  const sab=$('tripDestSetBtn'); if(sab) sab.style.display=''; /* v5.2.3 */
   const sel=$('tripDestSelect'); if(sel) sel.value='';
   const inp=$('tripDestAddr'); if(inp) inp.value=label;
   const vis=$('tripDestSearch'); if(vis) vis.value=label;
@@ -4321,6 +4343,19 @@ function clearTripDestCustom(silent){
   const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent='';
   const clr=$('tripDestClearBtn'); if(clr) clr.style.display='none';
   if(!silent) renderTripPlanner();
+}
+/* v5.3: step 4 (who to visit) stays hidden until both From and To are set;
+   a small hint card takes its place until then. */
+function updateTripStep4(){
+  const step4=document.querySelector('.trip-step.ts-4'); if(!step4) return;
+  let hint=document.getElementById('tripStep4Hint');
+  const ready=!!(tripStart&&tripDestPoint());
+  if(ready){ step4.style.display=''; if(hint) hint.style.display='none'; return; }
+  step4.style.display='none';
+  if(!hint){ hint=document.createElement('div'); hint.id='tripStep4Hint'; hint.className='trip-step';
+    hint.innerHTML='<div style="font-weight:700;margin-bottom:8px">4 · Visit</div><p class="muted" style="margin:0">Set From and To first - then tick who to visit.</p>';
+    step4.parentElement.insertBefore(hint, step4); }
+  hint.style.display='';
 }
 function renderTripPlanner(){
   const withPin=contacts.filter(c=>c.lat!=null&&c.lng!=null);
@@ -4377,9 +4412,10 @@ function renderTripPlanner(){
     const label=document.createElement('label'); label.className='trip-stop';
     label.innerHTML=`<input type="checkbox" ${tripStopIds.has(c.id)||isDest?'checked':''} ${isDest?'disabled':''}>${avatarHtml(c,true)}<span><strong>${escapeHtml(c.name||'No name')}</strong><br><span class="muted">${escapeHtml(fullAddress(c))}${note?'<br>'+escapeHtml(note):''}</span></span>`;
     const chk=label.querySelector('input');
-    chk.addEventListener('change',()=>{ if(chk.checked) tripStopIds.add(c.id); else tripStopIds.delete(c.id); tripPlanOrder=null; });
+    chk.addEventListener('change',()=>{ if(chk.checked){ tripStopIds.add(c.id); } else { tripStopIds.delete(c.id); autoTickIds.delete(c.id); } tripPlanOrder=null; });
     box.appendChild(label);
   });
+  updateTripStep4();
 }
 /* CONTACT SEARCH - one pattern wherever the planner picks a contact (step 1
    start, step 2 destination): type a name, the matches come up, tap to pick.
@@ -4421,7 +4457,7 @@ wireContactSearch('tripStartSearch','tripStartResults', c=>{
 (function(){
   const inp=$('tripDestSearch'), box=$('tripDestResults'); if(!inp||!box) return;
   let destAcTimer=null;
-  const pickContact=c=>{ box.style.display='none'; tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null; inp.value=c.name||''; autoTickOnWay(); renderTripPlanner(); toast('Destination set'); };
+  const pickContact=c=>{ box.style.display='none'; tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null; inp.value=c.name||''; const sab=$('tripDestSetBtn'); if(sab) sab.style.display='none'; /* v5.2.3: no address button while a contact is the destination */ autoTickOnWay(); renderTripPlanner(); toast('Destination set'); };
   const render=()=>{
     const q=inp.value.trim();
     if(tripDestCustom && q!==tripDestCustom.label){ tripDestCustom=null; const clr=$('tripDestClearBtn'); if(clr) clr.style.display='none'; const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent=''; }
@@ -4456,10 +4492,10 @@ wireContactSearch('tripStartSearch','tripStartResults', c=>{
   inp.addEventListener('focus', render);
   inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$('tripDestSetBtn'); if(b) b.click(); } });
 })();
-const _tdcc=$('tripDestClearContactBtn'); if(_tdcc) _tdcc.addEventListener('click', ()=>{ tripDestId=''; tripPlanOrder=null; const ds=$('tripDestSearch'); if(ds) ds.value=''; renderTripPlanner(); });
+const _tdcc=$('tripDestClearContactBtn'); if(_tdcc) _tdcc.addEventListener('click', ()=>{ tripDestId=''; tripPlanOrder=null; const ds=$('tripDestSearch'); if(ds) ds.value=''; const sab=$('tripDestSetBtn'); if(sab) sab.style.display=''; renderTripPlanner(); }); /* v5.2.3 */
 const _tStopSearch=$('tripStopsSearch'); if(_tStopSearch) _tStopSearch.addEventListener('input', ()=>{ tripStopsQuery=_tStopSearch.value; renderTripPlanner(); });
-document.querySelectorAll('#tripShowBtns .dist-btn').forEach(b=>b.addEventListener('click', ()=>{ tripShowMode=b.getAttribute('data-trip-show'); renderTripPlanner(); }));
-const _tShowCustom=$('tripShowCustom'); if(_tShowCustom) _tShowCustom.addEventListener('input', e=>{ const v=parseFloat(e.target.value); tripShowCustomMiles=isNaN(v)?0:v; tripShowMode='custom'; renderTripPlanner(); });
+document.querySelectorAll('#tripShowBtns .dist-btn').forEach(b=>b.addEventListener('click', ()=>{ tripShowMode=b.getAttribute('data-trip-show'); saveTripShow(); renderTripPlanner(); }));
+const _tShowCustom=$('tripShowCustom'); if(_tShowCustom) _tShowCustom.addEventListener('input', e=>{ const v=parseFloat(e.target.value); if(isNaN(v)){ tripShowCustomMiles=NaN; tripShowMode='all'; } else { tripShowCustomMiles=v; tripShowMode='custom'; } /* v5.2.3: blank box = no custom filter */ saveTripShow(); renderTripPlanner(); });
 /* Destination address autocomplete - same live suggestions as the add-contact form */
 let tripAcTimer=null;
 const _tda=$('tripDestAddr'); if(_tda) _tda.addEventListener('input', ()=>{
@@ -4491,6 +4527,7 @@ const _tda=$('tripDestAddr'); if(_tda) _tda.addEventListener('input', ()=>{
   },350);
 });
 const _tdsb=$('tripDestSetBtn'); if(_tdsb) _tdsb.addEventListener('click', async()=>{
+  if(tripDestId) return; /* v5.2.3: a contact is already the destination */
   const q=$('tripDestSearch').value.trim();
   if(!q){ toast('Type a destination address first'); return; }
   if(tripDestCustom){ setTripDestCustom(tripDestCustom.lat,tripDestCustom.lng,tripDestCustom.label); return; }
@@ -4594,10 +4631,22 @@ function orderTripStops(stops){
   while(remaining.length){ let bi=0,bd=Infinity; remaining.forEach((c,i)=>{ const d=haversineMiles(cur.lat,cur.lng,c.lat,c.lng); if(d<bd){bd=d;bi=i;} }); const nxt=remaining.splice(bi,1)[0]; ordered.push(nxt); cur={lat:nxt.lat,lng:nxt.lng}; }
   return ordered;
 }
+function tripFilterAllows(c){ /* v5.2.3: the trip holds only people the step-3 choice allows */
+  const limit=tripShowLimit();
+  if(limit===Infinity) return true;
+  const dest=tripDestPoint();
+  if(!tripStart&&!dest) return true;
+  if(dest&&dest.contact&&c.id===dest.contact.id) return true;
+  const w=onTheWayInfo(c);
+  if(w) return w.dist<=limit;
+  if(tripStart) return haversineMiles(tripStart.lat,tripStart.lng,c.lat,c.lng)<=limit;
+  if(dest) return haversineMiles(dest.lat,dest.lng,c.lat,c.lng)<=limit;
+  return true;
+}
 function buildTripPts(){
   if(!tripStart) return null;
   const dest=tripDestContact(); const destPt=tripDestPoint();
-  const stops=contacts.filter(c=>tripStopIds.has(c.id)&&c.lat!=null&&c.id!==tripDestId);
+  const stops=contacts.filter(c=>tripStopIds.has(c.id)&&c.lat!=null&&c.id!==tripDestId&&tripFilterAllows(c)); /* v5.2.3 */
   if(!stops.length&&!destPt) return null;
   const ordered=orderTripStops(stops);
   if(dest) ordered.push(dest);
@@ -4714,7 +4763,7 @@ function drawTripRouteMap(){
   if(tripStart){ pts.push([tripStart.lat,tripStart.lng]); pinNum('▶','Start - '+tripStart.label,tripStart.lat,tripStart.lng); }
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null) return;
-    if(tripStopIds.has(c.id)) pts.push([c.lat,c.lng]); /* v5.2.2: fit start+dest+chosen stops only */
+    if(tripStopIds.has(c.id)&&tripFilterAllows(c)) pts.push([c.lat,c.lng]); /* v5.2.2/5.2.3: fit start+dest+people in the plan */
     const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(tripRouteMap).bindPopup('<div style="text-align:center"><b>'+escapeHtml(c.name||'No name')+'</b></div>');
     tripRouteMarkers.push(m);
   });
@@ -4747,7 +4796,7 @@ function gDrawTripRouteMap(){
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null) return;
     const pos={lat:c.lat,lng:c.lng};
-    if(tripStopIds.has(c.id)) pts.push(pos); /* v5.2.2 */
+    if(tripStopIds.has(c.id)&&tripFilterAllows(c)) pts.push(pos); /* v5.2.2/5.2.3 */
     const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c), ()=>nameOnly(pos,c.name||'No name'));
     m.setMap(gRouteMap); gRouteMarkers.push(m);
   });
@@ -4772,10 +4821,16 @@ const _trmb=$('tripRouteMapBtn'); if(_trmb) _trmb.addEventListener('click', togg
    the destination row (data-destcid / data-destcustom) can be swiped away
    too - it is the last stop in the list - but never drags; only the start
    and the drive home stay fixed. */
+const TRIPBTN_ICONS={
+  pin:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  map:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  edit:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>',
+  x:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'
+};
 function renderTripResult(){
   const resEl=$('tripResult'); if(!resEl) return;
   const pts=buildTripPts();
-  if(!pts){ resEl.innerHTML='<p class="muted" style="margin-top:14px">Everyone was taken off this trip - tick people in step 4 above, then tap "Plan my trip" again.</p>'; lastTripPts=null; return; }
+  if(!pts){ resEl.innerHTML='<p class="muted" style="margin-top:14px">Everyone was taken off this trip - tick people in step 4 above, then tap "Plan trip" again.</p>'; lastTripPts=null; return; }
   const dest=tripDestContact();
   const destPt=tripDestPoint();
   const numContactStops=pts.filter(p=>p.contact).length;
@@ -4815,10 +4870,9 @@ function renderTripResult(){
   else destinationParam=origin;
   let gUrl='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(destinationParam)+'&travelmode=driving';
   if(waypoints.length) gUrl+='&waypoints='+encodeURIComponent(waypoints.join('|'));
-  html+=`<a class="btn btn-gold btn-large" style="margin-top:12px" target="_blank" rel="noopener" href="${gUrl}">🧭 Open this route in Google Maps</a>`;
-  html+=`<button type="button" id="tripPreviewBtn2" class="btn btn-green btn-large" style="margin-top:10px">🗺️ Show trip on map</button>`;
-  html+=`<button type="button" id="tripEditBtn2" class="btn btn-outline btn-large" style="margin-top:10px">✏️ Edit trip - change the plan above</button>`;
-  html+=`<button type="button" id="tripResetBtn" class="btn btn-gold btn-large" style="margin-top:10px">✕ Exit trip - reset map</button>`;
+  html+=`<a class="tripbtn-gmaps" target="_blank" rel="noopener" href="${gUrl}">${TRIPBTN_ICONS.pin}<span>Google Maps</span></a>`;
+  html+=`<div class="tripbtn-row"><button type="button" id="tripPreviewBtn2" class="tripbtn-half">${TRIPBTN_ICONS.map}<span>Map</span></button><button type="button" id="tripEditBtn2" class="tripbtn-half">${TRIPBTN_ICONS.edit}<span>Edit</span></button></div>`;
+  html+=`<button type="button" id="tripResetBtn" class="tripbtn-exit">${TRIPBTN_ICONS.x}<span>Exit</span></button>`;
   resEl.innerHTML=html;
   resEl.querySelectorAll('.trip-copy-btn').forEach(b=>b.addEventListener('click',()=>copyTextToClipboard(b.getAttribute('data-addr'),b)));
   resEl.querySelectorAll('.trip-result-item[data-cid]').forEach(row=>attachTripRowGestures(row));
@@ -4848,7 +4902,7 @@ function renderTripResult(){
 const _ptb=$('planTripBtn'); if(_ptb) _ptb.addEventListener('click', ()=>{
   if(!tripStart){ toast('Set your start first'); return; }
   const destPt=tripDestPoint();
-  const stops=contacts.filter(c=>tripStopIds.has(c.id)&&c.lat!=null&&c.id!==tripDestId);
+  const stops=contacts.filter(c=>tripStopIds.has(c.id)&&c.lat!=null&&c.id!==tripDestId&&tripFilterAllows(c)); /* v5.2.3 */
   if(!stops.length&&!destPt){ toast('Tick who to visit first'); return; }
   tripPlanOrder=null;
   tripPlanOrder=orderTripStops(stops).map(c=>c.id);
@@ -5336,14 +5390,14 @@ const HELP_SYSTEM_PROMPT=[
 '- Who\'s near me now?: the big button under the map on the main page. It uses the phone\'s location and lists the closest contacts first; it can be sorted by distance or by name.',
 '- Driving mode: tap the big green "Start driving" button under the map. The map follows you, and when you come within the alert distance of a contact who is on your map, an alert pops up with a sound and the person\'s name and distance, with Call, Directions and Dismiss buttons, and a copy button beside the address. If several people are near, their alerts come one at a time - Dismiss shows the next person, and "Dismiss all" clears the whole line at once. Be honest about the limit: alerts work ONLY while the app is open on the screen - the app cannot alert when it is closed. Tap "Stop" to leave driving mode.',
 '- Settings live in the Menu (the gold Menu button at the top) → "Settings" - it opens its own page with everything about alerts: Alert distance (1, 2, 5 or 10 miles, or a custom number typed in the Custom distance box); Map view while driving (how much map shows around you); Alert sound - on/off, pick from the list of sounds or choose your own sound or music file from the phone, "Hear it" previews it; Notifications - turn them on or off.',
-'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". Step 1: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. Step 2: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). Step 3: "How far out of your way are you ready to go?" - En route, 1, 2, 5 or 10 mi, your own number of miles typed into the Within box, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. Step 4: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Come back to the start at the end" and the minutes at each visit. "Plan my trip - best order" works out the best visiting order with the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip - best order") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
+'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". Step 1: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. Step 2: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). Step 3: "How far out of your way are you ready to go?" - En route, 1, 2, 5 or 10 mi, your own number of miles typed into the Within box, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. Step 4: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Return to start at the end" and the minutes at each visit. "Plan trip - best order" works out the best visiting order with the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip - best order") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
 '- Notes: every contact has a Notes button (on their card and on their page). Write a note and save it. Tapping an older note opens it, with Edit and Delete inside.',
 '- Photos: in the add/edit form, "Pin picture" is the picture shown on the map pin. "Profile photo" can be the Same as pin picture, a Different picture, or None.',
 '- Feedback: Menu → "Feedback" - type a message or record a voice note; it goes to Mendel, who runs the app.',
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 5.2.2.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 5.2.3.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
