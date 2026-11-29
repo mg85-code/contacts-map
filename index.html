@@ -2049,10 +2049,75 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .alert-btns #alertCall,.alert-btns #alertDir{width:auto !important;min-width:0 !important;padding-left:14px !important;padding-right:14px !important;gap:7px;display:inline-flex;align-items:center;justify-content:center}
 .alert-lbl{font-weight:700;font-size:14px}
 /* v5.4.16: driving list - the Call / WhatsApp / Directions column is one fixed width so every row lines up */
-#driveList .near-item>div:first-child>div:last-child{flex:none !important;flex-direction:column !important;flex-wrap:nowrap !important;width:44px;align-items:center !important;gap:7px !important}
-#driveList .near-item>div:first-child>div:last-child>a{width:42px !important;min-width:42px !important;height:42px !important;min-height:42px !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;box-sizing:border-box}
-#driveList .near-item>div:first-child>div:first-child{flex:1 1 0;min-width:0}
-#driveList .near-item{padding:14px 12px !important}
+#driveList[data-l="0"] .near-item>div:first-child>div:last-child{flex:none !important;flex-direction:column !important;flex-wrap:nowrap !important;width:44px;align-items:center !important;gap:7px !important}
+#driveList[data-l="0"] .near-item>div:first-child>div:last-child>a{width:42px !important;min-width:42px !important;height:42px !important;min-height:42px !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;box-sizing:border-box}
+#driveList[data-l="0"] .near-item>div:first-child>div:first-child{flex:1 1 0;min-width:0}
+#driveList[data-l="0"] .near-item{padding:14px 12px !important}
+
+/* v5.4.17 driving list: shorter cards. Layouts a/b/c are options; data-l picks one. */
+#driveList .dir-label{display:none}
+#driveList:not([data-l="0"]) .near-item{padding:8px 12px !important;margin-top:8px !important}
+#driveList:not([data-l="0"]) .near-item>div:first-child{gap:6px !important}
+#driveList:not([data-l="0"]) .near-item strong{font-size:18px !important;line-height:1.2}
+#driveList:not([data-l="0"]) .near-item .muted{font-size:14px !important;line-height:1.3}
+#driveList:not([data-l="0"]) .avatar{width:40px !important;height:40px !important;flex:none}
+#driveList:not([data-l="0"]) .avatar svg{width:22px !important;height:22px !important}
+#driveList:not([data-l="0"]) .near-item>div:first-child>div:last-child>a{box-sizing:border-box;display:inline-flex !important;align-items:center;justify-content:center;padding:0 !important;margin:0 !important;box-shadow:none !important;min-height:0 !important;min-width:0 !important;text-decoration:none}
+#driveList:not([data-l="0"]) .near-item>div:first-child>div:last-child>a svg{width:20px !important;height:20px !important;flex:none}
+#driveList:not([data-l="0"]) .call-drive,#driveList:not([data-l="0"]) .wa-drive{width:34px !important;height:34px !important;background:transparent !important;border:0 !important;border-radius:50% !important}
+#driveList:not([data-l="0"]) .call-drive{color:#0e5a3f !important}
+#driveList:not([data-l="0"]) .dir-drive{height:32px !important;width:auto !important;padding:0 14px !important;gap:6px;border-radius:10px !important;background:var(--paper,#f6eed6) !important;border:1.5px solid #c19a4b !important;color:#0e3b2c !important;font:800 13px/1 Manrope,Inter,sans-serif;white-space:nowrap;box-sizing:content-box !important}
+#driveList:not([data-l="0"]) .dir-drive .dir-label{display:inline}
+#driveList:not([data-l="0"]) .dir-drive svg{width:16px !important;height:16px !important}
+/* a: actions on a line under the text, icons left, pill right */
+#driveList[data-l="a"] .near-item>div:first-child{flex-wrap:wrap !important}
+#driveList[data-l="a"] .near-item>div:first-child>div:first-child{flex:1 1 100%}
+#driveList[data-l="a"] .near-item>div:first-child>div:last-child{flex:1 1 100% !important;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;gap:4px !important;width:100%}
+#driveList[data-l="a"] .dir-drive{margin-left:auto !important}
+/* b: actions in a right-hand column, icons on top, pill under */
+#driveList[data-l="b"] .near-item>div:first-child>div:last-child{flex:none !important;display:grid !important;grid-template-columns:40px 40px;gap:4px 0 !important;justify-items:center}
+#driveList[data-l="b"] .dir-drive{grid-column:1/3;justify-self:stretch;padding:0 6px !important;font-size:12.5px !important}
+#driveList[data-l="b"] .dir-drive svg{display:none !important}
+#driveList[data-l="b"] .near-item>div:first-child>div:first-child{flex:1 1 0;min-width:0}
+/* c: one line under the text, aligned left, pill beside the icons */
+#driveList[data-l="c"] .near-item>div:first-child{flex-wrap:wrap !important}
+#driveList[data-l="c"] .near-item>div:first-child>div:first-child{flex:1 1 100%}
+#driveList[data-l="c"] .near-item>div:first-child>div:last-child{flex:1 1 100% !important;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;gap:8px !important;padding-left:52px}
+#driveList[data-l="c"] .call-drive,#driveList[data-l="c"] .wa-drive{background:#fff !important;border:1.5px solid #c19a4b !important;width:36px !important;height:36px !important}
+.photo-marker.pm-hl{transform:scale(1.7);border-color:#f3d17a !important;box-shadow:0 0 0 4px rgba(243,209,122,.55),0 0 16px 8px rgba(230,190,90,.85) !important;animation:pmPulse 1.3s ease-in-out infinite}
+@keyframes pmPulse{0%,100%{box-shadow:0 0 0 3px rgba(243,209,122,.55),0 0 12px 5px rgba(230,190,90,.7)}50%{box-shadow:0 0 0 6px rgba(243,209,122,.35),0 0 22px 12px rgba(230,190,90,.95)}}
+
+/* v5.4.17 menu: Feedback last, Ask AI as its own purple card, version centered below Download */
+#drawerHelpBtn{background:linear-gradient(135deg,rgba(66,133,244,.20),rgba(155,114,203,.26)) !important;border:1.5px solid rgba(196,168,240,.65) !important;border-radius:14px !important;justify-content:center;color:#3f2a78 !important;box-shadow:0 0 0 3px rgba(155,114,203,.10) !important}
+#drawerHelpBtn::after{display:none !important}
+#drawerHelpBtn>span{justify-content:center}
+.side-panel .side-footer>#drawerHelpBtn{width:calc(100% - 28px);margin:0 14px 10px}
+.side-panel .menu-list>#drawerHelpBtn{margin:2px 0 8px}
+.side-panel .side-version{display:flex;align-items:center;justify-content:center;min-height:58px;padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px)) !important;box-sizing:border-box}
+
+/* v5.4.17 Call = regular phone green, WhatsApp = white button with its green logo. Same everywhere. */
+:root{--call-green:#2e9e5b;--wa-green:#25D366}
+.leaflet-popup-content .popup-btns-3,.gm-popup .popup-btns-3{justify-content:center !important;gap:10px !important}
+.leaflet-popup-content .popup-btns-3 .popup-call,.leaflet-popup-content .popup-btns-3 .wa-btn,.gm-popup .popup-btns-3 .popup-call,.gm-popup .popup-btns-3 .wa-btn{flex:0 0 36px !important;width:36px !important;height:36px !important;min-height:36px !important;border-radius:50% !important;padding:0 !important}
+.leaflet-popup-content .popup-btns-3 .popup-call,.gm-popup .popup-btns-3 .popup-call{background:var(--call-green) !important;border:0 !important;color:#fff !important}
+.leaflet-popup-content .popup-btns-3 .wa-btn,.gm-popup .popup-btns-3 .wa-btn{background:#fff !important;border:1.5px solid var(--wa-green) !important;color:var(--wa-green) !important}
+.leaflet-popup-content .popup-btns-3 .popup-view,.gm-popup .popup-btns-3 .popup-view{flex:0 0 auto !important;width:auto !important;height:36px !important;min-height:36px !important;padding:0 18px !important}
+#psCall>span:first-child{background:var(--call-green) !important;border-color:var(--call-green) !important;color:#fff !important}
+#psWa>span:first-child{background:#fff !important;border-color:var(--wa-green) !important;color:var(--wa-green) !important}
+.contact-card .actions .btn-green.icon-act{background:var(--call-green) !important;border-color:var(--call-green) !important;color:#fff !important}
+.contact-card .actions .wa-btn.icon-act{background:#fff !important;border:1.5px solid var(--wa-green) !important;color:var(--wa-green) !important}
+#psWa>span:first-child svg{color:var(--wa-green) !important;fill:var(--wa-green) !important}
+#driveList .call-drive{color:var(--call-green) !important}
+#driveList .wa-drive{color:var(--wa-green) !important}
+.call-trip{background:var(--call-green) !important;border-color:var(--call-green) !important;color:#fff !important}
+.clr-back{position:fixed;inset:0;z-index:400;background:rgba(14,40,30,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.clr-card{width:min(340px,100%);background:#fffdf6;border:1.5px solid #c19a4b;border-radius:20px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:Manrope,Inter,sans-serif}
+.clr-card h3{margin:0 0 6px;font:800 20px/1.2 Manrope,Inter,sans-serif;color:#0e3b2c}
+.clr-card p{margin:0 0 16px;font-size:14.5px;line-height:1.35;color:#5b5a4a}
+.clr-row{display:flex;gap:10px}
+.clr-row button{flex:1;min-height:46px;border-radius:14px;font:800 15px/1 Manrope,Inter,sans-serif;cursor:pointer}
+.clr-yes{background:#b3271e;color:#fff;border:0}
+.clr-no{background:#fff;color:#0e3b2c;border:1.5px solid #c19a4b}
 </style>
 </head>
 <body>
@@ -2127,22 +2192,22 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
     </div>
     <div class="side-scroll">
     <nav class="menu-list" aria-label="Menu">
+      <button type="button" id="drawerHelpBtn" class="menu-row"><span><svg class="ai-spark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiG1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285f4"/><stop offset=".5" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#aiG1)" d="M12 24A14.304 14.304 0 0 0 9.414 15.586 14.304 14.304 0 0 0 0 12a14.304 14.304 0 0 0 9.414-3.586A14.304 14.304 0 0 0 12 0a14.304 14.304 0 0 0 2.586 8.414A14.304 14.304 0 0 0 24 12a14.304 14.304 0 0 0-9.414 3.586A14.304 14.304 0 0 0 12 24Z"/></svg> Ask AI</span></button>
       <button type="button" id="drawerOpenContacts" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Contacts</span></button>
       <button type="button" id="drawerTripBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>Trip planner</span></button>
       <button type="button" id="drawerSettingsBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</span></button>
-      <button type="button" id="drawerFeedbackBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</span></button>
-      <button type="button" id="drawerHelpBtn" class="menu-row"><span><svg class="ai-spark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiG1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285f4"/><stop offset=".5" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#aiG1)" d="M12 24A14.304 14.304 0 0 0 9.414 15.586 14.304 14.304 0 0 0 0 12a14.304 14.304 0 0 0 9.414-3.586A14.304 14.304 0 0 0 12 0a14.304 14.304 0 0 0 2.586 8.414A14.304 14.304 0 0 0 24 12a14.304 14.304 0 0 0-9.414 3.586A14.304 14.304 0 0 0 12 24Z"/></svg> Ask AI</span></button>
       <button type="button" id="drawerInboxBtn" class="menu-row" style="display:none"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-3"/></svg>Dashboard</span></button>
       <button type="button" id="adminKeysItem" class="menu-row" style="display:none"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/></svg>App keys - admin</span></button>
       <button type="button" id="drawerBonusesBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bonuses</span></button>
       <button type="button" id="drawerAccountBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My account</span></button>
+      <button type="button" id="drawerFeedbackBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</span></button>
     </nav>
     </div>
     <div class="side-footer">
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.16</div>
+      <div class="side-version">Version 5.4.17</div>
     </div>
   </aside>
 
@@ -4169,14 +4234,14 @@ function applyMainViewRadius(){
   if(mapEngine==='google'){
     if(!gMap||!myLoc) return;
     if(gMainCircle) gMainCircle.setMap(null);
-    gMainCircle=new google.maps.Circle({map:gMap,center:{lat:myLoc.lat,lng:myLoc.lng},radius:viewMiles*1609.34,strokeColor:'#c19a4b',strokeWeight:2,fillColor:'#c19a4b',fillOpacity:0.08});
-    try{ gMap.fitBounds(gMainCircle.getBounds(),14); }catch(e){ gMap.setCenter({lat:myLoc.lat,lng:myLoc.lng}); gMap.setZoom(viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
+    gMainCircle=new google.maps.Circle({map:gMap,center:{lat:myLoc.lat,lng:myLoc.lng},radius:viewMiles*1609.34,strokeColor:'#c19a4b',strokeOpacity:0.55,strokeWeight:1.5,fillColor:'#c19a4b',fillOpacity:0.04});
+    try{ gMap.fitBounds(gMainCircle.getBounds(),64); }catch(e){ gMap.setCenter({lat:myLoc.lat,lng:myLoc.lng}); gMap.setZoom(viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
     return;
   }
   if(!map||!myLoc||typeof L==='undefined') return;
   if(mainRadiusCircle) map.removeLayer(mainRadiusCircle);
-  mainRadiusCircle=L.circle([myLoc.lat,myLoc.lng],{radius:viewMiles*1609.34,color:'#c19a4b',weight:2,fillColor:'#c19a4b',fillOpacity:0.08}).addTo(map);
-  try{ map.flyToBounds(mainRadiusCircle.getBounds(),{padding:[14,14],duration:0.6}); }catch(e){ map.setView([myLoc.lat,myLoc.lng], viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
+  mainRadiusCircle=L.circle([myLoc.lat,myLoc.lng],{radius:viewMiles*1609.34,color:'#c19a4b',opacity:0.55,weight:1.5,fillColor:'#c19a4b',fillOpacity:0.04}).addTo(map);
+  try{ map.flyToBounds(mainRadiusCircle.getBounds(),{padding:[64,64],duration:0.6}); }catch(e){ map.setView([myLoc.lat,myLoc.lng], viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
 }
 function updateViewUI(){
   const dl=$('driveViewLabel'); if(dl) dl.textContent=viewMiles+' '+(viewMiles===1?'mile':'miles');
@@ -4294,8 +4359,44 @@ async function requestWakeLock(){ const status='Screen wake lock: '; try{ if('wa
 document.addEventListener('visibilitychange', async()=>{ if(document.visibilityState==='visible' && $('drivingOverlay').classList.contains('open')) requestWakeLock(); });
 
 /* v5.3.1 PERSON SHEET - tap a person in a list: full address + Copy address / WhatsApp / Call / Directions */
+/* v5.4.17: the contact whose sheet is open lights up on the map (both engines),
+   comes to the front, and the map pans to it when it is off screen. */
+let hlCid=null;
+function applyPinHighlight(){
+  try{
+    markers.forEach(m=>{ const on=m._cid===hlCid; const el=m.getElement&&m.getElement(); if(el){ const pm=el.querySelector('.photo-marker'); if(pm) pm.classList.toggle('pm-hl',on); } try{ m.setZIndexOffset(on?2000:0); }catch(e){} });
+    gMarkers.forEach(m=>{ const on=m._cid===hlCid; if(m.div){ const pm=m.div.querySelector('.photo-marker'); if(pm) pm.classList.toggle('pm-hl',on); m.div.style.zIndex=on?'8':''; } });
+  }catch(e){}
+}
+function setPinHighlight(id,pan){
+  hlCid=id||null; applyPinHighlight();
+  if(!hlCid||!pan) return;
+  const c=contacts.find(x=>x.id===hlCid); if(!c||c.lat==null||c.lng==null||c.onMap===false) return;
+  try{
+    if(mapEngine==='google'&&gMap){ const b=gMap.getBounds(); if(b&&!b.contains({lat:c.lat,lng:c.lng})) gMap.panTo({lat:c.lat,lng:c.lng}); }
+    else if(map){ if(!map.getBounds().contains([c.lat,c.lng])) map.panTo([c.lat,c.lng]); }
+  }catch(e){}
+}
+{ const _rm=renderMarkers; renderMarkers=function(){ _rm.apply(this,arguments); applyPinHighlight(); }; }
+/* v5.4.17: clearing the Trip Planner asks first. */
+function askClearTrip(onYes){
+  const back=document.createElement('div'); back.className='clr-back';
+  back.innerHTML='<div class="clr-card" role="alertdialog" aria-label="Clear Trip Planner?"><h3>Clear Trip Planner?</h3><p>This removes your stops and the planned route.</p><div class="clr-row"><button type="button" class="clr-no">Keep it</button><button type="button" class="clr-yes">Clear</button></div></div>';
+  const close=()=>{ if(back.parentNode) back.parentNode.removeChild(back); };
+  back.querySelector('.clr-no').addEventListener('click',close);
+  back.querySelector('.clr-yes').addEventListener('click',()=>{ close(); onYes(); });
+  back.addEventListener('click',e=>{ if(e.target===back) close(); });
+  document.body.appendChild(back);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('#tripResetBtn,#exitTripBtn'); if(!b) return;
+  if(b._clrOk){ b._clrOk=false; return; }
+  e.stopImmediatePropagation(); e.preventDefault();
+  askClearTrip(()=>{ b._clrOk=true; b.click(); });
+},true);
 function openPersonSheet(id,meta){
   const c=contacts.find(x=>x.id===id); if(!c) return;
+  setPinHighlight(id,true);
   const addr=fullAddress(c);
   $('psAvatar').innerHTML=avatarHtml(c,true); $('psName').textContent=c.name||'No name'; $('psAddr').textContent=addr||'No address yet';
   $('psMeta').textContent=meta?(meta+(/mi$/.test(meta)?' off your route':'')):''; $('psMeta').style.display=meta?'':'none';
@@ -4308,7 +4409,7 @@ function openPersonSheet(id,meta){
   $('psMore').onclick=()=>{ closePersonSheet(); openContactView(c.id); };
   $('personSheetBack').hidden=false; $('personSheet').hidden=false;
 }
-function closePersonSheet(){ $('personSheetBack').hidden=true; $('personSheet').hidden=true; }
+function closePersonSheet(){ $('personSheetBack').hidden=true; $('personSheet').hidden=true; setPinHighlight(null); }
 (function(){ const b=$('personSheetBack'), x=$('personSheetClose'); if(b) b.addEventListener('click',closePersonSheet); if(x) x.addEventListener('click',closePersonSheet); })();
 const COPY_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 const PHONE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
@@ -4347,7 +4448,7 @@ function renderDriveList(){
   if(!myLoc){ el.innerHTML='<p class="muted">Waiting for your location…</p>'; return; }
   const sorted=sortedByDistance().filter(c=>c._dist<=listMiles);
   if(!sorted.length){ el.innerHTML='<p class="muted">Nobody within '+listMiles+' '+(listMiles===1?'mile':'miles')+'.</p>'; return; }
-  el.innerHTML=''; sorted.forEach(c=>{
+  el.dataset.l='b'; el.innerHTML=''; sorted.forEach(c=>{
     const within=c._dist<=alertMiles;
     const addr=fullAddress(c);
     const div=document.createElement('div'); div.className='near-item';
@@ -4356,7 +4457,7 @@ function renderDriveList(){
     /* The address is already printed in the row, so there is no "Show
        address" button here - the small copy icon sits right beside the
        address text instead. Call and Directions stay. */
-    div.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="display:flex;gap:12px;align-items:center;min-width:0">${avatarHtml(c)}<div><strong style="font-size:20px">${escapeHtml(c.name)}</strong><div class="muted" style="font-size:15px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span> • ${addr?escapeHtml(addr):'No address saved yet'}${addr?` <button type="button" class="copy-addr-btn copy-inline" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}${within?' • <b style="color:#92400e">Nearby!</b>':''}</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn btn-green call-drive" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-drive" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold dir-drive" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a></div></div>`;
+    div.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="display:flex;gap:12px;align-items:center;min-width:0">${avatarHtml(c)}<div><strong style="font-size:20px">${escapeHtml(c.name)}</strong><div class="muted" style="font-size:15px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span> • ${addr?escapeHtml(addr):'No address saved yet'}${addr?` <button type="button" class="copy-addr-btn copy-inline" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}${within?' • <b style="color:#92400e">Nearby!</b>':''}</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn btn-green call-drive" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-drive" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold dir-drive" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}<span class="dir-label">Directions</span></a></div></div>`;
     const copyBtn=div.querySelector('.copy-addr-btn');
     if(copyBtn) copyBtn.addEventListener('click',()=>copyTextToClipboard(addr,copyBtn));
     el.appendChild(div);
@@ -4517,8 +4618,8 @@ function updateDriveMap(){
   }
   /* Zoomed in close: fit exactly the chosen radius around the driver */
   if(driveRadiusCircle) driveMap.removeLayer(driveRadiusCircle);
-  driveRadiusCircle=L.circle([myLoc.lat,myLoc.lng],{radius:viewMiles*1609.34,color:'#c19a4b',weight:2,fillColor:'#c19a4b',fillOpacity:0.08}).addTo(driveMap);
-  try{ driveMap.fitBounds(driveRadiusCircle.getBounds(),{padding:[12,12]}); }catch(e){ driveMap.setView([myLoc.lat,myLoc.lng], viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
+  driveRadiusCircle=L.circle([myLoc.lat,myLoc.lng],{radius:viewMiles*1609.34,color:'#c19a4b',opacity:0.55,weight:1.5,fillColor:'#c19a4b',fillOpacity:0.04}).addTo(driveMap);
+  try{ driveMap.fitBounds(driveRadiusCircle.getBounds(),{padding:[70,70]}); }catch(e){ driveMap.setView([myLoc.lat,myLoc.lng], viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
 }
 /* GOOGLE twin of updateDriveMap - same follow-me behaviour: your dot moves
    with every GPS update, pins rebuild only when the contacts on the map
@@ -4545,8 +4646,8 @@ function gUpdateDriveMap(){
     driveMarkersSig=sig;
   }
   if(gDriveCircle) gDriveCircle.setMap(null);
-  gDriveCircle=new google.maps.Circle({map:gDriveMap,center:{lat:myLoc.lat,lng:myLoc.lng},radius:viewMiles*1609.34,strokeColor:'#c19a4b',strokeWeight:2,fillColor:'#c19a4b',fillOpacity:0.08});
-  try{ gDriveMap.fitBounds(gDriveCircle.getBounds(),12); }catch(e){ gDriveMap.setCenter({lat:myLoc.lat,lng:myLoc.lng}); gDriveMap.setZoom(viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
+  gDriveCircle=new google.maps.Circle({map:gDriveMap,center:{lat:myLoc.lat,lng:myLoc.lng},radius:viewMiles*1609.34,strokeColor:'#c19a4b',strokeOpacity:0.55,strokeWeight:1.5,fillColor:'#c19a4b',fillOpacity:0.04});
+  try{ gDriveMap.fitBounds(gDriveCircle.getBounds(),70); }catch(e){ gDriveMap.setCenter({lat:myLoc.lat,lng:myLoc.lng}); gDriveMap.setZoom(viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
 }
 function startDriving(){
   $('drivingOverlay').classList.add('open'); document.body.style.overflow='hidden';
@@ -5289,7 +5390,7 @@ function renderTripResult(){
     const isDestContact=!!(c&&c.id===tripDestId);
     const isDestCustom=!c&&!!destPt&&!dest&&p.name===('Destination - '+destPt.label);
     const rowAttrs=isDestContact?` data-destcid="${c.id}"`:(isDestCustom?' data-destcustom="1"':(c?` data-cid="${c.id}"`:''));
-    const hint=(isDestContact||isDestCustom)?swipeHintHtml:(c?gripHtml:'');
+    const hint=(isDestContact||isDestCustom)?'':(c?gripHtml:'');
     const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${hint}</div>`;
     /* Every stop that can be swiped away - visits AND the destination, which
        is the last stop in the list - sits in a wrap over the red Delete
