@@ -260,7 +260,10 @@ input,select{ min-height:48px }
 /* The small copy icon that sits right beside an address inside a map popup
    or a driving-mode row - same two-pages icon as everywhere else, sized to
    sit on the text line instead of in its own panel */
-.copy-addr-btn.copy-inline{width:30px;height:30px;min-height:30px;border-radius:8px;vertical-align:-9px;margin-left:2px}
+.copy-addr-btn.copy-inline{width:30px;height:30px;min-height:30px;border-radius:8px;vertical-align:middle;margin:-2px 0 0 6px}
+.addr-flex{display:flex;align-items:center;gap:6px;margin-top:3px}
+.addr-flex>span{flex:1;min-width:0;overflow-wrap:break-word}
+.addr-flex .copy-addr-btn.copy-inline{margin:0;flex-shrink:0}
 .copy-addr-btn.copy-inline svg{width:15px;height:15px}
 /* CONTACTS PAGE */
 #contactsOverlay,#nearOverlay,#tripOverlay,#inboxOverlay,#bonusesOverlay,#settingsOverlay{display:none;position:fixed;inset:0;z-index:190;background:var(--cream);overflow:auto}
@@ -491,6 +494,12 @@ input[type="text"],input[type="email"],input[type="password"],input[type="search
 .stat-num{color:var(--gold2)}
 #map{border-radius:16px;border:2px solid var(--gold)}
 #tripPreviewMap,#tripRouteMap{border-radius:16px;border:2px solid var(--gold);background:var(--sand-soft)}
+#driveMap{border-radius:16px;border:2px solid var(--gold)}
+/* RECENTER BUTTON - sits at the bottom-right of every map; one tap returns the map to your current location */
+.recenter-btn{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--line);box-shadow:0 2px 10px rgba(14,59,44,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--green);-webkit-tap-highlight-color:transparent}
+.recenter-btn:hover{background:var(--cream)}
+.recenter-btn:active{transform:scale(.92)}
+.recenter-btn svg{width:22px;height:22px;display:block}
 .search-row input{background:#fff;border-color:var(--line);box-shadow:0 2px 8px rgba(90,70,20,.07)}
 .chip{background:#fff;color:var(--green);border-color:#c9b98d}
 .sort-bar{background:#fff}
@@ -1332,6 +1341,48 @@ input,select{min-height:42px}
 .side-panel .menu-list>.menu-row::after{content:"";position:absolute;left:14px;bottom:0;width:38%;height:1px;background:rgba(255,255,255,.14)}
 /* (9) Add / Edit screens - Save / Discard bar at the very bottom */
 #editOverlay .form-actions-bar,#addOverlay .form-actions-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);max-width:460px;z-index:40;background:#fff;border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 8px 24px rgba(14,59,44,.22);padding:10px;margin-top:0}
+/* ============================================================
+   ROUND 4.7 - My Contacts refinement.
+   The cards felt untidy: the copy icon floated alone in the
+   top corner, the action row mixed four different button
+   widths, and the toggle row's small print sat cramped.
+   Now: the copy icon sits beside the address it copies,
+   vertically centred; all four action buttons share one
+   width and height; the toggle row is a calm footer with
+   roomier, muted label text; and the card itself gets an
+   even padding rhythm with a quieter border. No feature
+   changes. Last layer on purpose: it wins.
+   ============================================================ */
+.contact-card{padding:14px 14px 12px;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px rgba(90,70,20,.09)}
+.contact-card .contact-open{align-items:center !important}
+.contact-name{font-size:16px;font-weight:700;line-height:1.25}
+.contact-addr{font-size:13px;line-height:1.45;margin-top:3px}
+/* copy icon: no longer pinned to the corner - it lives next to
+   the address, centred against it */
+.contact-card .card-copy-btn{position:static;width:28px;height:28px;min-height:28px;border-radius:8px;margin:0;flex-shrink:0;vertical-align:top}
+.contact-card .card-copy-btn svg{width:14px;height:14px}
+/* action row: four equal buttons, one height, one corner radius */
+.contact-card .actions{display:flex;gap:8px;margin-top:10px}
+.contact-card .actions .icon-act{flex:1 1 0;min-width:0;height:44px;min-height:44px;border-radius:12px;padding:0}
+.contact-card .actions a.wa-btn{flex:1 1 0;min-width:0;height:44px;min-height:44px;border-radius:12px;padding:0}
+.contact-card .actions .icon-act svg,.contact-card .actions a.wa-btn svg{width:21px;height:21px}
+/* toggle row: a calm footer, label vertically centred against the switch */
+.contact-card .toggle-row{margin-top:10px;padding-top:10px;font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.35;align-items:center;gap:10px}
+.contact-card .toggle-row .switch{flex-shrink:0}
+/* Leaflet fix: the global reset img,svg{max-width:100%} clamps every Leaflet
+   overlay SVG to 0px (panes are 0x0), silently clipping vector layers - the
+   gold you-are-here dot, radius circles and route lines. Unclamp inside maps. */
+#map .leaflet-pane svg, #driveMap .leaflet-pane svg,
+#tripPreviewMap .leaflet-pane svg, #tripRouteMap .leaflet-pane svg,
+#map .leaflet-pane canvas, #driveMap .leaflet-pane canvas,
+#tripPreviewMap .leaflet-pane canvas, #tripRouteMap .leaflet-pane canvas{max-width:none !important; max-height:none !important}
+
+/* ROUND 4.7b - Menu polish: calmer rhythm, even hairlines, softer footer */
+.side-panel .menu-list{padding:16px 14px 0;gap:4px}
+.side-panel .menu-list>.menu-row{padding:13px 16px;min-height:48px;font-size:16.5px;letter-spacing:.01em}
+.side-panel .menu-list>.menu-row::after{left:16px;right:16px;width:auto;background:rgba(255,255,255,.12)}
+.side-panel .menu-list>.menu-row:last-child::after{display:none}
+.side-panel .side-version{letter-spacing:.14em;color:rgba(230,200,122,.65);font-size:11.5px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -1430,7 +1481,7 @@ input,select{min-height:42px}
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 4.6</div>
+      <div class="side-version">Version 4.7</div>
     </div>
   </aside>
 
@@ -2104,8 +2155,8 @@ const firebaseOk=initFirebase();
 if(firebaseOk && auth){
   auth.onAuthStateChanged(user=>{
     currentUser=user;
-    if(user){ $('welcomeScreen').style.display='none'; $('appScreen').style.display='block'; /* Always open the main page at the TOP after login - the tall welcome screen used to leave the window scrolled to the bottom of the app page. Jump instantly now, and again after the deferred map init settles, so nothing can leave it parked at the bottom. */ const _toTop=()=>{ try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }; _toTop(); requestAnimationFrame(_toTop); setTimeout(_toTop,150); setTimeout(_toTop,450); $('signedInEmail').textContent=user.email||''; subscribeContacts(); renderSentFeedback(); setTimeout(()=>{ loadAppKeys().then(()=>{ ensureGoogleMaps(); initMap(); }); },80); updateNotifUI(); updateDistUI(); updateViewUI(); updateInboxVisibility(); noteAccountSeen(user); }
-    else { $('welcomeScreen').style.display='flex'; $('appScreen').style.display='none'; if(unsub){unsub(); unsub=null;} if(typeof fbUnsub!=='undefined'&&fbUnsub){fbUnsub(); fbUnsub=null;} contacts=[]; appKeys={gemini:'',maps:''}; stopDriving(); closeContactView(); closeAddSheet(); closeContactsPage(); closeTripPage(); closeNearPage(); closeInboxPage(); closeBonusesPage(); updateInboxVisibility(); }
+    if(user){ $('welcomeScreen').style.display='none'; $('appScreen').style.display='block'; /* Always open the main page at the TOP after login - the tall welcome screen used to leave the window scrolled to the bottom of the app page. Jump instantly now, and again after the deferred map init settles, so nothing can leave it parked at the bottom. */ const _toTop=()=>{ try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }; _toTop(); requestAnimationFrame(_toTop); setTimeout(_toTop,150); setTimeout(_toTop,450); $('signedInEmail').textContent=user.email||''; subscribeContacts(); renderSentFeedback(); setTimeout(()=>{ loadAppKeys().then(()=>{ ensureGoogleMaps(); initMap(); }); },80); updateNotifUI(); updateDistUI(); updateViewUI(); updateInboxVisibility(); noteAccountSeen(user); startUserLocationWatch(); }
+    else { stopUserLocationWatch(); $('welcomeScreen').style.display='flex'; $('appScreen').style.display='none'; if(unsub){unsub(); unsub=null;} if(typeof fbUnsub!=='undefined'&&fbUnsub){fbUnsub(); fbUnsub=null;} contacts=[]; appKeys={gemini:'',maps:''}; stopDriving(); closeContactView(); closeAddSheet(); closeContactsPage(); closeTripPage(); closeNearPage(); closeInboxPage(); closeBonusesPage(); updateInboxVisibility(); }
   });
 } else { $('firebaseError').classList.add('show'); }
 
@@ -2193,6 +2244,7 @@ function initLeafletMap(){
   map=L.map('map').setView([40.68,-73.95],11);
   if(map.zoomControl) map.zoomControl.setPosition('topright');
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
+  attachRecenterLeaflet(map,'main'); updateUserDots();
   renderMarkers();
 }
 /* ============================================================
@@ -2210,6 +2262,7 @@ let mapEngine='leaflet', gmapsState='idle', gmapsPromise=null, engineLocked=fals
 let gMap=null, gMarkers=[], gUserMarker=null, gMainCircle=null, gOpenCid=null, gInfo=null;
 let gDriveMap=null, gDriveMarkers=[], gDriveUserMarker=null, gDriveCircle=null, gDriveOpenCid=null, gDriveInfo=null;
 let gTripMap=null, gTripMarkers=[], gTripLineObj=null, gTripInfo=null, gTripRouteLine=null;
+let tripUserMarker=null, gTripUserMarker=null, routeUserMarker=null, gRouteUserMarker=null, userWatchId=null, userLocCentered=false;
 function ensureGoogleMaps(){
   if(gmapsState==='ready') return Promise.resolve(true);
   if(gmapsPromise) return gmapsPromise;
@@ -2243,6 +2296,8 @@ function defineGMarker(){
     const div=document.createElement('div');
     div.style.cssText='position:absolute;cursor:pointer;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent';
     div.innerHTML=this.html;
+    /* Your own gold location dot always floats above the contact photo pins */
+    if(this.html && this.html.indexOf('border:3.5px solid #0e3b2c')>-1) div.style.zIndex='6';
     if(this.onClick) div.addEventListener('click', e=>{ e.stopPropagation(); this.onClick(); });
     this.div=div;
     this.getPanes().overlayMouseTarget.appendChild(div);
@@ -2259,6 +2314,124 @@ function defineGMarker(){
 }
 function photoMarkerHtml(c){ return `<div class="photo-marker">${hasPhoto(c)?`<img src="${c.photo}" alt="">`:SILHOUETTE_SVG}</div>`; }
 function userDotHtml(){ return '<div style="width:20px;height:20px;border-radius:50%;background:#c19a4b;border:3.5px solid #0e3b2c;box-shadow:0 1px 6px rgba(0,0,0,.4)"></div>'; }
+/* ============================================================
+   YOUR LOCATION ON EVERY MAP + RECENTER BUTTON
+   One shared background GPS watch (started at login) keeps your
+   gold dot on every map that exists - main, driving, trip
+   preview and trip route, in both the Google and Leaflet
+   engines. Each map gets a round button at its bottom-right
+   corner that flies back to your current location. The first
+   GPS fix centres the main map on you once; after that the map
+   never jumps on its own (except driving mode's follow-me,
+   which works exactly as before).
+   ============================================================ */
+const RECENTER_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>';
+function makeRecenterBtn(which){
+  const b=document.createElement('button');
+  b.type='button'; b.className='recenter-btn'; b.title='Back to my location'; b.setAttribute('aria-label','Back to my location');
+  b.innerHTML=RECENTER_SVG;
+  b.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); recenterToMe(which); });
+  return b;
+}
+function attachRecenterGoogle(gmap, which){
+  if(!gmap||gmap.__recenterAttached) return; gmap.__recenterAttached=true;
+  try{ const b=makeRecenterBtn(which); b.style.margin='0 12px 12px 0'; gmap.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(b); }catch(e){}
+}
+function attachRecenterLeaflet(lmap, which){
+  if(!lmap||lmap.__recenterAttached) return; lmap.__recenterAttached=true;
+  try{ const C=L.Control.extend({options:{position:'bottomright'}, onAdd:function(){ return makeRecenterBtn(which); }}); lmap.addControl(new C()); }catch(e){}
+  /* A pane above the photo pins, so your gold dot never hides under a contact */
+  try{ if(!lmap.getPane('userDotPane')){ const pn=lmap.createPane('userDotPane'); pn.style.zIndex=650; } }catch(e){}
+}
+/* Keeps your gold dot on every live map. Safe to call any time. */
+function updateUserDots(){
+  if(!myLoc) return;
+  const lat=myLoc.lat, lng=myLoc.lng;
+  try{
+    if(mapEngine==='google'&&gMap){
+      const GM=defineGMarker();
+      if(gUserMarker) gUserMarker.setPos(new google.maps.LatLng(lat,lng));
+      else { gUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gInfo){ gInfo.setContent('<div class="gm-popup">You are here</div>'); gInfo.setPosition({lat:lat,lng:lng}); gInfo.open(gMap); } }); gUserMarker.setMap(gMap); }
+    } else if(map){
+      if(userMarker) userMarker.setLatLng([lat,lng]);
+      else userMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(map).bindPopup('You are here');
+    }
+  }catch(e){}
+  try{
+    if(gDriveMap){
+      const GM=defineGMarker();
+      if(gDriveUserMarker) gDriveUserMarker.setPos(new google.maps.LatLng(lat,lng));
+      else { gDriveUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gDriveInfo){ gDriveInfo.setContent('<div class="gm-popup">You</div>'); gDriveInfo.setPosition({lat:lat,lng:lng}); gDriveInfo.open(gDriveMap); } }); gDriveUserMarker.setMap(gDriveMap); }
+    } else if(driveMap){
+      if(driveUserMarker) driveUserMarker.setLatLng([lat,lng]);
+      else driveUserMarker=L.circleMarker([lat,lng],{radius:10,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,weight:3,pane:'userDotPane'}).addTo(driveMap).bindPopup('You');
+    }
+  }catch(e){}
+  try{
+    if(gTripMap){
+      const GM=defineGMarker();
+      if(gTripUserMarker) gTripUserMarker.setPos(new google.maps.LatLng(lat,lng));
+      else { gTripUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gTripInfo){ gTripInfo.setContent('<div class="gm-popup">You are here</div>'); gTripInfo.setPosition({lat:lat,lng:lng}); gTripInfo.open(gTripMap); } }); gTripUserMarker.setMap(gTripMap); }
+    } else if(tripPreviewMap){
+      if(tripUserMarker) tripUserMarker.setLatLng([lat,lng]);
+      else tripUserMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(tripPreviewMap).bindPopup('You are here');
+    }
+  }catch(e){}
+  try{
+    if(gRouteMap){
+      const GM=defineGMarker();
+      if(gRouteUserMarker) gRouteUserMarker.setPos(new google.maps.LatLng(lat,lng));
+      else { gRouteUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gRouteInfo){ gRouteInfo.setContent('<div class="gm-popup">You are here</div>'); gRouteInfo.setPosition({lat:lat,lng:lng}); gRouteInfo.open(gRouteMap); } }); gRouteUserMarker.setMap(gRouteMap); }
+    } else if(tripRouteMap){
+      if(routeUserMarker) routeUserMarker.setLatLng([lat,lng]);
+      else routeUserMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(tripRouteMap).bindPopup('You are here');
+    }
+  }catch(e){}
+}
+/* Centre the main map on you - only ever called once, on the first GPS fix. */
+function centerMainOnUserOnce(){
+  if(!myLoc) return false;
+  if(mapEngine==='google'&&gMap){ try{ gMap.setCenter({lat:myLoc.lat,lng:myLoc.lng}); gMap.setZoom(12); }catch(e){} initialFitDone=true; return true; }
+  if(map){ try{ map.setView([myLoc.lat,myLoc.lng],12); }catch(e){} initialFitDone=true; return true; }
+  return false;
+}
+/* The shared background watch: cheap (a fix every half minute or so), keeps
+   every map's dot current. Driving mode runs its own fast watch as before. */
+function startUserLocationWatch(){
+  if(!navigator.geolocation||userWatchId!=null) return;
+  try{
+    userWatchId=navigator.geolocation.watchPosition(pos=>{
+      myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
+      updateUserDots();
+      if(!userLocCentered) userLocCentered=centerMainOnUserOnce();
+    }, ()=>{}, {enableHighAccuracy:false, maximumAge:30000, timeout:20000});
+  }catch(e){}
+}
+function stopUserLocationWatch(){
+  if(userWatchId!=null){ try{ navigator.geolocation.clearWatch(userWatchId); }catch(e){} userWatchId=null; }
+  userLocCentered=false;
+}
+/* The recenter button on each map: fly back to your current location. */
+function recenterToMe(which){
+  const go=()=>{
+    if(!myLoc){ toast('Could not get your location. Allow location for this site and try again.'); return; }
+    updateUserDots();
+    if(which==='main'){
+      if(mapEngine==='google'&&gMap){ try{ gMap.panTo({lat:myLoc.lat,lng:myLoc.lng}); if((gMap.getZoom()||0)<13) gMap.setZoom(13); }catch(e){} }
+      else if(map){ try{ map.flyTo([myLoc.lat,myLoc.lng], Math.max(map.getZoom(),13), {duration:0.6}); }catch(e){} }
+    } else if(which==='drive'){
+      updateDriveMap(); /* re-fits the around-you circle on you - the follow-me behaviour */
+    } else if(which==='trip'){
+      if(mapEngine==='google'&&gTripMap){ try{ gTripMap.panTo({lat:myLoc.lat,lng:myLoc.lng}); if((gTripMap.getZoom()||0)<13) gTripMap.setZoom(13); }catch(e){} }
+      else if(tripPreviewMap){ try{ tripPreviewMap.flyTo([myLoc.lat,myLoc.lng], Math.max(tripPreviewMap.getZoom(),13), {duration:0.6}); }catch(e){} }
+    } else if(which==='route'){
+      if(mapEngine==='google'&&gRouteMap){ try{ gRouteMap.panTo({lat:myLoc.lat,lng:myLoc.lng}); if((gRouteMap.getZoom()||0)<13) gRouteMap.setZoom(13); }catch(e){} }
+      else if(tripRouteMap){ try{ tripRouteMap.flyTo([myLoc.lat,myLoc.lng], Math.max(tripRouteMap.getZoom(),13), {duration:0.6}); }catch(e){} }
+    }
+  };
+  if(myLoc) go();
+  else getLocationOnce().then(loc=>{ myLoc=loc; go(); }).catch(()=>{ toast('Could not get your location. Allow location for this site and try again.'); });
+}
 /* LatLngBounds grown by a fraction of its span - the Google twin of Leaflet's .pad() */
 function gPaddedBounds(pts, frac){
   const b=new google.maps.LatLngBounds();
@@ -2280,6 +2453,7 @@ function initGoogleMap(){
   gMap=new google.maps.Map($('map'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
   gInfo=new google.maps.InfoWindow({maxWidth:264});
   gInfo.addListener('closeclick',()=>{ gOpenCid=null; });
+  attachRecenterGoogle(gMap,'main'); updateUserDots();
   renderMarkers();
 }
 function gRenderMarkers(){
@@ -2562,8 +2736,7 @@ function renderList(){
        full contact view, where Edit, picture and Delete live. */
     const cardAddr=fullAddress(c);
     card.innerHTML=`
-      ${cardAddr?`<button type="button" class="copy-addr-btn card-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}
-      <div class="contact-head"><div class="contact-open" style="display:flex;gap:9px;align-items:flex-start" title="Open contact" role="button" aria-label="Open ${escapeHtml(c.name||'contact')}">${avatarHtml(c)}<div style="min-width:0;flex:1"><div class="contact-name">${escapeHtml(c.name||'No name')}</div><div class="contact-addr">${cardAddr?escapeHtml(cardAddr):'No address yet'}${c._sortDist!=null?'<br><strong style="color:var(--green)">📍 '+c._sortDist.toFixed(1)+' miles from you now</strong>':(contactsSortMode==='distance'?'<br>No pin yet - distance unknown':'')}</div></div></div></div>
+      <div class="contact-head"><div class="contact-open" style="display:flex;gap:9px;align-items:flex-start" title="Open contact" role="button" aria-label="Open ${escapeHtml(c.name||'contact')}">${avatarHtml(c)}<div style="min-width:0;flex:1"><div class="contact-name">${escapeHtml(c.name||'No name')}</div><div class="contact-addr">${cardAddr?`<span class="addr-flex"><span>${escapeHtml(cardAddr)}</span><button type="button" class="copy-addr-btn copy-inline card-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button></span>`:'No address yet'}${c._sortDist!=null?'<br><strong style="color:var(--green)">📍 '+c._sortDist.toFixed(1)+' miles from you now</strong>':(contactsSortMode==='distance'?'<br>No pin yet - distance unknown':'')}</div></div></div></div>
       <div class="actions">
         ${c.phone?`<a class="btn btn-green icon-act" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a><a class="wa-btn icon-act" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}
         <a class="btn btn-gold icon-act" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a>
@@ -3228,7 +3401,7 @@ $('vcfInput').addEventListener('change', async e=>{
 /* NEAR ME */
 function getLocationOnce(){ return new Promise((res,rej)=>{ if(!navigator.geolocation) rej(new Error('No GPS')); else navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),rej,{enableHighAccuracy:true,timeout:12000}); }); }
 async function showNear(){
-  try{ const loc=await getLocationOnce(); myLoc=loc; if(mapEngine==='google'&&gMap){ const GM=defineGMarker(); if(gUserMarker) gUserMarker.setPos(new google.maps.LatLng(loc.lat,loc.lng)); else { gUserMarker=new GM(new google.maps.LatLng(loc.lat,loc.lng), userDotHtml(), ()=>{ if(gInfo){ gInfo.setContent('<div class="gm-popup">You are here</div>'); gInfo.setPosition({lat:myLoc.lat,lng:myLoc.lng}); gInfo.open(gMap); } }); gUserMarker.setMap(gMap); } applyMainViewRadius(); } else if(map){ if(userMarker) map.removeLayer(userMarker); userMarker=L.circleMarker([loc.lat,loc.lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1}).addTo(map).bindPopup('You are here'); applyMainViewRadius(); } renderNearList(); renderMarkers(); }catch(e){ toast('Could not get your location. Allow location for this site and try again.'); }
+  try{ const loc=await getLocationOnce(); myLoc=loc; if(mapEngine==='google'&&gMap){ const GM=defineGMarker(); if(gUserMarker) gUserMarker.setPos(new google.maps.LatLng(loc.lat,loc.lng)); else { gUserMarker=new GM(new google.maps.LatLng(loc.lat,loc.lng), userDotHtml(), ()=>{ if(gInfo){ gInfo.setContent('<div class="gm-popup">You are here</div>'); gInfo.setPosition({lat:myLoc.lat,lng:myLoc.lng}); gInfo.open(gMap); } }); gUserMarker.setMap(gMap); } applyMainViewRadius(); } else if(map){ if(userMarker) map.removeLayer(userMarker); userMarker=L.circleMarker([loc.lat,loc.lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(map).bindPopup('You are here'); applyMainViewRadius(); } renderNearList(); renderMarkers(); }catch(e){ toast('Could not get your location. Allow location for this site and try again.'); }
 }
 function sortedByDistance(){ if(!myLoc) return []; return contacts.filter(c=>c.onMap!==false&&c.lat!=null).map(c=>({...c,_dist:haversineMiles(myLoc.lat,myLoc.lng,c.lat,c.lng)})).sort((a,b)=>a._dist-b._dist); }
 function renderNearList(){
@@ -3504,9 +3677,24 @@ const _daa=$('dismissAllAlerts'); if(_daa) _daa.addEventListener('click',()=>{ a
     if(!active) return; active=false;
     if(swiping){
       const dx=e.clientX-sx;
-      b.style.transform=''; b.style.opacity='';
       b._suppress=true; setTimeout(()=>{ b._suppress=false; },350);
-      if(Math.abs(dx)>70){ const db=$('dismissAlert'); if(db) db.click(); }
+      if(Math.abs(dx)>70){
+        /* Slide the card off the way it was dragged, THEN dismiss the one alert
+           showing (exactly what the Dismiss button does - the next queued alert
+           takes its place). We call the dismiss logic directly instead of
+           db.click(): a synthetic click is swallowed by the banner's own
+           click-suppression, which is why swiping used to slide the card
+           sideways but never actually dismiss it. */
+        const off=(dx>0?1:-1)*(b.offsetWidth+80);
+        b.style.transition='transform .18s ease, opacity .18s ease';
+        b.style.transform='translateX('+off+'px)'; b.style.opacity='0';
+        setTimeout(()=>{ b.style.transition=''; b.style.transform=''; b.style.opacity=''; alertShowingId=null; showNextAlert(); },180);
+      } else {
+        /* Not far enough - settle back into place */
+        b.style.transition='transform .18s ease, opacity .18s ease';
+        b.style.transform=''; b.style.opacity='';
+        setTimeout(()=>{ b.style.transition=''; },200);
+      }
     }
     swiping=false;
   };
@@ -3525,18 +3713,20 @@ function initDriveMap(){
     gDriveMap=new google.maps.Map($('driveMap'),{center:{lat:40.68,lng:-73.95},zoom:15,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
     gDriveInfo=new google.maps.InfoWindow({maxWidth:264});
     gDriveInfo.addListener('closeclick',()=>{ gDriveOpenCid=null; });
+    attachRecenterGoogle(gDriveMap,'drive'); updateUserDots();
     return;
   }
   if(driveMap){ setTimeout(()=>driveMap.invalidateSize(),100); return; }
   if(typeof L==='undefined') return;
   driveMap=L.map('driveMap').setView([40.68,-73.95],15);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(driveMap);
+  attachRecenterLeaflet(driveMap,'drive'); updateUserDots();
 }
 function updateDriveMap(){
   if(mapEngine==='google'){ gUpdateDriveMap(); return; }
   if(!driveMap||!myLoc) return;
   if(driveUserMarker) driveUserMarker.setLatLng([myLoc.lat,myLoc.lng]);
-  else driveUserMarker=L.circleMarker([myLoc.lat,myLoc.lng],{radius:10,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,weight:3}).addTo(driveMap).bindPopup('You');
+  else driveUserMarker=L.circleMarker([myLoc.lat,myLoc.lng],{radius:10,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,weight:3,pane:'userDotPane'}).addTo(driveMap).bindPopup('You');
   /* Pins are rebuilt ONLY when the contacts on the map actually change - not on
      every GPS tick. Rebuilding them used to close any open address popup by itself. */
   const driveListNow=contacts.filter(c=>c.onMap!==false&&c.lat!=null);
@@ -3911,7 +4101,7 @@ function clearTripFromMap(){
   updateTripExitBtn();
   if(map) zoomToArea(currentFilter);
 }
-const _etb=$('exitTripBtn'); if(_etb) _etb.addEventListener('click', ()=>{ clearTripFromMap(); toast('Trip cleared - your map is back to normal'); });
+const _etb=$('exitTripBtn'); if(_etb) _etb.addEventListener('click', ()=>{ clearTripFromMap(); tripStopIds=new Set(); tripPlanOrder=null; const res=$('tripResult'); if(res) res.innerHTML=''; toast('Trip cleared - your map is back to normal'); });
 /* EDIT TRIP (main map) - go BACK to the Trip Planner page with the plan exactly as left:
    start, destination and ticked people are kept in tripStart / tripDestId / tripDestCustom /
    tripStopIds, and renderTripPlanner() re-renders from them. Nothing is cleared here -
@@ -3952,12 +4142,14 @@ function initTripPreviewMap(){
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
     gTripMap=new google.maps.Map($('tripPreviewMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
     gTripInfo=new google.maps.InfoWindow({maxWidth:264});
+    attachRecenterGoogle(gTripMap,'trip'); updateUserDots();
     return;
   }
   if(tripPreviewMap){ setTimeout(()=>{ try{tripPreviewMap.invalidateSize();}catch(e){} },80); return; }
   if(typeof L==='undefined') return;
   tripPreviewMap=L.map('tripPreviewMap').setView([40.68,-73.95],11);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(tripPreviewMap);
+  attachRecenterLeaflet(tripPreviewMap,'trip'); updateUserDots();
 }
 function drawTripPreview(pts){
   if(mapEngine==='google'){ gDrawTripPreview(pts); return; }
@@ -4024,12 +4216,14 @@ function initTripRouteMap(){
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
     gRouteMap=new google.maps.Map($('tripRouteMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
     gRouteInfo=new google.maps.InfoWindow({maxWidth:264});
+    attachRecenterGoogle(gRouteMap,'route'); updateUserDots();
     return;
   }
   if(tripRouteMap){ setTimeout(()=>{ try{tripRouteMap.invalidateSize();}catch(e){} },80); return; }
   if(typeof L==='undefined') return;
   tripRouteMap=L.map('tripRouteMap').setView([40.68,-73.95],11);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(tripRouteMap);
+  attachRecenterLeaflet(tripRouteMap,'route'); updateUserDots();
 }
 function drawTripRouteMap(){
   if(mapEngine==='google'){ gDrawTripRouteMap(); return; }
@@ -4133,7 +4327,7 @@ function renderTripResult(){
     const isDestCustom=!c&&!!destPt&&!dest&&p.name===('🏁 Destination - '+destPt.label);
     const rowAttrs=isDestContact?` data-destcid="${c.id}"`:(isDestCustom?' data-destcustom="1"':(c?` data-cid="${c.id}"`:''));
     const hint=(isDestContact||isDestCustom)?swipeHintHtml:(c?gripHtml:'');
-    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted">${legs[i-1].toFixed(1)} miles from the stop before${c?'<br>'+escapeHtml(fullAddress(c))+(fullAddress(c)?` <button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:''):''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${hint}</div>`;
+    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted">${legs[i-1].toFixed(1)} miles from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${hint}</div>`;
     /* Every stop that can be swiped away - visits AND the destination, which
        is the last stop in the list - sits in a wrap over the red Delete
        layer, so the reveal shows on every stop, the last one included. */
@@ -4161,7 +4355,15 @@ function renderTripResult(){
   lastTripPts=pts;
   const _pv2=$('tripPreviewBtn2'); if(_pv2) _pv2.addEventListener('click', showTripPreview);
   const _ed2=$('tripEditBtn2'); if(_ed2) _ed2.addEventListener('click', editFromPreview);
-  const _trb=$('tripResetBtn'); if(_trb) _trb.addEventListener('click', ()=>{ clearTripFromMap(); closeTripPage(); const _mel=document.getElementById('map'); if(_mel) _mel.scrollIntoView({behavior:'smooth',block:'center'}); toast('Trip cleared - your map is back to normal'); });
+  const _trb=$('tripResetBtn'); if(_trb) _trb.addEventListener('click', ()=>{
+    /* Exit trip, staying right here in the planner: untick everyone and wipe the
+       planned result. Start and destination stay as they are. */
+    clearTripFromMap();
+    tripStopIds=new Set(); tripPlanOrder=null;
+    const res=$('tripResult'); if(res) res.innerHTML='';
+    renderTripPlanner();
+    toast('Trip cleared - tick people to plan a new trip');
+  });
   drawTripLine(pts);
 }
 /* PLAN MY TRIP - a fresh plan starts from the automatic best order; from
@@ -4659,7 +4861,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 4.6.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 4.7.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
