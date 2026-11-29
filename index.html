@@ -1734,6 +1734,52 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .topbar-title-he{font-size:17.5px !important;margin-top:5px !important;letter-spacing:.015em}
 .topbar-title-he>span{transform:scaleX(1.06)}
 @media (max-width:400px){ .topbar-title{font-size:21px !important} .topbar-title-he{font-size:16px !important} }
+
+/* --- 5.1: Mendel's picks - C banner + C area chips + V1 header count ---
+   C: gold crest line under the green bands; active area chips are
+   paper with a gold ring. V1: the "around to visit" box is gone; the
+   count lives in the header itself, gold on green. Footer always has
+   real space above it. */
+.topbar,.contacts-head,.drive-head,.plain-topbar{box-shadow:0 4px 14px rgba(14,59,44,.30);border-bottom:3px double #e6c87a;background:linear-gradient(180deg,#15523d 60%,#0d3a2b)}
+.chip.active{background:var(--paper) !important;color:var(--green) !important;border:2px solid var(--gold) !important;box-shadow:0 0 0 3px rgba(193,154,75,.28) !important}
+.top-area{display:none !important}
+.visit-badge{margin-left:auto;display:flex;flex-direction:column;align-items:center;line-height:1;padding:2px 0 0;flex:none}
+.visit-badge .vb-n{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:800;color:#e6c87a;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.visit-badge .vb-l{font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-top:3px;white-space:nowrap}
+.topbar-title{font-size:19px !important;white-space:nowrap}
+.topbar-title-he{font-size:15px !important}
+.footer{padding-top:48px}
+
+/* --- 5.1b: sort bar C - active sort buttons are paper with a gold
+   ring, same treatment as the area chips; "Who's near me?" goes gold
+   to balance the green, as shown in the C mockup. */
+.dist-btn.active{background:var(--paper) !important;color:var(--green) !important;border:2px solid var(--gold) !important;box-shadow:0 0 0 3px rgba(193,154,75,.28) !important}
+#openNearBtn{background:linear-gradient(180deg,#d9b56c,#bd923f) !important;color:#241a05 !important;border:1px solid rgba(122,90,26,.4) !important}
+
+/* --- 5.1c: near-me cards slim down - name, copy icon and the action
+   buttons share row one; the address gets the full card width on row
+   two so it fits in two lines. Card padding and buttons tighten. */
+#nearList .near-item{flex-wrap:wrap;padding:6px 10px !important;border-radius:13px;margin-top:6px !important}
+#nearList .near-item .avatar{width:30px !important;height:30px !important}
+#nearList .near-item .avatar svg{width:18px !important;height:18px !important}
+#nearList .near-item .call-near,#nearList .near-item .dir-near,#nearList .near-item .wa-near{width:30px !important;height:30px !important;min-height:30px !important;border-radius:8px}
+#nearList .near-item .call-near,#nearList .near-item .dir-near,#nearList .near-item .wa-near{display:inline-flex !important;align-items:center !important;justify-content:center !important;padding:0 !important}
+#nearList .near-item .call-near svg,#nearList .near-item .dir-near svg,#nearList .near-item .wa-near svg{width:18px !important;height:18px !important;flex:none}
+
+#nearList .near-copy-btn{width:20px !important;height:20px !important;min-height:20px !important;padding:0 !important;border-radius:6px;background:transparent !important;border:1px solid var(--line) !important;box-shadow:none !important;color:var(--muted) !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;vertical-align:-4px;margin-left:5px}
+#nearList .near-copy-btn svg{width:11px !important;height:11px !important}
+#nearList .near-addr{display:flex !important;align-items:flex-start;gap:5px}
+#nearList .near-copy-btn{margin-top:1px !important}
+#nearList .near-addr>span:first-child{flex:none}
+#nearList .near-addr>span.muted{flex:1;min-width:0}
+#nearList .near-copy-btn{flex:none;vertical-align:0 !important;margin-left:0 !important}
+
+/* --- 5.1d: Driving Mode top fix - the green band carries the status-bar
+   space inside itself, the title row gets a proper height with the title
+   vertically centred and the Stop button aligned beside it. */
+.drive-head{position:sticky;top:0;padding:calc(22px + env(safe-area-inset-top,0px)) 14px 13px !important;min-height:calc(66px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:10px}
+.drive-head>div>div:first-child{font-size:20px !important;letter-spacing:.01em}
+#stopDriving{padding:10px 18px !important;font-size:16px !important}
 </style>
 </head>
 <body>
@@ -1797,6 +1843,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       </div>
       </div>
     </div>
+    <div class="visit-badge" title="Around to visit"><span id="statNumTop" class="vb-n">0</span><span class="vb-l">around to visit</span></div>
   </header>
 
   <div id="sideBackdrop" class="side-backdrop"></div>
@@ -3075,7 +3122,7 @@ function renderList(){
   const lc=$('listCount'); if(lc) lc.textContent=contacts.length+(contacts.length===1?' person':' people');
   const sc=$('contactsSearchCount'); if(sc) sc.textContent='('+contacts.length+')';
   const fsn=$('statNum'), fsl=$('statLabel');
-  if(fsn&&fsl){ const n=currentFilter==='All'?contacts.length:contacts.filter(c=>getArea(c)===currentFilter).length; fsn.textContent=n; fsl.textContent='around to visit'; }
+  if(fsn&&fsl){ const n=currentFilter==='All'?contacts.length:contacts.filter(c=>getArea(c)===currentFilter).length; fsn.textContent=n; fsl.textContent='around to visit'; const vbn=$('statNumTop'); if(vbn) vbn.textContent=n; }
   $('emptyState').style.display=contacts.length===0?'block':'none';
   const el=$('contactList'); el.innerHTML='';
   list.forEach((c,idx)=>{
@@ -3765,7 +3812,7 @@ function renderNearList(){
   if(nearSortMode==='name') sorted=sorted.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   if(!myLoc){ el.innerHTML=''; return; }
   if(!sorted.length){ el.innerHTML='<p class="muted" style="margin-top:10px">Nobody within '+alertMiles+' miles.</p>'; return; }
-  el.innerHTML=''; sorted.forEach(c=>{ const div=document.createElement('div'); div.className='near-item'; const addr=fullAddress(c); div.innerHTML=`<div class="near-open" style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer" title="Open contact">${avatarHtml(c,true)}<div style="min-width:0"><strong style="font-size:17px">${escapeHtml(c.name)}</strong>${addr?` <button type="button" class="copy-addr-btn copy-inline near-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}<div style="font-size:13px;line-height:1.45;margin-top:1px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span><span class="muted"> • ${addr?escapeHtml(addr):'No address saved'}</span></div></div></div><div style="display:flex;gap:5px;flex-shrink:0;align-items:center"><a class="btn btn-green btn-small call-near" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-near" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold btn-small dir-near" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a></div>`; const openEl=div.querySelector('.near-open'); if(openEl) openEl.addEventListener('click',()=>openContactFromMap(c.id)); const copyBtn=div.querySelector('.near-copy-btn'); if(copyBtn) copyBtn.addEventListener('click',e=>{ e.stopPropagation(); copyTextToClipboard(addr,copyBtn); }); el.appendChild(div); });
+  el.innerHTML=''; sorted.forEach(c=>{ const div=document.createElement('div'); div.className='near-item'; const addr=fullAddress(c); div.innerHTML=`<div class="near-open" style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer" title="Open contact">${avatarHtml(c,true)}<div style="min-width:0;display:flex;align-items:center;gap:6px"><strong style="font-size:15.5px;line-height:1.15">${escapeHtml(c.name)}</strong></div></div><div style="display:flex;gap:5px;flex-shrink:0;align-items:center"><a class="btn btn-green btn-small call-near" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-near" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold btn-small dir-near" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a></div><div class="near-addr" style="flex-basis:100%;font-size:12.5px;line-height:1.35;margin-top:1px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span><span class="muted"> • ${addr?escapeHtml(addr):'No address saved'}</span>${addr?`<button type="button" class="copy-addr-btn copy-inline near-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}</div>`; const openEl=div.querySelector('.near-open'); if(openEl) openEl.addEventListener('click',()=>openContactFromMap(c.id)); const copyBtn=div.querySelector('.near-copy-btn'); if(copyBtn) copyBtn.addEventListener('click',e=>{ e.stopPropagation(); copyTextToClipboard(addr,copyBtn); }); el.appendChild(div); });
 }
 (function(){ const db=$('nearSortDistBtn'); if(db) db.addEventListener('click',()=>{ nearSortMode='distance'; renderNearList(); }); const nb=$('nearSortNameBtn'); if(nb) nb.addEventListener('click',()=>{ nearSortMode='name'; renderNearList(); }); })();
 
@@ -4747,13 +4794,18 @@ function renderTripResult(){
   const _pv2=$('tripPreviewBtn2'); if(_pv2) _pv2.addEventListener('click', showTripPreview);
   const _ed2=$('tripEditBtn2'); if(_ed2) _ed2.addEventListener('click', editFromPreview);
   const _trb=$('tripResetBtn'); if(_trb) _trb.addEventListener('click', ()=>{
-    /* Exit trip, staying right here in the planner: untick everyone and wipe the
-       planned result. Start and destination stay as they are. */
+    /* Exit trip, staying right here in the planner: untick everyone, wipe the
+       planned result, and empty the start and destination boxes too. */
     clearTripFromMap();
     tripStopIds=new Set(); tripPlanOrder=null;
+    tripStart=null; tripDestId=''; clearTripDestCustom(true);
     const res=$('tripResult'); if(res) res.innerHTML='';
+    const sl=$('tripStartLabel'); if(sl) sl.textContent='';
+    const ds=$('tripDestSearch'); if(ds) ds.value='';
+    const sa=$('tripStartAddr'); if(sa) sa.value='';
+    const pw=$('tripPreviewWrap'); if(pw) pw.style.display='none';
     renderTripPlanner();
-    toast('Trip cleared - tick people to plan a new trip');
+    toast('Trip cleared - set a start and destination to plan a new trip');
   });
   drawTripLine(pts);
 }
