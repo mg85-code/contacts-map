@@ -2264,7 +2264,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.24</div>
+      <div class="side-version">Version 5.4.25</div>
     </div>
   </aside>
 
@@ -3323,6 +3323,21 @@ function photoIcon(c,fade){ const inner=hasPhoto(c)?`<img src="${c.photo}" alt="
 function profilePhotoSrc(c){ if(!c) return ''; const mode=c.profilePhotoMode||'same'; if(mode==='none') return ''; if(mode==='different') return (typeof c.profilePhoto==='string'&&c.profilePhoto.indexOf('data:image/')===0)?c.profilePhoto:''; return hasPhoto(c)?c.photo:''; }
 function avatarHtml(c,small){ const src=profilePhotoSrc(c); return `<div class="avatar${small?' avatar-sm':''}">${src?`<img src="${src}" alt="Photo of ${escapeHtml(c.name||'contact')}">`:SILHOUETTE_SVG}</div>`; }
 function whatsappUrl(c){ const d=String((c&&c.phone)||'').replace(/\D/g,''); if(!d) return ''; const full=d.length===10?'1'+d:d; return 'https://wa.me/'+full; }
+
+/* v5.4.25: how far a contact is out of the current route (only when a route exists) */
+function routeOffMiles(c){
+  try{
+    if(!c||c.lat==null||c.lng==null) return null;
+    let pts=null;
+    if(lastTripPts&&lastTripPts.length>1) pts=lastTripPts;
+    else { const d=(typeof tripDestPoint==='function')?tripDestPoint():null; if(tripStart&&d) pts=[{lat:tripStart.lat,lng:tripStart.lng},{lat:d.lat,lng:d.lng}]; }
+    if(!pts) return null;
+    let best=null;
+    for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1]; if(a.lat===b.lat&&a.lng===b.lng) continue; const r=distToSegmentMiles({lat:c.lat,lng:c.lng},a,b); if(best==null||r.dist<best) best=r.dist; }
+    return best;
+  }catch(e){ return null; }
+}
+function routeOffText(c){ const d=routeOffMiles(c); if(d==null) return ''; return (d<0.05?'On the route':d.toFixed(1)+' mi out of the way'); }
 function popupHtml(c){
   const photo=hasPhoto(c)?`<img class="popup-photo" src="${c.photo}" alt="Photo of ${escapeHtml(c.name||'contact')}">`:'';
   const addr=fullAddress(c);
@@ -3337,7 +3352,8 @@ function popupHtml(c){
   const waBtn=c.phone?`<a class="wa-btn btn-small" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:'';
   const openBtn=wide=>`<button type="button" class="btn btn-small popup-view"${wide?' style="width:100%"':''} onclick="openContactFromMap('${escapeHtml(c.id||'')}')">View</button>`;
   const btns=callBtn?`<div class="popup-btns popup-btns-3">${callBtn}${waBtn}${openBtn(false)}</div>`:`<div style="margin-top:9px">${openBtn(true)}</div>`;
-  return `${photo}<div style="text-align:center"><b>${escapeHtml(c.name||'')}</b>${addrHtml}${btns}</div>`;
+  const offT=routeOffText(c); const offHtml=offT?`<div style="margin-top:4px;font-weight:700;font-size:12.5px;color:#8a6a1f">${offT}</div>`:'';
+  return `${photo}<div style="text-align:center"><b>${escapeHtml(c.name||'')}</b>${addrHtml}${offHtml}${btns}</div>`;
 }
 /* The map popup's Copy address button - copies that person's saved address */
 function copyPopupAddress(id){ const c=contacts.find(x=>x.id===id); if(c && fullAddress(c)) copyTextToClipboard(fullAddress(c),null); }
@@ -3456,7 +3472,7 @@ function renderMarkers(){
   markers.forEach(m=>map.removeLayer(m)); markers=[];
   const list=filteredContacts().filter(c=>c.onMap!==false && c.lat!=null && c.lng!=null);
   list.forEach((c,i)=>{
-    const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(map).bindPopup(popupHtml(c)); m._cid=c.id;
+    const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(map).bindPopup(()=>popupHtml(c)); m._cid=c.id;
     markers.push(m);
     if(openCid && c.id===openCid){ try{ m.openPopup(); }catch(e){} }
   });
@@ -4469,7 +4485,7 @@ function openPersonSheet(id,meta){
   setPinHighlight(id,true);
   const addr=fullAddress(c);
   $('psAvatar').innerHTML=avatarHtml(c,true); $('psName').textContent=c.name||'No name'; $('psAddr').textContent=addr||'No address yet';
-  $('psMeta').textContent=meta?(meta+(/mi$/.test(meta)?' off your route':'')):''; $('psMeta').style.display=meta?'':'none';
+  { const _ro=routeOffText(c); const _m=meta?(meta+(/mi$/.test(meta)?' out of the way':'')):_ro; $('psMeta').textContent=_m; $('psMeta').style.display=_m?'':'none'; }
   $('psCopyIc').innerHTML=COPY_ICON_SVG; $('psWaIc').innerHTML=WHATSAPP_SVG; $('psCallIc').innerHTML=PHONE_SVG; $('psDirIc').innerHTML=DIRECTIONS_SVG;
   const cp=$('psCopy'); cp.style.display=addr?'':'none'; cp.onclick=()=>copyTextToClipboard(addr,cp);
   const wa=$('psWa'), call=$('psCall');
@@ -4683,7 +4699,7 @@ function updateDriveMap(){
     let openCid=null;
     driveMarkers.forEach(m=>{ try{ if(m.isPopupOpen()) openCid=m._cid; }catch(e){} });
     driveMarkers.forEach(m=>driveMap.removeLayer(m)); driveMarkers=[];
-    driveListNow.forEach((c,i)=>{ const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(driveMap).bindPopup(popupHtml(c)); m._cid=c.id; driveMarkers.push(m); if(openCid&&c.id===openCid){ try{ m.openPopup(); }catch(e){} } });
+    driveListNow.forEach((c,i)=>{ const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(driveMap).bindPopup(()=>popupHtml(c)); m._cid=c.id; driveMarkers.push(m); if(openCid&&c.id===openCid){ try{ m.openPopup(); }catch(e){} } });
     driveMarkersSig=sig;
   }
   /* Zoomed in close: fit exactly the chosen radius around the driver */
