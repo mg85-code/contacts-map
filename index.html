@@ -2134,6 +2134,12 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #drawerHelpBtn{position:relative}
 #drawerHelpBtn>span{display:block !important;width:100%;text-align:center;padding:0 28px}
 #drawerHelpBtn .ai-spark{position:absolute !important;left:16px;top:0;bottom:0;margin:auto 0 !important}
+
+/* v5.4.20: Ask AI = round purple sparkle in the top bar; menu card hidden (kept in DOM for JS); solid divider on toggle rows */
+#drawerHelpBtn{position:absolute !important;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+#aiTopBtn{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(196,168,240,.85);background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 0 0 3px rgba(155,114,203,.12)}
+#aiTopBtn svg{width:24px;height:24px;position:static;margin:0}
+.toggle-row{border-top:1px solid var(--line) !important}
 </style>
 </head>
 <body>
@@ -2198,6 +2204,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       </div>
       </div>
     </div>
+  <button type="button" id="aiTopBtn" aria-label="Ask AI" title="Ask AI"></button>
   </header>
 
   <div id="sideBackdrop" class="side-backdrop"></div>
@@ -2223,7 +2230,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.19</div>
+      <div class="side-version">Version 5.4.20</div>
     </div>
   </aside>
 
@@ -6359,6 +6366,11 @@ async function startHelpVoiceRecord(){
     new MutationObserver(sync).observe(g,{subtree:true,attributes:true,attributeFilter:['class']}); sync();
   });
 })();
+</script>
+<script>
+(function(){ var m=document.querySelector('#drawerHelpBtn .ai-spark'), b=document.getElementById('aiTopBtn'); if(!m||!b) return;
+ var h=m.outerHTML.replace(/aiG1/g,'aiG1t').replace(/aiG2/g,'aiG2t').replace(/aiG3/g,'aiG3t'); b.innerHTML=h;
+ b.addEventListener('click',function(){ var x=document.getElementById('drawerHelpBtn'); if(x) x.click(); }); })();
 </script>
 </body>
 </html>
