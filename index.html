@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="The Rebbe's Waze">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -1780,6 +1780,40 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .drive-head{position:sticky;top:0;padding:calc(22px + env(safe-area-inset-top,0px)) 14px 13px !important;min-height:calc(66px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:10px}
 .drive-head>div>div:first-child{font-size:20px !important;letter-spacing:.01em}
 #stopDriving{padding:10px 18px !important;font-size:16px !important}
+
+/* === 2026-11-28 v5.2: Mendel's mock picks === */
+/* B+ lighter button shades (call green / WhatsApp gold / download gold) */
+.btn-green{background:linear-gradient(180deg,#4da07c,#35805f) !important}
+.wa-btn{background:linear-gradient(180deg,#f4dcaa,#dfba6e) !important;border-color:rgba(122,90,26,.28) !important}
+.btn-download,.side-download .btn-download{background:linear-gradient(180deg,#f4dcaa,#dfba6e) !important;color:#241a05 !important;border:1px solid rgba(122,90,26,.28) !important}
+/* Step 3 chips: "En route", equal-size chips, no size-adding ring on the active chip */
+#tripShowBtns .dist-btn{padding:6px 11px;font-size:12.5px;font-weight:600;min-height:30px;border:2px solid var(--line);box-sizing:border-box}
+#tripShowBtns .dist-btn.active{background:var(--paper) !important;color:var(--green) !important;border-color:var(--gold) !important;box-shadow:none !important}
+/* Manrope on the numbered step headers and section headers only (body font untouched) */
+.trip-step>div:first-child,.trip-options-title{font-family:'Manrope',Inter,system-ui,sans-serif !important;font-variant-numeric:lining-nums}
+/* Show trip on map = option A: paper with green outline (planner + result) */
+#tripPreviewShowBtn,#tripPreviewBtn2{background:var(--paper) !important;color:var(--green) !important;border:2px solid var(--green) !important}
+/* Stop cards v4: thinner cards, wider gap, bigger copy icon beside the address */
+.trip-result-item{padding:7px 12px !important}
+.trip-row-wrap + .trip-row-wrap{margin-top:14px !important}
+.trip-result-item .trip-copy-btn{width:32px !important;height:32px !important;min-height:32px !important;padding:0 !important;border:none !important;background:transparent !important;box-shadow:none !important;color:var(--muted) !important;opacity:.9;border-radius:8px;display:inline-flex !important;align-items:center;justify-content:center;vertical-align:bottom;margin-left:6px}
+.trip-result-item .trip-copy-btn svg{width:16px !important;height:16px !important}
+.trip-result-item .addr-flex{display:block !important;width:100%}
+.trip-result-item .addr-flex>span:first-child{display:inline-block;max-width:calc(100% - 46px);vertical-align:bottom}
+/* Side menu option 2: cream panel, white cards */
+.side-panel{background:var(--cream2) !important}
+.side-head{background:var(--cream2) !important;color:var(--green);border-bottom:2px solid var(--gold) !important;padding:18px 20px}
+.side-title-btn{color:var(--green)}
+#closeSideBtn{background:transparent !important;color:var(--green) !important;border:1.5px solid var(--gold) !important;border-radius:999px;padding:8px 18px !important;font-weight:600}
+.menu-list{padding:14px 16px}
+.side-panel .menu-row{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 5px rgba(90,70,20,.06);color:var(--green);padding:15px 16px;margin-bottom:8px;font-size:16px;font-weight:600}
+.side-panel .menu-row .chev{color:var(--gold2)}
+.side-footer{background:var(--cream2);border-top:1px solid var(--line)}
+.side-download{background:var(--cream2)}
+.side-download .btn-download{box-shadow:0 2px 8px rgba(168,130,47,.22) !important;border-radius:14px}
+.side-panel .side-version{color:var(--muted) !important;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+/* Header: Hebrew line sits closer under the English (width and letter spread already match) */
+.topbar-title-he{margin-top:1px !important}
 </style>
 </head>
 <body>
@@ -1877,7 +1911,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.0</div>
+      <div class="side-version">Version 5.2</div>
     </div>
   </aside>
 
@@ -2147,14 +2181,13 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <div class="trip-step ts-3">
           <div style="font-weight:700;margin-bottom:8px">3 · How far out of your way are you ready to go?</div>
           <div class="dist-btns" id="tripShowBtns" role="group" aria-label="How far out of the way">
-            <button type="button" class="dist-btn" data-trip-show="onway">On the way only</button>
-            <button type="button" class="dist-btn" data-trip-show="1">1 mile</button>
-            <button type="button" class="dist-btn" data-trip-show="2">2 miles</button>
-            <button type="button" class="dist-btn" data-trip-show="5">5 miles</button>
-            <button type="button" class="dist-btn" data-trip-show="10">10 miles</button>
-            <button type="button" class="dist-btn" data-trip-show="custom">My own number</button>
-            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Within <input id="tripShowCustom" type="number" min="0" step="0.5" value="3" aria-label="Your own number of miles" style="width:76px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)"> miles</span>
+            <button type="button" class="dist-btn" data-trip-show="onway">En route</button>
+            <button type="button" class="dist-btn" data-trip-show="1">1 mi</button>
+            <button type="button" class="dist-btn" data-trip-show="2">2 mi</button>
+            <button type="button" class="dist-btn" data-trip-show="5">5 mi</button>
+            <button type="button" class="dist-btn" data-trip-show="10">10 mi</button>
             <button type="button" class="dist-btn" data-trip-show="all">Everyone</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:600">Within <input id="tripShowCustom" type="number" min="0" step="0.5" value="3" aria-label="Your own number of miles" style="width:52px;padding:6px 4px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)"> mi</span>
           </div>
         </div>
         <div class="trip-step ts-4">
@@ -4765,13 +4798,13 @@ function renderTripResult(){
     const isDestCustom=!c&&!!destPt&&!dest&&p.name===('🏁 Destination - '+destPt.label);
     const rowAttrs=isDestContact?` data-destcid="${c.id}"`:(isDestCustom?' data-destcustom="1"':(c?` data-cid="${c.id}"`:''));
     const hint=(isDestContact||isDestCustom)?swipeHintHtml:(c?gripHtml:'');
-    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted">${legs[i-1].toFixed(1)} miles from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${hint}</div>`;
+    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted">${legs[i-1].toFixed(1)} mi from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${hint}</div>`;
     /* Every stop that can be swiped away - visits AND the destination, which
        is the last stop in the list - sits in a wrap over the red Delete
        layer, so the reveal shows on every stop, the last one included. */
     html+=(isDestContact||isDestCustom||c)?`<div class="trip-row-wrap"><div class="trip-swipe-delete" aria-hidden="true"><span>Delete</span><span>Delete</span></div>${rowHtml}</div>`:rowHtml;
   });
-  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} miles</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${numVisits&&visitMins?` • plus ${numVisits} visit${numVisits===1?'':'s'} × ${visitMins} min = ${fmtTime(visitMins*numVisits)} of visiting`:''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
+  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${numVisits&&visitMins?` • plus ${numVisits} visit${numVisits===1?'':'s'} × ${visitMins} min = ${fmtTime(visitMins*numVisits)} of visiting`:''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
   const origin=tripStart.lat+','+tripStart.lng;
   const stopPts=pts.slice(1).filter(pt=>!(returnHome&&false)).map(pt=>pt.lat+','+pt.lng);
   if(returnHome){ /* stopPts already includes every stop incl. destination */ }
@@ -5302,14 +5335,14 @@ const HELP_SYSTEM_PROMPT=[
 '- Who\'s near me now?: the big button under the map on the main page. It uses the phone\'s location and lists the closest contacts first; it can be sorted by distance or by name.',
 '- Driving mode: tap the big green "Start driving" button under the map. The map follows you, and when you come within the alert distance of a contact who is on your map, an alert pops up with a sound and the person\'s name and distance, with Call, Directions and Dismiss buttons, and a copy button beside the address. If several people are near, their alerts come one at a time - Dismiss shows the next person, and "Dismiss all" clears the whole line at once. Be honest about the limit: alerts work ONLY while the app is open on the screen - the app cannot alert when it is closed. Tap "Stop" to leave driving mode.',
 '- Settings live in the Menu (the gold Menu button at the top) → "Settings" - it opens its own page with everything about alerts: Alert distance (1, 2, 5 or 10 miles, or a custom number typed in the Custom distance box); Map view while driving (how much map shows around you); Alert sound - on/off, pick from the list of sounds or choose your own sound or music file from the phone, "Hear it" previews it; Notifications - turn them on or off.',
-'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". Step 1: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. Step 2: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). Step 3: "How far out of your way are you ready to go?" - On the way only, 1, 2, 5 or 10 miles, "My own number" with your own number of miles typed in right next to it, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. Step 4: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Come back to the start at the end" and the minutes at each visit. "Plan my trip - best order" works out the best visiting order with the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip - best order") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
+'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". Step 1: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. Step 2: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). Step 3: "How far out of your way are you ready to go?" - En route, 1, 2, 5 or 10 mi, your own number of miles typed into the Within box, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. Step 4: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Come back to the start at the end" and the minutes at each visit. "Plan my trip - best order" works out the best visiting order with the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip - best order") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
 '- Notes: every contact has a Notes button (on their card and on their page). Write a note and save it. Tapping an older note opens it, with Edit and Delete inside.',
 '- Photos: in the add/edit form, "Pin picture" is the picture shown on the map pin. "Profile photo" can be the Same as pin picture, a Different picture, or None.',
 '- Feedback: Menu → "Feedback" - type a message or record a voice note; it goes to Mendel, who runs the app.',
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 5.0.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 5.2.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
