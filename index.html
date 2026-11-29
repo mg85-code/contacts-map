@@ -2241,6 +2241,14 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .gm-style .gm-style-iw-chr{top:4px !important;right:4px !important}
 .gm-style .gm-ui-hover-effect{position:relative !important;top:0 !important;right:0 !important;width:28px !important;height:28px !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:0 !important}
 .gm-style .gm-ui-hover-effect>span{width:14px !important;height:14px !important;margin:0 !important}
+
+/* v5.4.33: Contacts + button sits inside the content column's bottom-right, list has room under the last card */
+#contactsOverlay #contactsAddBtn{right:max(14px,calc(50% - 240px + 14px)) !important;bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+#contactsOverlay #contactList{padding-bottom:150px}
+
+/* v5.4.34: Contacts only - bigger round person icon, centered between the name line and the address line */
+#contactsOverlay .contact-card .contact-open>.avatar{width:42px !important;height:42px !important;border-width:2.5px !important;margin-top:-4px !important;align-self:center}
+#contactsOverlay .contact-card .contact-open>.avatar svg{width:24px !important;height:24px !important}
 </style>
 </head>
 <body>
@@ -2331,7 +2339,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.32</div>
+      <div class="side-version">Version 5.4.34</div>
     </div>
   </aside>
 
