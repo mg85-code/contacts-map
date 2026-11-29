@@ -2339,6 +2339,16 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .cv-notes-card .cvn-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
 .cv-notes-card .cvn-empty{display:block;font-size:16px;color:var(--muted)}
 .cv-notes-card .cvn-open{display:block;margin-top:8px;font-weight:700;font-size:14.5px;color:var(--gold2)}
+/* v5.4.56 - Directions is its own labeled button under the call / WhatsApp circles */
+.cv-dir-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;margin-top:16px;min-height:52px;padding:0 18px;border-radius:14px;border:1.5px solid rgba(122,90,26,.45);background:linear-gradient(180deg,#e3c47c,#c9a04a);color:#2b1f05;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 2px 8px rgba(138,106,31,.25);-webkit-tap-highlight-color:transparent}
+.cv-dir-btn svg{width:24px;height:24px;flex:none}
+.cv-dir-btn:active{transform:scale(.985)}
+/* v5.4.56 - Delete contact sits at the very bottom of the contact page, just above the nav bar */
+#contactViewOverlay>div:nth-child(2){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
+#contactViewBody{display:flex;flex-direction:column;min-height:calc(100vh - 222px - env(safe-area-inset-bottom,0px))}
+@supports (height:100dvh){#contactViewBody{min-height:calc(100dvh - 222px - env(safe-area-inset-bottom,0px))}}
+#contactViewBody .cv-del-row{margin-top:auto !important;padding-top:10px;width:100%;box-sizing:border-box}
+#contactViewBody .cv-notes-card{margin-bottom:26px}
 </style>
 </head>
 <body>
@@ -2429,7 +2439,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.55</div>
+      <div class="side-version">Version 5.4.56</div>
     </div>
   </aside>
 
@@ -3616,8 +3626,8 @@ function renderContactView(){
     </div>
     <div class="cv-icon-row">
       ${c.phone?`<a class="cv-icon-btn cv-icon-call" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a><a class="cv-icon-btn cv-icon-wa" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}
-      <a class="cv-icon-btn cv-icon-dir" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a>
     </div>
+    <a class="cv-dir-btn" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}<span>Directions</span></a>
     <button type="button" class="cv-notes-card cv-note-btn" aria-label="Notes for ${escapeHtml(c.name||'contact')}" title="Notes">
       <span class="note-box-label">Notes${nCount?` (${nCount})`:''}</span>
       ${(function(){ const L=contactNotes(c); if(!L.length) return '<span class="cvn-empty">No notes yet</span><span class="cvn-open">Add a note ›</span>'; let b=L[L.length-1]; L.forEach(function(n){ if((n.ts||0)>(b.ts||0)) b=n; }); return '<span class="cvn-text">'+escapeHtml(String(b.t||''))+'</span><span class="cvn-open">Open notes ›</span>'; })()}
