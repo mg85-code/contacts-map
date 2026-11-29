@@ -2355,7 +2355,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.39</div>
+      <div class="side-version">Version 5.4.40</div>
     </div>
   </aside>
 
@@ -6607,6 +6607,30 @@ async function startHelpVoiceRecord(){
     const b=document.createElement('button'); b.type='button'; b.className='detour-toggle'; b.innerHTML=DOT; host.appendChild(b);
     b.addEventListener('click',e=>{ e.stopPropagation(); try{ localStorage.setItem('rg_detour_lines', tripDetourOn()?'0':'1'); }catch(x){} sync(); redraw(); }); });
   sync();
+})();
+
+/* v5.4.40 - chats ride above the on-screen keyboard. The visual viewport shrinks when the keyboard opens; each open chat window is lifted by the keyboard height and shortened to fit, so the input box stays visible and the thread stays scrolled to the latest message. */
+(function(){
+  function wins(){ return ['chatWindow','helpWindow'].map(function(i){return document.getElementById(i);}).filter(Boolean); }
+  function apply(){
+    const v=window.visualViewport; const kb=v?Math.max(0,Math.round(window.innerHeight-v.height-v.offsetTop)):0;
+    wins().forEach(function(w){
+      const th=w.querySelector('.chat-thread');
+      if(kb>80 && w.classList.contains('open')){
+        w.style.bottom=(kb+8)+'px'; w.style.height=''; w.style.maxHeight=(v.height-16)+'px';
+        const h=w.offsetHeight; w.style.height=Math.min(h,v.height-16)+'px';
+        w.classList.add('kb-open');
+        if(th) th.scrollTop=th.scrollHeight;
+      } else if(w.classList.contains('kb-open')){
+        w.classList.remove('kb-open'); w.style.bottom=''; w.style.height=''; w.style.maxHeight='';
+        if(th) th.scrollTop=th.scrollHeight;
+      }
+    });
+  }
+  window.__kbApply=apply;
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize',apply); window.visualViewport.addEventListener('scroll',apply); }
+  document.addEventListener('focusin',function(e){ if(e.target&&e.target.classList&&e.target.classList.contains('chat-input')){ [250,600].forEach(function(t){ setTimeout(apply,t); }); setTimeout(function(){ try{ e.target.scrollIntoView({block:'nearest'}); }catch(err){} },300); } });
+  document.addEventListener('focusout',function(){ setTimeout(apply,300); });
 })();
 </script>
 </body>
