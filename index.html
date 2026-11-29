@@ -2255,6 +2255,12 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #tripPanel .trip-step.ts-1::after{border-left:1px solid #e2cc94 !important;left:25px !important}
 .trip-swap{position:absolute;right:22px;top:-19px;z-index:5;width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid #e2cc94;background:#fffaf0;color:#a98a3c;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 5px rgba(90,70,20,.15);cursor:pointer}
 .trip-swap:active{background:#fff3d6}
+
+/* v5.4.37: trip stop cards - copy icon sits right after the address text on its line, call circle centered on the card */
+#tripResult .trip-result-item .addr-flex{align-items:center !important;justify-content:flex-start !important}
+#tripResult .trip-result-item .addr-flex>span:first-child{flex:0 1 auto !important}
+#tripResult .trip-result-item .addr-flex .trip-copy-btn,#tripResult .trip-result-item .addr-flex .copy-inline{margin:-3px 0 -3px 2px !important}
+#tripResult .trip-result-item{align-items:center !important}
 </style>
 </head>
 <body>
@@ -2345,7 +2351,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.36</div>
+      <div class="side-version">Version 5.4.37</div>
     </div>
   </aside>
 
