@@ -2032,6 +2032,22 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #keysOverlay .contacts-head{position:relative;justify-content:center;text-align:center}
 #keysOverlay .contacts-head>div:first-child{flex:0 1 auto;text-align:center}
 #keysOverlay .back-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+/* v5.4.14 */
+.menu-row .ai-spark{width:20px;height:20px;margin-right:10px;margin-left:0;vertical-align:-.16em;flex:none}
+.menu-row .ai-spark-wrap{display:inline-block}
+.pin-num svg.ic{width:12px;height:12px;margin:0;stroke-width:2.4}
+.pin-num{background:#d6ad55;color:#1a1405;border-color:#0e3b2c}
+.pin-num.pin-start{background:#0e3b2c;color:#fff;border-color:#c19a4b}
+.chat-record-bar svg.ic,#chatRecordBtn svg.ic,.chat-mic svg.ic{margin:0}
+.btn svg.ic{vertical-align:-.18em}
+/* v5.4.14: detour pills */
+.detour-pill{position:absolute;left:0;top:0;transform:translate(-50%,10px);white-space:nowrap;background:#0e3b2c;color:#f3e3b3;border:1px solid #c19a4b;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
+/* v5.4.14: Driving Mode title centered like every page; alert buttons labelled */
+.drive-head{position:relative;justify-content:center;text-align:center}
+.drive-head>div:first-child{flex:0 1 auto;text-align:center}
+#stopDriving{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+.alert-btns #alertCall,.alert-btns #alertDir{width:auto !important;min-width:0 !important;padding-left:14px !important;padding-right:14px !important;gap:7px;display:inline-flex;align-items:center;justify-content:center}
+.alert-lbl{font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -2121,7 +2137,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.13</div>
+      <div class="side-version">Version 5.4.14</div>
     </div>
   </aside>
 
@@ -2459,7 +2475,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
     </div>
     <p style="margin:0;padding:9px 14px 0;font-size:13px;line-height:1.4;color:var(--muted);flex-shrink:0">Your feedback goes to the developers.</p>
     <div id="chatThread" class="chat-thread" aria-live="polite"></div>
-    <div id="chatRecordBar" class="chat-record-bar"><span class="chat-rec-dot" aria-hidden="true"></span><span id="chatRecordLabel">Recording… 0:00</span><span style="flex:1"></span><button type="button" id="chatPauseRecBtn" class="btn btn-outline btn-small" style="display:none">⏸ Pause</button><button type="button" id="chatCancelRecBtn" class="btn btn-outline btn-small"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Cancel</button></div>
+    <div id="chatRecordBar" class="chat-record-bar"><span class="chat-rec-dot" aria-hidden="true"></span><span id="chatRecordLabel">Recording… 0:00</span><span style="flex:1"></span><button type="button" id="chatPauseRecBtn" class="btn btn-outline btn-small" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause</button><button type="button" id="chatCancelRecBtn" class="btn btn-outline btn-small"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Cancel</button></div>
     <p id="chatVoiceUnsupported" class="muted" style="display:none;margin:0;padding:8px 14px 0">Voice notes are not available in this browser.</p>
     <div class="chat-input-row">
       <label for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your feedback</label>
@@ -2476,7 +2492,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <button type="button" id="helpCloseBtn" class="btn" style="background:#fff;color:var(--green);padding:9px 14px;min-height:44px" aria-label="Close help chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div id="helpThread" class="chat-thread" aria-live="polite"></div>
-    <div id="helpRecordBar" class="chat-record-bar"><span class="chat-rec-dot" aria-hidden="true"></span><span id="helpRecordLabel">Recording… 0:00</span><span style="flex:1"></span><button type="button" id="helpPauseRecBtn" class="btn btn-outline btn-small" style="display:none">⏸ Pause</button><button type="button" id="helpCancelRecBtn" class="btn btn-outline btn-small"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Cancel</button></div>
+    <div id="helpRecordBar" class="chat-record-bar"><span class="chat-rec-dot" aria-hidden="true"></span><span id="helpRecordLabel">Recording… 0:00</span><span style="flex:1"></span><button type="button" id="helpPauseRecBtn" class="btn btn-outline btn-small" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause</button><button type="button" id="helpCancelRecBtn" class="btn btn-outline btn-small"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Cancel</button></div>
     <div class="chat-input-row">
       <label for="helpInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question about the app</label>
       <div class="chat-input-wrap">
@@ -2680,7 +2696,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
     <div><div style="font-family:Georgia,serif;font-size:22px;line-height:1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>Driving Mode</div></div>
     <button id="stopDriving" class="btn" style="background:#fff;color:#7c1d1d;font-size:18px;padding:14px 22px;display:inline-flex;align-items:center;justify-content:center;gap:9px"><span class="stop-ico" aria-hidden="true"></span>Stop</button>
   </div>
-  <div id="alertBanner" class="alert-banner"><div class="alert-top"><div id="alertAvatar"></div><div class="alert-main"><div class="alert-head-row"><span id="alertCount"></span><b>Someone nearby to visit!</b></div><div id="alertText"><span id="alertName"></span> <span id="alertDist"></span></div><div id="alertAddrLine"><span id="alertAddrInline"></span><button type="button" class="copy-addr-btn copy-inline" id="alertCopyAddr" aria-label="Copy address" title="Copy address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div></div><div class="alert-btns"><a id="alertCall" class="btn" href="#" aria-label="Call" title="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a><a id="alertDir" class="btn btn-gold" href="#" target="_blank" rel="noopener" aria-label="Directions" title="Directions"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9c-.39-.39-1.02-.39-1.41 0l-9 9c-.39.39-.39 1.02 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9c.39-.38.39-1.01 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></a><button id="dismissAlert" class="btn btn-outline">Dismiss</button><button id="dismissAllAlerts" class="btn" style="display:none">Dismiss all</button></div></div>
+  <div id="alertBanner" class="alert-banner"><div class="alert-top"><div id="alertAvatar"></div><div class="alert-main"><div class="alert-head-row"><span id="alertCount"></span><b>Someone nearby to visit!</b></div><div id="alertText"><span id="alertName"></span> <span id="alertDist"></span></div><div id="alertAddrLine"><span id="alertAddrInline"></span><button type="button" class="copy-addr-btn copy-inline" id="alertCopyAddr" aria-label="Copy address" title="Copy address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div></div><div class="alert-btns"><a id="alertCall" class="btn" href="#" aria-label="Call" title="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="alert-lbl">Call</span></a><a id="alertDir" class="btn btn-gold" href="#" target="_blank" rel="noopener" aria-label="Directions" title="Directions"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9c-.39-.39-1.02-.39-1.41 0l-9 9c-.39.39-.39 1.02 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9c.39-.38.39-1.01 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg><span class="alert-lbl">Route</span></a><button id="dismissAlert" class="btn btn-outline">Dismiss</button><button id="dismissAllAlerts" class="btn" style="display:none">Dismiss all</button></div></div>
   <div id="driveMap"></div>
   <div style="padding:14px">
     <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 6px">
@@ -2810,6 +2826,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 <input id="quickPhotoInput" type="file" accept="image/*" style="display:none">
 <div id="toast" class="toast"></div>
 
+<script>window.ICS={mic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',play:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>',send:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>',flag:'<svg class="ic ic-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3"/><path d="M5 4h13l-2.5 4.5L18 13H5"/></svg>'};</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
@@ -4992,12 +5009,32 @@ function tripPinInfo(pts,i){
 }
 function tripPinHtml(pts,i){ const t=tripPinInfo(pts,i); return '<div style="position:relative"><div class="pin-num '+t.cls+'">'+t.txt+'</div>'+(t.cap?'<span class="pin-cap">'+t.cap+'</span>':'')+'</div>'; }
 function tripMeShown(pts){ return !!(myLoc&&!(tripStart&&haversineMiles(myLoc.lat,myLoc.lng,tripStart.lat,tripStart.lng)<0.05)); }
+/* v5.4.14: "+0.3 mi" detour labels - a dashed gold line from the route to each nearby contact, with a small dark pill */
+function tripDetourLinks(pts){
+  const inTrip=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean)); const out=[];
+  contacts.forEach(c=>{
+    if(c.lat==null||c.lng==null||inTrip.has(c.id)) return;
+    let best=null;
+    for(let i=0;i<pts.length-1;i++){
+      const a=pts[i], b=pts[i+1]; if(a.lat===b.lat&&a.lng===b.lng) continue;
+      const r=distToSegmentMiles({lat:c.lat,lng:c.lng},a,b);
+      if(!best||r.dist<best.d) best={d:r.dist,pt:{lat:a.lat+(b.lat-a.lat)*r.t,lng:a.lng+(b.lng-a.lng)*r.t}};
+    }
+    if(best&&best.d<=3&&best.d>=0.03) out.push({c:c,from:best.pt,d:best.d,mid:{lat:(best.pt.lat+c.lat)/2,lng:(best.pt.lng+c.lng)/2}});
+  });
+  out.sort((x,y)=>x.d-y.d); return out.slice(0,8);
+}
+function detourPillHtml(d){ return '<div style="position:relative"><span class="detour-pill">+'+d.toFixed(1)+' mi</span></div>'; }
 function drawTripPreview(pts){
   if(mapEngine==='google'){ gDrawTripPreview(pts); return; }
   if(!tripPreviewMap||typeof L==='undefined') return;
   if(tripPreviewLine){ try{tripPreviewMap.removeLayer(tripPreviewLine);}catch(e){} tripPreviewLine=null; }
   tripPreviewMarkers.forEach(m=>{ try{tripPreviewMap.removeLayer(m);}catch(e){} }); tripPreviewMarkers=[];
   tripPreviewLine=L.polyline(pts.map(p=>[p.lat,p.lng]),{color:'#c19a4b',weight:4,opacity:0.9}).addTo(tripPreviewMap);
+  tripDetourLinks(pts).forEach(l=>{
+    tripPreviewMarkers.push(L.polyline([[l.from.lat,l.from.lng],[l.c.lat,l.c.lng]],{color:'#c19a4b',weight:2,opacity:0.95,dashArray:'4 6'}).addTo(tripPreviewMap));
+    tripPreviewMarkers.push(L.marker([l.c.lat,l.c.lng],{icon:L.divIcon({className:'',html:detourPillHtml(l.d),iconSize:[0,0],iconAnchor:[0,0]}),interactive:false,zIndexOffset:200}).addTo(tripPreviewMap));
+  });
   const _inTrip=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean));
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null||_inTrip.has(c.id)) return;
@@ -5024,6 +5061,11 @@ function gDrawTripPreview(pts){
   if(gTripLineObj){ try{ gTripLineObj.setMap(null); }catch(e){} gTripLineObj=null; }
   gTripMarkers.forEach(m=>{ try{ m.setMap(null); }catch(e){} }); gTripMarkers=[];
   gTripLineObj=new google.maps.Polyline({map:gTripMap,path:pts.map(p=>({lat:p.lat,lng:p.lng})),strokeColor:'#c19a4b',strokeWeight:4,strokeOpacity:0.9});
+  tripDetourLinks(pts).forEach(l=>{
+    const dl=new google.maps.Polyline({map:gTripMap,path:[l.from,{lat:l.c.lat,lng:l.c.lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:0.95,strokeColor:'#c19a4b',scale:2},offset:'0',repeat:'10px'}]});
+    gTripMarkers.push({setMap:function(m){ dl.setMap(m); }});
+    const pm=new GM(new google.maps.LatLng(l.c.lat,l.c.lng), detourPillHtml(l.d), ()=>{}); pm.setMap(gTripMap); gTripMarkers.push(pm);
+  });
   const _inTripG=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean));
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null||_inTripG.has(c.id)) return;
@@ -5117,7 +5159,7 @@ function drawTripRouteMap(){
     m.on('click',()=>openPersonSheet(c.id,''));
     tripRouteMarkers.push(m);
   });
-  if(dest){ pts.push([dest.lat,dest.lng]); pinNum('🏁','Destination - '+dest.label,dest.lat,dest.lng); }
+  if(dest){ pts.push([dest.lat,dest.lng]); pinNum(ICS.flag,'Destination - '+dest.label,dest.lat,dest.lng); }
   if(pts.length===1){ try{ tripRouteMap.setView(pts[0],13); }catch(e){} }
   else if(pts.length>1){ try{ tripRouteMap.fitBounds(L.latLngBounds(pts).pad(0.15)); }catch(e){} }
 }
@@ -5151,7 +5193,7 @@ function gDrawTripRouteMap(){
     const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c,true), ()=>openPersonSheet(c.id,''));
     m.setMap(gRouteMap); gRouteMarkers.push(m);
   });
-  if(dest){ pts.push({lat:dest.lat,lng:dest.lng}); pinNum('🏁','Destination - '+dest.label,dest.lat,dest.lng); }
+  if(dest){ pts.push({lat:dest.lat,lng:dest.lng}); pinNum(ICS.flag,'Destination - '+dest.label,dest.lat,dest.lng); }
   if(pts.length===1){ try{ gRouteMap.setCenter(pts[0]); gRouteMap.setZoom(13); }catch(e){} }
   else if(pts.length>1){ try{ gRouteMap.fitBounds(gPaddedBounds(pts,0.15)); }catch(e){} }
 }
@@ -5416,7 +5458,7 @@ function renderChatThread(){
     const div=document.createElement('div'); div.className='chat-msg '+(m.from==='me'?'chat-me':'chat-app');
     let html='';
     if(m.text) html+=escapeHtml(m.text).replace(/\n/g,'<br>');
-    else if(m.from==='me') html+='🎙️ Voice note';
+    else if(m.from==='me') html+=ICS.mic+'Voice note';
     if(m.ts) html+='<span class="chat-time">'+escapeHtml(new Date(m.ts).toLocaleString())+'</span>';
     div.innerHTML=html;
     if(m.audio){ const au=document.createElement('audio'); au.controls=true; au.src=m.audio; div.appendChild(au); }
@@ -5464,7 +5506,7 @@ async function sendFeedbackPayload(text, voiceBlob){
 function sendChatText(){
   if(mediaRecorder&&(mediaRecorder.state==='recording'||mediaRecorder.state==='paused')){ stopVoiceRecord('send'); return; }
   const inp=$('chatInput'); const text=inp?inp.value.trim():'';
-  if(!text){ toast('Type a message - or tap 🎙️ to leave a voice note'); return; }
+  if(!text){ toast('Type a message - or tap the microphone button to leave a voice note'); return; }
   sendFeedbackPayload(text,null);
 }
 const _csb=$('chatSendBtn'); if(_csb) _csb.addEventListener('click', sendChatText);
@@ -5492,7 +5534,7 @@ function updateRecordUI(){
   if(pauseBtn){
     const canPause=!!(mediaRecorder&&typeof mediaRecorder.pause==='function'&&typeof mediaRecorder.resume==='function');
     pauseBtn.style.display=(rec&&canPause)?'':'none';
-    pauseBtn.textContent=paused?'▶ Continue':'⏸ Pause';
+    pauseBtn.innerHTML=paused?(ICS.play+'Continue'):(ICS.pause+'Pause');
     pauseBtn.setAttribute('aria-label', paused?'Continue recording':'Pause recording');
   }
   if(rec){ const lbl=$('chatRecordLabel'); if(lbl) lbl.textContent=recordLabelText(); }
@@ -5519,7 +5561,7 @@ if(!('mediaDevices' in navigator && navigator.mediaDevices && navigator.mediaDev
   if(_mic) _mic.style.display='none';
   const vu=$('chatVoiceUnsupported'); if(vu) vu.style.display='block';
 } else if(_mic) _mic.addEventListener('click', async()=>{
-  if(recordIsActive()){ stopVoiceRecord('discard'); toast('Recording stopped - nothing was sent. Tap 🎙️ to start again, then ➤ to send.'); return; }
+  if(recordIsActive()){ stopVoiceRecord('discard'); toast('Recording stopped - nothing was sent. Tap the microphone to start again, then Send.'); return; }
   try{
     recordStream=await navigator.mediaDevices.getUserMedia({audio:true});
     recordChunks=[]; mediaRecorder=new MediaRecorder(recordStream);
@@ -5753,7 +5795,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Feedback: Menu → "Feedback" - type a message or record a voice note; it goes to Mendel, who runs the app.',
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
-'- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
+'- Ask AI voice notes: in this Ask AI chat the person can tap the microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
 '- The app version is written at the very bottom of the Menu panel. This is Version 5.2.3.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
@@ -5798,7 +5840,7 @@ function renderHelpThread(){
   const el=$('helpThread'); if(!el) return;
   el.innerHTML='';
   const greet=document.createElement('div'); greet.className='chat-msg chat-app';
-  const greetText=appKeys.gemini ? 'Hello! Ask me anything about using this app - for example: "How do I add a contact?" or "How does the trip planner work?" You can type, or tap 🎙️ and leave a voice note - I will listen and answer here.' : HELP_NO_KEY_TEXT;
+  const greetText=appKeys.gemini ? 'Hello! Ask me anything about using this app - for example: "How do I add a contact?" or "How does the trip planner work?" You can type, or tap the microphone and leave a voice note - I will listen and answer here.' : HELP_NO_KEY_TEXT;
   greet.textContent=greetText;
   addSpeakButton(greet,greetText);
   el.appendChild(greet);
@@ -5806,7 +5848,7 @@ function renderHelpThread(){
     const div=document.createElement('div'); div.className='chat-msg '+(m.from==='me'?'chat-me':'chat-app');
     let html='';
     if(m.text) html+=escapeHtml(m.text).replace(/\n/g,'<br>');
-    else if(m.audio) html+='🎙️ Voice note';
+    else if(m.audio) html+=ICS.mic+'Voice note';
     div.innerHTML=html;
     if(m.audio){ const au=document.createElement('audio'); au.controls=true; au.preload='metadata'; au.src=m.audio; div.appendChild(au); }
     if(m.from==='app'&&m.text) addSpeakButton(div,m.text);
@@ -5920,7 +5962,7 @@ async function askGeminiAudio(audioBlob){
 }
 async function sendHelpVoice(audioBlob){
   if(helpSending) return;
-  if(!audioBlob||!audioBlob.size){ toast('That recording was empty - tap 🎙️ and try again'); return; }
+  if(!audioBlob||!audioBlob.size){ toast('That recording was empty - tap the microphone and try again'); return; }
   let audioUrl='';
   try{ audioUrl=URL.createObjectURL(audioBlob); }catch(e){ audioUrl=''; }
   if(!appKeys.gemini){ appendHelpMsg('me','',audioUrl||null); appendHelpMsg('app',HELP_NO_KEY_TEXT); return; }
@@ -5991,7 +6033,7 @@ function updateHelpRecordUI(){
   if(pauseBtn){
     const canPause=!!(helpRecorder&&typeof helpRecorder.pause==='function'&&typeof helpRecorder.resume==='function');
     pauseBtn.style.display=(rec&&canPause)?'':'none';
-    pauseBtn.textContent=paused?'▶ Continue':'⏸ Pause';
+    pauseBtn.innerHTML=paused?(ICS.play+'Continue'):(ICS.pause+'Pause');
     pauseBtn.setAttribute('aria-label', paused?'Continue recording':'Pause recording');
   }
   if(rec){ const lbl=$('helpRecordLabel'); if(lbl) lbl.textContent=helpRecordLabelText(); }
@@ -6015,7 +6057,7 @@ function stopHelpVoiceRecord(intent){
 }
 async function startHelpVoiceRecord(){
   if(helpSending) return;
-  if(helpRecordIsActive()){ stopHelpVoiceRecord('discard'); toast('Recording stopped - nothing was sent. Tap 🎙️ to start again, then ➤ to send.'); return; }
+  if(helpRecordIsActive()){ stopHelpVoiceRecord('discard'); toast('Recording stopped - nothing was sent. Tap the microphone to start again, then Send.'); return; }
   try{
     helpRecordStream=await navigator.mediaDevices.getUserMedia({audio:true});
     helpRecordChunks=[];
