@@ -1598,6 +1598,124 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 /* Contact-view action circles join the same palette */
 .cv-icon-wa{background:linear-gradient(180deg,#1d7a54,#12573c);border-color:#0d4730;box-shadow:0 3px 10px rgba(14,59,44,.25)}
 .cv-icon-call{background:linear-gradient(180deg,#17604a,#0c3527);border-color:#0c3527}
+
+/* ============================================================
+   ROUND 5.0 - Green headers, refined (Mendel's revert + polish).
+   The 4.9 light headers are reverted: every page head, chat
+   head, sheet top and the main top bar is GREEN again, matching
+   the bottom tab bar - but not the old floating bubble. The new
+   look (Style A of the header options): a clean full-width
+   deep-green band with a soft gradient, a gold hairline along
+   the bottom edge, the white serif title centred with a small
+   gold ornament under it, counts/subtitles in pale gold.
+   The "around to visit" strip is redone: big gold serif number,
+   neat small-caps label, centred in a slim white card.
+   All other 4.9 fixes (icon palette, form fields, sheet cards,
+   trip motif, hidden duplicate heading) stay.
+   Last layer on purpose: it wins.
+   ============================================================ */
+
+/* Green page heads: full-width band, gold hairline, white serif */
+.contacts-head,.drive-head{
+  background:linear-gradient(180deg,#15523d,#0c3527);
+  color:#fff;
+  border:0;
+  border-bottom:1.5px solid var(--gold);
+  border-radius:0;
+  box-shadow:0 3px 12px rgba(14,59,44,.28);
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:16px 16px 12px;
+  top:0;
+}
+.contacts-head>div>div:first-child,.drive-head>div>div:first-child{
+  color:#fff !important;
+  font-size:22px !important;
+}
+#contactsOverlay .contacts-head>div>div:first-child{font-size:22px !important}
+#tripOverlay .trip-page-title{color:#fff !important;font-size:22px !important}
+#contactsPageCount{color:#e6c87a !important}
+
+/* Chat heads green too */
+.chat-head{
+  background:linear-gradient(180deg,#15523d,#0c3527);
+  color:#fff;
+  border-bottom:1.5px solid var(--gold);
+}
+.chat-head>div>div:first-child{color:#fff !important}
+.chat-head>div>div[style*="opacity"]{color:rgba(255,255,255,.85) !important}
+.chat-head .btn{border:1.5px solid var(--gold) !important}
+
+/* Main top bar: green band, gold hairline, medallion stays */
+.topbar{
+  background:linear-gradient(165deg,#15523d,#0b3325);
+  color:#fff;
+  border:0;
+  border-bottom:1.5px solid var(--gold);
+  border-radius:0;
+  box-shadow:0 3px 14px rgba(14,59,44,.30);
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:12px 16px 11px;
+}
+.topbar .topbar-title{color:#fff;font-size:19px}
+.topbar .topbar-title-he{color:#e6c87a}
+.topbar .topbar-sub{color:rgba(255,255,255,.85)}
+.topbar .menu-btn{color:#fff !important}
+.topbar-logo{border-color:var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+
+/* Sheet tops (Add / Edit / Contact view): green band */
+.plain-topbar{
+  background:linear-gradient(180deg,#15523d,#0c3527);
+  border-bottom:1.5px solid var(--gold);
+  box-shadow:0 3px 12px rgba(14,59,44,.28);
+}
+.plain-back{color:#fff}
+.plain-back:active{opacity:.7}
+
+/* The visit strip, redone: big gold serif number, small-caps label */
+.top-area{padding:10px 16px;border-radius:18px}
+.hero-strip h1{gap:10px;align-items:baseline}
+.hero-pin{width:19px;height:19px;align-self:center}
+.top-area .hero-strip .stat-num{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:800;color:var(--gold2);line-height:1}
+.top-area .hero-strip .stat-label{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* --- 5.0 continued: the WHOLE top of the screen, on every page ---
+   The app draws under the iPhone status bar (viewport-fit=cover) but no
+   top padding was ever added for it, so headers hugged the notch area.
+   Every top band now carries safe-area top padding; content gets a
+   proper gap where it meets the band. */
+.topbar{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.contacts-head,.drive-head{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.plain-topbar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.side-head{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+/* Where a flush band meets the page: a calm, even gap */
+.wrap{padding-top:16px}
+#contactsOverlay>div:nth-child(2),#inboxOverlay>div:nth-child(2),#bonusesOverlay>div:nth-child(2),#settingsOverlay>div:nth-child(2),#keysOverlay>div:nth-child(2){padding-top:18px}
+#contactViewOverlay>div:nth-child(2),#addOverlay>div:nth-child(2),#editOverlay>div:nth-child(2){padding-top:16px}
+#tripOverlayBody{padding-top:14px}
+
+/* --- 5.0 continued: action colours, clearly distinct ---
+   Call stays deep green; WhatsApp is GOLD now (no longer a second
+   shade of green); Directions joins Notes as a quiet paper chip with
+   a green icon. Same everywhere: cards, contact view, near-me rows,
+   map popup. */
+.wa-btn{background:linear-gradient(180deg,#d9b56c,#bd923f);border:1px solid rgba(122,90,26,.35);color:#241a05}
+.leaflet-popup-content .wa-btn,.gm-popup .wa-btn{color:#241a05 !important}
+.cv-icon-wa{background:linear-gradient(180deg,#d9b56c,#bd923f);border:1.5px solid rgba(122,90,26,.4);color:#241a05;box-shadow:0 3px 10px rgba(138,106,31,.25)}
+.contact-card .actions .btn-gold{background:var(--paper);border:1.5px solid #b9a86f;color:var(--green);box-shadow:0 1px 4px rgba(90,70,20,.08)}
+.cv-icon-dir{background:var(--paper);border:1.5px solid #b9a86f;color:var(--green);box-shadow:0 1px 4px rgba(90,70,20,.08)}
+#nearList .near-item .btn-gold.dir-near{background:var(--paper);border:1.5px solid #b9a86f;color:var(--green);box-shadow:0 1px 4px rgba(90,70,20,.08)}
+
+/* --- 5.0 continued: Driving Mode settings fold away ---
+   "Show around me" and "Alert within" are buttons showing the current
+   value; the options open only when tapped. */
+.drive-fold{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:transparent;border:0;padding:10px 8px;font-family:inherit;font-size:16px;font-weight:700;color:var(--green);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.drive-fold .drive-fold-chev{color:var(--gold2);font-size:14px;transition:transform .15s ease}
+.drive-fold.open .drive-fold-chev{transform:rotate(180deg)}
+.drive-fold:active{opacity:.7}
 </style>
 </head>
 <body>
@@ -1696,7 +1814,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 4.9</div>
+      <div class="side-version">Version 5.0</div>
     </div>
   </aside>
 
@@ -1924,14 +2042,14 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           </div>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
             <div class="autocomplete" style="flex:1;min-width:200px">
-              <input id="tripStartAddr" type="text" autocomplete="off" placeholder="Start address - e.g. your home" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
+              <input id="tripStartAddr" type="text" autocomplete="off" placeholder="Address or name - e.g. 770 Eastern Pkwy or Cohen" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
               <div id="tripStartSuggest" class="suggest"></div>
             </div>
             <button type="button" id="tripSetStartBtn" class="btn btn-gold">Set start</button>
           </div>
           <p id="tripStartLabel" class="muted" style="margin-top:8px"></p>
-          <div style="font-weight:700;margin:12px 0 6px">- or start from one of your contacts -</div>
-          <div class="autocomplete">
+          <div style="display:none;font-weight:700;margin:12px 0 6px">- or start from one of your contacts -</div>
+          <div class="autocomplete" style="display:none">
             <label for="tripStartSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search your contacts for the start</label>
             <input id="tripStartSearch" type="text" autocomplete="off" placeholder="Type a name - e.g. Cohen" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
             <div id="tripStartResults" class="suggest"></div>
@@ -1940,15 +2058,15 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <div class="trip-step ts-2">
           <label for="tripDestSearch" style="font-weight:700;display:block;margin-bottom:8px">2 · Where are you going? (your main destination)</label>
           <div class="autocomplete">
-            <input id="tripDestSearch" type="text" autocomplete="off" placeholder="Type a name - e.g. Cohen" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
+            <input id="tripDestSearch" type="text" autocomplete="off" placeholder="Address or name - e.g. 770 Eastern Pkwy or Cohen" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
             <div id="tripDestResults" class="suggest"></div>
           </div>
           <div id="tripDestChosenWrap" style="display:none;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap">
             <span id="tripDestChosen" style="font-weight:700"></span>
             <button type="button" id="tripDestClearContactBtn" class="btn btn-outline btn-small">✕ Clear</button>
           </div>
-          <p class="muted" style="margin:12px 0 0;text-align:center;font-weight:700">- or go to any address -</p>
-          <div class="trip-dest-addr-wrap autocomplete">
+          <p class="muted" style="display:none;margin:12px 0 0;text-align:center;font-weight:700">- or go to any address -</p>
+          <div class="trip-dest-addr-wrap autocomplete" style="display:none">
             <label for="tripDestAddr" style="font-weight:700;display:block;margin-bottom:6px">Destination address</label>
             <input id="tripDestAddr" type="text" autocomplete="off" placeholder="e.g. 770 Eastern Pkwy, Brooklyn" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
             <div id="tripDestSuggest" class="suggest"></div>
@@ -2212,10 +2330,10 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
   <div id="alertBanner" class="alert-banner"><div class="alert-top"><div id="alertAvatar"></div><div class="alert-main"><div class="alert-head-row"><span id="alertCount"></span><b>Someone nearby to visit!</b></div><div id="alertText"><span id="alertName"></span> <span id="alertDist"></span></div><div id="alertAddrLine"><span id="alertAddrInline"></span><button type="button" class="copy-addr-btn copy-inline" id="alertCopyAddr" aria-label="Copy address" title="Copy address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div></div></div><div class="alert-btns"><a id="alertCall" class="btn" href="#" aria-label="Call" title="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a><a id="alertDir" class="btn btn-gold" href="#" target="_blank" rel="noopener" aria-label="Directions" title="Directions"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9c-.39-.39-1.02-.39-1.41 0l-9 9c-.39.39-.39 1.02 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9c.39-.38.39-1.01 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></a><button id="dismissAlert" class="btn btn-outline">Dismiss</button><button id="dismissAllAlerts" class="btn" style="display:none">Dismiss all</button></div></div>
   <div id="driveMap"></div>
   <div style="padding:14px">
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px">
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 6px">
+      <button type="button" id="driveViewToggle" class="drive-fold" aria-expanded="false"><span>Show around me: <span id="driveViewLabel" style="font-weight:700"></span></span><span class="drive-fold-chev" aria-hidden="true">▾</span></button>
+      <div id="driveViewBody" style="display:none;padding:4px 2px 8px">
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <strong>Show around me:</strong>
-        <span id="driveViewLabel" style="font-weight:700"></span>
         <button class="btn btn-outline btn-small drive-view" data-miles="1">1 mi</button>
         <button class="btn btn-outline btn-small drive-view" data-miles="2">2 mi</button>
         <button class="btn btn-outline btn-small drive-view" data-miles="5">5 mi</button>
@@ -2227,11 +2345,12 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <span class="muted">miles</span>
         <button id="applyCustomViewDrive" class="btn btn-gold btn-small">Use this - update map</button>
       </div>
+      </div>
     </div>
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px">
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 6px;margin-top:10px">
+      <button type="button" id="driveDistToggle" class="drive-fold" aria-expanded="false"><span>Alert within: <span id="driveDistLabel" style="font-weight:700"></span></span><span class="drive-fold-chev" aria-hidden="true">▾</span></button>
+      <div id="driveDistBody" style="display:none;padding:4px 2px 8px">
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <strong>Alert within:</strong>
-        <span id="driveDistLabel" style="font-weight:700"></span>
         <button class="btn btn-outline btn-small drive-dist" data-miles="1">1 mi</button>
         <button class="btn btn-outline btn-small drive-dist" data-miles="2">2 mi</button>
         <button class="btn btn-outline btn-small drive-dist" data-miles="5">5 mi</button>
@@ -2242,6 +2361,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <input id="customDistDrive" type="number" min="0.5" max="50" step="0.5" placeholder="e.g. 3" style="width:110px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
         <span class="muted">miles</span>
         <button id="applyCustomDistDrive" class="btn btn-gold btn-small">Use this distance</button>
+      </div>
       </div>
     </div>
     <button type="button" id="stopDrivingLow" class="btn" style="display:block;width:100%;margin-top:14px;background:#b3271e;color:#fff;font-size:20px;font-weight:800;padding:17px 20px;border-radius:14px;box-shadow:0 8px 20px rgba(179,39,30,.35)">■ Stop driving</button>
@@ -3628,7 +3748,7 @@ function renderNearList(){
   if(nearSortMode==='name') sorted=sorted.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   if(!myLoc){ el.innerHTML=''; return; }
   if(!sorted.length){ el.innerHTML='<p class="muted" style="margin-top:10px">Nobody within '+alertMiles+' miles.</p>'; return; }
-  el.innerHTML=''; sorted.forEach(c=>{ const div=document.createElement('div'); div.className='near-item'; const addr=fullAddress(c); div.innerHTML=`<div class="near-open" style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer" title="Open contact">${avatarHtml(c,true)}<div style="min-width:0"><strong style="font-size:17px">${escapeHtml(c.name)}</strong><div style="font-size:13px;line-height:1.45;margin-top:1px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span><span class="muted"> • ${addr?escapeHtml(addr):'No address saved'}${addr?` <button type="button" class="copy-addr-btn copy-inline near-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}</span></div></div></div><div style="display:flex;gap:5px;flex-shrink:0;align-items:center"><a class="btn btn-green btn-small call-near" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-near" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold btn-small dir-near" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a></div>`; const openEl=div.querySelector('.near-open'); if(openEl) openEl.addEventListener('click',()=>openContactFromMap(c.id)); const copyBtn=div.querySelector('.near-copy-btn'); if(copyBtn) copyBtn.addEventListener('click',e=>{ e.stopPropagation(); copyTextToClipboard(addr,copyBtn); }); el.appendChild(div); });
+  el.innerHTML=''; sorted.forEach(c=>{ const div=document.createElement('div'); div.className='near-item'; const addr=fullAddress(c); div.innerHTML=`<div class="near-open" style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer" title="Open contact">${avatarHtml(c,true)}<div style="min-width:0"><strong style="font-size:17px">${escapeHtml(c.name)}</strong>${addr?` <button type="button" class="copy-addr-btn copy-inline near-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}<div style="font-size:13px;line-height:1.45;margin-top:1px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span><span class="muted"> • ${addr?escapeHtml(addr):'No address saved'}</span></div></div></div><div style="display:flex;gap:5px;flex-shrink:0;align-items:center"><a class="btn btn-green btn-small call-near" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-near" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold btn-small dir-near" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a></div>`; const openEl=div.querySelector('.near-open'); if(openEl) openEl.addEventListener('click',()=>openContactFromMap(c.id)); const copyBtn=div.querySelector('.near-copy-btn'); if(copyBtn) copyBtn.addEventListener('click',e=>{ e.stopPropagation(); copyTextToClipboard(addr,copyBtn); }); el.appendChild(div); });
 }
 (function(){ const db=$('nearSortDistBtn'); if(db) db.addEventListener('click',()=>{ nearSortMode='distance'; renderNearList(); }); const nb=$('nearSortNameBtn'); if(nb) nb.addEventListener('click',()=>{ nearSortMode='name'; renderNearList(); }); })();
 
@@ -3647,7 +3767,7 @@ function applyMainViewRadius(){
   try{ map.flyToBounds(mainRadiusCircle.getBounds(),{padding:[14,14],duration:0.6}); }catch(e){ map.setView([myLoc.lat,myLoc.lng], viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
 }
 function updateViewUI(){
-  const dl=$('driveViewLabel'); if(dl) dl.textContent=viewMiles+' miles';
+  const dl=$('driveViewLabel'); if(dl) dl.textContent=viewMiles+' '+(viewMiles===1?'mile':'miles');
   document.querySelectorAll('#viewBtns .view-btn').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.miles)===viewMiles));
   document.querySelectorAll('.drive-view').forEach(b=>{ const on=parseFloat(b.dataset.miles)===viewMiles; b.style.background=on?'var(--gold)':''; b.style.color=on?'#1a1405':''; b.style.borderColor=on?'var(--gold)':''; });
   const isPreset=[1,2,5,10].includes(viewMiles);
@@ -3676,7 +3796,7 @@ function applyAlertDistance(v,opts){
 
 /* SETTINGS */
 function updateDistUI(){
-  $('driveDistLabel').textContent=alertMiles+' miles';
+  $('driveDistLabel').textContent=alertMiles+' '+(alertMiles===1?'mile':'miles');
   const isPreset=[1,2,5,10].includes(alertMiles);
   document.querySelectorAll('#distBtns .dist-btn').forEach(b=>{ if(b.dataset.miles==='custom'){ b.classList.toggle('active', !isPreset); } else { b.classList.toggle('active', parseFloat(b.dataset.miles)===alertMiles); } });
   document.querySelectorAll('.drive-dist').forEach(b=>{ const on=parseFloat(b.dataset.miles)===alertMiles; b.style.background=on?'var(--gold)':''; b.style.color=on?'#1a1405':''; b.style.borderColor=on?'var(--gold)':''; });
@@ -3691,6 +3811,7 @@ const _acdDrive=$('applyCustomDistDrive'); if(_acdDrive) _acdDrive.addEventListe
 /* Enter key in custom fields applies immediately */
 [['customDist','applyCustomDist'],['customDistDrive','applyCustomDistDrive'],['customView','applyCustomView'],['customViewDrive','applyCustomViewDrive']].forEach(([inp,btn])=>{ const el=$(inp); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$(btn); if(b) b.click(); } }); });
 document.querySelectorAll('#viewBtns .view-btn').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cv=$('customView'); if(cv) cv.value=''; const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
+[['driveViewToggle','driveViewBody'],['driveDistToggle','driveDistBody']].forEach(function(pair){ const tb=$(pair[0]), bb=$(pair[1]); if(tb&&bb) tb.addEventListener('click',()=>{ const open=bb.style.display==='none'; bb.style.display=open?'block':'none'; tb.setAttribute('aria-expanded',open?'true':'false'); tb.classList.toggle('open',open); }); });
 document.querySelectorAll('.drive-view').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
 $('applyCustomView').addEventListener('click',()=>{ const v=parseFloat($('customView').value); if(isNaN(v)||v<=0||v>50){ toast('Type a view radius between 0.25 and 50 miles'); return; } viewMiles=v; const cvd=$('customViewDrive'); if(cvd) cvd.value=v; updateViewUI(); zoomMapsToRadius(v); toast('Map view: '+v+' miles around you'); });
 const _acvDrive=$('applyCustomViewDrive'); if(_acvDrive) _acvDrive.addEventListener('click',()=>{ const v=parseFloat($('customViewDrive').value); if(isNaN(v)||v<=0||v>50){ toast('Type a view radius between 0.25 and 50 miles'); return; } viewMiles=v; const cv=$('customView'); if(cv) cv.value=v; updateViewUI(); zoomMapsToRadius(v); toast('Map view: '+v+' miles around you'); });
@@ -4195,11 +4316,48 @@ wireContactSearch('tripStartSearch','tripStartResults', c=>{
   autoTickOnWay(); renderTripPlanner();
   toast('Start set: '+(c.name||'contact'));
 });
-wireContactSearch('tripDestSearch','tripDestResults', c=>{
-  tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null;
-  autoTickOnWay(); renderTripPlanner();
-  toast('Destination set');
-});
+/* MERGED DESTINATION BOX (5.0): one field - type a contact's name OR any
+   address. Contact matches appear as he types (tap = that contact's address);
+   address suggestions (Google first, Nominatim fallback) appear in the same
+   list below them. "Use this address" still geocodes the free text. */
+(function(){
+  const inp=$('tripDestSearch'), box=$('tripDestResults'); if(!inp||!box) return;
+  let destAcTimer=null;
+  const pickContact=c=>{ box.style.display='none'; tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null; autoTickOnWay(); renderTripPlanner(); toast('Destination set'); };
+  const render=()=>{
+    const q=inp.value.trim();
+    if(tripDestCustom && q!==tripDestCustom.label){ tripDestCustom=null; const clr=$('tripDestClearBtn'); if(clr) clr.style.display='none'; const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent=''; }
+    box.innerHTML='';
+    if(!q){ box.style.display='none'; return; }
+    contactMatches(q).forEach(c=>{
+      const btn=document.createElement('button'); btn.type='button';
+      btn.textContent='👤 '+(c.name||'No name')+(fullAddress(c)?' - '+fullAddress(c):'');
+      btn.addEventListener('click', ()=>pickContact(c));
+      box.appendChild(btn);
+    });
+    if(box.innerHTML) box.style.display='block'; else box.style.display='none';
+    if(q.length<4) return;
+    clearTimeout(destAcTimer);
+    destAcTimer=setTimeout(async()=>{
+      if(inp.value.trim()!==q) return;
+      const addRow=(text,onPick)=>{
+        const btn=document.createElement('button'); btn.type='button'; btn.textContent='📍 '+text;
+        btn.addEventListener('click', async()=>{ box.style.display='none'; await onPick(); });
+        box.appendChild(btn); box.style.display='block';
+      };
+      const gList=await googlePlaceSuggestions(q);
+      if(gList){ gList.forEach(sug=>addRow(sug.text, async()=>{
+        const d=await googlePlaceDetails(sug.placeId);
+        if(d){ setTripDestCustom(d.lat,d.lng,d.formatted||sug.text); return; }
+        try{ const res=await nominatimSearch(sug.text,1); if(res&&res[0]) setTripDestCustom(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name); }catch(e){}
+      })); return; }
+      try{ const res=await nominatimSearch(q,5); res.forEach(item=>addRow(item.display_name, async()=>{ setTripDestCustom(parseFloat(item.lat),parseFloat(item.lon),item.display_name); })); }catch(e){}
+    },350);
+  };
+  inp.addEventListener('input', render);
+  inp.addEventListener('focus', render);
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$('tripDestSetBtn'); if(b) b.click(); } });
+})();
 const _tdcc=$('tripDestClearContactBtn'); if(_tdcc) _tdcc.addEventListener('click', ()=>{ tripDestId=''; tripPlanOrder=null; const ds=$('tripDestSearch'); if(ds) ds.value=''; renderTripPlanner(); });
 const _tStopSearch=$('tripStopsSearch'); if(_tStopSearch) _tStopSearch.addEventListener('input', ()=>{ tripStopsQuery=_tStopSearch.value; renderTripPlanner(); });
 document.querySelectorAll('#tripShowBtns .dist-btn').forEach(b=>b.addEventListener('click', ()=>{ tripShowMode=b.getAttribute('data-trip-show'); renderTripPlanner(); }));
@@ -4235,7 +4393,7 @@ const _tda=$('tripDestAddr'); if(_tda) _tda.addEventListener('input', ()=>{
   },350);
 });
 const _tdsb=$('tripDestSetBtn'); if(_tdsb) _tdsb.addEventListener('click', async()=>{
-  const q=$('tripDestAddr').value.trim();
+  const q=$('tripDestSearch').value.trim();
   if(!q){ toast('Type a destination address first'); return; }
   if(tripDestCustom){ setTripDestCustom(tripDestCustom.lat,tripDestCustom.lng,tripDestCustom.label); return; }
   const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent='Finding that address…';
@@ -5019,33 +5177,38 @@ async function googleResolveAddress(q){
 /* Trip planner START address - live suggestions, same Google-first pattern as
    the destination field (the start field only had the Set start button before) */
 let tripStartAcTimer=null;
+/* MERGED START BOX (5.0): the same one-field idea as the destination box -
+   contact matches first (tap = start at that contact), address suggestions
+   below them; "Set start" still geocodes the free text. */
 const _tsInp=$('tripStartAddr'); if(_tsInp) _tsInp.addEventListener('input', ()=>{
   const q=_tsInp.value.trim(); const box=$('tripStartSuggest');
   if(!box) return;
-  if(q.length<4){ box.style.display='none'; return; }
+  const applyStart=(lat,lng,label)=>{ tripStart={lat:lat,lng:lng,label:label}; tripPlanOrder=null; $('tripStartLabel').textContent='✓ Starting from: '+label; autoTickOnWay(); renderTripPlanner(); };
+  box.innerHTML='';
+  if(!q){ box.style.display='none'; return; }
+  contactMatches(q).forEach(c=>{
+    const btn=document.createElement('button'); btn.type='button';
+    btn.textContent='👤 '+(c.name||'No name')+(fullAddress(c)?' - '+fullAddress(c):'');
+    btn.addEventListener('click', ()=>{ box.style.display='none'; tripStart={lat:c.lat,lng:c.lng,label:c.name||'Contact'}; tripPlanOrder=null; const lbl=$('tripStartLabel'); if(lbl) lbl.textContent=''; autoTickOnWay(); renderTripPlanner(); toast('Start set: '+(c.name||'contact')); });
+    box.appendChild(btn);
+  });
+  if(box.innerHTML) box.style.display='block'; else box.style.display='none';
+  if(q.length<4) return;
   clearTimeout(tripStartAcTimer);
   tripStartAcTimer=setTimeout(async()=>{
-    const applyStart=(lat,lng,label)=>{ tripStart={lat:lat,lng:lng,label:label}; tripPlanOrder=null; $('tripStartLabel').textContent='✓ Starting from: '+label; autoTickOnWay(); renderTripPlanner(); };
+    if(_tsInp.value.trim()!==q) return;
+    const addRow=(text,onPick)=>{
+      const btn=document.createElement('button'); btn.type='button'; btn.textContent='📍 '+text;
+      btn.addEventListener('click', async()=>{ box.style.display='none'; await onPick(); });
+      box.appendChild(btn); box.style.display='block';
+    };
     const gList=await googlePlaceSuggestions(q);
-    if(gList){
-      box.innerHTML=''; gList.forEach(sug=>{
-        const btn=document.createElement('button'); btn.type='button'; btn.textContent=sug.text;
-        btn.addEventListener('click', async()=>{
-          box.style.display='none';
-          const d=await googlePlaceDetails(sug.placeId);
-          if(d){ applyStart(d.lat,d.lng,d.formatted||sug.text); return; }
-          try{ const res=await nominatimSearch(sug.text,1); if(res&&res[0]) applyStart(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name); }catch(e){}
-        }); box.appendChild(btn);
-      }); box.style.display='block';
-      return;
-    }
-    try{ const res=await nominatimSearch(q,5); if(!res.length){ box.style.display='none'; return; }
-      box.innerHTML=''; res.forEach(item=>{
-        const btn=document.createElement('button'); btn.type='button'; btn.textContent=item.display_name;
-        btn.addEventListener('click', ()=>{ box.style.display='none'; applyStart(parseFloat(item.lat),parseFloat(item.lon),item.display_name); });
-        box.appendChild(btn);
-      }); box.style.display='block';
-    }catch(e){ box.style.display='none'; }
+    if(gList){ gList.forEach(sug=>addRow(sug.text, async()=>{
+      const d=await googlePlaceDetails(sug.placeId);
+      if(d){ applyStart(d.lat,d.lng,d.formatted||sug.text); return; }
+      try{ const res=await nominatimSearch(sug.text,1); if(res&&res[0]) applyStart(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name); }catch(e){}
+    })); return; }
+    try{ const res=await nominatimSearch(q,5); res.forEach(item=>addRow(item.display_name, async()=>{ applyStart(parseFloat(item.lat),parseFloat(item.lon),item.display_name); })); }catch(e){}
   },350);
 });
 
@@ -5076,7 +5239,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 4.9.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 5.0.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
