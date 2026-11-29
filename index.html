@@ -2300,6 +2300,8 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .gm-x:active{background:rgba(0,0,0,.12)}
 /* v5.4.48 - tablet: the round + on Contacts follows the 600px column edge */
 @media(min-width:700px){#contactsOverlay #contactsAddBtn{right:calc(50% - 300px + 14px) !important}}
+/* v5.4.48b - tablet: bottom bar full width like the top header; buttons stay in the 600px column */
+@media(min-width:700px){.tab-bar{max-width:none !important;width:100% !important;padding-left:calc(50% - 300px + 8px) !important;padding-right:calc(50% - 300px + 8px) !important;box-sizing:border-box}}
 </style>
 </head>
 <body>
@@ -2390,7 +2392,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.48</div>
+      <div class="side-version">Version 5.4.49</div>
     </div>
   </aside>
 
