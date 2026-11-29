@@ -1843,7 +1843,6 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       </div>
       </div>
     </div>
-    <div class="visit-badge" title="Around to visit"><span id="statNumTop" class="vb-n">0</span><span class="vb-l">around to visit</span></div>
   </header>
 
   <div id="sideBackdrop" class="side-backdrop"></div>
@@ -3122,7 +3121,7 @@ function renderList(){
   const lc=$('listCount'); if(lc) lc.textContent=contacts.length+(contacts.length===1?' person':' people');
   const sc=$('contactsSearchCount'); if(sc) sc.textContent='('+contacts.length+')';
   const fsn=$('statNum'), fsl=$('statLabel');
-  if(fsn&&fsl){ const n=currentFilter==='All'?contacts.length:contacts.filter(c=>getArea(c)===currentFilter).length; fsn.textContent=n; fsl.textContent='around to visit'; const vbn=$('statNumTop'); if(vbn) vbn.textContent=n; }
+  if(fsn&&fsl){ const n=currentFilter==='All'?contacts.length:contacts.filter(c=>getArea(c)===currentFilter).length; fsn.textContent=n; fsl.textContent='around to visit'; }
   $('emptyState').style.display=contacts.length===0?'block':'none';
   const el=$('contactList'); el.innerHTML='';
   list.forEach((c,idx)=>{
@@ -4277,6 +4276,7 @@ function setTripDestCustom(lat,lng,label){
   tripDestId='';
   const sel=$('tripDestSelect'); if(sel) sel.value='';
   const inp=$('tripDestAddr'); if(inp) inp.value=label;
+  const vis=$('tripDestSearch'); if(vis) vis.value=label;
   const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent='✓ Destination: '+label;
   const clr=$('tripDestClearBtn'); if(clr) clr.style.display='inline-flex';
   autoTickOnWay(); renderTripPlanner();
@@ -4388,7 +4388,7 @@ wireContactSearch('tripStartSearch','tripStartResults', c=>{
 (function(){
   const inp=$('tripDestSearch'), box=$('tripDestResults'); if(!inp||!box) return;
   let destAcTimer=null;
-  const pickContact=c=>{ box.style.display='none'; tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null; autoTickOnWay(); renderTripPlanner(); toast('Destination set'); };
+  const pickContact=c=>{ box.style.display='none'; tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null; inp.value=c.name||''; autoTickOnWay(); renderTripPlanner(); toast('Destination set'); };
   const render=()=>{
     const q=inp.value.trim();
     if(tripDestCustom && q!==tripDestCustom.label){ tripDestCustom=null; const clr=$('tripDestClearBtn'); if(clr) clr.style.display='none'; const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent=''; }
@@ -5253,13 +5253,13 @@ let tripStartAcTimer=null;
 const _tsInp=$('tripStartAddr'); if(_tsInp) _tsInp.addEventListener('input', ()=>{
   const q=_tsInp.value.trim(); const box=$('tripStartSuggest');
   if(!box) return;
-  const applyStart=(lat,lng,label)=>{ tripStart={lat:lat,lng:lng,label:label}; tripPlanOrder=null; $('tripStartLabel').textContent='✓ Starting from: '+label; autoTickOnWay(); renderTripPlanner(); };
+  const applyStart=(lat,lng,label)=>{ tripStart={lat:lat,lng:lng,label:label}; tripPlanOrder=null; _tsInp.value=label; $('tripStartLabel').textContent='✓ Starting from: '+label; autoTickOnWay(); renderTripPlanner(); };
   box.innerHTML='';
   if(!q){ box.style.display='none'; return; }
   contactMatches(q).forEach(c=>{
     const btn=document.createElement('button'); btn.type='button';
     btn.textContent='👤 '+(c.name||'No name')+(fullAddress(c)?' - '+fullAddress(c):'');
-    btn.addEventListener('click', ()=>{ box.style.display='none'; tripStart={lat:c.lat,lng:c.lng,label:c.name||'Contact'}; tripPlanOrder=null; const lbl=$('tripStartLabel'); if(lbl) lbl.textContent=''; autoTickOnWay(); renderTripPlanner(); toast('Start set: '+(c.name||'contact')); });
+    btn.addEventListener('click', ()=>{ box.style.display='none'; tripStart={lat:c.lat,lng:c.lng,label:c.name||'Contact'}; tripPlanOrder=null; _tsInp.value=c.name||''; const lbl=$('tripStartLabel'); if(lbl) lbl.textContent=''; autoTickOnWay(); renderTripPlanner(); toast('Start set: '+(c.name||'contact')); });
     box.appendChild(btn);
   });
   if(box.innerHTML) box.style.display='block'; else box.style.display='none';
