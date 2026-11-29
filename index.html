@@ -2303,7 +2303,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.28</div>
+      <div class="side-version">Version 5.4.29</div>
     </div>
   </aside>
 
@@ -4917,7 +4917,8 @@ function renderTripRouteCard(){
   const el=$('tripRouteCard'); if(!el) return;
   const dp=tripDestPoint();
   const stops=contacts.filter(c=>tripStopIds.has(c.id)&&c.lat!=null&&(!dp||!dp.contact||dp.contact.id!==c.id));
-  if(tripStart) stops.sort((a,b)=>((a.lat-tripStart.lat)**2+(a.lng-tripStart.lng)**2)-((b.lat-tripStart.lat)**2+(b.lng-tripStart.lng)**2));
+  if(tripPlanOrder&&tripPlanOrder.length){ const ix=id=>{ const i=tripPlanOrder.indexOf(id); return i<0?1e9:i; }; stops.sort((a,b)=>ix(a.id)-ix(b.id)); }
+  else if(tripStart) stops.sort((a,b)=>((a.lat-tripStart.lat)**2+(a.lng-tripStart.lng)**2)-((b.lat-tripStart.lat)**2+(b.lng-tripStart.lng)**2));
   const rows=[{k:'f',lab:'From',txt:tripStart?tripStart.label:'Choose where you start',empty:!tripStart}];
   stops.forEach((c,i)=>rows.push({k:'s',lab:'Stop '+(i+1),txt:c.name||'No name'}));
   rows.push({k:'d',lab:'Destination',txt:dp?dp.label:'Choose where you are going',empty:!dp});
@@ -5608,6 +5609,7 @@ const _ptb=$('planTripBtn'); if(_ptb) _ptb.addEventListener('click', ()=>{
   if(!stops.length&&!destPt){ toast('Tick who to visit first'); return; }
   tripPlanOrder=null;
   tripPlanOrder=orderTripStops(stops).map(c=>c.id);
+  try{ renderTripRouteCard(); }catch(e){}
   renderTripResult();
   /* The results land below the fold - bring them into view so it's obvious
      the trip was planned */
@@ -5618,6 +5620,7 @@ const _ptb=$('planTripBtn'); if(_ptb) _ptb.addEventListener('click', ()=>{
 function removeTripStop(cid){
   tripStopIds.delete(cid);
   if(tripPlanOrder) tripPlanOrder=tripPlanOrder.filter(id=>id!==cid);
+  try{ renderTripRouteCard(); }catch(e){}
   renderTripPlanner();
   renderTripResult();
   toast('Removed from the trip');
@@ -5721,7 +5724,7 @@ function attachTripRowGestures(row){
     } else if(mode==='drag'){
       moveEl.style.transform=''; row.style.transform=''; row.classList.remove('dragging'); if(wrap) wrap.style.zIndex='';
       row._suppress=true; setTimeout(()=>{ row._suppress=false; },350);
-      tripPlanOrder=Array.prototype.slice.call(moveEl.parentNode.querySelectorAll('.trip-result-item[data-cid]')).map(r=>r.getAttribute('data-cid'));
+      tripPlanOrder=Array.prototype.slice.call(moveEl.parentNode.querySelectorAll('.trip-result-item[data-cid]')).map(r=>r.getAttribute('data-cid')); try{ renderTripRouteCard(); }catch(e){}
       renderTripResult();
       toast('Order saved - the route and times follow your order');
     }
