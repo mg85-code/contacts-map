@@ -1739,7 +1739,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 78px - env(safe-area-inset-top,0px));padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .wrap>.footer{margin-top:auto}
 #contactsOverlay.open,#nearOverlay.open,#tripOverlay.open,#inboxOverlay.open,#bonusesOverlay.open,#settingsOverlay.open{display:flex;flex-direction:column}
-#contactsOverlay>.footer,#tripOverlay>.footer,#inboxOverlay>.footer,#bonusesOverlay>.footer,#settingsOverlay>.footer{margin-top:auto;flex:none}
+#contactsOverlay>.footer,#tripOverlay>.footer,#inboxOverlay>.footer,#bonusesOverlay>.footer,#settingsOverlay>.footer,#accountOverlay>.footer,#keysOverlay>.footer{margin-top:auto;flex:none}
 
 /* --- 5.0 continued: main header breathes - two lines only ---
    The "For Rabbi Goldstein - Mivtzoim" third line is gone; the name
@@ -2345,10 +2345,38 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .cv-dir-btn:active{transform:scale(.985)}
 /* v5.4.56 - Delete contact sits at the very bottom of the contact page, just above the nav bar */
 #contactViewOverlay>div:nth-child(2){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
-#contactViewBody{display:flex;flex-direction:column;min-height:calc(100vh - 222px - env(safe-area-inset-bottom,0px))}
-@supports (height:100dvh){#contactViewBody{min-height:calc(100dvh - 222px - env(safe-area-inset-bottom,0px))}}
+#contactViewBody{display:flex;flex-direction:column;min-height:calc(100vh - 206px - env(safe-area-inset-bottom,0px))}
+@supports (height:100dvh){#contactViewBody{min-height:calc(100dvh - 206px - env(safe-area-inset-bottom,0px))}}
 #contactViewBody .cv-del-row{margin-top:auto !important;padding-top:10px;width:100%;box-sizing:border-box}
 #contactViewBody .cv-notes-card{margin-bottom:26px}
+/* v5.4.57 - My account: name is plain text; boxes only appear after Edit name */
+.acct-card .acct-edit-only{display:none}
+.acct-card.editing .acct-edit-only{display:block}
+.acct-card.editing #acctNameView{display:none}
+.acct-card #acctNameView .acct-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.acct-card #acctNameView .acct-k{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.acct-card #acctNameView .acct-v{font-size:18px;font-weight:700;color:var(--green);text-align:right;overflow-wrap:anywhere}
+/* v5.4.57 - Ask AI button on the RIGHT, Back on the LEFT on every page; AI button softer, no glow */
+.contacts-head>.ai-top{left:auto !important;right:10px !important}
+#accountOverlay .back-btn,#bonusesOverlay .back-btn,#inboxOverlay .back-btn,#keysOverlay .back-btn{left:12px !important;right:auto !important}
+#aiTopBtn,.ai-top{background:rgba(255,255,255,.12) !important;border:1px solid rgba(196,168,240,.45) !important;box-shadow:none !important;color:#e4d7fa !important}
+#aiTopBtn svg,.ai-top svg{filter:none}
+.contacts-head{justify-content:center !important}
+[id$="Overlay"] .contacts-head .back-btn{position:absolute !important;left:12px !important;right:auto !important;top:50%;transform:translateY(-50%);margin:0}
+/* v5.4.57 - Hear it: light cream pill, not the heavy gold */
+.sound-hear,#hearSoundBtn{background:#fbf3dc !important;border:1.5px solid #d3b36a !important;color:#5c430a !important;box-shadow:none !important;font-weight:700}
+/* v5.4.57 - round + : same ring and same shade all the way around (no offset shadow) */
+#contactsOverlay #contactsAddBtn{background:var(--green2) !important;background-clip:padding-box !important;border:2.5px solid var(--gold) !important;box-shadow:0 0 14px rgba(14,59,44,.28) !important}
+.acct-card:not(.editing) .acct-edit-only{display:none !important}
+.acct-card.editing .acct-edit-only{display:block !important}
+/* v5.4.57 - Map page: bottom block sits right above the nav bar */
+.wrap{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important}
+#appScreen .footer{padding-bottom:14px !important}
+/* v5.4.57 - side menu: Feedback is its own soft button at the bottom, version centered under it */
+.side-feedback{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:12px 14px 4px;padding:12px 16px;border-radius:999px;border:1.5px solid #d3b36a;background:#fbf3dc;color:#5c430a;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.side-feedback svg{width:20px;height:20px}
+.side-footer{display:flex;flex-direction:column;align-items:center}
+.side-version{width:100%;text-align:center}
 </style>
 </head>
 <body>
@@ -2432,14 +2460,14 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <button type="button" id="adminKeysItem" class="menu-row" style="display:none"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/></svg>App keys - admin</span></button>
       <button type="button" id="drawerBonusesBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bonuses</span></button>
       <button type="button" id="drawerAccountBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My account</span></button>
-      <button type="button" id="drawerFeedbackBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</span></button>
     </nav>
     </div>
     <div class="side-footer">
+      <button type="button" id="drawerFeedbackBtn" class="side-feedback"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</span></button>
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.56</div>
+      <div class="side-version">Version 5.4.57</div>
     </div>
   </aside>
 
@@ -2966,13 +2994,18 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
   </div>
   <div style="max-width:760px;margin:0 auto;padding:14px">
     <div class="panel acct-card">
-      <label for="acctFirst">First name</label>
-      <input id="acctFirst" type="text" autocomplete="given-name" placeholder="First name">
-      <label for="acctLast">Last name</label>
-      <input id="acctLast" type="text" autocomplete="family-name" placeholder="Last name">
+      <div id="acctNameView">
+        <div class="acct-row"><span class="acct-k">First name</span><span class="acct-v" id="acctFirstTxt"></span></div>
+        <div class="acct-row"><span class="acct-k">Last name</span><span class="acct-v" id="acctLastTxt"></span></div>
+        <button type="button" id="acctEditBtn" class="btn btn-outline" style="margin-top:14px;width:100%">Edit name</button>
+      </div>
+      <label for="acctFirst" class="acct-edit-only">First name</label>
+      <input id="acctFirst" class="acct-edit-only" type="text" autocomplete="given-name" placeholder="First name">
+      <label for="acctLast" class="acct-edit-only">Last name</label>
+      <input id="acctLast" class="acct-edit-only" type="text" autocomplete="family-name" placeholder="Last name">
       <p class="muted" style="margin:14px 0 0">Email</p>
       <p style="margin:2px 0 0;font-weight:700;overflow-wrap:anywhere"><span id="signedInEmail"></span></p>
-      <button type="button" id="acctSaveBtn" class="btn btn-gold" style="margin-top:16px;width:100%">Save name</button>
+      <button type="button" id="acctSaveBtn" class="btn btn-gold acct-edit-only" style="margin-top:16px;width:100%">Save name</button>
       <button type="button" id="logoutBtn" class="btn btn-outline" style="margin-top:10px;width:100%">Log out</button>
     </div>
   </div>
@@ -4173,8 +4206,8 @@ async function deleteNoteConfirmed(){
   const cl=$('closeNoteView'); if(cl) cl.addEventListener('click', closeNoteView);
   const m=$('noteViewModal'); if(m) m.addEventListener('click', e=>{ if(e.target===m) closeNoteView(); });
 })();
-function showNoteComposer(){ const w=$('notesAddWrap'); if(w) w.style.display='block'; const b=$('addNoteBtn'); if(b) b.style.display='none'; const ta=$('newNoteText'); if(ta){ ta.value=''; setTimeout(()=>{ try{ ta.focus({preventScroll:true}); }catch(e){} },80); } }
-function hideNoteComposer(){ const w=$('notesAddWrap'); if(w) w.style.display='none'; const b=$('addNoteBtn'); if(b) b.style.display=''; const ta=$('newNoteText'); if(ta) ta.value=''; }
+function showNoteComposer(){ const dn=$('doneNotesBtn'); if(dn) dn.style.display='none'; const w=$('notesAddWrap'); if(w) w.style.display='block'; const b=$('addNoteBtn'); if(b) b.style.display='none'; const ta=$('newNoteText'); if(ta){ ta.value=''; setTimeout(()=>{ try{ ta.focus({preventScroll:true}); }catch(e){} },80); } }
+function hideNoteComposer(){ const dn=$('doneNotesBtn'); if(dn) dn.style.display=''; const w=$('notesAddWrap'); if(w) w.style.display='none'; const b=$('addNoteBtn'); if(b) b.style.display=''; const ta=$('newNoteText'); if(ta) ta.value=''; }
 async function saveNewNote(){
   const c=contacts.find(x=>x.id===notesTargetId); if(!c) return;
   const ta=$('newNoteText'); const text=ta?ta.value.trim():'';
@@ -4388,15 +4421,20 @@ function renderAccounts(list){
 /* MY ACCOUNT - its own page: name, email, log out */
 function openAccountPage(){ const o=$('accountOverlay'); if(!o) return; closeSiblingPages('account'); o.classList.add('open'); document.body.style.overflow='hidden'; o.scrollTop=0; loadAccountName(); }
 function closeAccountPage(){ const o=$('accountOverlay'); if(!o) return; o.classList.remove('open'); if(!$('drivingOverlay').classList.contains('open') && !$('contactsOverlay').classList.contains('open')) document.body.style.overflow=''; }
+function acctRefreshView(){ const f=$('acctFirst'), l=$('acctLast'); if(!f||!l) return; const a=$('acctFirstTxt'), b=$('acctLastTxt'); if(a) a.textContent=f.value||'Not set'; if(b) b.textContent=l.value||'Not set'; }
+function acctSetEditing(on){ const c=document.querySelector('.acct-card'); if(c) c.classList.toggle('editing',!!on); }
 async function loadAccountName(){
-  const f=$('acctFirst'), l=$('acctLast'); if(!f||!l) return; f.value=''; l.value='';
+  acctSetEditing(false);
+  const f=$('acctFirst'), l=$('acctLast'); if(!f||!l) return; f.value=''; l.value=''; acctRefreshView();
   if(!db||!currentUser) return;
   try{ const d=await db.collection('accounts').doc(currentUser.uid).get(); if(d.exists){ const x=d.data()||{}; f.value=x.firstName||''; l.value=x.lastName||''; } }catch(e){}
   if(!f.value&&!l.value&&currentUser.displayName){ const parts=currentUser.displayName.split(' '); f.value=parts.shift()||''; l.value=parts.join(' '); }
+  acctRefreshView();
 }
 (function initAccountPage(){
   const b=$('drawerAccountBtn'); if(b) b.addEventListener('click',()=>{ closeSidePanel(); openAccountPage(); });
   const c=$('closeAccountBtn'); if(c) c.addEventListener('click',closeAccountPage);
+  const eb=$('acctEditBtn'); if(eb) eb.addEventListener('click',()=>{ acctSetEditing(true); const f=$('acctFirst'); if(f) f.focus(); });
   const sv=$('acctSaveBtn'); if(sv) sv.addEventListener('click', async()=>{
     const fn=$('acctFirst').value.trim(), ln=$('acctLast').value.trim();
     if(!fn||!ln){ toast('Enter your first and last name'); return; }
@@ -4404,6 +4442,7 @@ async function loadAccountName(){
     try{ await db.collection('accounts').doc(currentUser.uid).set({email:currentUser.email||'',firstName:fn,lastName:ln,name:fn+' '+ln,lastSeen:Date.now()},{merge:true}); ok=true; }catch(e){}
     try{ await currentUser.updateProfile({displayName:fn+' '+ln}); ok=true; }catch(e){}
     try{ await sendProfileBeacon(currentUser,fn+' '+ln); }catch(e){}
+    if(ok){ acctRefreshView(); acctSetEditing(false); }
     toast(ok?'Name saved':'Could not save your name - try again');
   });
 })();
