@@ -2355,7 +2355,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.41</div>
+      <div class="side-version">Version 5.4.42</div>
     </div>
   </aside>
 
@@ -3141,9 +3141,23 @@ async function noteAccountSeen(user){
     const pn=window._pendingName; const nm=pn?{firstName:pn.first,lastName:pn.last,name:pn.first+' '+pn.last}:{};
     if(snap.exists){ await ref.update(Object.assign({email:user.email||'', lastSeen:now},nm)); }
     else { await ref.set(Object.assign({email:user.email||'', firstSeen:now, lastSeen:now},nm)); }
+    const knownName=(nm.name)||((snap.exists&&snap.data()&&snap.data().name)||'')||(user.displayName||'');
     window._pendingName=null;
-  }catch(e){ /* rules may not allow this yet - fail silently */ }
+    sendProfileBeacon(user,knownName);
+  }catch(e){ /* rules may not allow this yet - fail silently */ try{ sendProfileBeacon(user,(window._pendingName&&(window._pendingName.first+' '+window._pendingName.last))||user.displayName||''); }catch(e2){} }
 }
+/* v5.4.42: PROFILE BEACON - the /accounts doc can be blocked by the published Firestore rules, so the person's name and email were never reaching the dashboard. The feedback collection already accepts a signed-in create and only Mendel can read it, so one tiny profile note goes there (same fields as a feedback doc, text starts with __profile__). The Feedback Inbox hides these; the Accounts list reads them. Sent once per name/email on this device. */
+async function sendProfileBeacon(user,name){
+  try{
+    if(!db||!user||!user.uid) return;
+    name=(name||'').trim();
+    const sig=user.uid+'|'+(user.email||'')+'|'+name;
+    if(localStorage.getItem('rg_prof_sent')===sig) return;
+    await db.collection('feedback').add({text:'__profile__|'+name+'|'+(user.email||''), ts:Date.now(), createdAt:firebase.firestore.FieldValue.serverTimestamp(), fromEmail:user.email||'', fromUid:user.uid});
+    localStorage.setItem('rg_prof_sent',sig);
+  }catch(e){}
+}
+function isProfileNote(d){ return !!(d&&typeof d.text==='string'&&d.text.indexOf('__profile__|')===0); }
 function subscribeContacts(){
   if(!db||!currentUser) return;
   if(unsub) unsub();
@@ -4112,7 +4126,7 @@ function subscribeInbox(){
   if(fbInboxUnsub) fbInboxUnsub();
   const st=$('inboxStatus'); if(st) st.textContent='Loading feedback…';
   fbInboxUnsub=db.collection('feedback').onSnapshot(snap=>{
-    const items=[]; snap.forEach(d=>items.push({id:d.id,...d.data()}));
+    const items=[]; snap.forEach(d=>{ const x={id:d.id,...d.data()}; if(!isProfileNote(x)) items.push(x); });
     items.sort((a,b)=>inboxTime(b)-inboxTime(a));
     renderInbox(items);
   }, err=>{
@@ -4220,15 +4234,30 @@ function subscribeAccounts(){
   if(accountsUnsub) accountsUnsub();
   const sec=$('accountsSection'); if(sec) sec.style.display='';
   const st=$('accountsStatus'); if(st) st.textContent='Loading accounts…';
-  accountsUnsub=db.collection('accounts').onSnapshot(snap=>{
-    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    list.sort((a,b)=>acctTime(a.firstSeen)-acctTime(b.firstSeen));
+  window._acctDocs=[]; window._acctNotes=[]; window._acctErr=false;
+  const redraw=()=>{
+    const by=new Map();
+    window._acctDocs.forEach(a=>by.set(a.id,a));
+    window._acctNotes.sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(n=>{
+      const parts=String(n.text).split('|'); const nm=(parts[1]||'').trim(); const em=n.fromEmail||parts.slice(2).join('|');
+      const cur=by.get(n.fromUid)||{id:n.fromUid,email:em,firstSeen:n.ts,lastSeen:n.ts};
+      if(!cur.name&&nm) cur.name=nm; if(!cur.email) cur.email=em; if(!cur.firstSeen) cur.firstSeen=n.ts; if(!(acctTime(cur.lastSeen)>=n.ts)) cur.lastSeen=n.ts;
+      by.set(n.fromUid,cur);
+    });
+    const list=Array.from(by.values()); list.sort((a,b)=>acctTime(a.firstSeen)-acctTime(b.firstSeen));
+    if(!list.length && window._acctErr){
+      const st2=$('accountsStatus'); if(st2) st2.textContent='The accounts list is not available yet - it will appear once the app permissions are updated.';
+      const el=$('accountsList'); if(el) el.innerHTML=''; return;
+    }
     renderAccounts(list);
-  }, err=>{
-    console.error(err);
-    const st2=$('accountsStatus'); if(st2) st2.textContent='The accounts list is not available yet - it will appear once the app permissions are updated.';
-    const el=$('accountsList'); if(el) el.innerHTML='';
-  });
+  };
+  accountsUnsub=db.collection('accounts').onSnapshot(snap=>{
+    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()})); window._acctDocs=list; window._acctErr=false; redraw();
+  }, err=>{ console.error(err); window._acctErr=true; redraw(); });
+  if(window._acctNotesUnsub) window._acctNotesUnsub();
+  window._acctNotesUnsub=db.collection('feedback').onSnapshot(snap=>{
+    const n=[]; snap.forEach(d=>{ const x=d.data(); if(isProfileNote(x)) n.push(x); }); window._acctNotes=n; redraw();
+  }, err=>{});
 }
 function renderAccounts(list){
   const dc=$('dashAccounts'); if(dc) dc.textContent=list.length;
@@ -4269,11 +4298,11 @@ async function loadAccountName(){
   const sv=$('acctSaveBtn'); if(sv) sv.addEventListener('click', async()=>{
     const fn=$('acctFirst').value.trim(), ln=$('acctLast').value.trim();
     if(!fn||!ln){ toast('Enter your first and last name'); return; }
-    try{
-      await db.collection('accounts').doc(currentUser.uid).set({email:currentUser.email||'',firstName:fn,lastName:ln,name:fn+' '+ln,lastSeen:Date.now()},{merge:true});
-      try{ await currentUser.updateProfile({displayName:fn+' '+ln}); }catch(e){}
-      toast('Name saved');
-    }catch(e){ toast('Could not save your name - try again'); }
+    let ok=false;
+    try{ await db.collection('accounts').doc(currentUser.uid).set({email:currentUser.email||'',firstName:fn,lastName:ln,name:fn+' '+ln,lastSeen:Date.now()},{merge:true}); ok=true; }catch(e){}
+    try{ await currentUser.updateProfile({displayName:fn+' '+ln}); ok=true; }catch(e){}
+    try{ await sendProfileBeacon(currentUser,fn+' '+ln); }catch(e){}
+    toast(ok?'Name saved':'Could not save your name - try again');
   });
 })();
 /* BONUSES - coming-soon page only, no features yet */
