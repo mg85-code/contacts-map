@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://therebbeswaze.app/og-preview.jpg">
 
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0e3b2c">
+<meta name="theme-color" content="#3f7d5f">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -58,7 +58,7 @@ input,select{ min-height:48px }
 /* WELCOME */
 #welcomeScreen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:28px 18px 40px;background:radial-gradient(800px 400px at 50% -80px,#fff7d6 0,transparent 60%),var(--cream)}
 .welcome-card{width:100%;max-width:560px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:36px 28px 28px;box-shadow:0 12px 40px rgba(14,59,44,.10);text-align:center;margin-top:18px}
-.medallion{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:var(--green);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px var(--gold-light)}
+.medallion{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#3f7d5f;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px var(--gold-light)}
 .medallion svg{width:46px;height:46px}
 .welcome-eyebrow{letter-spacing:.28em;font-size:12px;font-weight:700;color:#7a5a12}
 /* WELCOME TITLE - rounded, bold, friendly lettering in the spirit of the Waze
@@ -95,7 +95,7 @@ input,select{ min-height:48px }
 
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:700;border:1px solid transparent;cursor:pointer;text-decoration:none;font-size:16px;line-height:1;text-align:center}
-.btn-green{background:var(--green);color:#fff}
+.btn-green{background:#3f7d5f;color:#fff}
 .btn-gold{background:var(--gold);color:#1a1405}
 .btn-outline{background:#fff;color:var(--green);border-color:#8a7a4a;border-width:1.5px}
 /* GOLD CONTRAST - text on a gold or pale-gold fill is ALWAYS dark (near-black /
@@ -113,10 +113,10 @@ input,select{ min-height:48px }
    never wash out on a pale one. Solid buttons get a lighter fill + a gold edge
    in dark mode; outline buttons get a visible fill and a strong border in both
    modes, so every option is clearly readable against what is behind it. */
-#tripPanel .btn-outline,#tripPreviewWrap .btn-outline,#tripResult .btn-outline{background:#fff;color:#0e3b2c;border:2px solid #0e3b2c}
-#tripPanel .btn-green,#tripPreviewWrap .btn-green{border:2px solid #0e3b2c}
-#tripPreviewShowBtn{background:#0e3b2c !important;color:#fff !important;border:2px solid var(--gold) !important}
-#tripMapActions .btn-green{border:2px solid #0e3b2c}
+#tripPanel .btn-outline,#tripPreviewWrap .btn-outline,#tripResult .btn-outline{background:#fff;color:#0e3b2c;border:2px solid #3f7d5f}
+#tripPanel .btn-green,#tripPreviewWrap .btn-green{border:2px solid #3f7d5f}
+#tripPreviewShowBtn{background:#3f7d5f !important;color:#fff !important;border:2px solid var(--gold) !important}
+#tripMapActions .btn-green{border:2px solid #3f7d5f}
 #tripMapActions .btn-gold{border:2px solid #7a5a12}
 
 .btn-large{width:100%;padding:16px 20px;font-size:17px}
@@ -133,7 +133,7 @@ input,select{ min-height:48px }
 .feat span{font-size:13px;color:var(--muted);line-height:1.4;display:block;margin-top:4px}
 /* APP */
 #appScreen{display:none}
-.topbar{background:var(--green);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
+.topbar{background:#3f7d5f;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
 .topbar-title{font-family:"Playfair Display",Georgia,serif;font-size:20px;line-height:1}
 /* HEADER HEBREW - same treatment as the welcome page: per-letter spans in a
    flex row spread across the full width of the English name above it, sitting
@@ -209,7 +209,7 @@ input,select{ min-height:48px }
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:42px}
 
-.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.chip.active{background:#3f7d5f;color:#fff;border-color:#3f7d5f}
 .contact-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .contact-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper);transition:border-color .3s,box-shadow .3s}
 .contact-card.card-flash{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-light),0 6px 20px rgba(14,59,44,.18)}
@@ -231,7 +231,7 @@ input,select{ min-height:48px }
 .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
 .switch-track{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;pointer-events:none}
 .switch-thumb{position:absolute;top:4px;left:4px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.switch input:checked ~ .switch-track{background:var(--green)}
+.switch input:checked ~ .switch-track{background:#3f7d5f}
 .switch input:checked ~ .switch-thumb{left:24px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.form-grid{grid-template-columns:1fr}}
@@ -255,24 +255,24 @@ input,select{ min-height:48px }
 .sound-hear{flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
 .custom-sound-box{margin-top:12px;border:1.5px dashed var(--gold);border-radius:12px;padding:12px;background:var(--cream)}
 .sound-off-note{opacity:.55}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:999;background:var(--green);color:#fff;padding:13px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:999;background:#3f7d5f;color:#fff;padding:13px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;max-width:92vw;text-align:center}
 .toast.show{display:block}
-.pin-num{background:var(--green);color:#fff;border:2px solid var(--gold);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pin-num{background:#3f7d5f;color:#fff;border:2px solid var(--gold);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 /* PHOTO MARKERS & AVATARS */
-.photo-marker{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);background:var(--green);overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.photo-marker{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);background:#3f7d5f;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
 .photo-marker img{width:100%;height:100%;object-fit:cover;display:block}
 .photo-marker svg{width:28px;height:28px}
 .photo-marker-wrap{background:transparent;border:0}
-.avatar{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--gold);background:var(--green);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.avatar{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--gold);background:#3f7d5f;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar svg{width:32px;height:32px}
 .avatar-sm{width:44px;height:44px}
 .avatar-sm svg{width:25px;height:25px}
 .photo-field{border:1.5px dashed var(--line);border-radius:12px;padding:14px;background:var(--cream);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.photo-preview{width:72px;height:72px;border-radius:50%;border:3px solid var(--gold);background:var(--green);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.photo-preview{width:72px;height:72px;border-radius:50%;border:3px solid var(--gold);background:#3f7d5f;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .photo-preview svg{width:40px;height:40px}
-.leaflet-popup-content .popup-photo{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;display:block;margin:0 auto 6px;background:var(--green)}
+.leaflet-popup-content .popup-photo{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;display:block;margin:0 auto 6px;background:#3f7d5f}
 /* The small copy icon that sits right beside an address inside a map popup
    or a driving-mode row - same two-pages icon as everywhere else, sized to
    sit on the text line instead of in its own panel */
@@ -292,7 +292,7 @@ input,select{ min-height:48px }
 #addOverlay{display:none;position:fixed;inset:0;z-index:194;background:var(--cream);overflow:auto}
 #addOverlay.open{display:block}
 #addOverlay .panel{border:0;background:transparent;border-radius:0;padding:0;margin:0;box-shadow:none}
-.cv-photo{width:124px;height:124px;border-radius:50%;border:3px solid var(--gold);background:var(--green);overflow:hidden;margin:6px auto 0;display:flex;align-items:center;justify-content:center}
+.cv-photo{width:124px;height:124px;border-radius:50%;border:3px solid var(--gold);background:#3f7d5f;overflow:hidden;margin:6px auto 0;display:flex;align-items:center;justify-content:center}
 .cv-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .cv-photo svg{width:70px;height:70px}
 /* BACK BUTTONS - the arrow is an SVG centred by flex, never the ← text glyph
@@ -317,7 +317,7 @@ input,select{ min-height:48px }
    the same 2-column grid, same readable colours (white on green, dark on gold,
    green on the white outline button) */
 .gm-popup{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.4;color:var(--ink);max-width:240px;max-height:248px;overflow-y:auto}
-.gm-popup .popup-photo{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;display:block;margin:0 auto 6px;background:var(--green)}
+.gm-popup .popup-photo{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;display:block;margin:0 auto 6px;background:#3f7d5f}
 .gm-popup .popup-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
 .gm-popup .popup-btns .btn{min-height:42px;padding:8px 6px;font-size:13px}
 .gm-popup .btn-green{color:#fff !important}
@@ -326,11 +326,11 @@ input,select{ min-height:48px }
 /* Google Maps draws its tiles as <img>s - the page-wide img{max-width:100%}
    rule must never squeeze them */
 #map img,#driveMap img,#tripPreviewMap img,#tripRouteMap img{max-width:none !important}
-.contacts-head{position:sticky;top:0;background:var(--green);color:#fff;padding:14px 16px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.contacts-head{position:sticky;top:0;background:#3f7d5f;color:#fff;padding:14px 16px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 /* DRIVING */
 #drivingOverlay{display:none;position:fixed;inset:0;z-index:200;background:var(--cream);overflow:auto}
 #drivingOverlay.open{display:block}
-.drive-head{position:sticky;top:0;background:var(--green);color:#fff;padding:14px 16px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.drive-head{position:sticky;top:0;background:#3f7d5f;color:#fff;padding:14px 16px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #driveMap{height:42vh;min-height:260px;border-radius:0;border:0}
 .alert-banner{display:none;margin:12px;padding:16px;border-radius:14px;background:#7c1d1d;color:#fff}
 .alert-banner.show{display:block}
@@ -373,7 +373,7 @@ input,select{ min-height:48px }
    reorder; twin chevrons = swipe sideways to remove */
 .trip-grip{flex-shrink:0;align-self:center;color:#b09a5e;opacity:.8;display:inline-flex;padding:2px}
 .trip-swipe-hint{flex-shrink:0;align-self:center;color:#b09a5e;opacity:.8;display:inline-flex;padding:2px}
-.trip-num{background:var(--green);color:#fff;border:2px solid var(--gold);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.trip-num{background:#3f7d5f;color:#fff;border:2px solid var(--gold);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
 /* FEEDBACK */
 .feedback-text{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.5;resize:vertical}
 .recording{background:var(--red) !important;color:#fff !important;border-color:var(--red) !important}
@@ -404,11 +404,11 @@ input,select{ min-height:48px }
 .menu-btn:active{transform:scale(.97)}
 .chat-window{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:260;width:min(385px,calc(100vw - 24px));height:min(580px,72dvh);background:var(--cream);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.30);display:none;flex-direction:column;overflow:hidden}
 .chat-window.open{display:flex}
-.chat-head{background:var(--green);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0}
+.chat-head{background:#3f7d5f;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0}
 .chat-thread{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px;background:var(--cream2)}
 .chat-msg{max-width:84%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;overflow-wrap:break-word}
 .chat-msg audio{width:210px;max-width:100%;margin-top:6px;display:block}
-.chat-me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:5px}
+.chat-me{align-self:flex-end;background:#3f7d5f;color:#fff;border-bottom-right-radius:5px}
 .chat-app{align-self:flex-start;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:5px}
 .chat-time{display:block;font-size:11px;opacity:.65;margin-top:4px}
 /* SPEAK BUTTON - a small, tidy round speaker tucked at the bottom-right of
@@ -418,7 +418,7 @@ input,select{ min-height:48px }
 .chat-speak-btn{width:30px;height:30px;min-height:30px;border-radius:50%;border:1.5px solid var(--gold);background:var(--gold-light);color:#5c430a;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;-webkit-tap-highlight-color:transparent}
 .chat-speak-btn svg{width:16px;height:16px;pointer-events:none}
 .chat-speak-btn:active{transform:scale(.93)}
-.chat-speak-btn.speaking{background:var(--green);border-color:var(--green);color:#fff;animation:chatSpeakPulse 1.1s ease-in-out infinite}
+.chat-speak-btn.speaking{background:#3f7d5f;border-color:#3f7d5f;color:#fff;animation:chatSpeakPulse 1.1s ease-in-out infinite}
 @keyframes chatSpeakPulse{0%,100%{box-shadow:0 0 0 0 rgba(14,59,44,.35)}50%{box-shadow:0 0 0 6px rgba(14,59,44,0)}}
 @media (prefers-reduced-motion: reduce){.chat-speak-btn.speaking{animation:none}}
 .chat-record-bar{display:none;align-items:center;gap:10px;padding:9px 14px;background:#fdf0f0;border-top:1px solid #eec9c9;color:#7c1d1d;font-weight:600;font-size:14px;flex-shrink:0}
@@ -443,9 +443,9 @@ input,select{ min-height:48px }
 .chat-mic-in:active{transform:scale(.95)}
 .chat-mic-in.recording{background:#c02727;color:#fff}
 .chat-round-btn{width:50px;height:50px;min-height:50px;border-radius:50%;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;padding:0}
-.chat-send{background:var(--green);color:#fff}
+.chat-send{background:#3f7d5f;color:#fff}
 .chat-send:disabled{opacity:.45;cursor:default}
-.topbar-logo{width:46px;height:46px;border-radius:12px;border:2px solid var(--gold);overflow:hidden;flex-shrink:0;background:var(--green2)}
+.topbar-logo{width:46px;height:46px;border-radius:12px;border:2px solid var(--gold);overflow:hidden;flex-shrink:0;background:#4a8a6b}
 .topbar-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .side-title-btn{background:transparent;border:0;color:#fff;font-family:Georgia,serif;font-size:21px;line-height:1;display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:8px 6px;min-height:48px;border-radius:10px}
 .side-title-btn svg{width:25px;height:25px;flex-shrink:0}
@@ -457,7 +457,7 @@ input,select{ min-height:48px }
 .side-panel.open{transform:translateX(0)}
 .side-panel *{min-width:0}
 .side-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:16px}
-.side-head{flex-shrink:0;background:var(--green);color:#fff;margin:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5}
+.side-head{flex-shrink:0;background:#3f7d5f;color:#fff;margin:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5}
 .menu-list{display:flex;flex-direction:column;gap:10px;padding:14px 14px 0}
 .menu-item{display:flex;flex-direction:column}
 .menu-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-weight:700;font-size:17px;color:var(--ink);cursor:pointer;min-height:56px}
@@ -478,7 +478,7 @@ input,select{ min-height:48px }
 .sub-item.open>.sub-body{display:block}
 .side-panel .muted,.side-panel .check-item span{overflow-wrap:break-word}
 .sort-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
-.sort-bar .dist-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+.sort-bar .dist-btn.active{background:#3f7d5f;border-color:#3f7d5f;color:#fff}
 .trip-dest-addr-wrap{position:relative;margin-top:10px}
 .footer{text-align:center;padding:28px 16px 36px;color:var(--muted);font-size:14px;line-height:1.6}
 .empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;background:var(--cream)}
@@ -538,15 +538,15 @@ input[type="text"],input[type="email"],input[type="password"],input[type="search
    become cream buttons with a green edge (settled card structure unchanged) */
 .contact-card{background:#fff;border:1.5px solid var(--gold);border-radius:16px;box-shadow:0 3px 12px rgba(90,70,20,.09)}
 .contact-name{color:var(--ink)}
-.contact-card .actions .btn-gold{background:var(--sand-field);color:var(--green);border:1.5px solid var(--green)}
-.contact-card .actions .btn-outline{background:var(--sand-field);color:var(--green);border:1.5px solid var(--green)}
+.contact-card .actions .btn-gold{background:var(--sand-field);color:var(--green);border:1.5px solid #3f7d5f}
+.contact-card .actions .btn-outline{background:var(--sand-field);color:var(--green);border:1.5px solid #3f7d5f}
 /* LIST ROWS (Who's near me) - one gold Call button leads, the rest stay quiet */
 #nearList .near-item .btn-green{background:var(--gold);color:#1a1405;border:1.5px solid var(--gold2)}
-#nearList .near-item .btn-gold{background:var(--sand-field);color:var(--green);border:1.5px solid var(--green)}
+#nearList .near-item .btn-gold{background:var(--sand-field);color:var(--green);border:1.5px solid #3f7d5f}
 .drive-addr-panel{background:var(--sand-field)}
 /* PAGE HEADS (Contacts, Trip, Driving, dashboard…) - sand with a green serif title */
 .contacts-head,.drive-head{background:var(--sand);color:var(--green);border-bottom:2px solid var(--gold)}
-.contacts-head .btn,.drive-head .btn{border:1.5px solid var(--green)}
+.contacts-head .btn,.drive-head .btn{border:1.5px solid #3f7d5f}
 #contactsPageCount{color:var(--muted)}
 /* MENU PANEL - sand ground, white rows, pinned footer on sand */
 .side-panel{background:var(--sand)}
@@ -567,7 +567,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="search
 #drivingOverlay>div:last-child{padding-bottom:104px !important}
 .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* BOTTOM TAB BAR - Map / Contacts / Trip / More, deep green with a gold active tab */
-.tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:205;background:var(--green);display:flex;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(14,59,44,.30)}
+.tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:205;background:#3f7d5f;display:flex;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(14,59,44,.30)}
 .tab-btn{flex:1;background:transparent;border:0;color:#efe8d2;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 4px;border-radius:12px;cursor:pointer;min-height:54px;-webkit-tap-highlight-color:transparent}
 .tab-btn svg{width:23px;height:23px;flex-shrink:0}
 .tab-btn.active{color:var(--gold);background:rgba(255,255,255,.09)}
@@ -988,7 +988,7 @@ input,select{min-height:42px}
    Last layer on purpose: it wins.
    ============================================================ */
 .topbar,.contacts-head,.drive-head{
-  background:var(--green);
+  background:#3f7d5f;
   color:#fff;
   border:1.5px solid var(--gold);
   border-radius:18px;
@@ -1147,14 +1147,14 @@ input,select{min-height:42px}
    rows - keeping the app's nice icons on each row. The
    footer and version line sit on the same green; the
    Download button stays gold. */
-.side-panel{background:var(--green)}
-.side-head{background:var(--green);color:#fff;border-bottom:2px solid var(--gold)}
+.side-panel{background:#3f7d5f}
+.side-head{background:#3f7d5f;color:#fff;border-bottom:2px solid var(--gold)}
 .side-title-btn{color:#fff}
 .side-panel .menu-row{background:transparent;border:0;box-shadow:none;color:#fff}
 .side-panel .menu-row:active{background:rgba(255,255,255,.10)}
 .side-panel .menu-row .chev{color:#e6c87a}
-.side-footer{background:var(--green);border-top:1px solid rgba(255,255,255,.28)}
-.side-download{background:var(--green)}
+.side-footer{background:#3f7d5f;border-top:1px solid rgba(255,255,255,.28)}
+.side-download{background:#3f7d5f}
 .side-panel .side-version{color:rgba(255,255,255,.72)}
 /* "Around to visit" strip - the strip itself gives the
    answer now: a warm gold-tinted band with a pin, the
@@ -1222,7 +1222,7 @@ input,select{min-height:42px}
 .note-icon-btn svg{width:19px;height:19px;pointer-events:none}
 .note-icon-edit{background:var(--gold-light);border:1.5px solid var(--gold);color:#5c430a}
 .note-icon-del{background:#fbe9e7;border:1.5px solid #c02727;color:#b3271e}
-.note-icon-back{background:#fff;border:1.5px solid var(--green);color:var(--green)}
+.note-icon-back{background:#fff;border:1.5px solid #3f7d5f;color:var(--green)}
 .note-icon-btn:active{transform:scale(.94)}
 /* Driving + Trip green header boxes - THINNER (less
    height), same position on the page (their top margin and
@@ -1293,10 +1293,10 @@ input,select{min-height:42px}
 .cv-icon-btn{width:58px;height:58px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;position:relative}
 .cv-icon-btn svg{width:27px;height:27px;pointer-events:none}
 .cv-icon-btn:active{transform:scale(.94)}
-.cv-icon-call{background:var(--green);border:1.5px solid var(--green2);color:#fff;box-shadow:0 3px 10px rgba(14,59,44,.25)}
+.cv-icon-call{background:#3f7d5f;border:1.5px solid #4a8a6b;color:#fff;box-shadow:0 3px 10px rgba(14,59,44,.25)}
 .cv-icon-wa{background:#1faa55;border:1.5px solid #128c4a;color:#fff;box-shadow:0 3px 10px rgba(18,140,74,.25)}
 .cv-icon-dir{background:var(--gold);border:1.5px solid var(--gold2);color:#3d2c05;box-shadow:0 3px 10px rgba(168,130,47,.30)}
-.cv-icon-note{background:#fff;border:1.5px solid var(--green);color:var(--green)}
+.cv-icon-note{background:#fff;border:1.5px solid #3f7d5f;color:var(--green)}
 .cv-note-badge{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;border-radius:999px;background:var(--gold);color:#3d2c05;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--cream)}
 /* (2)+(6) Cards - copy pinned to the top corner, icon actions */
 .contact-card{position:relative}
@@ -1337,7 +1337,7 @@ input,select{min-height:42px}
 .hero-strip .stat-label{font-size:inherit;font-weight:inherit;color:inherit}
 /* (5) Contacts - light count beside the search label, floating + */
 .search-count{font-weight:400;color:var(--muted);opacity:.72}
-#contactsOverlay #contactsAddBtn{position:fixed;right:max(16px,calc(50% - 222px));bottom:calc(88px + env(safe-area-inset-bottom,0px));width:60px;height:60px;min-height:60px;border-radius:50%;padding:0;background:var(--green);border:2px solid var(--gold);color:#fff;box-shadow:0 8px 22px rgba(14,59,44,.35);z-index:60}
+#contactsOverlay #contactsAddBtn{position:fixed;right:max(16px,calc(50% - 222px));bottom:calc(88px + env(safe-area-inset-bottom,0px));width:60px;height:60px;min-height:60px;border-radius:50%;padding:0;background:#3f7d5f;border:2px solid var(--gold);color:#fff;box-shadow:0 8px 22px rgba(14,59,44,.35);z-index:60}
 #contactsOverlay #contactsAddBtn svg{width:28px;height:28px}
 #contactsOverlay #contactsAddBtn:active{transform:scale(.94)}
 /* (8) Trip motif + tidy Trip options card */
@@ -1416,17 +1416,17 @@ input,select{min-height:42px}
 /* --- Buttons: rich gradients, soft shadows, calmer labels --- */
 .btn{font-weight:600;letter-spacing:.015em;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.975)}
-.btn-green{background:linear-gradient(180deg,#17604a,#0c3527);border:1px solid rgba(230,200,122,.28);box-shadow:0 3px 12px rgba(14,59,44,.32),inset 0 1px 0 rgba(255,255,255,.10)}
+.btn-green{background:linear-gradient(180deg,#17604a,#3f7d5f);border:1px solid rgba(230,200,122,.28);box-shadow:0 3px 12px rgba(14,59,44,.32),inset 0 1px 0 rgba(255,255,255,.10)}
 .btn-gold,.btn-download{background:linear-gradient(180deg,#d9b56c,#bd923f);border:1px solid rgba(122,90,26,.35);box-shadow:0 3px 10px rgba(138,106,31,.28),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn-outline{background:var(--paper);border:1.5px solid #b9a86f;color:var(--green);box-shadow:0 1px 4px rgba(90,70,20,.08)}
 .btn-danger{background:linear-gradient(180deg,#a02b2b,#7c1d1d);border-color:rgba(255,255,255,.16)}
 
 /* --- Chips and distance pills --- */
 .chip{background:var(--paper);border:1.5px solid #cbb987;color:var(--green);font-weight:600;box-shadow:0 1px 3px rgba(90,70,20,.06);transition:background .12s ease,box-shadow .12s ease}
-.chip.active{background:linear-gradient(180deg,#17604a,#0c3527);color:#fff;border-color:rgba(230,200,122,.45);box-shadow:0 0 0 1.5px rgba(193,154,75,.4),0 3px 8px rgba(14,59,44,.25)}
+.chip.active{background:linear-gradient(180deg,#17604a,#3f7d5f);color:#fff;border-color:rgba(230,200,122,.45);box-shadow:0 0 0 1.5px rgba(193,154,75,.4),0 3px 8px rgba(14,59,44,.25)}
 .dist-btn{background:var(--paper);border:1.5px solid #cbb987;color:var(--green);font-weight:600}
 .dist-btn.active{background:linear-gradient(180deg,#d9b56c,#bd923f);border-color:rgba(122,90,26,.4);color:#241a05;box-shadow:0 2px 6px rgba(138,106,31,.25)}
-.sort-bar .dist-btn.active{background:linear-gradient(180deg,#17604a,#0c3527);border-color:rgba(230,200,122,.45);color:#fff}
+.sort-bar .dist-btn.active{background:linear-gradient(180deg,#17604a,#3f7d5f);border-color:rgba(230,200,122,.45);color:#fff}
 
 /* --- Inputs: paper white, gold focus ring --- */
 input[type="text"],input[type="email"],input[type="password"],input[type="search"],input[type="tel"],input[type="number"],select,textarea{border-color:#d9cba6 !important;border-radius:12px !important;transition:border-color .12s ease,box-shadow .12s ease}
@@ -1434,7 +1434,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 ::placeholder{color:#9a9174;opacity:1}
 
 /* --- Topbar: deeper green with a gold shimmer edge --- */
-.topbar{background:linear-gradient(165deg,#15523d,#0a2f22);box-shadow:0 12px 28px rgba(14,59,44,.30),inset 0 1px 0 rgba(230,200,122,.30);border-bottom:1px solid rgba(230,200,122,.35)}
+.topbar{background:linear-gradient(165deg,#4a8a6b,#33694f);box-shadow:0 12px 28px rgba(14,59,44,.30),inset 0 1px 0 rgba(230,200,122,.30);border-bottom:1px solid rgba(230,200,122,.35)}
 
 /* --- Bottom tab bar: gold hairline, calmer active pill --- */
 .tab-bar{border-top:1px solid rgba(230,200,122,.30);box-shadow:0 -6px 22px rgba(14,59,44,.34)}
@@ -1460,7 +1460,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 /* --- Chat sheets (Feedback / Ask AI): softer bubbles, refined composer --- */
 .chat-input{background:#fff;border-radius:22px}
 .chat-input:focus{border-color:var(--gold) !important;box-shadow:0 0 0 3px rgba(193,154,75,.22)}
-.chat-send{background:linear-gradient(180deg,#17604a,#0c3527);box-shadow:0 3px 10px rgba(14,59,44,.32)}
+.chat-send{background:linear-gradient(180deg,#17604a,#3f7d5f);box-shadow:0 3px 10px rgba(14,59,44,.32)}
 .feedback-item{border-radius:16px;box-shadow:0 1px 3px rgba(90,70,20,.06)}
 
 /* --- My Contacts cards: paper + gold hairline to match the rest --- */
@@ -1579,11 +1579,11 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 #tripPanel .settings-grid{margin-top:14px}
 
 /* (5) Harmonised action palette */
-.wa-btn{background:linear-gradient(180deg,#1d7a54,#12573c);border-color:#0d4730}
+.wa-btn{background:linear-gradient(180deg,#1d7a54,#4a8a6b);border-color:#3f7d5f}
 .wa-btn:active{transform:scale(.96)}
 .contact-card .actions .btn-gold{background:linear-gradient(180deg,#d9b56c,#bd923f);border:1px solid rgba(122,90,26,.35);color:#241a05;box-shadow:0 2px 6px rgba(138,106,31,.22)}
 .contact-card .actions .btn-outline.icon-act{color:var(--green)}
-#nearList .near-item .btn-green{background:linear-gradient(180deg,#17604a,#0c3527);border:1px solid rgba(230,200,122,.28);color:#fff}
+#nearList .near-item .btn-green{background:linear-gradient(180deg,#17604a,#3f7d5f);border:1px solid rgba(230,200,122,.28);color:#fff}
 .icon-badge{background:linear-gradient(180deg,#d9b56c,#bd923f);border-color:#fffdf8}
 
 /* (6) Sheet tops (Add / Edit / Contact view) get a real bar */
@@ -1610,8 +1610,8 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
    one field colour everywhere */
 .field input{background-color:#fff}
 /* Contact-view action circles join the same palette */
-.cv-icon-wa{background:linear-gradient(180deg,#1d7a54,#12573c);border-color:#0d4730;box-shadow:0 3px 10px rgba(14,59,44,.25)}
-.cv-icon-call{background:linear-gradient(180deg,#17604a,#0c3527);border-color:#0c3527}
+.cv-icon-wa{background:linear-gradient(180deg,#1d7a54,#4a8a6b);border-color:#3f7d5f;box-shadow:0 3px 10px rgba(14,59,44,.25)}
+.cv-icon-call{background:linear-gradient(180deg,#17604a,#3f7d5f);border-color:#3f7d5f}
 
 /* ============================================================
    ROUND 5.0 - Green headers, refined (Mendel's revert + polish).
@@ -1631,7 +1631,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 
 /* Green page heads: full-width band, gold hairline, white serif */
 .contacts-head,.drive-head{
-  background:linear-gradient(180deg,#15523d,#0c3527);
+  background:linear-gradient(180deg,#4a8a6b,#3f7d5f);
   color:#fff;
   border:0;
   border-bottom:1.5px solid var(--gold);
@@ -1653,7 +1653,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 
 /* Chat heads green too */
 .chat-head{
-  background:linear-gradient(180deg,#15523d,#0c3527);
+  background:linear-gradient(180deg,#4a8a6b,#3f7d5f);
   color:#fff;
   border-bottom:1.5px solid var(--gold);
 }
@@ -1663,7 +1663,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 
 /* Main top bar: green band, gold hairline, medallion stays */
 .topbar{
-  background:linear-gradient(165deg,#15523d,#0b3325);
+  background:linear-gradient(165deg,#4a8a6b,#33694f);
   color:#fff;
   border:0;
   border-bottom:1.5px solid var(--gold);
@@ -1682,7 +1682,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 
 /* Sheet tops (Add / Edit / Contact view): green band */
 .plain-topbar{
-  background:linear-gradient(180deg,#15523d,#0c3527);
+  background:linear-gradient(180deg,#4a8a6b,#3f7d5f);
   border-bottom:1.5px solid var(--gold);
   box-shadow:0 3px 12px rgba(14,59,44,.28);
 }
@@ -1754,7 +1754,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
    paper with a gold ring. V1: the "around to visit" box is gone; the
    count lives in the header itself, gold on green. Footer always has
    real space above it. */
-.topbar,.contacts-head,.drive-head,.plain-topbar{box-shadow:0 4px 14px rgba(14,59,44,.30);border-bottom:3px double #e6c87a;background:linear-gradient(180deg,#15523d 60%,#0d3a2b)}
+.topbar,.contacts-head,.drive-head,.plain-topbar{box-shadow:0 4px 14px rgba(14,59,44,.30);border-bottom:3px double #e6c87a;background:linear-gradient(180deg,#4a8a6b 60%,#33694f)}
 .chip.active{background:var(--paper) !important;color:var(--green) !important;border:2px solid var(--gold) !important;box-shadow:0 0 0 3px rgba(193,154,75,.28) !important}
 .top-area{display:none !important}
 .visit-badge{margin-left:auto;display:flex;flex-direction:column;align-items:center;line-height:1;padding:2px 0 0;flex:none}
@@ -1806,7 +1806,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 /* Manrope on the numbered step headers and section headers only (body font untouched) */
 .trip-step>div:first-child,.trip-step>label:first-child,.trip-options-title{font-family:'Manrope',Inter,system-ui,sans-serif !important;font-variant-numeric:lining-nums}
 /* Show trip on map = option A: paper with green outline (planner + result) */
-#tripPreviewShowBtn,#tripPreviewBtn2{background:var(--paper) !important;color:var(--green) !important;border:2px solid var(--green) !important}
+#tripPreviewShowBtn,#tripPreviewBtn2{background:var(--paper) !important;color:var(--green) !important;border:2px solid #3f7d5f !important}
 /* Stop cards v4: thinner cards, wider gap, bigger copy icon beside the address */
 .trip-result-item{padding:7px 12px !important}
 .trip-row-wrap + .trip-row-wrap{margin-top:14px !important}
@@ -1840,7 +1840,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 #tripResult .call-trip{width:42px !important;height:42px !important;min-height:42px !important;border-radius:50% !important;background:linear-gradient(180deg,#4da07c,#35805f) !important;border:none !important;color:#fff !important;box-shadow:0 2px 6px rgba(14,59,44,.22) !important;display:inline-flex !important;align-items:center;justify-content:center;padding:0 !important}
 #tripResult .call-trip svg{width:19px;height:19px;color:#fff}
 .trip-swipe-delete,.fb-swipe-delete{inset:1px;border-radius:11px}
-#tripResult .tripbtn-gmaps{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(180deg,#14523d,#0e3b2c);color:#f4dcaa;font-size:15.5px;font-weight:800;box-shadow:0 4px 12px rgba(14,59,44,.30);text-decoration:none;font-family:Manrope,Inter,sans-serif;box-sizing:border-box}
+#tripResult .tripbtn-gmaps{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(180deg,#4a8a6b,#3f7d5f);color:#f4dcaa;font-size:15.5px;font-weight:800;box-shadow:0 4px 12px rgba(14,59,44,.30);text-decoration:none;font-family:Manrope,Inter,sans-serif;box-sizing:border-box}
 #tripResult .tripbtn-row{display:flex;gap:10px;margin-top:10px}
 #tripResult .tripbtn-half{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:12px;background:#f3e9cf;border:1.5px solid rgba(122,90,26,.30);color:#4a3a1c;font-size:14.5px;font-weight:800;font-family:Manrope,Inter,sans-serif;cursor:pointer}
 #tripResult .tripbtn-exit{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:6px;border:none;background:transparent;color:#8a7a5c;font-size:13px;font-weight:700;font-family:Manrope,Inter,sans-serif;cursor:pointer}
@@ -1896,7 +1896,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .topbar-logo{position:relative;box-sizing:border-box;border-radius:50%;border:2.5px solid #c19a4b;overflow:hidden;background:#fff}
 .topbar-logo img{position:absolute !important;transform:none !important;max-width:none !important;width:216.9% !important;height:auto !important;left:-58.2% !important;top:-45.7% !important}
 /* 2026-11-28 full app icon in header */
-.topbar-logo{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:12px;border:0;overflow:hidden;background:#0e3b2c;box-shadow:0 0 0 1.5px #c19a4b,0 2px 8px rgba(0,0,0,.3)}
+.topbar-logo{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:12px;border:0;overflow:hidden;background:#3f7d5f;box-shadow:0 0 0 1.5px #c19a4b,0 2px 8px rgba(0,0,0,.3)}
 .topbar-logo img{position:absolute !important;transform:none !important;max-width:none !important;width:100% !important;height:100% !important;left:0 !important;top:0 !important;object-fit:cover}
 /* 2026-11-29 sheet icon row, cream logo ring */
 .ps-actions{display:flex !important;justify-content:space-between;gap:6px !important;padding:0 6px}
@@ -1928,7 +1928,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 #tripGpsBtn.tm-locate:active{background:#f7e7b4}
 .ps-more{display:none !important}
 /* v5.4.4 dim pins + calm preview buttons */
-.pin-dim{width:18px;height:18px;border-radius:50%;background:#0f3d2e;border:2px solid #c19a4b;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25);box-sizing:border-box}
+.pin-dim{width:18px;height:18px;border-radius:50%;background:#3f7d5f;border:2px solid #c19a4b;opacity:.6;box-shadow:0 1px 4px rgba(0,0,0,.25);box-sizing:border-box}
 .tm-sec{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:999px !important;background:#fffdf8 !important;border:1.5px solid #c19a4b !important;color:#0f3d2e !important;font-weight:700;box-shadow:none !important}
 .tm-sec svg{color:#b07a10}
 .tm-sec:active{background:#f7e7b4 !important}
@@ -1945,7 +1945,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 .mp-row{display:flex !important;align-items:center;gap:10px;width:100%;min-height:50px;padding:12px 16px !important;border-radius:14px !important;font:800 16px/1 Manrope,Inter,sans-serif;text-align:left;box-sizing:border-box}
 .mp-row span{flex:1}
 .mp-row .mp-chev{flex:none;opacity:.8}
-.mp-green{background:linear-gradient(180deg,#14523d,#0e3b2c) !important;color:#fff !important;border:1px solid rgba(230,200,122,.3) !important}
+.mp-green{background:linear-gradient(180deg,#4a8a6b,#3f7d5f) !important;color:#fff !important;border:1px solid rgba(230,200,122,.3) !important}
 .mp-green svg:first-child{color:#e6c87a}
 .mp-gold{background:linear-gradient(180deg,#f7e7b4,#eed48a) !important;color:#0f3d2e !important;border:1.5px solid #c19a4b !important;box-shadow:0 2px 6px rgba(122,90,26,.18)}
 #startDrivingTop.mp-row{margin-top:10px}
@@ -2021,12 +2021,12 @@ path.me-dot{filter:drop-shadow(0 0 5px rgba(66,133,244,.95)) drop-shadow(0 0 11p
 /* v5.4.11: labelled trip-preview pins */
 .pin-cap{position:absolute;left:50%;top:31px;transform:translateX(-50%);white-space:nowrap;background:var(--paper,#fffdf6);color:#0e3b2c;border:1px solid #b9a86f;border-radius:9px;padding:1px 6px;font-size:10.5px;font-weight:700;line-height:1.3;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
 .pin-num.pin-start,.pin-num.pin-end{width:26px;height:26px;margin:3px;font-size:12px}
-.pin-num.pin-end{background:#c19a4b;color:#1a1405;border-color:#0e3b2c}
+.pin-num.pin-end{background:#c19a4b;color:#1a1405;border-color:#3f7d5f}
 .pin-num.pin-start .pin-cap,.pin-num.pin-end .pin-cap{display:none}
 /* v5.4.11: map pop-up buttons - same size and shape, no stray shade; View is cream with a gold ring, Call stays green */
 .leaflet-popup-content .popup-btns-3,.gm-popup .popup-btns-3{display:flex !important;gap:8px !important;align-items:stretch}
 .leaflet-popup-content .popup-btns-3 .btn,.leaflet-popup-content .popup-btns-3 .wa-btn,.gm-popup .popup-btns-3 .btn,.gm-popup .popup-btns-3 .wa-btn{flex:1 1 0 !important;width:auto !important;min-width:0 !important;height:38px !important;min-height:38px !important;border-radius:999px !important;padding:0 6px !important;margin:0 !important;box-shadow:none !important;text-shadow:none !important;display:inline-flex !important;align-items:center;justify-content:center;box-sizing:border-box;font-size:13px;font-weight:700;line-height:1}
-.leaflet-popup-content .popup-btns-3 .popup-call,.gm-popup .popup-btns-3 .popup-call{background:#0e3b2c !important;border:1.5px solid #0e3b2c !important;color:#fff !important}
+.leaflet-popup-content .popup-btns-3 .popup-call,.gm-popup .popup-btns-3 .popup-call{background:#3f7d5f !important;border:1.5px solid #3f7d5f !important;color:#fff !important}
 .leaflet-popup-content .popup-btns-3 .popup-call:active,.leaflet-popup-content .popup-btns-3 .popup-call:focus,.gm-popup .popup-btns-3 .popup-call:focus{box-shadow:none !important;outline:none}
 .leaflet-popup-content .popup-btns-3 .popup-view,.gm-popup .popup-btns-3 .popup-view,.leaflet-popup-content .popup-view,.gm-popup .popup-view{background:#fffdf6 !important;border:1.5px solid #c19a4b !important;color:#0e3b2c !important;box-shadow:none !important}
 .leaflet-popup-content .popup-btns-3 .wa-btn,.gm-popup .popup-btns-3 .wa-btn{border:1.5px solid #b98f3d !important}
@@ -2052,12 +2052,12 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .menu-row .ai-spark{width:20px;height:20px;margin-right:10px;margin-left:0;vertical-align:-.16em;flex:none}
 .menu-row .ai-spark-wrap{display:inline-block}
 .pin-num svg.ic{width:12px;height:12px;margin:0;stroke-width:2.4}
-.pin-num{background:#d6ad55;color:#1a1405;border-color:#0e3b2c}
-.pin-num.pin-start{background:#0e3b2c;color:#fff;border-color:#c19a4b}
+.pin-num{background:#d6ad55;color:#1a1405;border-color:#3f7d5f}
+.pin-num.pin-start{background:#3f7d5f;color:#fff;border-color:#c19a4b}
 .chat-record-bar svg.ic,#chatRecordBtn svg.ic,.chat-mic svg.ic{margin:0}
 .btn svg.ic{vertical-align:-.18em}
 /* v5.4.14: detour pills */
-.detour-pill{position:absolute;left:0;top:0;transform:translate(-50%,10px);white-space:nowrap;background:#0e3b2c;color:#f3e3b3;border:1px solid #c19a4b;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
+.detour-pill{position:absolute;left:0;top:0;transform:translate(-50%,10px);white-space:nowrap;background:#3f7d5f;color:#f3e3b3;border:1px solid #c19a4b;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
 /* v5.4.14: Driving Mode title centered like every page; alert buttons labelled */
 .drive-head{position:relative;justify-content:center;text-align:center}
 .drive-head>div:first-child{flex:0 1 auto;text-align:center}
@@ -2366,7 +2366,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 /* v5.4.57 - Hear it: light cream pill, not the heavy gold */
 .sound-hear,#hearSoundBtn{background:#fbf3dc !important;border:1.5px solid #d3b36a !important;color:#5c430a !important;box-shadow:none !important;font-weight:700}
 /* v5.4.57 - round + : same ring and same shade all the way around (no offset shadow) */
-#contactsOverlay #contactsAddBtn{background:var(--green2) !important;background-clip:padding-box !important;border:2.5px solid var(--gold) !important;box-shadow:0 0 14px rgba(14,59,44,.28) !important}
+#contactsOverlay #contactsAddBtn{background:#4a8a6b !important;background-clip:padding-box !important;border:2.5px solid var(--gold) !important;box-shadow:0 0 14px rgba(14,59,44,.28) !important}
 .acct-card:not(.editing) .acct-edit-only{display:none !important}
 .acct-card.editing .acct-edit-only{display:block !important}
 /* v5.4.57 - Map page: bottom block sits right above the nav bar */
@@ -2381,7 +2381,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 /* v5.4.58: trip preview map full screen */
 #tripPreviewMap.tp-full .leaflet-bottom{bottom:0}
 .tp-expand{display:inline-flex;align-items:center;gap:6px;background:#fffdf6;color:#0e3b2c;border:1.5px solid #c19a4b;border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
-.tp-expand.tp-on{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:99995;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tp-expand.tp-on{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99995;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 #tripPreviewMap.tp-full{position:fixed !important;inset:0 0 calc(76px + env(safe-area-inset-bottom)) 0 !important;width:100vw !important;height:auto !important;z-index:99990 !important;border-radius:0 !important;border:0 !important;margin:0 !important}
 
 /* v5.4.59: Map page buttons, stacked compact cards (option D) */
@@ -2398,8 +2398,11 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 /* v5.4.60: no subtext line; Start driving in soft gold with green text */
 #openNearBtn.mp-row>span::after,#startDrivingTop.mp-row>span::after{content:none !important;display:none !important}
 #openNearBtn.mp-row,#startDrivingTop.mp-row{padding:11px 14px !important}
-#startDrivingTop.mp-row{background:linear-gradient(180deg,#f7e7b4,#eed48a) !important;color:#0e3b2c !important;border:1.5px solid #c19a4b !important}
-#startDrivingTop.mp-row>svg:first-child{background:rgba(14,59,44,.09);color:#0e3b2c}
+#startDrivingTop.mp-row{background:#3f7d5f !important;color:#fffaf0 !important;border:1.5px solid #c19a4b !important}
+#startDrivingTop.mp-row>svg:first-child{background:rgba(255,250,240,.18);color:#e6c87a}
+
+/* v5.4.61 */
+.welcome-title{color:#3f7d5f !important}
 </style>
 </head>
 <body>
@@ -2490,7 +2493,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.60</div>
+      <div class="side-version">Version 5.4.61</div>
     </div>
   </aside>
 
@@ -3403,7 +3406,7 @@ function defineGMarker(){
   return GHtmlMarker;
 }
 function photoMarkerHtml(c,fade){ return `<div class="photo-marker${fade?' pm-fade':''}">${hasPhoto(c)?`<img src="${c.photo}" alt="">`:SILHOUETTE_SVG}</div>`; }
-function userDotHtml(){ return '<div class="me-dot-g" style="width:20px;height:20px;border-radius:50%;background:#c19a4b;border:3.5px solid #0e3b2c"></div>'; }
+function userDotHtml(){ return '<div class="me-dot-g" style="width:20px;height:20px;border-radius:50%;background:#c19a4b;border:3.5px solid #3f7d5f"></div>'; }
 /* ============================================================
    YOUR LOCATION ON EVERY MAP + RECENTER BUTTON
    One shared background GPS watch (started at login) keeps your
