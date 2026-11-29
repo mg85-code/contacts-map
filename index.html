@@ -2048,6 +2048,11 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #stopDriving{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
 .alert-btns #alertCall,.alert-btns #alertDir{width:auto !important;min-width:0 !important;padding-left:14px !important;padding-right:14px !important;gap:7px;display:inline-flex;align-items:center;justify-content:center}
 .alert-lbl{font-weight:700;font-size:14px}
+/* v5.4.16: driving list - the Call / WhatsApp / Directions column is one fixed width so every row lines up */
+#driveList .near-item>div:first-child>div:last-child{flex:none !important;flex-direction:column !important;flex-wrap:nowrap !important;width:44px;align-items:center !important;gap:7px !important}
+#driveList .near-item>div:first-child>div:last-child>a{width:42px !important;min-width:42px !important;height:42px !important;min-height:42px !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;box-sizing:border-box}
+#driveList .near-item>div:first-child>div:first-child{flex:1 1 0;min-width:0}
+#driveList .near-item{padding:14px 12px !important}
 </style>
 </head>
 <body>
@@ -2137,7 +2142,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.15</div>
+      <div class="side-version">Version 5.4.16</div>
     </div>
   </aside>
 
@@ -5080,7 +5085,6 @@ function gDrawTripPreview(pts){
   tripDetourLinks(pts).forEach(l=>{
     const dl=new google.maps.Polyline({map:gTripMap,path:[l.from,{lat:l.c.lat,lng:l.c.lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:0.95,strokeColor:'#c19a4b',scale:2},offset:'0',repeat:'10px'}]});
     gTripMarkers.push({setMap:function(m){ dl.setMap(m); }});
-    const pm=new GM(new google.maps.LatLng(l.c.lat,l.c.lng), detourPillHtml(l.d), ()=>{}); pm.setMap(gTripMap); gTripMarkers.push(pm);
   });
   const _inTripG=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean));
   contacts.forEach(c=>{
@@ -5101,6 +5105,28 @@ function gDrawTripPreview(pts){
   const _gpts=pts.map(p=>({lat:p.lat,lng:p.lng}));
   if(tripMeShown(pts)){ const mm=new GM(new google.maps.LatLng(myLoc.lat,myLoc.lng),'<div style="position:relative"><div class="me-dot-g" style="width:16px;height:16px;border-radius:50%;background:#4285f4;border:3px solid #fff;margin:8px"></div><span class="pin-cap">You</span></div>',()=>{}); mm.setMap(gTripMap); gTripMarkers.push(mm); _gpts.push({lat:myLoc.lat,lng:myLoc.lng}); }
   try{ gTripMap.fitBounds(gPaddedBounds(_gpts,0.3)); }catch(e){}
+  /* pills avoid pins, captions and each other (same rule as the OSM map); placed once the map has settled after the fit */
+  const _placeG=()=>{
+    try{
+      const proj=gTripMap.getProjection(), bnds=gTripMap.getBounds(); if(!proj||!bnds) return;
+      const scale=Math.pow(2,gTripMap.getZoom()); const tl=proj.fromLatLngToPoint(new google.maps.LatLng(bnds.getNorthEast().lat(),bnds.getSouthWest().lng()));
+      const px=(lat,lng)=>{ const q=proj.fromLatLngToPoint(new google.maps.LatLng(lat,lng)); return {x:(q.x-tl.x)*scale,y:(q.y-tl.y)*scale}; };
+      const dv=gTripMap.getDiv(); const sz={x:dv.clientWidth,y:dv.clientHeight};
+      const pinR=[]; pts.forEach((p,i)=>{ if(i>0&&i===pts.length-1&&/^Back to start/.test(p.name||'')) return; const q=px(p.lat,p.lng); pinR.push([q.x-17,q.y-17,q.x+17,q.y+17]); });
+      if(tripMeShown(pts)){ const q=px(myLoc.lat,myLoc.lng); pinR.push([q.x-17,q.y-17,q.x+17,q.y+17]); }
+      const taken=pinR.concat(pinR.map(r=>[r[0]-24,r[1]+26,r[2]+24,r[1]+46]));
+      const hit=(a,b)=>!(a[2]<b[0]||a[0]>b[2]||a[3]<b[1]||a[1]>b[3]);
+      gTripMarkers=gTripMarkers.filter(m=>{ if(m&&m._isPill){ try{ m.setMap(null); }catch(e){} return false; } return true; });
+      tripDetourLinks(pts).forEach(l=>{
+        const q=px(l.c.lat,l.c.lng); const w=62,h=18,g=15;
+        const cands=[[q.x-w/2,q.y+g],[q.x-w/2,q.y-g-h],[q.x+g,q.y-h/2],[q.x-g-w,q.y-h/2]];
+        for(const c of cands){ const r=[c[0],c[1],c[0]+w,c[1]+h]; if(r[0]<2||r[1]<2||r[2]>sz.x-2||r[3]>sz.y-2) continue; if(taken.some(t=>hit(r,t))) continue; taken.push(r);
+          const html='<div style="position:relative"><span class="detour-pill" style="transform:none;left:'+Math.round(c[0]-q.x)+'px;top:'+Math.round(c[1]-q.y)+'px">+'+l.d.toFixed(1)+' mi</span></div>';
+          const pm=new GM(new google.maps.LatLng(l.c.lat,l.c.lng), html, ()=>{}); pm._isPill=true; pm.setMap(gTripMap); gTripMarkers.push(pm); break; }
+      });
+    }catch(e){}
+  };
+  try{ google.maps.event.addListenerOnce(gTripMap,'idle',_placeG); setTimeout(_placeG,900); }catch(e){}
 }
 /* Scroll so el sits `off` px below the top of the screen (clears the sticky header), whichever element scrolls. */
 function scrollNear(el,off){
