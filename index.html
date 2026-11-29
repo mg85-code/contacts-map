@@ -2156,6 +2156,10 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #aiTopBtn svg,.ai-top svg{width:20px;height:20px;position:static;margin:0}
 .contacts-head{position:relative}
 .contacts-head>.ai-top{position:absolute;left:10px;top:50%;transform:translateY(-50%);margin:0;z-index:3}
+
+/* v5.4.22 detour toggle */
+.detour-toggle{position:absolute;left:10px;top:10px;z-index:6;width:36px;height:36px;border-radius:50%;border:1.5px solid #c9a04a;background:#fffaf0;color:#8a6a1f;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 6px rgba(0,0,0,.22);cursor:pointer}
+.detour-toggle.on{background:#f1dc9a;color:#4b3a0c}
 </style>
 </head>
 <body>
@@ -2246,7 +2250,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.21</div>
+      <div class="side-version">Version 5.4.22</div>
     </div>
   </aside>
 
@@ -5168,7 +5172,9 @@ function tripPinInfo(pts,i){
 function tripPinHtml(pts,i){ const t=tripPinInfo(pts,i); return '<div style="position:relative"><div class="pin-num '+t.cls+'">'+t.txt+'</div>'+(t.cap?'<span class="pin-cap">'+t.cap+'</span>':'')+'</div>'; }
 function tripMeShown(pts){ return !!(myLoc&&!(tripStart&&haversineMiles(myLoc.lat,myLoc.lng,tripStart.lat,tripStart.lng)<0.05)); }
 /* v5.4.14: "+0.3 mi" detour labels - a dashed gold line from the route to each nearby contact, with a small dark pill */
+function tripDetourOn(){ try{ return localStorage.getItem('rg_detour_lines')!=='0'; }catch(e){ return true; } }
 function tripDetourLinks(pts){
+  if(!tripDetourOn()) return [];
   const inTrip=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean)); const out=[];
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null||inTrip.has(c.id)) return;
@@ -5271,11 +5277,12 @@ function gDrawTripPreview(pts){
       const hit=(a,b)=>!(a[2]<b[0]||a[0]>b[2]||a[3]<b[1]||a[1]>b[3]);
       gTripMarkers=gTripMarkers.filter(m=>{ if(m&&m._isPill){ try{ m.setMap(null); }catch(e){} return false; } return true; });
       tripDetourLinks(pts).forEach(l=>{
-        const q=px(l.mid.lat,l.mid.lng); const w=62,h=18,g=13;
+        let placed=false; const q=px(l.mid.lat,l.mid.lng); const w=62,h=18,g=13;
         const cands=[[q.x-w/2,q.y-h/2],[q.x-w/2,q.y+g-6],[q.x-w/2,q.y-g-h+6],[q.x+g,q.y-h/2],[q.x-g-w,q.y-h/2]];
         for(const c of cands){ const r=[c[0],c[1],c[0]+w,c[1]+h]; if(r[0]<2||r[1]<2||r[2]>sz.x-2||r[3]>sz.y-2) continue; if(taken.some(t=>hit(r,t))) continue; taken.push(r);
           const html='<div style="position:relative"><span class="detour-pill" style="transform:none;left:'+Math.round(c[0]-q.x)+'px;top:'+Math.round(c[1]-q.y)+'px">+'+l.d.toFixed(1)+' mi</span></div>';
-          const pm=new GM(new google.maps.LatLng(l.mid.lat,l.mid.lng), html, ()=>{}); pm._isPill=true; pm.setMap(gTripMap); gTripMarkers.push(pm); break; }
+          const pm=new GM(new google.maps.LatLng(l.mid.lat,l.mid.lng), html, ()=>{}); pm._isPill=true; pm.setMap(gTripMap); gTripMarkers.push(pm); placed=true; break; }
+        if(!placed){ const pm=new GM(new google.maps.LatLng(l.mid.lat,l.mid.lng),'<div style="position:relative"><span class="detour-pill" style="transform:translate(-50%,-50%)">+'+l.d.toFixed(1)+' mi</span></div>',()=>{}); pm._isPill=true; pm.setMap(gTripMap); gTripMarkers.push(pm); }
       });
     }catch(e){}
   };
@@ -5356,6 +5363,9 @@ function drawTripRouteMap(){
     tripRouteMarkers.push(m);
   });
   if(dest){ pts.push([dest.lat,dest.lng]); pinNum(ICS.flag,'Destination - '+dest.label,dest.lat,dest.lng); }
+  if(pts.length>1){ try{ tripDetourLinks([{lat:tripStart.lat,lng:tripStart.lng},{lat:dest.lat,lng:dest.lng}]).forEach(l=>{ if(l.c.id===tripDestId) return;
+    tripRouteMarkers.push(L.polyline([[l.from.lat,l.from.lng],[l.c.lat,l.c.lng]],{color:'#c19a4b',weight:2,opacity:0.95,dashArray:'4 6'}).addTo(tripRouteMap));
+    tripRouteMarkers.push(L.marker([l.mid.lat,l.mid.lng],{icon:L.divIcon({className:'',html:'<div style="position:relative"><span class="detour-pill" style="transform:translate(-50%,-50%)">+'+l.d.toFixed(1)+' mi</span></div>',iconSize:[0,0],iconAnchor:[0,0]}),interactive:false,zIndexOffset:200}).addTo(tripRouteMap)); }); }catch(e){} }
   if(pts.length===1){ try{ tripRouteMap.setView(pts[0],13); }catch(e){} }
   else if(pts.length>1){ try{ tripRouteMap.fitBounds(L.latLngBounds(pts).pad(0.15)); }catch(e){} }
 }
@@ -5390,6 +5400,11 @@ function gDrawTripRouteMap(){
     m.setMap(gRouteMap); gRouteMarkers.push(m);
   });
   if(dest){ pts.push({lat:dest.lat,lng:dest.lng}); pinNum(ICS.flag,'Destination - '+dest.label,dest.lat,dest.lng); }
+  /* v5.4.22: dotted detour lines + "+X mi" labels on this map too (toggle button) */
+  if(pts.length>1){ try{ tripDetourLinks(pts).forEach(l=>{ if(l.c.id===tripDestId) return;
+    const dl=new google.maps.Polyline({map:gRouteMap,path:[l.from,{lat:l.c.lat,lng:l.c.lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:0.95,strokeColor:'#c19a4b',scale:2},offset:'0',repeat:'10px'}]});
+    gRouteMarkers.push({setMap:function(m){ dl.setMap(m); }});
+    const pm=new GM(new google.maps.LatLng(l.mid.lat,l.mid.lng),'<div style="position:relative"><span class="detour-pill" style="transform:translate(-50%,-50%)">+'+l.d.toFixed(1)+' mi</span></div>',()=>{}); pm.setMap(gRouteMap); gRouteMarkers.push(pm); }); }catch(e){} }
   if(pts.length===1){ try{ gRouteMap.setCenter(pts[0]); gRouteMap.setZoom(13); }catch(e){} }
   else if(pts.length>1){ try{ gRouteMap.fitBounds(gPaddedBounds(pts,0.15)); }catch(e){} }
 }
@@ -6389,6 +6404,18 @@ async function startHelpVoiceRecord(){
   b.addEventListener('click',function(e){ e.stopPropagation(); var x=document.getElementById('drawerHelpBtn'); if(x) x.click(); }); }
  var top=document.getElementById('aiTopBtn'); if(top) mk(top);
  document.querySelectorAll('.contacts-head').forEach(function(h){ var b=document.createElement('button'); b.type='button'; b.className='ai-top'; mk(b); h.appendChild(b); });
+})();
+
+/* v5.4.22: small toggle on both trip preview maps - show/hide the dotted detour lines + distances (remembered) */
+(function(){
+  const DOT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.5 17.5 17.5 6.5" stroke-dasharray="1.5 3.5"/></svg>';
+  function sync(){ document.querySelectorAll('.detour-toggle').forEach(b=>{ const on=tripDetourOn(); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); b.title=on?'Hide detour lines and distances':'Show detour lines and distances'; }); }
+  function redraw(){ try{ if($('tripRouteMapWrap')&&$('tripRouteMapWrap').style.display!=='none') drawTripRouteMap(); }catch(e){}
+    try{ const w=$('tripPreviewWrap'); if(w&&w.style.display!=='none'){ const p=buildTripPts(); if(p) drawTripPreview(p); } }catch(e){} }
+  ['tripRouteMap','tripPreviewMap'].forEach(id=>{ const m=$(id); if(!m||!m.parentElement) return; const host=m.parentElement; if(getComputedStyle(host).position==='static') host.style.position='relative';
+    const b=document.createElement('button'); b.type='button'; b.className='detour-toggle'; b.innerHTML=DOT; host.appendChild(b);
+    b.addEventListener('click',e=>{ e.stopPropagation(); try{ localStorage.setItem('rg_detour_lines', tripDetourOn()?'0':'1'); }catch(x){} sync(); redraw(); }); });
+  sync();
 })();
 </script>
 </body>
