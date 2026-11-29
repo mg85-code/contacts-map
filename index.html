@@ -2355,7 +2355,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.38</div>
+      <div class="side-version">Version 5.4.39</div>
     </div>
   </aside>
 
@@ -4464,7 +4464,7 @@ const _acdDrive=$('applyCustomDistDrive'); if(_acdDrive) _acdDrive.addEventListe
 /* Enter key in custom fields applies immediately */
 [['customDist','applyCustomDist'],['customDistDrive','applyCustomDistDrive'],['customView','applyCustomView'],['customViewDrive','applyCustomViewDrive']].forEach(([inp,btn])=>{ const el=$(inp); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$(btn); if(b) b.click(); } }); });
 document.querySelectorAll('#viewBtns .view-btn').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cv=$('customView'); if(cv) cv.value=''; const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
-(function(){ const tpl=document.querySelector('#appScreen .footer'); if(!tpl) return; ['contactsOverlay','tripOverlay','settingsOverlay','bonusesOverlay','inboxOverlay'].forEach(function(id){ const o=$(id); if(!o||o.querySelector('.footer')) return; const f=tpl.cloneNode(true); f.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); }); const btn=f.querySelector('.btn-download'); if(btn) btn.addEventListener('click',function(){ const main=$('downloadBtnMain'); if(main) main.click(); }); o.appendChild(f); }); })();
+(function(){ const tpl=document.querySelector('#appScreen .footer'); if(!tpl) return; ['contactsOverlay','tripOverlay','settingsOverlay','bonusesOverlay','inboxOverlay','accountOverlay','keysOverlay'].forEach(function(id){ const o=$(id); if(!o||o.querySelector('.footer')) return; const f=tpl.cloneNode(true); f.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); }); const btn=f.querySelector('.btn-download'); if(btn) btn.addEventListener('click',function(){ const main=$('downloadBtnMain'); if(main) main.click(); }); o.appendChild(f); }); })();
 [['driveViewToggle','driveViewBody'],['driveDistToggle','driveDistBody']].forEach(function(pair){ const tb=$(pair[0]), bb=$(pair[1]); if(tb&&bb) tb.addEventListener('click',()=>{ const open=bb.style.display==='none'; bb.style.display=open?'block':'none'; tb.setAttribute('aria-expanded',open?'true':'false'); tb.classList.toggle('open',open); }); });
 document.querySelectorAll('.drive-view').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
 $('applyCustomView').addEventListener('click',()=>{ const v=parseFloat($('customView').value); if(isNaN(v)||v<=0||v>50){ toast('Type a view radius between 0.25 and 50 miles'); return; } viewMiles=v; const cvd=$('customViewDrive'); if(cvd) cvd.value=v; updateViewUI(); zoomMapsToRadius(v); toast('Map view: '+v+' miles around you'); });
