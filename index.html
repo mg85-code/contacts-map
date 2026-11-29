@@ -1788,7 +1788,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 #tripShowBtns .dist-btn{padding:6px 11px;font-size:12.5px;font-weight:600;min-height:30px;border:2px solid var(--line);box-sizing:border-box}
 #tripShowBtns .dist-btn.active{background:var(--paper) !important;color:var(--green) !important;border-color:var(--gold) !important;box-shadow:none !important}
 /* Manrope on the numbered step headers and section headers only (body font untouched) */
-.trip-step>div:first-child,.trip-options-title{font-family:'Manrope',Inter,system-ui,sans-serif !important;font-variant-numeric:lining-nums}
+.trip-step>div:first-child,.trip-step>label:first-child,.trip-options-title{font-family:'Manrope',Inter,system-ui,sans-serif !important;font-variant-numeric:lining-nums}
 /* Show trip on map = option A: paper with green outline (planner + result) */
 #tripPreviewShowBtn,#tripPreviewBtn2{background:var(--paper) !important;color:var(--green) !important;border:2px solid var(--green) !important}
 /* Stop cards v4: thinner cards, wider gap, bigger copy icon beside the address */
@@ -1828,6 +1828,84 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 #tripResult .tripbtn-row{display:flex;gap:10px;margin-top:10px}
 #tripResult .tripbtn-half{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:12px;background:#f3e9cf;border:1.5px solid rgba(122,90,26,.30);color:#4a3a1c;font-size:14.5px;font-weight:800;font-family:Manrope,Inter,sans-serif;cursor:pointer}
 #tripResult .tripbtn-exit{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:6px;border:none;background:transparent;color:#8a7a5c;font-size:13px;font-weight:700;font-family:Manrope,Inter,sans-serif;cursor:pointer}
+/* v5.3.1 Visit list: gold checkboxes */
+/* v5.3.1 red layer only exists while a card is swiped - no red at card corners/sides at rest */
+.fb-swipe-delete{opacity:0;visibility:hidden}
+.fb-row-wrap.fb-swiped .fb-swipe-delete{opacity:1;visibility:visible}
+/* v5.3.1 Stops list: round gold tick, detour on the right */
+.trip-stop input[type=checkbox]{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #d9bf7e;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5f0c' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/16px no-repeat;margin:0 0 0 8px;align-self:center;display:inline-block;flex-shrink:0}
+.trip-stop input[type=checkbox]:checked{border-color:#c19a4b;background:#c19a4b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241a05' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.trip-stop input[type=checkbox]:disabled{opacity:.7}
+.trip-stop .stop-main{flex:1 1 0;min-width:0;overflow:hidden}
+.trip-stop{min-width:0;max-width:100%;box-sizing:border-box}
+#tripStops,.trip-step,#tripPanel>*,#tripStopsBox,#tripStopsList{min-width:0;max-width:100%}
+.stop-detour{margin-left:auto;align-self:center;flex-shrink:0;font:800 15px/1 Manrope,Inter,sans-serif;color:#8a5f0c;background:none;border:0;padding:0}
+.trip-stop{align-items:center;border-bottom:1px solid #efe6cf}
+.trip-stop .muted{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trip-stop strong{display:block}
+.trip-stop .stop-main br{display:none}
+.stop-detour.stop-on{color:#8a5f0c}
+.stop-detour.stop-dest{color:#0f3d2e}
+/* v5.3.1 Trip page: Show map as a slim row (no white bubble) + calmer Trip options */
+.trip-step:has(>#tripRouteMapBtn){background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+.tm-link{display:flex;align-items:center;gap:8px;justify-content:center;width:auto !important;margin:2px auto;padding:10px 20px !important;min-height:44px;background:linear-gradient(180deg,#f7e7b4,#eed48a) !important;border:1.5px solid #c19a4b !important;color:#0f3d2e !important;font-weight:800;border-radius:999px !important;box-shadow:0 2px 6px rgba(122,90,26,.18)}
+.tm-link span{flex:none}
+.tm-link svg:first-child{color:#0f3d2e}
+.tm-link .tm-chev{display:none}
+.trip-step:has(>#tripRouteMapBtn)>#tripRouteMapBtn{display:flex;margin:0 auto}
+.trip-options{background:none;border:0;box-shadow:none;padding:2px 4px 0;margin-bottom:12px}
+.trip-options-title{font:800 12px/1 Manrope,Inter,sans-serif !important;letter-spacing:.12em;text-transform:uppercase;color:#8a5f0c;padding:6px 0 4px}
+.trip-opt-row{background:#fff;border:1px solid #eadfc3;border-radius:16px;padding:12px 14px;margin-top:8px}
+.trip-opt-row + .trip-opt-row{border-top:1px solid #eadfc3}
+.trip-opt-label small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.trip-min-wrap{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
+.trip-options .trip-min-wrap input[type=number]{width:60px;padding:8px 4px;border-radius:999px}
+/* v5.3.1 person bottom sheet */
+.ps-back{position:fixed;inset:0;background:rgba(15,30,22,.45);z-index:400}
+.ps-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:401;background:#fffdf8;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.ps-back[hidden],.ps-sheet[hidden]{display:none}
+.ps-head{display:flex;justify-content:space-between;align-items:center}
+.ps-kicker{font:800 12px/1 Manrope,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a5f0c}
+.ps-x{border:0;background:none;font-size:30px;line-height:1;color:var(--green);width:44px;height:44px;cursor:pointer}
+.ps-who{display:flex;gap:12px;align-items:center;margin-top:4px}
+.ps-name{font:800 20px/1.2 Manrope,Inter,sans-serif;color:var(--green)}
+.ps-addr{font-size:15.5px;line-height:1.4;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.ps-meta{margin-top:10px;font:800 14px/1 Manrope,Inter,sans-serif;color:#8a5f0c}
+.ps-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ps-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;border:1.5px solid #d9bf7e;background:#fff;color:var(--green);font:800 15px/1 Manrope,Inter,sans-serif;text-decoration:none;cursor:pointer}
+.ps-btn svg{width:21px;height:21px}
+.ps-btn.ps-wa{background:#1f9d57;border-color:#17804a;color:#fff}
+.ps-btn.ps-dir{background:linear-gradient(180deg,#f0d492,#d9ae55);border-color:#c19a4b;color:#241a05}
+/* v5.3.1 header logo: photo circle cut out of the artwork, one even gold ring */
+.topbar-logo{position:relative;box-sizing:border-box;border-radius:50%;border:2.5px solid #c19a4b;overflow:hidden;background:#fff}
+.topbar-logo img{position:absolute !important;transform:none !important;max-width:none !important;width:216.9% !important;height:auto !important;left:-58.2% !important;top:-45.7% !important}
+/* 2026-11-28 full app icon in header */
+.topbar-logo{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:12px;border:0;overflow:hidden;background:#0e3b2c;box-shadow:0 0 0 1.5px #c19a4b,0 2px 8px rgba(0,0,0,.3)}
+.topbar-logo img{position:absolute !important;transform:none !important;max-width:none !important;width:100% !important;height:100% !important;left:0 !important;top:0 !important;object-fit:cover}
+/* 2026-11-29 sheet icon row, cream logo ring */
+.ps-actions{display:flex !important;justify-content:space-between;gap:6px !important;padding:0 6px}
+.ps-btn{flex-direction:column !important;flex:1;min-height:0 !important;gap:7px !important;background:none !important;border:0 !important;font-size:12px !important;color:#0f3d2e !important;padding:0 !important}
+.ps-btn>span:first-child{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:linear-gradient(180deg,#f7e7b4,#eed48a);border:1.5px solid #c19a4b;color:#0f3d2e;box-shadow:0 2px 6px rgba(122,90,26,.18)}
+.ps-btn>span:first-child svg{width:24px;height:24px}
+#psWa>span:first-child,#psCall>span:first-child{background:#17804a;border-color:#17804a;color:#fff}
+#psWa svg,#psCall svg{color:#fff}
+#psCopy svg,#psDir svg{color:#0f3d2e}
+.topbar-logo{box-shadow:0 0 0 2px #fdf8ec,0 2px 8px rgba(0,0,0,.35) !important}
+.ps-more{display:block;margin:16px auto 0;background:none;border:0;color:#7a5410;font:700 13px Manrope,Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* 2026-11-29 chat composer, AI badge */
+.chat-input-row{align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.chat-input-wrap{align-items:center}
+.chat-input{border-radius:26px !important;padding:13px 56px 13px 18px !important;min-height:52px;box-sizing:border-box}
+.chat-input::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-mic-in{right:6px !important;bottom:auto !important;top:50%;transform:translateY(-50%);width:40px !important;height:40px !important;background:transparent !important;color:#8a6420 !important;border:1.5px solid rgba(122,90,26,.35) !important}
+.chat-mic-in:active{transform:translateY(-50%) scale(.95)}
+.chat-send{width:52px !important;height:52px !important;min-height:52px;border-radius:50% !important;background:linear-gradient(180deg,#f0d492,#d9ae55) !important;color:#241a05 !important;border:0 !important;display:inline-flex;align-items:center;justify-content:center;font-size:0 !important;box-shadow:0 2px 8px rgba(122,90,26,.28)}
+.ai-pill{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);color:#fff;font:800 12px/1 Manrope,Inter,sans-serif;letter-spacing:.06em;vertical-align:middle}
+/* 2026-11-29 trip result stop cards + Google Maps button */
+#tripResult .trip-result-item .muted br{display:none}#tripResult .trip-result-item .addr-flex{display:block !important;margin-top:3px}#tripResult .trip-result-item .muted{line-height:1.35}
+#tripResult .pm-dist{color:#b07a10;font-weight:800}
+#tripResult .tripbtn-gmaps{gap:10px}#tripResult .tripbtn-gmaps span{font-weight:800;letter-spacing:.01em}#tripResult .tripbtn-gmaps span b{font-weight:800}
+#tripResult .tripbtn-gmaps span b:nth-child(1){color:#8ab4ff}#tripResult .tripbtn-gmaps span b:nth-child(2){color:#ff7b6f}#tripResult .tripbtn-gmaps span b:nth-child(3){color:#ffd24d}#tripResult .tripbtn-gmaps span b:nth-child(4){color:#8ab4ff}#tripResult .tripbtn-gmaps span b:nth-child(5){color:#6fe08f}#tripResult .tripbtn-gmaps span b:nth-child(6){color:#ff7b6f}#tripResult .tripbtn-gmaps span i{font-style:normal;color:#f4dcaa;margin-left:5px;font-weight:800}
 </style>
 </head>
 <body>
@@ -1925,7 +2003,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.3</div>
+      <div class="side-version">Version 5.4</div>
     </div>
   </aside>
 
@@ -2167,7 +2245,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           </div>
         </div>
         <div class="trip-step ts-2">
-          <label for="tripDestSearch" style="font-weight:700;display:block;margin-bottom:8px">2 · To</label>
+          <label for="tripDestSearch" style="font-weight:700;display:block;margin-bottom:8px">2 · Destination</label>
           <div style="display:flex;gap:8px;align-items:center">
             <div class="autocomplete" style="flex:1;min-width:0">
               <input id="tripDestSearch" type="text" autocomplete="off" placeholder="Address or name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
@@ -2191,7 +2269,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           <p id="tripDestAddrLabel" class="muted" style="margin-top:8px"></p>
         </div>
         <div class="trip-step">
-          <button type="button" id="tripRouteMapBtn" class="btn btn-outline btn-large">🗺️ Show map</button>
+          <button type="button" id="tripRouteMapBtn" class="btn btn-outline btn-large tm-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></svg><span>Preview route</span><svg class="tm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div id="tripRouteMapWrap" style="display:none;margin-top:12px"><div id="tripRouteMap"></div></div>
         </div>
         <div class="trip-step ts-3">
@@ -2207,7 +2285,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
           </div>
         </div>
         <div class="trip-step ts-4">
-          <div style="font-weight:700;margin-bottom:8px">4 · Visit</div>
+          <div style="font-weight:700;margin-bottom:8px">4 · Stops</div>
           <label for="tripStopsSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the people list</label>
           <input id="tripStopsSearch" type="text" autocomplete="off" placeholder="Find a name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
           <div id="tripStops" class="checklist" style="max-height:300px"></div>
@@ -2215,11 +2293,11 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <div class="trip-step ts-final">
         <div class="trip-options">
           <div class="trip-options-title">Trip options</div>
-          <div class="trip-opt-row"><span class="trip-opt-label">Return to start</span><label class="switch"><input id="tripReturn" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
-          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Minutes per visit</label><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"></div>
+          <div class="trip-opt-row"><span class="trip-opt-label">Return to start<small>Adds the drive back to your start</small></span><label class="switch"><input id="tripReturn" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
+          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Time per visit<small>Minutes at each stop</small></label><span class="trip-min-wrap"><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"><span>min</span></span></div>
         </div>
         <button type="button" id="planTripBtn" class="btn btn-green btn-large">Plan trip</button>
-        <button type="button" id="tripPreviewShowBtn" class="btn btn-outline btn-large" style="margin-top:10px">🗺️ Show trip on map</button>
+        <button type="button" id="tripPreviewShowBtn" class="btn btn-outline btn-large tm-link" style="margin-top:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></svg><span>Preview trip</span><svg class="tm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <div id="tripResult"></div>
         <div id="tripPreviewWrap" style="display:none;margin-top:16px;border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -2255,15 +2333,15 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
     <div class="chat-input-row">
       <label for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your feedback</label>
       <div class="chat-input-wrap">
-        <textarea id="chatInput" class="chat-input" rows="1" placeholder="Type a message…"></textarea>
-        <button type="button" id="chatMicBtn" class="chat-mic-in" aria-label="Record a voice note - tap once to start, then tap Send" title="Voice note: tap once to record">🎙️</button>
+        <textarea id="chatInput" class="chat-input" rows="1" placeholder="Write a message"></textarea>
+        <button type="button" id="chatMicBtn" class="chat-mic-in" aria-label="Record a voice note - tap once to start, then tap Send" title="Voice note: tap once to record"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
       </div>
-      <button type="button" id="chatSendBtn" class="chat-round-btn chat-send" aria-label="Send" title="Send">➤</button>
+      <button type="button" id="chatSendBtn" class="chat-round-btn chat-send" aria-label="Send" title="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </div>
   </div>
   <div id="helpWindow" class="chat-window" role="dialog" aria-label="Ask for help">
     <div class="chat-head">
-      <div><div style="font-family:Georgia,serif;font-size:19px;line-height:1"><svg class="ai-spark ai-spark-lg" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiG2" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285f4"/><stop offset=".5" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#aiG2)" d="M12 24A14.304 14.304 0 0 0 9.414 15.586 14.304 14.304 0 0 0 0 12a14.304 14.304 0 0 0 9.414-3.586A14.304 14.304 0 0 0 12 0a14.304 14.304 0 0 0 2.586 8.414A14.304 14.304 0 0 0 24 12a14.304 14.304 0 0 0-9.414 3.586A14.304 14.304 0 0 0 12 24Z"/></svg> Ask for help</div><div style="font-size:12px;opacity:.85;margin-top:3px">How to use The Rebbe's Waze</div></div>
+      <div><div style="font-family:Georgia,serif;font-size:19px;line-height:1"><svg class="ai-spark ai-spark-lg" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiG2" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285f4"/><stop offset=".5" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#aiG2)" d="M12 24A14.304 14.304 0 0 0 9.414 15.586 14.304 14.304 0 0 0 0 12a14.304 14.304 0 0 0 9.414-3.586A14.304 14.304 0 0 0 12 0a14.304 14.304 0 0 0 2.586 8.414A14.304 14.304 0 0 0 24 12a14.304 14.304 0 0 0-9.414 3.586A14.304 14.304 0 0 0 12 24Z"/></svg> Ask for help <span class="ai-pill">AI</span></div><div style="font-size:12px;opacity:.85;margin-top:3px">How to use The Rebbe's Waze</div></div>
       <button type="button" id="helpCloseBtn" class="btn" style="background:#fff;color:var(--green);padding:9px 14px;min-height:44px" aria-label="Close help chat">✕</button>
     </div>
     <div id="helpThread" class="chat-thread" aria-live="polite"></div>
@@ -2271,11 +2349,24 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
     <div class="chat-input-row">
       <label for="helpInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question about the app</label>
       <div class="chat-input-wrap">
-        <textarea id="helpInput" class="chat-input" rows="1" placeholder="Ask how to do something…"></textarea>
-        <button type="button" id="helpMicBtn" class="chat-mic-in" aria-label="Record a voice note - tap once to start, then tap Send" title="Voice note: tap once to record, then tap Send and the AI will listen and answer">🎙️</button>
+        <textarea id="helpInput" class="chat-input" rows="1" placeholder="Ask about the app"></textarea>
+        <button type="button" id="helpMicBtn" class="chat-mic-in" aria-label="Record a voice note - tap once to start, then tap Send" title="Voice note: tap once to record, then tap Send and the AI will listen and answer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
       </div>
-      <button type="button" id="helpSendBtn" class="chat-round-btn chat-send" aria-label="Send" title="Send">➤</button>
+      <button type="button" id="helpSendBtn" class="chat-round-btn chat-send" aria-label="Send" title="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </div>
+  </div>
+  <div id="personSheetBack" class="ps-back" hidden></div>
+  <div id="personSheet" class="ps-sheet" role="dialog" aria-label="Contact details" hidden>
+    <div class="ps-head"><span class="ps-kicker">Contact details</span><button type="button" id="personSheetClose" class="ps-x" aria-label="Close">&times;</button></div>
+    <div class="ps-who"><span id="psAvatar"></span><div><div id="psName" class="ps-name"></div><div id="psAddr" class="ps-addr"></div></div></div>
+    <div id="psMeta" class="ps-meta"></div>
+    <div class="ps-actions">
+      <button type="button" id="psCopy" class="ps-btn"><span id="psCopyIc"></span><b>Copy</b></button>
+      <a id="psWa" class="ps-btn ps-wa" target="_blank" rel="noopener"><span id="psWaIc"></span><b>WhatsApp</b></a>
+      <a id="psCall" class="ps-btn"><span id="psCallIc"></span><b>Call</b></a>
+      <a id="psDir" class="ps-btn ps-dir" target="_blank" rel="noopener"><span id="psDirIc"></span><b>Directions</b></a>
+    </div>
+    <button type="button" id="psMore" class="ps-more">View full contact, notes and edit</button>
   </div>
   <nav id="tabBar" class="tab-bar" aria-label="Main pages">
     <button type="button" class="tab-btn active" data-tab="map" aria-label="Map - the main page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Map</span></button>
@@ -3193,7 +3284,7 @@ function renderList(){
     `;
     card.querySelector('.onmap-toggle').addEventListener('change', async e=>{ await updateContact(c.id,{onMap:e.target.checked}); toast(e.target.checked?'Added to your map':'Removed from map'); });
     const openEl=card.querySelector('.contact-open');
-    if(openEl) openEl.addEventListener('click', ()=>openContactView(c.id));
+    if(openEl) openEl.addEventListener('click', ()=>openPersonSheet(c.id));
     const cardCopyBtn=card.querySelector('.card-copy-btn');
     if(cardCopyBtn) cardCopyBtn.addEventListener('click', e=>{ e.stopPropagation(); copyTextToClipboard(cardAddr,cardCopyBtn); });
     card.querySelector('.note-btn').addEventListener('click', ()=>{ openNotes(c.id); });
@@ -3664,7 +3755,7 @@ async function deleteFeedbackItem(id){
 function attachFeedbackSwipe(item){
   let sx=0, sy=0, active=false, swiping=false, openX=0;
   const REVEAL=84;
-  function setX(x){ item.style.transform=x?('translateX('+x+'px)'):''; }
+  function setX(x){ item.style.transform=x?('translateX('+x+'px)'):''; const wr=item.parentNode; if(wr&&wr.classList) wr.classList.toggle('fb-swiped',!!x); }
   item.addEventListener('click', e=>{
     if(item._suppress){ e.preventDefault(); e.stopPropagation(); item._suppress=false; return; }
     if(openX!==0){ e.preventDefault(); e.stopPropagation(); openX=0; setX(0); }
@@ -3860,7 +3951,7 @@ function renderNearList(){
   if(nearSortMode==='name') sorted=sorted.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   if(!myLoc){ el.innerHTML=''; return; }
   if(!sorted.length){ el.innerHTML='<p class="muted" style="margin-top:10px">Nobody within '+alertMiles+' miles.</p>'; return; }
-  el.innerHTML=''; sorted.forEach(c=>{ const div=document.createElement('div'); div.className='near-item'; const addr=fullAddress(c); div.innerHTML=`<div class="near-open" style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer" title="Open contact">${avatarHtml(c,true)}<div style="min-width:0;display:flex;align-items:center;gap:6px"><strong style="font-size:15.5px;line-height:1.15">${escapeHtml(c.name)}</strong></div></div><div style="display:flex;gap:5px;flex-shrink:0;align-items:center"><a class="btn btn-green btn-small call-near" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-near" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold btn-small dir-near" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a></div><div class="near-addr" style="flex-basis:100%;font-size:12.5px;line-height:1.35;margin-top:1px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span><span class="muted"> • ${addr?escapeHtml(addr):'No address saved'}</span>${addr?`<button type="button" class="copy-addr-btn copy-inline near-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}</div>`; const openEl=div.querySelector('.near-open'); if(openEl) openEl.addEventListener('click',()=>openContactFromMap(c.id)); const copyBtn=div.querySelector('.near-copy-btn'); if(copyBtn) copyBtn.addEventListener('click',e=>{ e.stopPropagation(); copyTextToClipboard(addr,copyBtn); }); el.appendChild(div); });
+  el.innerHTML=''; sorted.forEach(c=>{ const div=document.createElement('div'); div.className='near-item'; const addr=fullAddress(c); div.innerHTML=`<div class="near-open" style="display:flex;gap:10px;align-items:center;min-width:0;flex:1;cursor:pointer" title="Open contact">${avatarHtml(c,true)}<div style="min-width:0;display:flex;align-items:center;gap:6px"><strong style="font-size:15.5px;line-height:1.15">${escapeHtml(c.name)}</strong></div></div><div style="display:flex;gap:5px;flex-shrink:0;align-items:center"><a class="btn btn-green btn-small call-near" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-near" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold btn-small dir-near" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}</a></div><div class="near-addr" style="flex-basis:100%;font-size:12.5px;line-height:1.35;margin-top:1px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span><span class="muted"> • ${addr?escapeHtml(addr):'No address saved'}</span>${addr?`<button type="button" class="copy-addr-btn copy-inline near-copy-btn" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}</div>`; const openEl=div.querySelector('.near-open'); if(openEl) openEl.addEventListener('click',()=>openPersonSheet(c.id,c._dist.toFixed(1)+' miles away')); const copyBtn=div.querySelector('.near-copy-btn'); if(copyBtn) copyBtn.addEventListener('click',e=>{ e.stopPropagation(); copyTextToClipboard(addr,copyBtn); }); el.appendChild(div); });
 }
 (function(){ const db=$('nearSortDistBtn'); if(db) db.addEventListener('click',()=>{ nearSortMode='distance'; renderNearList(); }); const nb=$('nearSortNameBtn'); if(nb) nb.addEventListener('click',()=>{ nearSortMode='name'; renderNearList(); }); })();
 
@@ -3993,6 +4084,23 @@ updateSoundUI();
 async function requestWakeLock(){ const status='Screen wake lock: '; try{ if('wakeLock' in navigator){ wakeLock=await navigator.wakeLock.request('screen'); $('wakeStatus').textContent=status+'ON - screen will stay awake while driving.'; $('wakeStatusMain').textContent='Wake lock supported on this device.'; wakeLock.addEventListener('release',()=>{ $('wakeStatus').textContent=status+'released - tap Start driving again if needed.'; }); } else { $('wakeStatus').textContent=status+'not supported here - keep the phone plugged in / screen on.'; } }catch(e){ $('wakeStatus').textContent=status+'could not start.'; } }
 document.addEventListener('visibilitychange', async()=>{ if(document.visibilityState==='visible' && $('drivingOverlay').classList.contains('open')) requestWakeLock(); });
 
+/* v5.3.1 PERSON SHEET - tap a person in a list: full address + Copy address / WhatsApp / Call / Directions */
+function openPersonSheet(id,meta){
+  const c=contacts.find(x=>x.id===id); if(!c) return;
+  const addr=fullAddress(c);
+  $('psAvatar').innerHTML=avatarHtml(c,true); $('psName').textContent=c.name||'No name'; $('psAddr').textContent=addr||'No address yet';
+  $('psMeta').textContent=meta?(meta+(/mi$/.test(meta)?' off your route':'')):''; $('psMeta').style.display=meta?'':'none';
+  $('psCopyIc').innerHTML=COPY_ICON_SVG; $('psWaIc').innerHTML=WHATSAPP_SVG; $('psCallIc').innerHTML=PHONE_SVG; $('psDirIc').innerHTML=DIRECTIONS_SVG;
+  const cp=$('psCopy'); cp.style.display=addr?'':'none'; cp.onclick=()=>copyTextToClipboard(addr,cp);
+  const wa=$('psWa'), call=$('psCall');
+  wa.style.display=c.phone?'':'none'; call.style.display=c.phone?'':'none';
+  if(c.phone){ wa.href=whatsappUrl(c); call.href='tel:'+c.phone; }
+  $('psDir').href=directionsUrl(c);
+  $('psMore').onclick=()=>{ closePersonSheet(); openContactView(c.id); };
+  $('personSheetBack').hidden=false; $('personSheet').hidden=false;
+}
+function closePersonSheet(){ $('personSheetBack').hidden=true; $('personSheet').hidden=true; }
+(function(){ const b=$('personSheetBack'), x=$('personSheetClose'); if(b) b.addEventListener('click',closePersonSheet); if(x) x.addEventListener('click',closePersonSheet); })();
 const COPY_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 const PHONE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 const WHATSAPP_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
@@ -4323,7 +4431,7 @@ const autoTickIds=new Set(); /* v5.2.3: auto-ticks recompute on every start/dest
 function autoTickOnWay(){
   autoTickIds.forEach(id=>tripStopIds.delete(id)); autoTickIds.clear();
   if(!tripStart||!tripDestPoint()) return;
-  contacts.forEach(c=>{ const w=onTheWayInfo(c); if(w&&w.dist<=3){ tripStopIds.add(c.id); autoTickIds.add(c.id); } });
+  /* v5.3.1: nothing is pre-ticked - the list only shows who is available; he ticks the people he wants */
 }
 function setTripDestCustom(lat,lng,label){
   tripDestCustom={lat:lat,lng:lng,label:label};
@@ -4353,7 +4461,7 @@ function updateTripStep4(){
   if(ready){ step4.style.display=''; if(hint) hint.style.display='none'; return; }
   step4.style.display='none';
   if(!hint){ hint=document.createElement('div'); hint.id='tripStep4Hint'; hint.className='trip-step';
-    hint.innerHTML='<div style="font-weight:700;margin-bottom:8px">4 · Visit</div><p class="muted" style="margin:0">Set From and To first - then tick who to visit.</p>';
+    hint.innerHTML='<div style="font-weight:700;margin-bottom:8px">4 · Stops</div><p class="muted" style="margin:0">Set From and To first - then tick who to visit.</p>';
     step4.parentElement.insertBefore(hint, step4); }
   hint.style.display='';
 }
@@ -4405,12 +4513,12 @@ function renderTripPlanner(){
   shown.forEach(({c,w,fromStart})=>{
     const isDest=dest&&c.id===dest.id;
     const onWay=!!(w&&w.dist<=3);
-    let note='';
-    if(isDest) note='🏁 Your destination - always the last stop';
-    else if(w) note=onWay?('🟢 On your way - '+(w.dist<0.1?'right on the road':w.dist.toFixed(1)+' miles off the road')):(w.dist.toFixed(1)+' miles off the direct line');
-    if(fromStart!=null) note+=(note?' • ':'')+fromStart.toFixed(1)+' miles from your start';
+    let badge='';
+    if(isDest) badge='<span class="stop-detour stop-dest">Destination</span>';
+    else if(w) badge='<span class="stop-detour'+(onWay?' stop-on':'')+'">'+(w.dist<0.1?'On route':'+'+w.dist.toFixed(1)+' mi')+'</span>';
     const label=document.createElement('label'); label.className='trip-stop';
-    label.innerHTML=`<input type="checkbox" ${tripStopIds.has(c.id)||isDest?'checked':''} ${isDest?'disabled':''}>${avatarHtml(c,true)}<span><strong>${escapeHtml(c.name||'No name')}</strong><br><span class="muted">${escapeHtml(fullAddress(c))}${note?'<br>'+escapeHtml(note):''}</span></span>`;
+    label.innerHTML=`${avatarHtml(c,true)}<span class="stop-main"><strong>${escapeHtml(c.name||'No name')}</strong><br><span class="muted">${escapeHtml(fullAddress(c))}</span></span>${badge}<input type="checkbox" ${tripStopIds.has(c.id)||isDest?'checked':''} ${isDest?'disabled':''}>`;
+    label.addEventListener('click',e=>{ if(e.target.closest('input')) return; e.preventDefault(); openPersonSheet(c.id,badge?label.querySelector('.stop-detour').textContent:''); });
     const chk=label.querySelector('input');
     chk.addEventListener('change',()=>{ if(chk.checked){ tripStopIds.add(c.id); } else { tripStopIds.delete(c.id); autoTickIds.delete(c.id); } tripPlanOrder=null; });
     box.appendChild(label);
@@ -4763,7 +4871,8 @@ function drawTripRouteMap(){
   if(tripStart){ pts.push([tripStart.lat,tripStart.lng]); pinNum('▶','Start - '+tripStart.label,tripStart.lat,tripStart.lng); }
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null) return;
-    if(tripStopIds.has(c.id)&&tripFilterAllows(c)) pts.push([c.lat,c.lng]); /* v5.2.2/5.2.3: fit start+dest+people in the plan */
+    /* v5.3.1: before a trip is planned this map shows only Start + Destination */
+    return;
     const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(tripRouteMap).bindPopup('<div style="text-align:center"><b>'+escapeHtml(c.name||'No name')+'</b></div>');
     tripRouteMarkers.push(m);
   });
@@ -4796,7 +4905,8 @@ function gDrawTripRouteMap(){
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null) return;
     const pos={lat:c.lat,lng:c.lng};
-    if(tripStopIds.has(c.id)&&tripFilterAllows(c)) pts.push(pos); /* v5.2.2/5.2.3 */
+    /* v5.3.1: only Start + Destination before a trip is planned */
+    return;
     const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c), ()=>nameOnly(pos,c.name||'No name'));
     m.setMap(gRouteMap); gRouteMarkers.push(m);
   });
@@ -4854,7 +4964,7 @@ function renderTripResult(){
     const isDestCustom=!c&&!!destPt&&!dest&&p.name===('🏁 Destination - '+destPt.label);
     const rowAttrs=isDestContact?` data-destcid="${c.id}"`:(isDestCustom?' data-destcustom="1"':(c?` data-cid="${c.id}"`:''));
     const hint=(isDestContact||isDestCustom)?swipeHintHtml:(c?gripHtml:'');
-    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted">${legs[i-1].toFixed(1)} mi from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${hint}</div>`;
+    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${hint}</div>`;
     /* Every stop that can be swiped away - visits AND the destination, which
        is the last stop in the list - sits in a wrap over the red Delete
        layer, so the reveal shows on every stop, the last one included. */
@@ -4870,7 +4980,7 @@ function renderTripResult(){
   else destinationParam=origin;
   let gUrl='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(destinationParam)+'&travelmode=driving';
   if(waypoints.length) gUrl+='&waypoints='+encodeURIComponent(waypoints.join('|'));
-  html+=`<a class="tripbtn-gmaps" target="_blank" rel="noopener" href="${gUrl}">${TRIPBTN_ICONS.pin}<span>Google Maps</span></a>`;
+  html+=`<a class="tripbtn-gmaps" target="_blank" rel="noopener" href="${gUrl}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><path fill="#FBBC05" d="M5 9a7 7 0 0 1 2-4.9l3.2 3.9z"/><path fill="#4285F4" d="M12 2a7 7 0 0 1 5 2.1L13.6 8z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg><span><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b><i>Maps</i></span></a>`;
   html+=`<div class="tripbtn-row"><button type="button" id="tripPreviewBtn2" class="tripbtn-half">${TRIPBTN_ICONS.map}<span>Map</span></button><button type="button" id="tripEditBtn2" class="tripbtn-half">${TRIPBTN_ICONS.edit}<span>Edit</span></button></div>`;
   html+=`<button type="button" id="tripResetBtn" class="tripbtn-exit">${TRIPBTN_ICONS.x}<span>Exit</span></button>`;
   resEl.innerHTML=html;
@@ -5130,7 +5240,7 @@ function updateRecordUI(){
   const rec=recordIsActive();
   const paused=!!(mediaRecorder&&mediaRecorder.state==='paused');
   const bar=$('chatRecordBar'); if(bar){ bar.classList.toggle('show',rec); const dot=bar.querySelector('.chat-rec-dot'); if(dot) dot.classList.toggle('paused',paused); }
-  const mic=$('chatMicBtn'); if(mic){ mic.classList.toggle('recording',rec); mic.textContent=rec?'⏹':'🎙️'; mic.setAttribute('aria-label', rec?'Stop recording without sending':'Record a voice note - tap once to start, then tap Send'); }
+  const mic=$('chatMicBtn'); if(mic){ mic.classList.toggle('recording',rec); mic.innerHTML=rec?'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>'; mic.setAttribute('aria-label', rec?'Stop recording without sending':'Record a voice note - tap once to start, then tap Send'); }
   const pauseBtn=$('chatPauseRecBtn');
   if(pauseBtn){
     const canPause=!!(mediaRecorder&&typeof mediaRecorder.pause==='function'&&typeof mediaRecorder.resume==='function');
@@ -5629,7 +5739,7 @@ function updateHelpRecordUI(){
   const rec=helpRecordIsActive();
   const paused=!!(helpRecorder&&helpRecorder.state==='paused');
   const bar=$('helpRecordBar'); if(bar){ bar.classList.toggle('show',rec); const dot=bar.querySelector('.chat-rec-dot'); if(dot) dot.classList.toggle('paused',paused); }
-  const mic=$('helpMicBtn'); if(mic){ mic.classList.toggle('recording',rec); mic.textContent=rec?'⏹':'🎙️'; mic.setAttribute('aria-label', rec?'Stop recording without sending':'Record a voice note - tap once to start, then tap Send'); }
+  const mic=$('helpMicBtn'); if(mic){ mic.classList.toggle('recording',rec); mic.innerHTML=rec?'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>'; mic.setAttribute('aria-label', rec?'Stop recording without sending':'Record a voice note - tap once to start, then tap Send'); }
   const pauseBtn=$('helpPauseRecBtn');
   if(pauseBtn){
     const canPause=!!(helpRecorder&&typeof helpRecorder.pause==='function'&&typeof helpRecorder.resume==='function');
