@@ -1911,7 +1911,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.2.1</div>
+      <div class="side-version">Version 5.2.2</div>
     </div>
   </aside>
 
@@ -4714,7 +4714,7 @@ function drawTripRouteMap(){
   if(tripStart){ pts.push([tripStart.lat,tripStart.lng]); pinNum('▶','Start - '+tripStart.label,tripStart.lat,tripStart.lng); }
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null) return;
-    pts.push([c.lat,c.lng]);
+    if(tripStopIds.has(c.id)) pts.push([c.lat,c.lng]); /* v5.2.2: fit start+dest+chosen stops only */
     const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(tripRouteMap).bindPopup('<div style="text-align:center"><b>'+escapeHtml(c.name||'No name')+'</b></div>');
     tripRouteMarkers.push(m);
   });
@@ -4746,7 +4746,8 @@ function gDrawTripRouteMap(){
   if(tripStart){ pts.push({lat:tripStart.lat,lng:tripStart.lng}); pinNum('▶','Start - '+tripStart.label,tripStart.lat,tripStart.lng); }
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null) return;
-    const pos={lat:c.lat,lng:c.lng}; pts.push(pos);
+    const pos={lat:c.lat,lng:c.lng};
+    if(tripStopIds.has(c.id)) pts.push(pos); /* v5.2.2 */
     const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c), ()=>nameOnly(pos,c.name||'No name'));
     m.setMap(gRouteMap); gRouteMarkers.push(m);
   });
@@ -5342,7 +5343,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Your account: Menu → "My account" (near the bottom of the Menu) shows the email you are signed in with, and the Log out button lives there - there is no email or Log out on the main page.',
 '- Download / install: the "Download the app" button (at the bottom of the Menu, on the welcome page, and at the bottom of the main page) explains how to put the app on the phone.',
 '- Ask AI voice notes: in this Ask AI chat the person can tap the 🎙️ microphone button, record a voice note, and tap Send - the AI listens to the recording and answers in the chat, the same as a typed question. The voice note itself stays in the chat so it can be played back.',
-'- The app version is written at the very bottom of the Menu panel. This is Version 5.2.1.',
+'- The app version is written at the very bottom of the Menu panel. This is Version 5.2.2.',
 '- Hear an answer out loud: every answer in this Ask AI chat has a small round speaker button at the bottom-right of its bubble. Tap it and the phone reads the answer aloud; tap it again to stop.',
 '- The bottom tab bar: Map, Contacts, Trip, More (the Menu).'
 ].join('\n');
