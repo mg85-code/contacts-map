@@ -2091,7 +2091,7 @@ path.me-dot{filter:drop-shadow(0 0 5px rgba(66,133,244,.95)) drop-shadow(0 0 11p
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.9</div>
+      <div class="side-version">Version 5.4.10</div>
     </div>
   </aside>
 
@@ -2169,7 +2169,23 @@ path.me-dot{filter:drop-shadow(0 0 5px rgba(66,133,244,.95)) drop-shadow(0 0 11p
                 <label for="customView" style="font-weight:600;font-size:14px">Or type your own:</label>
                 <input id="customView" type="number" min="0.25" max="50" step="0.25" placeholder="e.g. 0.5 or 3" style="width:130px;padding:10px;border-radius:10px;border:1.5px solid var(--line)">
                 <span class="muted">miles</span>
-                <button id="applyCustomView" class="btn btn-gold btn-small">Use this</button>
+                <button id="applyCustomView" class="btn btn-gold btn-small">Save</button>
+              </div>
+              </div>
+            </div>
+            <div class="sub-item" data-sub="drivelist">
+              <button type="button" class="sub-row" data-sub="drivelist" aria-expanded="false"><span>Show contacts near me while driving</span><span class="chev" aria-hidden="true">▾</span></button>
+              <div class="sub-body">
+              <div class="dist-btns" id="listBtns">
+                <button class="dist-btn list-btn" data-miles="1">1 mile</button>
+                <button class="dist-btn list-btn" data-miles="5">5 miles</button>
+                <button class="dist-btn list-btn" data-miles="10">10 miles</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
+                <label for="customList" style="font-weight:600;font-size:14px">Other:</label>
+                <input id="customList" type="number" min="0.5" max="100" step="0.5" placeholder="e.g. 3" style="width:110px;padding:10px;border-radius:10px;border:1.5px solid var(--line)">
+                <span class="muted">miles</span>
+                <button id="applyCustomList" class="btn btn-gold btn-small">Save</button>
               </div>
               </div>
             </div>
@@ -2372,7 +2388,7 @@ path.me-dot{filter:drop-shadow(0 0 5px rgba(66,133,244,.95)) drop-shadow(0 0 11p
         <div class="trip-step ts-4">
           <div style="font-weight:700;margin-bottom:8px">Stops</div>
           <label for="tripStopsSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the people list</label>
-          <input id="tripStopsSearch" type="text" autocomplete="off" placeholder="Find a name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
+          <input id="tripStopsSearch" type="text" autocomplete="off" placeholder="Add a contact: type a name" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
           <div id="tripStops" class="checklist" style="max-height:300px"></div>
         </div>
         <div class="trip-step ts-final">
@@ -2650,7 +2666,7 @@ path.me-dot{filter:drop-shadow(0 0 5px rgba(66,133,244,.95)) drop-shadow(0 0 11p
         <label for="customViewDrive" style="font-weight:600;font-size:14px">Custom:</label>
         <input id="customViewDrive" type="number" min="0.25" max="50" step="0.25" placeholder="e.g. 0.5 or 3" style="width:130px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)">
         <span class="muted">miles</span>
-        <button id="applyCustomViewDrive" class="btn btn-gold btn-small">Use this - update map</button>
+        <button id="applyCustomViewDrive" class="btn btn-gold btn-small">Save</button>
       </div>
       </div>
     </div>
@@ -2777,7 +2793,7 @@ let map=null,markers=[],driveMap=null,driveMarkers=[],userMarker=null,driveUserM
    here - a rebuild restores it instead of closing the address by itself. Only
    tapping Show/Hide address again changes it. */
 const openAddrIds=new Set();
-let myLoc=null,alertMiles=2,viewMiles=1,soundOn=true,notifOn=true,watchId=null,wakeLock=null,insideSet=new Set(),currentFilter='All',searchTerm='',contactsSearchTerm='';
+let myLoc=null,alertMiles=2,viewMiles=1,listMiles=10,soundOn=true,notifOn=true,watchId=null,wakeLock=null,insideSet=new Set(),currentFilter='All',searchTerm='',contactsSearchTerm='';
 let contactsSortMode='name';
 let fbInboxUnsub=null;
 let formReturnToContacts=false;
@@ -4262,11 +4278,22 @@ async function copyTextToClipboard(text,btn){
     toast('Could not copy automatically - press and hold the address to copy it');
   }
 }
+function updateListUI(){
+  const isPreset=[1,5,10].includes(listMiles);
+  document.querySelectorAll('#listBtns .list-btn').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.miles)===listMiles));
+  const cl=$('customList'); if(cl) cl.value=isPreset?'':listMiles;
+  try{ localStorage.setItem('rg_list_miles', String(listMiles)); }catch(e){}
+  if(myLoc) renderDriveList();
+}
+try{ const _lm=parseFloat(localStorage.getItem('rg_list_miles')); if(_lm>0) listMiles=_lm; }catch(e){}
+document.querySelectorAll('#listBtns .list-btn').forEach(b=>b.addEventListener('click',()=>{ listMiles=parseFloat(b.dataset.miles); updateListUI(); toast('Saved'); }));
+const _alb=$('applyCustomList'); if(_alb) _alb.addEventListener('click',()=>{ const v=parseFloat($('customList').value); if(isNaN(v)||v<=0||v>100){ toast('Type a distance between 0.5 and 100 miles'); return; } listMiles=v; updateListUI(); toast('Saved'); });
+updateListUI();
 function renderDriveList(){
   const el=$('driveList'); if(!el) return;
   if(!myLoc){ el.innerHTML='<p class="muted">Waiting for your location…</p>'; return; }
-  const sorted=sortedByDistance();
-  if(!sorted.length){ el.innerHTML='<p class="muted">No contacts on your map yet.</p>'; return; }
+  const sorted=sortedByDistance().filter(c=>c._dist<=listMiles);
+  if(!sorted.length){ el.innerHTML='<p class="muted">Nobody within '+listMiles+' '+(listMiles===1?'mile':'miles')+'.</p>'; return; }
   el.innerHTML=''; sorted.forEach(c=>{
     const within=c._dist<=alertMiles;
     const addr=fullAddress(c);
@@ -4524,6 +4551,7 @@ const _im=$('installModal'); if(_im) _im.addEventListener('click', e=>{ if(e.tar
 /* TRIP PLANNER */
 let tripStart=null, tripDestId='', tripDestCustom=null, tripStopIds=new Set(), tripLine=null;
 let tripPlanOrder=null; /* the planned trip's stop order (contact ids) once the person has arranged it - their order wins over the automatic best order */
+let tripExtraIds=new Set(); /* v5.4.10: stops added by search that the Detour filter would hide */
 let tripStopsQuery='';  /* step-4 search text for the people-to-visit list */
 let tripShowMode='all', tripShowCustomMiles=NaN; /* v5.2.3: blank Within box, no hidden default */
 try{ const _sm=JSON.parse(localStorage.getItem('tripShowV1')||'null'); if(_sm&&_sm.mode){ tripShowMode=_sm.mode; if(typeof _sm.custom==='number') tripShowCustomMiles=_sm.custom; } }catch(e){} /* v5.2.3: remember the step-3 choice */
@@ -4633,6 +4661,7 @@ function renderTripPlanner(){
   const visible=rows.filter(r=>{
     if(!canFilter||limit===Infinity) return true;
     if(dest&&r.c.id===dest.id) return true;
+    if(tripExtraIds.has(r.c.id)) return true;
     const d=tripDetourDist(r);
     if(d!=null&&d<=limit) return true;
     return false;
@@ -4648,8 +4677,8 @@ function renderTripPlanner(){
   });
   /* Step 4 search - typing a name narrows the tick list to the matches */
   const q=tripStopsQuery.trim().toLowerCase();
-  const shown=q?visible.filter(r=>(((r.c.name||'')+' '+(r.c.city||'')+' '+fullAddress(r.c)).toLowerCase().indexOf(q)>-1)):visible;
-  if(!shown.length) box.innerHTML='<p class="muted" style="padding:12px">'+(q?('No one matches &ldquo;'+escapeHtml(tripStopsQuery.trim())+'&rdquo; - clear the search box to see everyone again.'):'Nobody is that close - widen the distance in step 3 above to see more people.')+'</p>';
+  const shown=q?rows.slice().sort((a,b)=>(a.c.name||'').localeCompare(b.c.name||'')).filter(r=>(((r.c.name||'')+' '+(r.c.city||'')+' '+fullAddress(r.c)).toLowerCase().indexOf(q)>-1)):visible;
+  if(!shown.length) box.innerHTML='<p class="muted" style="padding:12px">'+(q?('No one matches &ldquo;'+escapeHtml(tripStopsQuery.trim())+'&rdquo; - clear the search box to go back to the list.'):'Nobody is that close - widen the Detour distance above to see more people.')+'</p>';
   shown.forEach(({c,w,fromStart})=>{
     const isDest=dest&&c.id===dest.id;
     const onWay=!!(w&&w.dist<=3);
@@ -4660,7 +4689,7 @@ function renderTripPlanner(){
     label.innerHTML=`${avatarHtml(c,true)}<span class="stop-main"><strong>${escapeHtml(c.name||'No name')}</strong><br><span class="muted">${escapeHtml(fullAddress(c))}</span></span>${badge}<input type="checkbox" ${tripStopIds.has(c.id)||isDest?'checked':''} ${isDest?'disabled':''}>`;
     label.addEventListener('click',e=>{ if(e.target.closest('input')) return; e.preventDefault(); openPersonSheet(c.id,badge?label.querySelector('.stop-detour').textContent:''); });
     const chk=label.querySelector('input');
-    chk.addEventListener('change',()=>{ if(chk.checked){ tripStopIds.add(c.id); } else { tripStopIds.delete(c.id); autoTickIds.delete(c.id); } tripPlanOrder=null; });
+    chk.addEventListener('change',()=>{ if(chk.checked){ tripStopIds.add(c.id); if(!visible.some(v=>v.c.id===c.id)) tripExtraIds.add(c.id); } else { tripStopIds.delete(c.id); autoTickIds.delete(c.id); tripExtraIds.delete(c.id); } tripPlanOrder=null; });
     box.appendChild(label);
   });
   updateTripStep4();
@@ -4857,7 +4886,7 @@ function clearTripFromMap(){
   updateTripExitBtn();
   if(map) zoomToArea(currentFilter);
 }
-const _etb=$('exitTripBtn'); if(_etb) _etb.addEventListener('click', ()=>{ clearTripFromMap(); tripStopIds=new Set(); tripPlanOrder=null; const res=$('tripResult'); if(res) res.innerHTML=''; toast('Trip cleared - your map is back to normal'); });
+const _etb=$('exitTripBtn'); if(_etb) _etb.addEventListener('click', ()=>{ clearTripFromMap(); tripStopIds=new Set(); tripExtraIds=new Set(); tripPlanOrder=null; const res=$('tripResult'); if(res) res.innerHTML=''; toast('Trip cleared - your map is back to normal'); });
 /* EDIT TRIP (main map) - go BACK to the Trip Planner page with the plan exactly as left:
    start, destination and ticked people are kept in tripStart / tripDestId / tripDestCustom /
    tripStopIds, and renderTripPlanner() re-renders from them. Nothing is cleared here -
@@ -5105,7 +5134,7 @@ const TRIPBTN_ICONS={
 function renderTripResult(){
   const resEl=$('tripResult'); if(!resEl) return;
   const pts=buildTripPts();
-  if(!pts){ resEl.innerHTML='<p class="muted" style="margin-top:14px">Everyone was taken off this trip - tick people in step 4 above, then tap "Plan trip" again.</p>'; lastTripPts=null; return; }
+  if(!pts){ resEl.innerHTML='<p class="muted" style="margin-top:14px">Everyone was taken off this trip - tick people under Stops above, then tap "Plan trip" again.</p>'; lastTripPts=null; return; }
   const dest=tripDestContact();
   const destPt=tripDestPoint();
   const numContactStops=pts.filter(p=>p.contact).length;
@@ -5165,7 +5194,7 @@ function renderTripResult(){
     /* Exit trip, staying right here in the planner: untick everyone, wipe the
        planned result, and empty the start and destination boxes too. */
     clearTripFromMap();
-    tripStopIds=new Set(); tripPlanOrder=null;
+    tripStopIds=new Set(); tripExtraIds=new Set(); tripPlanOrder=null;
     tripStart=null; tripDestId=''; clearTripDestCustom(true);
     const res=$('tripResult'); if(res) res.innerHTML='';
     const sl=$('tripStartLabel'); if(sl) sl.textContent='';
@@ -5670,7 +5699,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Who\'s near me now?: the big button under the map on the main page. It uses the phone\'s location and lists the closest contacts first; it can be sorted by distance or by name.',
 '- Driving mode: tap the big green "Start driving" button under the map. The map follows you, and when you come within the alert distance of a contact who is on your map, an alert pops up with a sound and the person\'s name and distance, with Call, Directions and Dismiss buttons, and a copy button beside the address. If several people are near, their alerts come one at a time - Dismiss shows the next person, and "Dismiss all" clears the whole line at once. Be honest about the limit: alerts work ONLY while the app is open on the screen - the app cannot alert when it is closed. Tap "Stop" to leave driving mode.',
 '- Settings live in the Menu (the gold Menu button at the top) → "Settings" - it opens its own page with everything about alerts: Alert distance (1, 2, 5 or 10 miles, or a custom number typed in the Custom distance box); Map view while driving (how much map shows around you); Alert sound - on/off, pick from the list of sounds or choose your own sound or music file from the phone, "Hear it" previews it; Notifications - turn them on or off.',
-'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". Step 1: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. Step 2: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). Step 3: "How far out of your way are you ready to go?" - En route, 1, 2, 5 or 10 mi, your own number of miles typed into the Within box, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. Step 4: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Return to start at the end" and the minutes at each visit. "Plan trip - best order" works out the best visiting order with the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip - best order") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
+'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". The From box: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. The Destination box: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). The Detour section: "How far out of your way are you ready to go?" - En route, 1, 2, 5 or 10 mi, your own number of miles typed into the Within box, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. The Stops list: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Return to start at the end" and the minutes at each visit. "Plan trip - best order" works out the best visiting order with the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip - best order") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
 '- Notes: every contact has a Notes button (on their card and on their page). Write a note and save it. Tapping an older note opens it, with Edit and Delete inside.',
 '- Photos: in the add/edit form, "Pin picture" is the picture shown on the map pin. "Profile photo" can be the Same as pin picture, a Different picture, or None.',
 '- Feedback: Menu → "Feedback" - type a message or record a voice note; it goes to Mendel, who runs the app.',
