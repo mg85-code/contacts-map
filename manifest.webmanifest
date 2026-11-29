@@ -1,0 +1,24 @@
+{
+  "name": "The Rebbe's Waze",
+  "short_name": "The Rebbe's Waze",
+  "description": "Contacts map for Mivtzoim rounds \u2014 tefillin and Divrei Torah.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fdf8ec",
+  "theme_color": "#36735a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
