@@ -2290,6 +2290,14 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 /* v5.4.45 - swap button centered horizontally on the seam between the cards */
 #tripPanel .trip-swap{right:auto !important;left:50% !important;transform:translateX(-50%)}
 #tripPanel .trip-swap:active{transform:translateX(-50%) scale(.95)}
+/* v5.4.47 - Google map bubble: default close hidden, own X in the corner */
+.gm-style .gm-style-iw-chr,.gm-style .gm-ui-hover-effect{display:none !important}
+.gm-style .gm-style-iw-c{padding:14px 12px 10px !important}
+.gm-style .gm-style-iw-d{overflow:visible !important}
+.gm-wrap{position:relative}
+.gm-wrap .gm-popup{padding-top:10px;box-sizing:content-box}
+.gm-x{position:absolute;top:-11px;right:-9px;z-index:5;width:26px !important;height:26px !important;min-width:0 !important;min-height:0 !important;flex:none;box-sizing:border-box;line-height:1;border-radius:50%;border:0;background:rgba(0,0,0,.05);color:var(--green);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gm-x:active{background:rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -2380,7 +2388,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.46</div>
+      <div class="side-version">Version 5.4.47</div>
     </div>
   </aside>
 
@@ -3416,6 +3424,17 @@ function gPaddedBounds(pts, frac){
   b.extend(new google.maps.LatLng(sw.lat()-dLat, sw.lng()-dLng));
   return b;
 }
+/* v5.4.47 - Google bubble: Google's own close button is hidden and replaced by our own X, placed in the bubble's top-right corner by our CSS (same look as the Leaflet bubble). Clicking it presses Google's hidden close button, so every closeclick handler still runs. */
+let __gmPatched=false;
+function gmNewInfo(){
+  if(!__gmPatched){ __gmPatched=true;
+    try{ const proto=google.maps.InfoWindow.prototype, orig=proto.setContent;
+      proto.setContent=function(c){ if(typeof c==='string' && c.indexOf('<div class="gm-popup">')===0){ c='<div class="gm-wrap"><button type="button" class="gm-x" aria-label="Close" title="Close" onclick="gmCloseBubble(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+c+'</div>'; } return orig.call(this,c); };
+    }catch(e){}
+  }
+  return new google.maps.InfoWindow({maxWidth:264});
+}
+function gmCloseBubble(btn){ try{ const c=btn.closest('.gm-style-iw-c'); const d=c&&c.querySelector('.gm-ui-hover-effect'); if(d) d.click(); }catch(e){} }
 function gOpenPopup(info, gmap, c, pos){
   info.setContent('<div class="gm-popup">'+popupHtml(c)+'</div>');
   info.setPosition(pos);
@@ -3424,7 +3443,7 @@ function gOpenPopup(info, gmap, c, pos){
 function initGoogleMap(){
   if(gMap||typeof google==='undefined'||!google.maps||!google.maps.Map) return;
   gMap=new google.maps.Map($('map'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
-  gInfo=new google.maps.InfoWindow({maxWidth:264});
+  gInfo=gmNewInfo();
   gInfo.addListener('closeclick',()=>{ gOpenCid=null; });
   attachRecenterGoogle(gMap,'main'); updateUserDots();
   renderMarkers();
@@ -4834,7 +4853,7 @@ function initDriveMap(){
     if(gDriveMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gDriveMap,'resize'); }catch(e){} },100); return; }
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
     gDriveMap=new google.maps.Map($('driveMap'),{center:{lat:40.68,lng:-73.95},zoom:15,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
-    gDriveInfo=new google.maps.InfoWindow({maxWidth:264});
+    gDriveInfo=gmNewInfo();
     gDriveInfo.addListener('closeclick',()=>{ gDriveOpenCid=null; });
     attachRecenterGoogle(gDriveMap,'drive'); updateUserDots();
     return;
@@ -5367,7 +5386,7 @@ function initTripPreviewMap(){
     if(gTripMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gTripMap,'resize'); }catch(e){} },80); return; }
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
     gTripMap=new google.maps.Map($('tripPreviewMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
-    gTripInfo=new google.maps.InfoWindow({maxWidth:264});
+    gTripInfo=gmNewInfo();
     attachRecenterGoogle(gTripMap,'trip'); updateUserDots();
     return;
   }
@@ -5572,7 +5591,7 @@ function initTripRouteMap(){
     if(gRouteMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gRouteMap,'resize'); }catch(e){} },80); return; }
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
     gRouteMap=new google.maps.Map($('tripRouteMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
-    gRouteInfo=new google.maps.InfoWindow({maxWidth:264});
+    gRouteInfo=gmNewInfo();
     attachRecenterGoogle(gRouteMap,'route'); updateUserDots();
     gRouteMap.addListener('idle',()=>routeViewRedraw());
     return;
