@@ -2377,6 +2377,12 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .side-feedback svg{width:20px;height:20px}
 .side-footer{display:flex;flex-direction:column;align-items:center}
 .side-version{width:100%;text-align:center}
+
+/* v5.4.58: trip preview map full screen */
+#tripPreviewMap.tp-full .leaflet-bottom{bottom:0}
+.tp-expand{display:inline-flex;align-items:center;gap:6px;background:#fffdf6;color:#0e3b2c;border:1.5px solid #c19a4b;border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.tp-expand.tp-on{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:99995;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#tripPreviewMap.tp-full{position:fixed !important;inset:0 0 calc(76px + env(safe-area-inset-bottom)) 0 !important;width:100vw !important;height:auto !important;z-index:99990 !important;border-radius:0 !important;border:0 !important;margin:0 !important}
 </style>
 </head>
 <body>
@@ -2467,7 +2473,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.57</div>
+      <div class="side-version">Version 5.4.58</div>
     </div>
   </aside>
 
@@ -2782,6 +2788,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
         <div id="tripPreviewWrap" style="display:none;margin-top:16px;border:1px solid var(--gold);border-radius:14px;padding:14px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
             <h3 style="margin:0">Trip preview</h3>
+            <button type="button" id="tripExpandBtn" class="tp-expand" aria-label="Open map full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
           </div>
           <div id="tripPreviewMap" style="margin-top:12px"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
@@ -5524,7 +5531,7 @@ function thinDetourLinks(links,keepPts){
   /* v5.4.35: once the map is showing its own view (zoomed in, toggled, moved), space the labels by what is on screen, not by the whole route (a long route hid every label) */
   if(window.__noFit){ const v=routeViewSpan(); if(v&&v.la>0&&v.ln>0){ sLa=v.la; sLn=v.ln; } }
   const taken=keepPts.map(p=>({lat:p.lat,lng:p.lng})); const out=[];
-  links.forEach(l=>{ const bad=taken.some(t=>Math.abs(t.lng-l.mid.lng)/sLn<0.22&&Math.abs(t.lat-l.mid.lat)/sLa<0.09); if(bad) return; taken.push(l.mid); out.push(l); });
+  links.forEach(l=>{ const bad=taken.some(t=>Math.abs(t.lng-l.mid.lng)/sLn<0.11&&Math.abs(t.lat-l.mid.lat)/sLa<0.05); if(bad) return; taken.push(l.mid); out.push(l); });
   return out;
 }
 function tripStartNearMe(){ return !!(myLoc&&tripStart&&haversineMiles(myLoc.lat,myLoc.lng,tripStart.lat,tripStart.lng)<0.15); }
@@ -5540,9 +5547,9 @@ function tripDetourLinks(pts){
       const r=distToSegmentMiles({lat:c.lat,lng:c.lng},a,b);
       if(!best||r.dist<best.d) best={d:r.dist,pt:{lat:a.lat+(b.lat-a.lat)*r.t,lng:a.lng+(b.lng-a.lng)*r.t}};
     }
-    if(best&&best.d<=3&&best.d>=0.06) out.push({c:c,from:best.pt,d:best.d,mid:{lat:(best.pt.lat+c.lat)/2,lng:(best.pt.lng+c.lng)/2}});
+    if(best&&best.d<=40&&best.d>=0.06) out.push({c:c,from:best.pt,d:best.d,mid:{lat:(best.pt.lat+c.lat)/2,lng:(best.pt.lng+c.lng)/2}});
   });
-  out.sort((x,y)=>x.d-y.d); return out.slice(0,8);
+  out.sort((x,y)=>x.d-y.d); return out.slice(0,80);
 }
 function detourPillHtml(d){ return '<div style="position:relative"><span class="detour-pill">+'+d.toFixed(1)+' mi</span></div>'; }
 function drawTripPreview(pts){
@@ -5580,7 +5587,7 @@ function drawTripPreview(pts){
     const hit=(a,b)=>!(a[2]<b[0]||a[0]>b[2]||a[3]<b[1]||a[1]>b[3]);
     tripDetourLinks(pts).forEach(l=>{
       const q=tripPreviewMap.latLngToContainerPoint([l.mid.lat,l.mid.lng]); const w=62,h=18,g=13;
-      const cands=[[q.x-w/2,q.y-h/2,'mid'],[q.x-w/2,q.y+g-6,'down'],[q.x-w/2,q.y-g-h+6,'up'],[q.x+g,q.y-h/2,'right'],[q.x-g-w,q.y-h/2,'left']];
+      const cands=[[q.x-w/2,q.y-h/2,'mid'],[q.x-w/2,q.y+g-6,'down'],[q.x-w/2,q.y-g-h+6,'up'],[q.x+g,q.y-h/2,'right'],[q.x-g-w,q.y-h/2,'left'],[q.x-w/2,q.y+g+10,'down2'],[q.x-w/2,q.y-g-h-4,'up2'],[q.x+g,q.y+4,'r2'],[q.x-g-w,q.y+4,'l2'],[q.x+g,q.y-h-4,'r3'],[q.x-g-w,q.y-h-4,'l3']];
       for(const c of cands){ const r=[c[0],c[1],c[0]+w,c[1]+h]; if(r[0]<2||r[1]<2||r[2]>sz.x-2||r[3]>sz.y-2) continue; if(taken.some(t=>hit(r,t))) continue;
         taken.push(r);
         const html='<div style="position:relative"><span class="detour-pill" style="transform:none;left:'+Math.round(c[0]-q.x)+'px;top:'+Math.round(c[1]-q.y)+'px">+'+l.d.toFixed(1)+' mi</span></div>';
@@ -6834,6 +6841,17 @@ function fitTopbar(){ try{
   if(need>room && room>40){ const k=Math.max(.55,room/need); t.style.setProperty('font-size',(base*k).toFixed(2)+'px','important'); if(he) he.style.setProperty('font-size',(baseHe*k).toFixed(2)+'px','important'); }
 }catch(e){} }
 window.addEventListener('resize',fitTopbar); window.addEventListener('load',()=>{fitTopbar(); setTimeout(fitTopbar,600); setTimeout(fitTopbar,2500);}); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitTopbar); setTimeout(fitTopbar,300);
+
+/* v5.4.58: expand / close the trip preview map */
+(function(){ const b=document.getElementById('tripExpandBtn'); if(!b) return;
+  b.addEventListener('click',function(){
+    const m=document.getElementById('tripPreviewMap'); const on=!m.classList.contains('tp-full');
+    m.classList.toggle('tp-full',on); b.classList.toggle('tp-on',on);
+    b.querySelector('span').textContent=on?'Close':'Full screen';
+    document.body.style.overflow=on?'hidden':'';
+    setTimeout(function(){ try{ if(mapEngine==='google'){ if(gTripMap) google.maps.event.trigger(gTripMap,'resize'); } else if(tripPreviewMap) tripPreviewMap.invalidateSize(); if(lastTripPts) drawTripPreview(lastTripPts); }catch(e){} },80);
+  });
+})();
 </script>
 </body>
 </html>
