@@ -2394,6 +2394,12 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #startDrivingTop.mp-row{background:linear-gradient(180deg,#d9b865,#c19a4b) !important;color:#fffdf5 !important;border:1.5px solid #a98334 !important}
 #startDrivingTop.mp-row>svg:first-child{background:rgba(255,253,245,.22);color:#fffdf5}
 #openNearBtn.mp-row .mp-chev,#startDrivingTop.mp-row .mp-chev{width:16px;height:16px}
+
+/* v5.4.60: no subtext line; Start driving in soft gold with green text */
+#openNearBtn.mp-row>span::after,#startDrivingTop.mp-row>span::after{content:none !important;display:none !important}
+#openNearBtn.mp-row,#startDrivingTop.mp-row{padding:11px 14px !important}
+#startDrivingTop.mp-row{background:linear-gradient(180deg,#f7e7b4,#eed48a) !important;color:#0e3b2c !important;border:1.5px solid #c19a4b !important}
+#startDrivingTop.mp-row>svg:first-child{background:rgba(14,59,44,.09);color:#0e3b2c}
 </style>
 </head>
 <body>
@@ -2484,7 +2490,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.59</div>
+      <div class="side-version">Version 5.4.60</div>
     </div>
   </aside>
 
