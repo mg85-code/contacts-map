@@ -2007,7 +2007,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.1</div>
+      <div class="side-version">Version 5.4.2</div>
     </div>
   </aside>
 
@@ -3288,7 +3288,7 @@ function renderList(){
     `;
     card.querySelector('.onmap-toggle').addEventListener('change', async e=>{ await updateContact(c.id,{onMap:e.target.checked}); toast(e.target.checked?'Added to your map':'Removed from map'); });
     const openEl=card.querySelector('.contact-open');
-    if(openEl) openEl.addEventListener('click', ()=>openPersonSheet(c.id));
+    if(openEl) openEl.addEventListener('click', ()=>openContactView(c.id));
     const cardCopyBtn=card.querySelector('.card-copy-btn');
     if(cardCopyBtn) cardCopyBtn.addEventListener('click', e=>{ e.stopPropagation(); copyTextToClipboard(cardAddr,cardCopyBtn); });
     card.querySelector('.note-btn').addEventListener('click', ()=>{ openNotes(c.id); });
