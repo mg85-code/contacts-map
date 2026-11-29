@@ -2318,6 +2318,17 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 @media(min-width:700px){#contactsOverlay #contactsAddBtn{right:calc(50% - 300px + 14px) !important}}
 /* v5.4.48b - tablet: bottom bar full width like the top header; buttons stay in the 600px column */
 @media(min-width:700px){.tab-bar{max-width:none !important;width:100% !important;padding-left:calc(50% - 300px + 8px) !important;padding-right:calc(50% - 300px + 8px) !important;box-sizing:border-box}}
+/* v5.4.53 - header can never run under the Ask AI button: row never wraps, text block shrinks, JS fits the title to the room left */
+.topbar{flex-wrap:nowrap !important}
+.topbar>div:not(.topbar-logo){min-width:0;flex:1 1 auto}
+.topbar .topbar-title-wrap{max-width:100%}
+.topbar .topbar-title{white-space:nowrap}
+@media (max-width:430px){.topbar .menu-btn{width:40px !important;min-width:40px;height:40px !important;min-height:40px !important}.topbar-logo{width:42px !important;height:42px !important}.topbar>div:not(.topbar-logo){gap:8px !important}}
+#aiTopBtn{flex:none !important}
+.side-download{display:none !important} /* v5.4.53: Download the app only on welcome + Map */
+#contactsOverlay .sort-bar{flex-wrap:wrap !important;row-gap:6px} /* v5.4.53: sort pills wrap instead of running off the screen on small phones */
+@media (max-width:380px){.contacts-head>div>div:first-child{font-size:19px !important;white-space:nowrap}.contacts-head .back-btn{font-size:15px !important;padding:9px 12px !important;min-height:0}.contacts-head .back-btn svg{width:18px;height:18px}} /* v5.4.53: page title never runs under the Back button on small phones */
+@media (max-width:345px){.contacts-head>div>div:first-child{font-size:16.5px !important}.contacts-head>div>div:first-child svg{width:19px;height:19px}.contacts-head .back-btn{font-size:14px !important;padding:8px 10px !important;gap:4px}.contacts-head .back-btn .back-arrow svg{width:15px;height:15px}.contacts-head>.ai-top{left:6px}}
 </style>
 </head>
 <body>
@@ -2408,7 +2419,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.52</div>
+      <div class="side-version">Version 5.4.53</div>
     </div>
   </aside>
 
@@ -4559,7 +4570,7 @@ const _acdDrive=$('applyCustomDistDrive'); if(_acdDrive) _acdDrive.addEventListe
 /* Enter key in custom fields applies immediately */
 [['customDist','applyCustomDist'],['customDistDrive','applyCustomDistDrive'],['customView','applyCustomView'],['customViewDrive','applyCustomViewDrive']].forEach(([inp,btn])=>{ const el=$(inp); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$(btn); if(b) b.click(); } }); });
 document.querySelectorAll('#viewBtns .view-btn').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cv=$('customView'); if(cv) cv.value=''; const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
-(function(){ const tpl=document.querySelector('#appScreen .footer'); if(!tpl) return; ['contactsOverlay','tripOverlay','settingsOverlay','bonusesOverlay','inboxOverlay','accountOverlay','keysOverlay'].forEach(function(id){ const o=$(id); if(!o||o.querySelector('.footer')) return; const f=tpl.cloneNode(true); f.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); }); const btn=f.querySelector('.btn-download'); if(btn) btn.addEventListener('click',function(){ const main=$('downloadBtnMain'); if(main) main.click(); }); o.appendChild(f); }); })();
+(function(){ const tpl=document.querySelector('#appScreen .footer'); if(!tpl) return; ['contactsOverlay','tripOverlay','settingsOverlay','bonusesOverlay','inboxOverlay','accountOverlay','keysOverlay'].forEach(function(id){ const o=$(id); if(!o||o.querySelector('.footer')) return; const f=tpl.cloneNode(true); f.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); }); const btn=f.querySelector('.btn-download'); if(btn){ const par=btn.parentNode; btn.remove(); if(par&&par!==f&&!par.children.length&&!par.textContent.trim()) par.remove(); } /* v5.4.53: Download the app only on welcome + Map */ o.appendChild(f); }); })();
 [['driveViewToggle','driveViewBody'],['driveDistToggle','driveDistBody']].forEach(function(pair){ const tb=$(pair[0]), bb=$(pair[1]); if(tb&&bb) tb.addEventListener('click',()=>{ const open=bb.style.display==='none'; bb.style.display=open?'block':'none'; tb.setAttribute('aria-expanded',open?'true':'false'); tb.classList.toggle('open',open); }); });
 document.querySelectorAll('.drive-view').forEach(b=>b.addEventListener('click',()=>{ viewMiles=parseFloat(b.dataset.miles); const cvd=$('customViewDrive'); if(cvd) cvd.value=''; updateViewUI(); zoomMapsToRadius(viewMiles); toast('Map view: '+viewMiles+' miles around you'); }));
 $('applyCustomView').addEventListener('click',()=>{ const v=parseFloat($('customView').value); if(isNaN(v)||v<=0||v>50){ toast('Type a view radius between 0.25 and 50 miles'); return; } viewMiles=v; const cvd=$('customViewDrive'); if(cvd) cvd.value=v; updateViewUI(); zoomMapsToRadius(v); toast('Map view: '+v+' miles around you'); });
@@ -6747,6 +6758,18 @@ async function startHelpVoiceRecord(){
     x.hidden=true; inp.focus();
   });
 })();
+
+/* v5.4.53 fitTopbar: shrink the title text until it ends before the Ask AI button (any phone width, any system font size) */
+function fitTopbar(){ try{
+  const t=document.querySelector('.topbar .topbar-title'), he=document.querySelector('.topbar .topbar-title-he'), w=document.querySelector('.topbar-title-wrap'), ai=$('aiTopBtn');
+  if(!t||!w||!ai||!ai.offsetWidth||!w.offsetWidth) return;
+  t.style.removeProperty('font-size'); if(he) he.style.removeProperty('font-size');
+  const base=parseFloat(getComputedStyle(t).fontSize), baseHe=he?parseFloat(getComputedStyle(he).fontSize):0;
+  const room=ai.getBoundingClientRect().left-10-w.getBoundingClientRect().left;
+  const need=w.getBoundingClientRect().width;
+  if(need>room && room>40){ const k=Math.max(.55,room/need); t.style.setProperty('font-size',(base*k).toFixed(2)+'px','important'); if(he) he.style.setProperty('font-size',(baseHe*k).toFixed(2)+'px','important'); }
+}catch(e){} }
+window.addEventListener('resize',fitTopbar); window.addEventListener('load',()=>{fitTopbar(); setTimeout(fitTopbar,600); setTimeout(fitTopbar,2500);}); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitTopbar); setTimeout(fitTopbar,300);
 </script>
 </body>
 </html>
