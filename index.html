@@ -2383,6 +2383,17 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .tp-expand{display:inline-flex;align-items:center;gap:6px;background:#fffdf6;color:#0e3b2c;border:1.5px solid #c19a4b;border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 .tp-expand.tp-on{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:99995;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 #tripPreviewMap.tp-full{position:fixed !important;inset:0 0 calc(76px + env(safe-area-inset-bottom)) 0 !important;width:100vw !important;height:auto !important;z-index:99990 !important;border-radius:0 !important;border:0 !important;margin:0 !important}
+
+/* v5.4.59: Map page buttons, stacked compact cards (option D) */
+#openNearBtn.mp-row,#startDrivingTop.mp-row{min-height:0 !important;padding:8px 12px !important;gap:11px;border-radius:14px !important;margin-top:8px !important;font:600 15px/1.2 Inter,system-ui,sans-serif !important;box-shadow:none !important;text-shadow:none}
+#openNearBtn.mp-row>svg:first-child,#startDrivingTop.mp-row>svg:first-child{flex:none;box-sizing:content-box;width:19px;height:19px;padding:7px;border-radius:50%;background:rgba(14,59,44,.09);color:#0e3b2c}
+#openNearBtn.mp-row>span,#startDrivingTop.mp-row>span{display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:15px}
+#openNearBtn.mp-row>span::after{content:"See who is close to you right now";font-weight:400;font-size:11.5px;opacity:.78}
+#startDrivingTop.mp-row>span::after{content:"The map follows you and alerts you";font-weight:400;font-size:11.5px;opacity:.85}
+#openNearBtn.mp-row{background:#fffaf0 !important;color:#0e3b2c !important;border:1.5px solid #c19a4b !important}
+#startDrivingTop.mp-row{background:linear-gradient(180deg,#d9b865,#c19a4b) !important;color:#fffdf5 !important;border:1.5px solid #a98334 !important}
+#startDrivingTop.mp-row>svg:first-child{background:rgba(255,253,245,.22);color:#fffdf5}
+#openNearBtn.mp-row .mp-chev,#startDrivingTop.mp-row .mp-chev{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -2473,7 +2484,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.58</div>
+      <div class="side-version">Version 5.4.59</div>
     </div>
   </aside>
 
