@@ -2140,6 +2140,22 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 #aiTopBtn{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(196,168,240,.85);background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 0 0 3px rgba(155,114,203,.12)}
 #aiTopBtn svg{width:24px;height:24px;position:static;margin:0}
 .toggle-row{border-top:1px solid var(--line) !important}
+
+/* v5.4.21: Trip Planner route timeline (option 2). Revert = previous commit (de70118). From + Destination share one card joined by a dotted rail */
+#tripPanel .trip-step.ts-1,#tripPanel .trip-step.ts-2{position:relative;padding-left:46px;background:#fff !important}
+#tripPanel .trip-step.ts-1{z-index:2;border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0;margin-bottom:-12px;padding-bottom:8px}
+#tripPanel .trip-step.ts-2{border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid var(--line);padding-top:12px}
+#tripPanel .trip-step.ts-1>div:first-child,#tripPanel .trip-step.ts-2>label:first-child{font-size:11.5px !important;letter-spacing:.09em;text-transform:uppercase;color:#a07d2a !important;margin-bottom:6px !important}
+#tripPanel .trip-step.ts-1::before{content:"";position:absolute;left:19px;top:93px;width:12px;height:12px;border-radius:50%;background:#2e9e5b;box-shadow:0 0 0 4px rgba(46,158,91,.16)}
+#tripPanel .trip-step.ts-2::before{content:"";position:absolute;left:20px;top:48px;width:11px;height:11px;border-radius:3px;background:#c9a04a;box-shadow:0 0 0 4px rgba(201,160,74,.20)}
+#tripPanel .trip-step.ts-1::after{content:"";position:absolute;left:24px;top:111px;bottom:-48px;border-left:2px dotted #c9a04a}
+@media (max-width:360px){#tripPanel .trip-step.ts-1,#tripPanel .trip-step.ts-2{padding-left:40px}}
+
+/* v5.4.21: Ask AI soft pill (sparkle + AI) on every screen head */
+#aiTopBtn,.ai-top{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;min-width:58px;padding:0 11px 0 8px;border-radius:17px;border:1.5px solid rgba(196,168,240,.85);background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(236,226,252,.95));color:#4b2f86;font:800 13px/1 Manrope,Inter,system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 1px 6px rgba(120,80,200,.28);cursor:pointer;margin-left:auto;flex:none}
+#aiTopBtn svg,.ai-top svg{width:20px;height:20px;position:static;margin:0}
+.contacts-head{position:relative}
+.contacts-head>.ai-top{position:absolute;left:10px;top:50%;transform:translateY(-50%);margin:0;z-index:3}
 </style>
 </head>
 <body>
@@ -2230,7 +2246,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.20</div>
+      <div class="side-version">Version 5.4.21</div>
     </div>
   </aside>
 
@@ -6368,9 +6384,12 @@ async function startHelpVoiceRecord(){
 })();
 </script>
 <script>
-(function(){ var m=document.querySelector('#drawerHelpBtn .ai-spark'), b=document.getElementById('aiTopBtn'); if(!m||!b) return;
- var h=m.outerHTML.replace(/aiG1/g,'aiG1t').replace(/aiG2/g,'aiG2t').replace(/aiG3/g,'aiG3t'); b.innerHTML=h;
- b.addEventListener('click',function(){ var x=document.getElementById('drawerHelpBtn'); if(x) x.click(); }); })();
+(function(){ var m=document.querySelector('#drawerHelpBtn .ai-spark'); if(!m) return; var n=0;
+ function mk(b){ n++; var h=m.outerHTML.replace(/aiG(\d)/g,'aiG$1x'+n); b.innerHTML=h+'<span>AI</span>'; b.setAttribute('aria-label','Ask AI'); b.title='Ask AI';
+  b.addEventListener('click',function(e){ e.stopPropagation(); var x=document.getElementById('drawerHelpBtn'); if(x) x.click(); }); }
+ var top=document.getElementById('aiTopBtn'); if(top) mk(top);
+ document.querySelectorAll('.contacts-head').forEach(function(h){ var b=document.createElement('button'); b.type='button'; b.className='ai-top'; mk(b); h.appendChild(b); });
+})();
 </script>
 </body>
 </html>
