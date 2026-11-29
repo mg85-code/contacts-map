@@ -2211,8 +2211,8 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 .rt-lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#a07d2a;font-weight:700}
 .rt-val{font-size:15px;font-weight:600;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
 .rt-val.rt-empty{color:#9b8d68;font-weight:500}
-#tripPanel .trip-step.ts-1::before,#tripPanel .trip-step.ts-2::before,#tripPanel .trip-step.ts-1::after{content:none !important;display:none !important}
-#tripPanel .trip-step.ts-1,#tripPanel .trip-step.ts-2{padding-left:14px !important;margin-bottom:0 !important;border:1px solid var(--line) !important;border-radius:18px !important;padding-top:14px !important;padding-bottom:14px !important}
+.rt-card{display:none !important}
+#tripPanel .trip-step.ts-1::after{border-left:2px solid #e2cc94 !important}
 
 /* v5.4.30: smoother slides. Transform and opacity only, gentle ease-out about 300 ms, backdrop fades with it */
 .side-panel{will-change:transform;transform:translate3d(-105%,0,0);transition:transform .3s cubic-bezier(.22,1,.36,1) !important;backface-visibility:hidden}
@@ -2235,6 +2235,12 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
 
 /* v5.4.31: the route card is the only Trip top graphic (old arc motif hidden, kept in the DOM) */
 .trip-motif-wrap{display:none !important}
+
+/* v5.4.31: Trip rail back beside From/Destination (solid line); route card hidden. Map pop-up X centered in its own tap target */
+.leaflet-popup-close-button{top:3px !important;right:3px !important;width:28px !important;height:28px !important;padding:0 !important;font-size:18px !important;line-height:28px !important;text-align:center !important}
+.gm-style .gm-style-iw-chr{top:4px !important;right:4px !important}
+.gm-style .gm-ui-hover-effect{position:relative !important;top:0 !important;right:0 !important;width:28px !important;height:28px !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:0 !important}
+.gm-style .gm-ui-hover-effect>span{width:14px !important;height:14px !important;margin:0 !important}
 </style>
 </head>
 <body>
@@ -2325,7 +2331,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.31</div>
+      <div class="side-version">Version 5.4.32</div>
     </div>
   </aside>
 
@@ -3427,7 +3433,6 @@ function openContactFromMap(id){
   try{ if(gDriveInfo) gDriveInfo.close(); }catch(e){}
   if($('drivingOverlay').classList.contains('open')) stopDriving();
   const inp=$('contactsSearchInput'); if(inp) inp.value=''; contactsSearchTerm='';
-  openContactsPage();
   openContactView(id);
 }
 /* CONTACT VIEW - tapping a person (card, search result, map popup) opens their own
@@ -3437,8 +3442,17 @@ function openContactFromMap(id){
    picture carries a camera badge and is itself the way to change the picture,
    and one roomy row of round icons does Call, WhatsApp, Directions and Notes. */
 let contactViewId=null;
+function cvOriginLabel(){
+  const op=id=>{ const e=$(id); return !!(e&&e.classList.contains('open')); };
+  if(op('contactsOverlay')) return 'Back to contacts';
+  if(op('tripOverlay')) return 'Back to trip planner';
+  if(op('nearOverlay')) return "Back to who's near me";
+  if(op('settingsOverlay')) return 'Back';
+  return 'Back to map';
+}
 function openContactView(id){
   contactViewId=id;
+  try{ const bl=document.querySelector('#closeContactViewBtn .back-label'); if(bl) bl.textContent=cvOriginLabel(); }catch(e){}
   renderContactView();
   const o=$('contactViewOverlay'); if(o){ o.classList.add('open'); o.scrollTop=0; }
   document.body.style.overflow='hidden';
@@ -3446,6 +3460,7 @@ function openContactView(id){
 function closeContactView(){
   contactViewId=null;
   const o=$('contactViewOverlay'); if(o) o.classList.remove('open');
+  try{ const anyOpen=['contactsOverlay','tripOverlay','nearOverlay','settingsOverlay','inboxOverlay','bonusesOverlay','keysOverlay','accountOverlay','drivingOverlay','addOverlay','editOverlay'].some(id=>{ const e=$(id); return e&&e.classList.contains('open'); }); if(!anyOpen) document.body.style.overflow=''; }catch(e){}
 }
 function renderContactView(){
   const body=$('contactViewBody'); if(!body) return;
