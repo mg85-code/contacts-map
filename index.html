@@ -2355,7 +2355,7 @@ svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.4em;stroke
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.40</div>
+      <div class="side-version">Version 5.4.41</div>
     </div>
   </aside>
 
@@ -3353,7 +3353,7 @@ function recenterToMe(which){
       if(mapEngine==='google'&&gMap){ try{ gMap.panTo({lat:myLoc.lat,lng:myLoc.lng}); if((gMap.getZoom()||0)<13) gMap.setZoom(13); }catch(e){} }
       else if(map){ try{ map.flyTo([myLoc.lat,myLoc.lng], Math.max(map.getZoom(),13), {duration:0.6}); }catch(e){} }
     } else if(which==='drive'){
-      updateDriveMap(); /* re-fits the around-you circle on you - the follow-me behaviour */
+      driveFollow=true; updateDriveMap(); /* re-fits the around-you circle on you - the follow-me behaviour */
     } else if(which==='trip'){
       if(mapEngine==='google'&&gTripMap){ try{ gTripMap.panTo({lat:myLoc.lat,lng:myLoc.lng}); if((gTripMap.getZoom()||0)<13) gTripMap.setZoom(13); }catch(e){} }
       else if(tripPreviewMap){ try{ tripPreviewMap.flyTo([myLoc.lat,myLoc.lng], Math.max(tripPreviewMap.getZoom(),13), {duration:0.6}); }catch(e){} }
@@ -4426,14 +4426,14 @@ function updateViewUI(){
   const isPreset=[1,2,5,10].includes(viewMiles);
   const cv=$('customView'); if(cv && !isPreset) cv.value=viewMiles; const cvd=$('customViewDrive'); if(cvd && !isPreset) cvd.value=viewMiles;
   try{ localStorage.setItem('rg_view_miles', String(viewMiles)); }catch(e){}
-  if(myLoc){ applyMainViewRadius(); if($('drivingOverlay').classList.contains('open')) updateDriveMap(); }
+  if(myLoc){ applyMainViewRadius(); if($('drivingOverlay').classList.contains('open')){ driveFollow=true; updateDriveMap(); } }
 }
 function zoomMapsToRadius(miles){
   if(!myLoc) return false;
   /* Main map: draw / update the radius circle and fit exactly to it */
   if(map||gMap){ applyMainViewRadius(); }
   /* Driving map: same radius */
-  if($('drivingOverlay') && $('drivingOverlay').classList.contains('open')){ updateDriveMap(); const dm=document.getElementById('driveMap'); if(dm) dm.scrollIntoView({behavior:'smooth',block:'start'}); }
+  if($('drivingOverlay') && $('drivingOverlay').classList.contains('open')){ driveFollow=true; updateDriveMap(); const dm=document.getElementById('driveMap'); if(dm) dm.scrollIntoView({behavior:'smooth',block:'start'}); }
   else if(map){ const mel=document.getElementById('map'); /* keep main map in view on phones when changing from settings */ }
   return true;
 }
@@ -4772,6 +4772,8 @@ const _daa=$('dismissAllAlerts'); if(_daa) _daa.addEventListener('click',()=>{ a
 let alertAddr=''; let alertContactId=null;
 $('alertCopyAddr').addEventListener('click',()=>{ if(alertAddr) copyTextToClipboard(alertAddr, $('alertCopyAddr')); });
 
+let driveFollow=true; /* v5.4.41: auto-fit to the radius only while following; a manual pan/zoom stops it until Recenter, a new radius or a fresh start */
+(function(){ const el=document.getElementById('driveMap'); if(!el) return; ['pointerdown','touchstart','wheel','dblclick'].forEach(function(t){ el.addEventListener(t,function(){ driveFollow=false; },{passive:true,capture:true}); }); })();
 function initDriveMap(){
   if(mapEngine==='google'){
     if(gDriveMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gDriveMap,'resize'); }catch(e){} },100); return; }
@@ -4807,6 +4809,7 @@ function updateDriveMap(){
   /* Zoomed in close: fit exactly the chosen radius around the driver */
   if(driveRadiusCircle) driveMap.removeLayer(driveRadiusCircle);
   driveRadiusCircle=L.circle([myLoc.lat,myLoc.lng],{radius:viewMiles*1609.34,color:'#c19a4b',opacity:0.55,weight:1.5,fillColor:'#c19a4b',fillOpacity:0.04}).addTo(driveMap);
+  if(!driveFollow) return;
   try{ driveMap.fitBounds(driveRadiusCircle.getBounds(),{padding:[70,70]}); }catch(e){ driveMap.setView([myLoc.lat,myLoc.lng], viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
 }
 /* GOOGLE twin of updateDriveMap - same follow-me behaviour: your dot moves
@@ -4835,10 +4838,11 @@ function gUpdateDriveMap(){
   }
   if(gDriveCircle) gDriveCircle.setMap(null);
   gDriveCircle=new google.maps.Circle({map:gDriveMap,center:{lat:myLoc.lat,lng:myLoc.lng},radius:viewMiles*1609.34,strokeColor:'#c19a4b',strokeOpacity:0.55,strokeWeight:1.5,fillColor:'#c19a4b',fillOpacity:0.04});
+  if(!driveFollow) return;
   try{ gDriveMap.fitBounds(gDriveCircle.getBounds(),70); }catch(e){ gDriveMap.setCenter({lat:myLoc.lat,lng:myLoc.lng}); gDriveMap.setZoom(viewMiles<=1?15:viewMiles<=2?14:viewMiles<=5?12:11); }
 }
 function startDriving(){
-  $('drivingOverlay').classList.add('open'); document.body.style.overflow='hidden';
+  $('drivingOverlay').classList.add('open'); document.body.style.overflow='hidden'; driveFollow=true;
   initDriveMap(); requestWakeLock(); updateDistUI();
   $('driveStatus').textContent='Getting your location…';
   if(!navigator.geolocation){ $('driveStatus').textContent='GPS is not available on this device.'; return; }
