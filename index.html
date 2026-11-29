@@ -1974,6 +1974,34 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 #settingsOverlay .contacts-head{position:relative;justify-content:center;text-align:center}
 #settingsOverlay .contacts-head>div:first-child{flex:0 1 auto;text-align:center}
 #settingsOverlay #closeSettingsBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+
+#accountOverlay{display:none;position:fixed;inset:0;z-index:190;background:var(--cream);overflow:auto;overflow-x:hidden}
+#accountOverlay.open{display:flex;flex-direction:column}
+#accountOverlay>div:nth-child(2){width:100%;box-sizing:border-box;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px)) !important}
+#accountOverlay .acct-card label{display:block;font-weight:700;margin:12px 0 6px}
+#accountOverlay .acct-card input{width:100%;box-sizing:border-box}
+#accountOverlay .contacts-head,#bonusesOverlay .contacts-head,#inboxOverlay .contacts-head{position:relative;justify-content:center;text-align:center}
+#accountOverlay .contacts-head>div:first-child,#bonusesOverlay .contacts-head>div:first-child,#inboxOverlay .contacts-head>div:first-child{flex:0 1 auto;text-align:center}
+#accountOverlay .back-btn,#bonusesOverlay .back-btn,#inboxOverlay .back-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+#signupNames{display:none}
+#signupNames.show{display:block}
+#createBtn{background:var(--paper) !important;color:#5c430a !important;font-weight:600 !important;border:1.5px solid #c19a4b !important;box-shadow:none !important}
+
+/* v5.4.9 smaller map pins (tap area stays 48/32px) and a soft blue glow on your own location dot */
+.photo-marker{width:26px;height:26px;border-width:2px;margin:11px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.photo-marker svg{width:15px;height:15px}
+.pin-num{width:20px;height:20px;font-size:10.5px;border-width:1.5px;margin:6px;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.me-dot-g{box-shadow:0 0 0 4px rgba(66,133,244,.28),0 0 14px 7px rgba(66,133,244,.5);animation:meGlow 2.4s ease-in-out infinite}
+path.me-dot{filter:drop-shadow(0 0 5px rgba(66,133,244,.95)) drop-shadow(0 0 11px rgba(66,133,244,.65));animation:meGlowL 2.4s ease-in-out infinite}
+@keyframes meGlow{0%,100%{box-shadow:0 0 0 3px rgba(66,133,244,.25),0 0 10px 5px rgba(66,133,244,.4)}50%{box-shadow:0 0 0 6px rgba(66,133,244,.18),0 0 18px 9px rgba(66,133,244,.55)}}
+@keyframes meGlowL{0%,100%{opacity:.92}50%{opacity:1}}
+
+.pm-fade{opacity:.6}
+.contacts-head>div>div:first-child::after,.drive-head>div>div:first-child::after{width:96px !important;height:10px !important;margin:6px auto 0 !important;border-radius:0 !important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='10' viewBox='0 0 96 10'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23c19a4b' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23c19a4b'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23c19a4b'/%3E%3Cstop offset='1' stop-color='%23c19a4b' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='4.25' width='42' height='1.5' fill='url(%23a)'/%3E%3Crect x='54' y='4.25' width='42' height='1.5' fill='url(%23b)'/%3E%3Cpath d='M48 .5 52.5 5 48 9.5 43.5 5Z' fill='%23c19a4b'/%3E%3C/svg%3E") center/96px 10px no-repeat !important}
+
+.trip-swipe-hint{margin:8px 4px 0;text-align:center;font-size:12.5px;color:var(--muted);opacity:.85}
+#contactsOverlay #contactsAddBtn{width:52px !important;height:52px !important;min-height:52px !important}
+#contactsOverlay #contactsAddBtn svg{width:24px !important;height:24px !important}
 </style>
 </head>
 <body>
@@ -1998,6 +2026,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
         <strong style="font-size:16px">Log in to your map</strong>
         <span style="font-size:12px;font-weight:700;background:var(--gold-light);color:#5c430a;padding:5px 8px;border-radius:999px">PRIVATE &amp; SAFE</span>
       </div>
+      <div id="signupNames"><label for="firstNameInput">First name</label><input id="firstNameInput" type="text" autocomplete="given-name" placeholder="First name"><label for="lastNameInput">Last name</label><input id="lastNameInput" type="text" autocomplete="family-name" placeholder="Last name"></div>
       <label for="emailInput">Email</label>
       <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com">
       <label for="passwordInput">Password</label>
@@ -2055,23 +2084,14 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
       <button type="button" id="drawerInboxBtn" class="menu-row" style="display:none"><span>📊 Dashboard</span></button>
       <button type="button" id="adminKeysItem" class="menu-row" style="display:none"><span>🔑 App keys - admin</span></button>
       <button type="button" id="drawerBonusesBtn" class="menu-row"><span>🎁 Bonuses</span></button>
-      <div class="menu-item" data-menu="account">
-        <button type="button" class="menu-row" data-menu="account" aria-expanded="false"><span>👤 My account</span><span class="chev" aria-hidden="true">▾</span></button>
-        <div class="menu-body">
-          <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px">
-            <p class="muted" style="margin:0">Signed in as</p>
-            <p style="margin:4px 0 0;font-weight:700;overflow-wrap:anywhere"><span id="signedInEmail"></span></p>
-            <button type="button" id="logoutBtn" class="btn btn-green" style="margin-top:12px">Log out</button>
-          </div>
-        </div>
-      </div>
+      <button type="button" id="drawerAccountBtn" class="menu-row"><span>👤 My account</span></button>
     </nav>
     </div>
     <div class="side-footer">
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px">⬇️ Download the app</button>
       </div>
-      <div class="side-version">Version 5.4.8</div>
+      <div class="side-version">Version 5.4.9</div>
     </div>
   </aside>
 
@@ -2571,6 +2591,25 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
 <div id="addPanelHome" style="display:none"></div>
 
 <!-- BONUSES PAGE -->
+<div id="accountOverlay" role="dialog" aria-label="My account">
+  <div class="contacts-head">
+    <div><div style="font-family:Georgia,serif;font-size:22px;line-height:1">👤 My account</div></div>
+    <button id="closeAccountBtn" class="btn back-btn" style="background:#fff;color:var(--green);font-size:17px;padding:13px 20px"><span class="back-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span><span class="back-label">Back</span></button>
+  </div>
+  <div style="max-width:760px;margin:0 auto;padding:14px">
+    <div class="panel acct-card">
+      <label for="acctFirst">First name</label>
+      <input id="acctFirst" type="text" autocomplete="given-name" placeholder="First name">
+      <label for="acctLast">Last name</label>
+      <input id="acctLast" type="text" autocomplete="family-name" placeholder="Last name">
+      <p class="muted" style="margin:14px 0 0">Email</p>
+      <p style="margin:2px 0 0;font-weight:700;overflow-wrap:anywhere"><span id="signedInEmail"></span></p>
+      <button type="button" id="acctSaveBtn" class="btn btn-gold" style="margin-top:16px;width:100%">Save name</button>
+      <button type="button" id="logoutBtn" class="btn btn-outline" style="margin-top:10px;width:100%">Log out</button>
+    </div>
+  </div>
+</div>
+
 <div id="bonusesOverlay" role="dialog" aria-label="Bonuses">
   <div class="contacts-head">
     <div><div style="font-family:Georgia,serif;font-size:22px;line-height:1">🎁 Bonuses</div></div>
@@ -2758,7 +2797,7 @@ const firebaseOk=initFirebase();
 if(firebaseOk && auth){
   auth.onAuthStateChanged(user=>{
     currentUser=user;
-    if(user){ $('welcomeScreen').style.display='none'; $('appScreen').style.display='block'; /* Always open the main page at the TOP after login - the tall welcome screen used to leave the window scrolled to the bottom of the app page. Jump instantly now, and again after the deferred map init settles, so nothing can leave it parked at the bottom. */ const _toTop=()=>{ try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }; _toTop(); requestAnimationFrame(_toTop); setTimeout(_toTop,150); setTimeout(_toTop,450); $('signedInEmail').textContent=user.email||''; subscribeContacts(); renderSentFeedback(); setTimeout(()=>{ loadAppKeys().then(()=>{ ensureGoogleMaps(); initMap(); }); },80); updateNotifUI(); updateDistUI(); updateViewUI(); updateInboxVisibility(); noteAccountSeen(user); startUserLocationWatch(); }
+    if(user){ $('welcomeScreen').style.display='none'; $('appScreen').style.display='block'; try{ closeSidePanel(); closeSiblingPages('none'); closeContactView(); const _mt=document.querySelector('.tab-btn[data-tab=map]'); if(_mt) _mt.click(); }catch(e){} /* Always open the main page at the TOP after login - the tall welcome screen used to leave the window scrolled to the bottom of the app page. Jump instantly now, and again after the deferred map init settles, so nothing can leave it parked at the bottom. */ const _toTop=()=>{ try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }; _toTop(); requestAnimationFrame(_toTop); setTimeout(_toTop,150); setTimeout(_toTop,450); $('signedInEmail').textContent=user.email||''; subscribeContacts(); renderSentFeedback(); setTimeout(()=>{ loadAppKeys().then(()=>{ ensureGoogleMaps(); initMap(); }); },80); updateNotifUI(); updateDistUI(); updateViewUI(); updateInboxVisibility(); noteAccountSeen(user); startUserLocationWatch(); }
     else { stopUserLocationWatch(); $('welcomeScreen').style.display='flex'; $('appScreen').style.display='none'; if(unsub){unsub(); unsub=null;} if(typeof fbUnsub!=='undefined'&&fbUnsub){fbUnsub(); fbUnsub=null;} contacts=[]; appKeys={gemini:'',maps:''}; stopDriving(); closeContactView(); closeAddSheet(); closeContactsPage(); closeTripPage(); closeNearPage(); closeInboxPage(); closeBonusesPage(); updateInboxVisibility(); }
   });
 } else { $('firebaseError').classList.add('show'); }
@@ -2773,9 +2812,13 @@ $('loginBtn').addEventListener('click', async()=>{
 $('createBtn').addEventListener('click', async()=>{
   showAuthError(''); if(!auth) return;
   const email=$('emailInput').value.trim(), pw=$('passwordInput').value;
+  const sn=$('signupNames'), fn=($('firstNameInput').value||'').trim(), ln=($('lastNameInput').value||'').trim();
+  if(sn && !sn.classList.contains('show')){ sn.classList.add('show'); showAuthError('Add your first and last name, then tap Create account again.'); $('firstNameInput').focus(); return; }
+  if(!fn||!ln){ showAuthError('Enter your first and last name.'); return; }
   if(!email||!pw){ showAuthError('Enter an email and a password (at least 6 characters), then tap Create account.'); return; }
   $('authStatus').textContent='Creating your account…';
-  try{ await auth.createUserWithEmailAndPassword(email,pw); toast('Account created - welcome!'); $('authStatus').textContent=''; }catch(e){ $('authStatus').textContent=''; showAuthError(friendlyAuthError(e)); }
+  window._pendingName={first:fn,last:ln};
+  try{ const cred=await auth.createUserWithEmailAndPassword(email,pw); try{ await cred.user.updateProfile({displayName:fn+' '+ln}); }catch(e2){} toast('Account created - welcome!'); $('authStatus').textContent=''; }catch(e){ $('authStatus').textContent=''; showAuthError(friendlyAuthError(e)); }
 });
 $('forgotBtn').addEventListener('click', async()=>{
   showAuthError(''); if(!auth) return;
@@ -2783,7 +2826,7 @@ $('forgotBtn').addEventListener('click', async()=>{
   if(!email){ showAuthError('Type your email above first, then tap Forgot password - we’ll email you a reset link.'); return; }
   try{ await auth.sendPasswordResetEmail(email); toast('Password reset email sent - check your inbox.'); }catch(e){ showAuthError(friendlyAuthError(e)); }
 });
-$('logoutBtn').addEventListener('click', async()=>{ if(auth) await auth.signOut(); toast('Logged out.'); });
+$('logoutBtn').addEventListener('click', async()=>{ try{ closeSidePanel(); closeSiblingPages('none'); }catch(e){} if(auth) await auth.signOut(); toast('Logged out.'); });
 $('passwordInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('loginBtn').click(); });
 $('togglePassword').addEventListener('click', ()=>{
   const inp=$('passwordInput'); const btn=$('togglePassword'); const show=inp.type==='password';
@@ -2810,8 +2853,10 @@ async function noteAccountSeen(user){
     const ref=db.collection('accounts').doc(user.uid);
     const now=Date.now();
     const snap=await ref.get();
-    if(snap.exists){ await ref.update({email:user.email||'', lastSeen:now}); }
-    else { await ref.set({email:user.email||'', firstSeen:now, lastSeen:now}); }
+    const pn=window._pendingName; const nm=pn?{firstName:pn.first,lastName:pn.last,name:pn.first+' '+pn.last}:{};
+    if(snap.exists){ await ref.update(Object.assign({email:user.email||'', lastSeen:now},nm)); }
+    else { await ref.set(Object.assign({email:user.email||'', firstSeen:now, lastSeen:now},nm)); }
+    window._pendingName=null;
   }catch(e){ /* rules may not allow this yet - fail silently */ }
 }
 function subscribeContacts(){
@@ -2900,7 +2945,7 @@ function defineGMarker(){
     div.style.cssText='position:absolute;cursor:pointer;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent';
     div.innerHTML=this.html;
     /* Your own gold location dot always floats above the contact photo pins */
-    if(this.html && this.html.indexOf('border:3.5px solid #0e3b2c')>-1) div.style.zIndex='6';
+    if(this.html && this.html.indexOf('me-dot-g')>-1) div.style.zIndex='6';
     if(this.onClick) div.addEventListener('click', e=>{ e.stopPropagation(); this.onClick(); });
     this.div=div;
     this.getPanes().overlayMouseTarget.appendChild(div);
@@ -2915,8 +2960,8 @@ function defineGMarker(){
   window.__GHtmlMarker=GHtmlMarker;
   return GHtmlMarker;
 }
-function photoMarkerHtml(c){ return `<div class="photo-marker">${hasPhoto(c)?`<img src="${c.photo}" alt="">`:SILHOUETTE_SVG}</div>`; }
-function userDotHtml(){ return '<div style="width:20px;height:20px;border-radius:50%;background:#c19a4b;border:3.5px solid #0e3b2c;box-shadow:0 1px 6px rgba(0,0,0,.4)"></div>'; }
+function photoMarkerHtml(c,fade){ return `<div class="photo-marker${fade?' pm-fade':''}">${hasPhoto(c)?`<img src="${c.photo}" alt="">`:SILHOUETTE_SVG}</div>`; }
+function userDotHtml(){ return '<div class="me-dot-g" style="width:20px;height:20px;border-radius:50%;background:#c19a4b;border:3.5px solid #0e3b2c"></div>'; }
 /* ============================================================
    YOUR LOCATION ON EVERY MAP + RECENTER BUTTON
    One shared background GPS watch (started at login) keeps your
@@ -2957,7 +3002,7 @@ function updateUserDots(){
       else { gUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gInfo){ gInfo.setContent('<div class="gm-popup">You are here</div>'); gInfo.setPosition({lat:lat,lng:lng}); gInfo.open(gMap); } }); gUserMarker.setMap(gMap); }
     } else if(map){
       if(userMarker) userMarker.setLatLng([lat,lng]);
-      else userMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(map).bindPopup('You are here');
+      else userMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane',className:'me-dot'}).addTo(map).bindPopup('You are here');
     }
   }catch(e){}
   try{
@@ -2967,7 +3012,7 @@ function updateUserDots(){
       else { gDriveUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gDriveInfo){ gDriveInfo.setContent('<div class="gm-popup">You</div>'); gDriveInfo.setPosition({lat:lat,lng:lng}); gDriveInfo.open(gDriveMap); } }); gDriveUserMarker.setMap(gDriveMap); }
     } else if(driveMap){
       if(driveUserMarker) driveUserMarker.setLatLng([lat,lng]);
-      else driveUserMarker=L.circleMarker([lat,lng],{radius:10,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,weight:3,pane:'userDotPane'}).addTo(driveMap).bindPopup('You');
+      else driveUserMarker=L.circleMarker([lat,lng],{radius:10,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,weight:3,pane:'userDotPane',className:'me-dot'}).addTo(driveMap).bindPopup('You');
     }
   }catch(e){}
   try{
@@ -2977,7 +3022,7 @@ function updateUserDots(){
       else { gTripUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gTripInfo){ gTripInfo.setContent('<div class="gm-popup">You are here</div>'); gTripInfo.setPosition({lat:lat,lng:lng}); gTripInfo.open(gTripMap); } }); gTripUserMarker.setMap(gTripMap); }
     } else if(tripPreviewMap){
       if(tripUserMarker) tripUserMarker.setLatLng([lat,lng]);
-      else tripUserMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(tripPreviewMap).bindPopup('You are here');
+      else tripUserMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane',className:'me-dot'}).addTo(tripPreviewMap).bindPopup('You are here');
     }
   }catch(e){}
   try{
@@ -2987,7 +3032,7 @@ function updateUserDots(){
       else { gRouteUserMarker=new GM(new google.maps.LatLng(lat,lng), userDotHtml(), ()=>{ if(gRouteInfo){ gRouteInfo.setContent('<div class="gm-popup">You are here</div>'); gRouteInfo.setPosition({lat:lat,lng:lng}); gRouteInfo.open(gRouteMap); } }); gRouteUserMarker.setMap(gRouteMap); }
     } else if(tripRouteMap){
       if(routeUserMarker) routeUserMarker.setLatLng([lat,lng]);
-      else routeUserMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(tripRouteMap).bindPopup('You are here');
+      else routeUserMarker=L.circleMarker([lat,lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane',className:'me-dot'}).addTo(tripRouteMap).bindPopup('You are here');
     }
   }catch(e){}
 }
@@ -3082,7 +3127,7 @@ function gRenderMarkers(){
 function pinIcon(n){ return L.divIcon({className:'', html:`<div class="pin-num">${n}</div>`, iconSize:[32,32], iconAnchor:[16,16]}); }
 const SILHOUETTE_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="#f3e6c8"/><path d="M4.5 20.2c.8-3.6 3.8-5.4 7.5-5.4s6.7 1.8 7.5 5.4" fill="#f3e6c8"/></svg>';
 function hasPhoto(c){ return !!(c && c.photo && typeof c.photo==='string' && c.photo.indexOf('data:image/')===0); }
-function photoIcon(c){ const inner=hasPhoto(c)?`<img src="${c.photo}" alt="">` : SILHOUETTE_SVG; return L.divIcon({className:'photo-marker-wrap', html:`<div class="photo-marker">${inner}</div>`, iconSize:[48,48], iconAnchor:[24,24], popupAnchor:[0,-24]}); }
+function photoIcon(c,fade){ const inner=hasPhoto(c)?`<img src="${c.photo}" alt="">` : SILHOUETTE_SVG; return L.divIcon({className:'photo-marker-wrap', html:`<div class="photo-marker${fade?' pm-fade':''}">${inner}</div>`, iconSize:[48,48], iconAnchor:[24,24], popupAnchor:[0,-24]}); }
 function profilePhotoSrc(c){ if(!c) return ''; const mode=c.profilePhotoMode||'same'; if(mode==='none') return ''; if(mode==='different') return (typeof c.profilePhoto==='string'&&c.profilePhoto.indexOf('data:image/')===0)?c.profilePhoto:''; return hasPhoto(c)?c.photo:''; }
 function avatarHtml(c,small){ const src=profilePhotoSrc(c); return `<div class="avatar${small?' avatar-sm':''}">${src?`<img src="${src}" alt="Photo of ${escapeHtml(c.name||'contact')}">`:SILHOUETTE_SVG}</div>`; }
 function whatsappUrl(c){ const d=String((c&&c.phone)||'').replace(/\D/g,''); if(!d) return ''; const full=d.length===10?'1'+d:d; return 'https://wa.me/'+full; }
@@ -3493,6 +3538,7 @@ function toggleSubSection(name){
    Every page open now closes its sibling pages first, whichever button, tab
    or menu row asked for it. */
 function closeSiblingPages(except){
+  if(except!=='account') closeAccountPage();
   if(except!=='trip') closeTripPage();
   if(except!=='contacts') closeContactsPage();
   if(except!=='inbox') closeInboxPage();
@@ -3889,7 +3935,7 @@ function renderAccounts(list){
     const joined=acctTime(a.firstSeen), seen=acctTime(a.lastSeen);
     const joinedTxt=joined?new Date(joined).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
     const seenTxt=seen?new Date(seen).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
-    div.innerHTML='<strong style="font-size:16px">'+escapeHtml(a.email||'Unknown email')+'</strong>'
+    div.innerHTML='<strong style="font-size:16px">'+escapeHtml(a.name||[a.firstName,a.lastName].filter(Boolean).join(' ')||a.email||'Unknown email')+'</strong>'+((a.name||a.firstName)?'<div class="muted" style="font-size:14px;margin-top:2px">'+escapeHtml(a.email||'')+'</div>':'')
       +((joinedTxt||seenTxt)?'<div class="muted" style="font-size:13px;margin-top:2px">'+(joinedTxt?'Joined '+escapeHtml(joinedTxt):'')+(joinedTxt&&seenTxt?' • ':'')+(seenTxt?'Last seen '+escapeHtml(seenTxt):'')+'</div>':'');
     el.appendChild(div);
   });
@@ -3897,6 +3943,28 @@ function renderAccounts(list){
 (function initInbox(){
   const ib=$('drawerInboxBtn'); if(ib) ib.addEventListener('click', ()=>{ closeSidePanel(); openInboxPage(); });
   const cb=$('closeInboxBtn'); if(cb) cb.addEventListener('click', closeInboxPage);
+})();
+/* MY ACCOUNT - its own page: name, email, log out */
+function openAccountPage(){ const o=$('accountOverlay'); if(!o) return; closeSiblingPages('account'); o.classList.add('open'); document.body.style.overflow='hidden'; o.scrollTop=0; loadAccountName(); }
+function closeAccountPage(){ const o=$('accountOverlay'); if(!o) return; o.classList.remove('open'); if(!$('drivingOverlay').classList.contains('open') && !$('contactsOverlay').classList.contains('open')) document.body.style.overflow=''; }
+async function loadAccountName(){
+  const f=$('acctFirst'), l=$('acctLast'); if(!f||!l) return; f.value=''; l.value='';
+  if(!db||!currentUser) return;
+  try{ const d=await db.collection('accounts').doc(currentUser.uid).get(); if(d.exists){ const x=d.data()||{}; f.value=x.firstName||''; l.value=x.lastName||''; } }catch(e){}
+  if(!f.value&&!l.value&&currentUser.displayName){ const parts=currentUser.displayName.split(' '); f.value=parts.shift()||''; l.value=parts.join(' '); }
+}
+(function initAccountPage(){
+  const b=$('drawerAccountBtn'); if(b) b.addEventListener('click',()=>{ closeSidePanel(); openAccountPage(); });
+  const c=$('closeAccountBtn'); if(c) c.addEventListener('click',closeAccountPage);
+  const sv=$('acctSaveBtn'); if(sv) sv.addEventListener('click', async()=>{
+    const fn=$('acctFirst').value.trim(), ln=$('acctLast').value.trim();
+    if(!fn||!ln){ toast('Enter your first and last name'); return; }
+    try{
+      await db.collection('accounts').doc(currentUser.uid).set({email:currentUser.email||'',firstName:fn,lastName:ln,name:fn+' '+ln,lastSeen:Date.now()},{merge:true});
+      try{ await currentUser.updateProfile({displayName:fn+' '+ln}); }catch(e){}
+      toast('Name saved');
+    }catch(e){ toast('Could not save your name - try again'); }
+  });
 })();
 /* BONUSES - coming-soon page only, no features yet */
 function openBonusesPage(){ const o=$('bonusesOverlay'); if(!o) return; closeSiblingPages('bonuses'); o.classList.add('open'); document.body.style.overflow='hidden'; o.scrollTop=0; }
@@ -4004,7 +4072,7 @@ $('vcfInput').addEventListener('change', async e=>{
 /* NEAR ME */
 function getLocationOnce(){ return new Promise((res,rej)=>{ if(!navigator.geolocation) rej(new Error('No GPS')); else navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),rej,{enableHighAccuracy:true,timeout:12000}); }); }
 async function showNear(){
-  try{ const loc=await getLocationOnce(); myLoc=loc; if(mapEngine==='google'&&gMap){ const GM=defineGMarker(); if(gUserMarker) gUserMarker.setPos(new google.maps.LatLng(loc.lat,loc.lng)); else { gUserMarker=new GM(new google.maps.LatLng(loc.lat,loc.lng), userDotHtml(), ()=>{ if(gInfo){ gInfo.setContent('<div class="gm-popup">You are here</div>'); gInfo.setPosition({lat:myLoc.lat,lng:myLoc.lng}); gInfo.open(gMap); } }); gUserMarker.setMap(gMap); } applyMainViewRadius(); } else if(map){ if(userMarker) map.removeLayer(userMarker); userMarker=L.circleMarker([loc.lat,loc.lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane'}).addTo(map).bindPopup('You are here'); applyMainViewRadius(); } renderNearList(); renderMarkers(); }catch(e){ toast('Could not get your location. Allow location for this site and try again.'); }
+  try{ const loc=await getLocationOnce(); myLoc=loc; if(mapEngine==='google'&&gMap){ const GM=defineGMarker(); if(gUserMarker) gUserMarker.setPos(new google.maps.LatLng(loc.lat,loc.lng)); else { gUserMarker=new GM(new google.maps.LatLng(loc.lat,loc.lng), userDotHtml(), ()=>{ if(gInfo){ gInfo.setContent('<div class="gm-popup">You are here</div>'); gInfo.setPosition({lat:myLoc.lat,lng:myLoc.lng}); gInfo.open(gMap); } }); gUserMarker.setMap(gMap); } applyMainViewRadius(); } else if(map){ if(userMarker) map.removeLayer(userMarker); userMarker=L.circleMarker([loc.lat,loc.lng],{radius:9,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane',className:'me-dot'}).addTo(map).bindPopup('You are here'); applyMainViewRadius(); } renderNearList(); renderMarkers(); }catch(e){ toast('Could not get your location. Allow location for this site and try again.'); }
 }
 function sortedByDistance(){ if(!myLoc) return []; return contacts.filter(c=>c.onMap!==false&&c.lat!=null).map(c=>({...c,_dist:haversineMiles(myLoc.lat,myLoc.lng,c.lat,c.lng)})).sort((a,b)=>a._dist-b._dist); }
 function renderNearList(){
@@ -4355,7 +4423,7 @@ function updateDriveMap(){
   if(mapEngine==='google'){ gUpdateDriveMap(); return; }
   if(!driveMap||!myLoc) return;
   if(driveUserMarker) driveUserMarker.setLatLng([myLoc.lat,myLoc.lng]);
-  else driveUserMarker=L.circleMarker([myLoc.lat,myLoc.lng],{radius:10,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,weight:3,pane:'userDotPane'}).addTo(driveMap).bindPopup('You');
+  else driveUserMarker=L.circleMarker([myLoc.lat,myLoc.lng],{radius:10,color:'#0e3b2c',fillColor:'#c19a4b',fillOpacity:1,weight:3,pane:'userDotPane',className:'me-dot'}).addTo(driveMap).bindPopup('You');
   /* Pins are rebuilt ONLY when the contacts on the map actually change - not on
      every GPS tick. Rebuilding them used to close any open address popup by itself. */
   const driveListNow=contacts.filter(c=>c.onMap!==false&&c.lat!=null);
@@ -4860,7 +4928,7 @@ function drawTripPreview(pts){
   const _inTrip=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean));
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null||_inTrip.has(c.id)) return;
-    const icon=photoIcon(c);
+    const icon=photoIcon(c,true);
     const m=L.marker([c.lat,c.lng],{icon:icon,zIndexOffset:-200}).addTo(tripPreviewMap);
     m.on('click',()=>openPersonSheet(c.id,''));
     tripPreviewMarkers.push(m);
@@ -4884,7 +4952,7 @@ function gDrawTripPreview(pts){
   const _inTripG=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean));
   contacts.forEach(c=>{
     if(c.lat==null||c.lng==null||_inTripG.has(c.id)) return;
-    const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c), ()=>openPersonSheet(c.id,''));
+    const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c,true), ()=>openPersonSheet(c.id,''));
     m.setMap(gTripMap); gTripMarkers.push(m);
   });
   pts.forEach((p,i)=>{
@@ -4967,7 +5035,7 @@ function drawTripRouteMap(){
     if(c.lat==null||c.lng==null) return;
     /* v5.4.4: everyone else shows as a small dim pin (tap = bottom sheet); the map still fits only Start + Destination */
     if(c.id===tripDestId) return;
-    const icon=photoIcon(c);
+    const icon=photoIcon(c,true);
     const m=L.marker([c.lat,c.lng],{icon:icon,zIndexOffset:-200}).addTo(tripRouteMap);
     m.on('click',()=>openPersonSheet(c.id,''));
     tripRouteMarkers.push(m);
@@ -5003,7 +5071,7 @@ function gDrawTripRouteMap(){
     const pos={lat:c.lat,lng:c.lng};
     /* v5.4.4: everyone else shows as a small dim pin (tap = bottom sheet); fit stays Start + Destination */
     if(c.id===tripDestId) return;
-    const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c), ()=>openPersonSheet(c.id,''));
+    const m=new GM(new google.maps.LatLng(c.lat,c.lng), photoMarkerHtml(c,true), ()=>openPersonSheet(c.id,''));
     m.setMap(gRouteMap); gRouteMarkers.push(m);
   });
   if(dest){ pts.push({lat:dest.lat,lng:dest.lng}); pinNum('🏁','Destination - '+dest.label,dest.lat,dest.lng); }
@@ -5067,6 +5135,7 @@ function renderTripResult(){
        layer, so the reveal shows on every stop, the last one included. */
     html+=(isDestContact||isDestCustom||c)?`<div class="trip-row-wrap"><div class="trip-swipe-delete" aria-hidden="true"><span>Delete</span><span>Delete</span></div>${rowHtml}</div>`:rowHtml;
   });
+  html+='<p class="trip-swipe-hint">Swipe a stop left or right to remove it. Hold and drag to reorder.</p>';
   html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${numVisits&&visitMins?` • plus ${numVisits} visit${numVisits===1?'':'s'} × ${visitMins} min = ${fmtTime(visitMins*numVisits)} of visiting`:''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
   const origin=tripStart.lat+','+tripStart.lng;
   const stopPts=pts.slice(1).filter(pt=>!(returnHome&&false)).map(pt=>pt.lat+','+pt.lng);
@@ -5090,7 +5159,7 @@ function renderTripResult(){
     row.addEventListener('click',e=>{ if(e.defaultPrevented||e.target.closest('a,button,.trip-copy-btn')) return; const cid=row.getAttribute('data-cid')||row.getAttribute('data-destcid'); if(cid) openPersonSheet(cid,''); });
   });
   lastTripPts=pts;
-  const _pv2=$('tripPreviewBtn2'); if(_pv2) _pv2.addEventListener('click', ()=>{ const pts=buildTripPts(); if(pts){ try{ drawTripLine(pts); }catch(e){} } closeTripPage(); const _top=()=>{ try{ window.scrollTo(0,0); }catch(e){} document.documentElement.scrollTop=0; document.body.scrollTop=0; }; _top(); setTimeout(_top,120); setTimeout(_top,400); try{ if(map) map.invalidateSize(); }catch(e){} });
+  const _pv2=$('tripPreviewBtn2'); if(_pv2) _pv2.addEventListener('click', showTripPreview);
   const _ed2=$('tripEditBtn2'); if(_ed2) _ed2.addEventListener('click', editFromPreview);
   const _trb=$('tripResetBtn'); if(_trb) _trb.addEventListener('click', ()=>{
     /* Exit trip, staying right here in the planner: untick everyone, wipe the
@@ -5930,7 +5999,7 @@ async function startHelpVoiceRecord(){
      Back-first detour. (While driving, the tabs still wait for Stop.) */
   function closeEverything(){
     closeContactView(); closeAddSheet(); closeEditSheet();
-    closeContactsPage(); closeTripPage(); closeInboxPage(); closeBonusesPage(); closeSettingsPage(); closeKeysPage();
+    closeContactsPage(); closeTripPage(); closeInboxPage(); closeBonusesPage(); closeSettingsPage(); closeKeysPage(); closeAccountPage();
     closeNotes(); setChatOpen(false); setHelpOpen(false);
     const im=$('installModal'); if(im) im.classList.remove('open');
     closeSidePanel();
