@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmail email layout - The Rebbe's Waze</title></head>
+<body style="margin:20px;background:#fff;font-family:Arial,Helvetica,sans-serif">
+<div style="max-width:640px;margin:0 0 16px">
+<p style="font:14px/1.5 Arial,sans-serif;color:#555;margin:0 0 10px">Tap the button, then paste into a Gmail compose window (Ctrl+V, or long-press and Paste). Everything below the line is what gets copied.</p>
+<button id="copyBtn" type="button" style="font:bold 14px Arial,sans-serif;background:#1b694a;color:#fbf6e8;border:0;border-radius:999px;padding:11px 24px;cursor:pointer">Copy the layout</button>
+<span id="copyMsg" style="font:13px Arial,sans-serif;color:#1b694a;margin-left:10px"></span>
+</div>
+<hr style="border:0;border-top:1px solid #ddd;margin:0 0 16px">
+<div id="tpl">
+<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:600px;font-family:Arial,Helvetica,sans-serif">
+<tr><td align="center" style="background:#1b694a;padding:22px 20px 16px;border-radius:12px 12px 0 0"><span style="font:bold 22px Georgia,'Times New Roman',serif;color:#fbf6e8">The Rebbe's Waze</span><br><span style="font:15px Arial,sans-serif;color:#ecd48a">נלכה באורחותיו</span></td></tr>
+<tr><td style="background:#d9b45a;height:3px;font-size:1px;line-height:3px">&nbsp;</td></tr>
+<tr><td style="background:#ffffff;padding:26px 28px 22px;font:16px/1.6 Arial,Helvetica,sans-serif;color:#3a3626;border-left:1px solid #ecd9a3;border-right:1px solid #ecd9a3">Hello,<br><br><span style="color:#9a8c63">Type your message here. Select this line and replace it.</span><br><br>Kind regards,</td></tr>
+<tr><td style="background:#d9b45a;height:3px;font-size:1px;line-height:3px;border-radius:0 0 12px 12px">&nbsp;</td></tr>
+</table>
+</div>
+<script>
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var n=document.getElementById('tpl'),s=window.getSelection(),r=document.createRange();
+  r.selectNode(n);s.removeAllRanges();s.addRange(r);
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.getElementById('copyMsg').textContent=ok?'Copied. Now paste into Gmail.':'Selected. Press Ctrl+C (or Copy), then paste into Gmail.';
+});
+</script>
+</body></html>
