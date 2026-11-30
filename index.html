@@ -2747,8 +2747,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.5.0 -->
-      <div class="side-version" data-build="5.5.0">Version 1.0</div>
+      <!-- build 5.5.1 -->
+      <div class="side-version" data-build="5.5.1">Version 1.0</div>
     </div>
   </aside>
 
@@ -6290,7 +6290,7 @@ function renderTripResult(){
     html+=(isDestContact||isDestCustom||c)?`<div class="trip-row-wrap"><div class="trip-swipe-delete" aria-hidden="true"><span>Delete</span><span>Delete</span></div>${rowHtml}</div>`:rowHtml;
   });
   html+='<p class="trip-swipe-hint">Swipe a stop left or right to remove it. Hold and drag to reorder.</p>';
-  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${gRoute?(tripWhenState?' in typical traffic':' with traffic'):''}${numVisits&&visitTotal?` • plus ${numVisits} visit${numVisits===1?'':'s'} = ${fmtTime(visitTotal)} of visiting`:''}${tripWhenState?'<br><strong>'+(tripWhenState.mode==='arrive'?'Leave around '+twFmt(tripWhenState.ts-totalMins*60000):'Done around '+twFmt(tripWhenState.ts+totalMins*60000))+'</strong>':''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
+  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${gRoute?(tripWhenState?' in typical traffic':' with traffic'):''}${numVisits&&visitTotal?` • plus ${numVisits} visit${numVisits===1?'':'s'} = ${fmtTime(visitTotal)} of visiting`:''}${tripWhenState?'<br><strong>'+(tripWhenState.mode==='arrive'?'Leave around '+twFmt(tripWhenState.ts-totalMins*60000):'Done around '+twFmt(tripWhenState.ts+totalMins*60000))+(gRoute?'':' (rough estimate)')+'</strong>':''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
   const origin=tripStart.lat+','+tripStart.lng;
   const stopPts=pts.slice(1).filter(pt=>!(returnHome&&false)).map(pt=>pt.lat+','+pt.lng);
   if(returnHome){ /* stopPts already includes every stop incl. destination */ }
