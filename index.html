@@ -2747,8 +2747,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.5.1 -->
-      <div class="side-version" data-build="5.5.1">Version 1.0</div>
+      <!-- build 5.5.2 -->
+      <div class="side-version" data-build="5.5.2">Version 1.0</div>
     </div>
   </aside>
 
@@ -3816,8 +3816,20 @@ function recenterToMe(which){
       else if(tripRouteMap){ try{ tripRouteMap.flyTo([myLoc.lat,myLoc.lng], Math.max(tripRouteMap.getZoom(),13), {duration:0.6}); }catch(e){} }
     }
   };
+  /* v5.5.2: one tap is enough. Go to the last known spot at once (no waiting), then ask for a fresh fix
+     (precise first, then a coarse one if the precise one times out) and re-centre when it lands. Extra
+     taps while a fix is being looked for are ignored instead of stacking more requests. */
   if(myLoc) go();
-  else getLocationOnce().then(loc=>{ myLoc=loc; go(); }).catch(()=>{ toast('Could not get your location. Allow location for this site and try again.'); });
+  if(recenterToMe._busy){ if(!myLoc) toast('Finding your location...'); return; }
+  recenterToMe._busy=true;
+  if(!myLoc) toast('Finding your location...');
+  getFreshLocation().then(loc=>{ const moved=!myLoc||haversineMiles(myLoc.lat,myLoc.lng,loc.lat,loc.lng)>0.03; const first=!myLoc; myLoc=loc; if(first||moved) go(); else updateUserDots(); startUserLocationWatch(); })
+    .catch(err=>{ if(myLoc) return; toast(err&&err.code===1?'Location is blocked. Allow location for this site in your browser settings, then tap again.':'Could not find your location yet. Check that GPS is on and tap again.'); })
+    .then(()=>{ recenterToMe._busy=false; });
+}
+function getFreshLocation(){
+  const one=o=>new Promise((res,rej)=>{ if(!navigator.geolocation) rej({code:2}); else navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),rej,o); });
+  return one({enableHighAccuracy:true,maximumAge:5000,timeout:8000}).catch(e=>{ if(e&&e.code===1) throw e; return one({enableHighAccuracy:false,maximumAge:60000,timeout:10000}); });
 }
 /* LatLngBounds grown by a fraction of its span - the Google twin of Leaflet's .pad() */
 function gPaddedBounds(pts, frac){
@@ -4871,7 +4883,7 @@ $('vcfInput').addEventListener('change', async e=>{
 });
 
 /* NEAR ME */
-function getLocationOnce(){ return new Promise((res,rej)=>{ if(!navigator.geolocation) rej(new Error('No GPS')); else navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),rej,{enableHighAccuracy:true,timeout:12000}); }); }
+function getLocationOnce(){ return getFreshLocation(); } /* v5.5.2: precise fix first, coarse fallback */
 async function showNear(){
   try{ const loc=await getLocationOnce(); myLoc=loc; if(mapEngine==='google'&&gMap){ const GM=defineGMarker(); if(gUserMarker) gUserMarker.setPos(new google.maps.LatLng(loc.lat,loc.lng)); else { gUserMarker=new GM(new google.maps.LatLng(loc.lat,loc.lng), userDotHtml(), ()=>{ if(gInfo){ gInfo.setContent('<div class="gm-popup">You are here</div>'); gInfo.setPosition({lat:myLoc.lat,lng:myLoc.lng}); gInfo.open(gMap); } }); gUserMarker.setMap(gMap); } applyMainViewRadius(); } else if(map){ if(userMarker) map.removeLayer(userMarker); userMarker=L.circleMarker([loc.lat,loc.lng],{radius:9,color:'#1b694a',fillColor:'#c19a4b',fillOpacity:1,pane:'userDotPane',className:'me-dot'}).addTo(map).bindPopup('You are here'); applyMainViewRadius(); } renderNearList(); renderMarkers(); }catch(e){ toast('Could not get your location. Allow location for this site and try again.'); }
 }
@@ -6337,6 +6349,8 @@ function renderTripResult(){
     toast('Trip cleared - set a start and destination to plan a new trip');
   });
   drawTripLine(pts);
+  /* v5.5.2: if the in-planner map is open, redraw it too so it always matches the list order (reorder, swipe-remove, visit changes) */
+  try{ const _pw=$('tripPreviewWrap'); if(_pw&&_pw.style.display!=='none'){ drawTripPreview(pts); } }catch(e){}
 }
 /* PLAN MY TRIP - a fresh plan starts from the automatic best order; from
    there the person's own arrangement (tripPlanOrder) takes over. */
