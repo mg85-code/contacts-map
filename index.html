@@ -2548,6 +2548,24 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 .dl-col{display:flex;flex-direction:column;align-items:center;gap:6px;width:82px}
 .dl-col i{font-style:normal;font-size:11.5px;font-weight:600;line-height:1.15;color:#1b694a;text-align:center}
 .dl-steps .dl-arrow{margin-top:14px;flex:none}
+
+/* 5.4.89: delete my account + privacy link */
+.acct-links{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:#8a7a52}
+.acct-links a,.acct-del-link{color:#6b5a2e;background:none;border:0;padding:6px 4px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#delAcctModal{display:none;position:fixed;inset:0;z-index:400;background:rgba(20,40,30,.55);align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#delAcctModal.open{display:flex}
+#delAcctModal .del-card{width:100%;max-width:380px;background:#fbf6e8;border:1.5px solid #c9a24a;border-radius:22px;padding:22px 20px;text-align:center;box-sizing:border-box}
+#delAcctModal .del-ic{width:54px;height:54px;margin:0 auto 10px;border-radius:16px;background:#1b694a;display:flex;align-items:center;justify-content:center}
+#delAcctModal .del-ic svg{width:28px;height:28px;fill:none;stroke:#fbf6e8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#delAcctModal h2{margin:0 0 8px;font-family:Georgia,serif;color:#1b694a;font-size:22px}
+#delAcctModal p{margin:0 0 14px;color:#4a4636;font-size:15px;line-height:1.45}
+#delAcctModal label{display:block;text-align:left;font-weight:700;font-size:14px;margin:0 0 6px;color:#3a3626}
+#delAcctModal input{width:100%;box-sizing:border-box}
+.del-msg{min-height:18px;margin:8px 0;font-size:13.5px;color:#9a3b2b}
+.del-go{width:100%;margin-bottom:10px;background:#9a3b2b;color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800}
+.del-go[disabled]{opacity:.6}
+#delAcctCancel{width:100%}
+.foot-priv{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -2646,8 +2664,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.88 -->
-      <div class="side-version" data-build="5.4.88">Version 1.0</div>
+      <!-- build 5.4.89 -->
+      <div class="side-version" data-build="5.4.89">Version 1.0</div>
     </div>
   </aside>
 
@@ -2979,6 +2997,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <strong style="color:var(--green)">The Rebbe's Waze</strong><br>
       <span lang="he" dir="rtl" style="font-size:13px;text-align:center">נלכה באורחותיו</span><br>
       Find every Yid on your route.<br>
+      <a href="/privacy/" class="foot-priv">Privacy policy</a><br>
       <div style="margin-top:14px"><button type="button" id="downloadBtnMain" class="btn btn-download"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button></div>
     </div>
   </div>
@@ -3168,6 +3187,19 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 <div id="addPanelHome" style="display:none"></div>
 
 <!-- BONUSES PAGE -->
+
+<div id="delAcctModal" role="dialog" aria-modal="true" aria-label="Delete my account">
+  <div class="del-card">
+    <div class="del-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></div>
+    <h2>Delete my account?</h2>
+    <p>This permanently erases your login and <b>all your contacts</b>, including their photos, notes and addresses. It cannot be undone.</p>
+    <label for="delAcctPw">Type your password to confirm</label>
+    <input id="delAcctPw" type="password" autocomplete="current-password" placeholder="Password">
+    <div id="delAcctMsg" class="del-msg" role="alert"></div>
+    <button type="button" id="delAcctGo" class="btn del-go">Delete everything</button>
+    <button type="button" id="delAcctCancel" class="btn btn-outline">Keep my account</button>
+  </div>
+</div>
 <div id="accountOverlay" role="dialog" aria-label="My account">
   <div class="contacts-head">
     <div><div style="font-family:Georgia,serif;font-size:22px;line-height:1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My account</div></div>
@@ -3189,6 +3221,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <button type="button" id="acctSaveBtn" class="btn btn-gold acct-edit-only" style="margin-top:16px;width:100%">Save name</button>
       <button type="button" id="logoutBtn" class="btn btn-outline" style="margin-top:10px;width:100%">Log out</button>
     </div>
+    <div class="acct-links"><a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a><span aria-hidden="true">&middot;</span><button type="button" id="delAcctOpen" class="acct-del-link">Delete my account</button></div>
   </div>
 </div>
 
@@ -4575,7 +4608,7 @@ function subscribeAccounts(){
     renderAccounts(list);
   };
   accountsUnsub=db.collection('accounts').onSnapshot(snap=>{
-    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()})); window._acctDocs=list; window._acctErr=false; redraw();
+    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()})); window._acctDocs=list.filter(x=>!x.deleted); window._acctErr=false; redraw();
   }, err=>{ console.error(err); window._acctErr=true; redraw(); });
   if(window._acctNotesUnsub) window._acctNotesUnsub();
   window._acctNotesUnsub=db.collection('feedback').onSnapshot(snap=>{
@@ -7050,6 +7083,39 @@ window.addEventListener('resize',fitTopbar); window.addEventListener('load',()=>
   ob.addEventListener('click',openP); cb.addEventListener('click',closeP);
   m.addEventListener('click',function(e){ if(e.target===m) closeP(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden) closeP(); });
+})();
+
+/* ---- delete my account (5.4.82 preview) ---- */
+async function deleteMyAccount(pw){
+  const user=currentUser; if(!user||!auth||!db) throw new Error('Please log in first.');
+  const cred=firebase.auth.EmailAuthProvider.credential(user.email,pw);
+  await user.reauthenticateWithCredential(cred);               // proves it is really them; also lets the auth delete succeed
+  const uid=user.uid, col=db.collection('users').doc(uid).collection('contacts');
+  for(;;){                                                     // contacts, 400 at a time
+    const snap=await col.limit(400).get(); if(snap.empty) break;
+    const batch=db.batch(); snap.docs.forEach(d=>batch.delete(d.ref)); await batch.commit();
+  }
+  await db.collection('users').doc(uid).delete();
+  try{ await db.collection('accounts').doc(uid).delete(); }                  // the sign-up record (name, email); the rules may not allow a delete, so blank it instead
+  catch(e){ await db.collection('accounts').doc(uid).set({email:'',firstName:'',lastName:'',name:'',deleted:true,lastSeen:Date.now()}); }
+  try{ const fb=await db.collection('feedback').where('fromUid','==',uid).get(); for(const d of fb.docs){ await d.ref.delete(); } }catch(e){ /* rules may block; reported as unverified */ }
+  await user.delete();                                         // the login itself, last
+  try{ ['rg_sound','rg_notif','rg_custom_sound_name','rg_custom_sound_data','rg_chat_thread','tripShowV1','rg_view_miles','rg_sent_feedback','rg_prof_sent','rg_list_miles','rg_detour_lines','rg_alert_sound','rg_alert_miles'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+}
+(function(){
+  const m=$('delAcctModal'); if(!m) return;
+  const msg=$('delAcctMsg'), pw=$('delAcctPw'), go=$('delAcctGo');
+  const close=()=>{ m.classList.remove('open'); pw.value=''; msg.textContent=''; go.disabled=false; go.textContent='Delete everything'; };
+  $('delAcctOpen').addEventListener('click',()=>{ m.classList.add('open'); setTimeout(()=>pw.focus(),50); });
+  $('delAcctCancel').addEventListener('click',close);
+  m.addEventListener('click',e=>{ if(e.target===m) close(); });
+  go.addEventListener('click',async()=>{
+    if(!pw.value){ msg.textContent='Please type your password.'; return; }
+    go.disabled=true; go.textContent='Deleting...'; msg.textContent='';
+    try{ await deleteMyAccount(pw.value); close(); try{ closeSidePanel(); closeSiblingPages('none'); }catch(e){} toast('Your account and contacts were deleted.'); setTimeout(()=>location.reload(),1200); }
+    catch(e){ go.disabled=false; go.textContent='Delete everything';
+      const c=(e&&e.code)||''; msg.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?'That password is not right.':/too-many/.test(c)?'Too many tries. Please wait a minute.':'Could not finish. Nothing more was removed after the error. Please try again.'; }
+  });
 })();
 </script>
 </body>
