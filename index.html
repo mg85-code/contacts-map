@@ -2474,9 +2474,9 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 .bonus-app-go svg{width:22px;height:22px}
 
 /* 5.4.79: recognizable app-icon tiles (my own drawings, not the official logo files) */
-#tripResult .navtile svg,#tripResult .navtile.nt-wz svg{box-sizing:border-box;width:58px;height:58px;padding:0;border:0;background:none;border-radius:15px;box-shadow:0 3px 8px rgba(40,50,60,.22)}
+#tripResult .navtile svg,#tripResult .navtile.nt-wz svg{box-sizing:border-box;width:58px;height:58px;padding:0;border:0;background:none;border-radius:15px;box-shadow:none}
 #tripResult .trip-waze-btn{background:none;border:0;width:42px;height:42px;padding:0}
-#tripResult .trip-waze-btn svg{width:40px;height:40px;border-radius:11px;box-shadow:0 2px 5px rgba(40,50,60,.25)}
+#tripResult .trip-waze-btn svg{width:40px;height:40px;border-radius:11px;box-shadow:none}
 
 /* 5.4.80: Android APK download */
 .apk-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 6px;padding:12px 16px;border-radius:14px;background:#1b694a;color:#fbf6e8;font-weight:700;font-size:15px;text-decoration:none}
@@ -2485,6 +2485,12 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 
 /* 5.4.80: Beta pill */
 .beta-pill{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:999px;border:1px solid #c9a24a;background:#fbf3dc;color:#8a6a1f;font-style:normal;font-family:Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+
+/* 5.4.81: cooler Beta pill */
+.beta-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:7px;padding:3px 10px 3px 7px;border-radius:999px;border:1px solid #9a7425;background:linear-gradient(135deg,#f4d77a 0%,#d4a437 48%,#b88a25 100%);color:#12402d;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;box-shadow:0 1px 0 rgba(255,255,255,.55) inset}
+.beta-pill svg{width:9px;height:9px;fill:#12402d}
+.beta-pill::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:betaShine 3.6s ease-in-out infinite}
+@keyframes betaShine{0%,55%{left:-60%}100%{left:130%}}
 </style>
 </head>
 <body>
@@ -2583,8 +2589,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.80 -->
-      <div class="side-version" data-build="5.4.80">Version 1.0</div>
+      <!-- build 5.4.81 -->
+      <div class="side-version" data-build="5.4.81">Version 1.0</div>
     </div>
   </aside>
 
@@ -3137,7 +3143,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
   <div style="max-width:760px;margin:0 auto;padding:32px 14px 0">
     <a class="bonus-app-card" href="https://therebbeswaze.app/divreitorah" target="_blank" rel="noopener" aria-label="Open the Divrei Torah app">
       <span class="bonus-app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v12.4c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7z"/><path d="M12 6.5v12.4"/><path class="bk-gold" d="M16.2 9.2l.5 1.1 1.2.2-.9.8.2 1.2-1-.6-1 .6.2-1.2-.9-.8 1.2-.2z" fill="currentColor" stroke="none"/></svg></span>
-      <span class="bonus-app-txt"><b>Divrei Torah <i class="beta-pill">Beta</i></b><span>Weekly Divrei Torah, with the source one tap away</span></span>
+      <span class="bonus-app-txt"><b>Divrei Torah <i class="beta-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>Beta</i></b><span>Weekly Divrei Torah, with the source one tap away</span></span>
       <span class="bonus-app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </a>
   </div>
@@ -5304,8 +5310,8 @@ function renderTripRouteCard(){
   el.innerHTML=rows.map(r=>'<div class="rt-row rt-'+r.k+'"><div class="rt-txt"><div class="rt-lab">'+r.lab+'</div><div class="rt-val'+(r.empty?' rt-empty':'')+'">'+escapeHtml(r.txt)+'</div></div></div>').join('');
 }
 const WZ_SVG='<svg class="wz-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-4.7 0-8.4 3.3-8.4 7.5 0 2.1.9 3.9 2.4 5.2-.1 1.1-.7 2-1.6 2.7 1.7.1 3.2-.5 4.3-1.3.9.3 2 .4 3.3.4 4.7 0 8.4-3.3 8.4-7.5S16.7 3.2 12 3.2z"/><circle class="wz-eye" cx="9.1" cy="10" r="1.15"/><circle class="wz-eye" cx="14.9" cy="10" r="1.15"/><path class="wz-smile" d="M8.9 12.6c.8 1 1.9 1.5 3.1 1.5s2.3-.5 3.1-1.5" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>';
-const WZ_TILE_SVG='<svg class="wz-tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#33CCFF"/><path fill="#fff" d="M32 11c-11.6 0-20.4 8-20.4 18.2 0 5 2.1 9.2 5.6 12.3-.1 2.7-1.3 5-3.4 6.8 3.9.3 7.4-.9 10.1-3 2.6.9 5.2 1.3 8.1 1.3 11.6 0 20.4-8 20.4-18.2S43.600 11 32 11z"/><circle cx="24.500" cy="27" r="2.700" fill="#1d2b36"/><circle cx="39.500" cy="27" r="2.700" fill="#1d2b36"/><path d="M23.500 34.500c2.100 3 5 4.400 8.500 4.400s6.400-1.400 8.500-4.400" fill="none" stroke="#1d2b36" stroke-width="2.800" stroke-linecap="round"/><circle cx="24" cy="49.500" r="4.600" fill="#1d2b36" stroke="#fff" stroke-width="2"/><circle cx="41" cy="49.500" r="4.600" fill="#1d2b36" stroke="#fff" stroke-width="2"/></svg>';
-const GM_TILE_SVG='<svg class="gm-tile" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="gmClip"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#gmClip)"><rect width="64" height="64" fill="#f3efe4"/><path d="M0 40L26 64H0z" fill="#34A853"/><path d="M0 0h30L0 26z" fill="#a8dab5"/><path d="M64 10v22L40 64h24z" fill="#4285F4" opacity=".9"/><path d="M-4 52L44 -2" stroke="#FBBC04" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-4 52L44 -2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="0.1 6"/><path d="M14 64l50-44" stroke="#fff" stroke-width="5" fill="none"/></g><path d="M32 8c-8.300 0-15 6.500-15 14.600 0 10.600 15 28.400 15 28.400s15-17.800 15-28.400C47 14.500 40.300 8 32 8z" fill="#EA4335"/><path d="M32 8c-8.300 0-15 6.500-15 14.600 0 2.300.6 4.600 1.700 6.900L32 22.600z" fill="#C5221F" opacity=".35"/><circle cx="32" cy="22.500" r="5.600" fill="#7f1d1d"/><circle cx="32" cy="22.500" r="4.600" fill="#fff"/></svg>';
+const WZ_TILE_SVG='<svg class="wz-tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#33CCFF"/><g transform="translate(9 9) scale(1.9)"><path fill="#fff" d="M13.218 0C9.915 0 6.835 1.49 4.723 4.148C3.208 6.061 2.413 8.42 2.413 10.854V12.593C2.413 13.487 1.793 14.331 0.551 14.406C0.253 14.431 0.004 14.63 0.004 14.928C-0.046 15.748 0.824 17.238 2.016 18.43C2.836 19.274 3.804 19.945 4.848 20.466C4.692 21.34 4.931 22.239 5.501 22.92C6.072 23.601 6.915 23.995 7.803 23.994C9.226 24.005 10.455 23.004 10.734 21.609H13.243C13.566 23.298 15.329 24.465 17.217 23.819C18.857 23.273 19.577 21.41 18.98 19.895C19.636 19.464 20.251 18.973 20.818 18.43C22.859 16.409 24.005 13.653 23.998 10.78C23.998 7.898 22.88 5.191 20.843 3.155C18.813 1.145 16.075 0.012 13.218 -0Z"/><path fill="#fff" d="M13.218 1.217C15.776 1.217 18.185 2.211 19.998 4.024C21.802 5.818 22.812 8.26 22.805 10.804C22.813 13.348 21.803 15.79 20 17.585C18.198 19.377 15.762 20.386 13.22 20.392H10.76C10.477 18.996 9.254 17.991 7.83 17.982C6.809 17.982 5.856 18.495 5.296 19.349V19.373C4.398 18.917 3.583 18.312 2.886 17.585C2.042 16.741 1.57 15.971 1.371 15.475C1.925 15.343 2.427 15.048 2.812 14.629C3.327 14.077 3.612 13.348 3.607 12.593L3.607 10.804C3.607 8.694 4.303 6.607 5.619 4.943C7.482 2.558 10.239 1.217 13.219 1.217L13.218 1.217Z"/><path fill="#1d2b36" d="M10.808 7.203C10.15 7.204 9.617 7.737 9.617 8.395C9.616 9.054 10.15 9.588 10.809 9.588C11.467 9.587 12.001 9.053 12 8.395C12 7.737 11.466 7.203 10.808 7.203ZM18.012 7.203C17.354 7.203 16.82 7.737 16.82 8.395C16.819 9.054 17.353 9.588 18.012 9.588C18.671 9.588 19.205 9.054 19.204 8.395C19.204 7.737 18.67 7.203 18.012 7.203ZM10.635 11.972C10.431 11.97 10.241 12.073 10.13 12.245C10.019 12.416 10.004 12.632 10.089 12.817C10.883 14.498 12.575 15.572 14.435 15.574C16.298 15.583 17.996 14.506 18.782 12.817C18.867 12.632 18.852 12.415 18.741 12.244C18.63 12.073 18.439 11.97 18.235 11.972L18.21 11.972C17.982 11.971 17.776 12.109 17.689 12.32C17.096 13.58 15.828 14.383 14.435 14.381C13.042 14.383 11.774 13.58 11.181 12.32C11.075 12.114 10.867 11.981 10.635 11.972Z"/></g></svg>';
+const GM_TILE_SVG='<svg class="gm-tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f4f1e8"/><path d="M0 46L24 64H0z" fill="#cfe8d5"/><path d="M64 14v22L38 64h26z" fill="#d6e4fb"/><path d="M-4 54L46 -2" stroke="#fff" stroke-width="7" fill="none"/><path d="M10 64L64 22" stroke="#fff" stroke-width="5" fill="none"/><g transform="translate(18.5 7) scale(.3)"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></g></svg>';
 function wazeUrl(lat,lng){ return 'https://waze.com/ul?ll='+encodeURIComponent(Number(lat).toFixed(6)+','+Number(lng).toFixed(6))+'&navigate=yes'; }
 function renderTripPlanner(){
   try{ renderTripRouteCard(); }catch(e){}
