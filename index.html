@@ -2611,6 +2611,44 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 #tripResult .trip-waze-btn{width:36px !important;height:36px !important}
 #tripResult .trip-waze-btn svg{width:34px !important;height:34px !important;border-radius:10px}
 #tripResult .trip-btns{gap:8px}
+/* 5.5.0 layer: Time per visit +/- and the When (Leave now / Schedule trip) row in Trip options */
+.trip-options .tv-opt{height:38px !important;border-color:#d9b45a !important;background:#fff;flex:none}
+.trip-options .tv-opt .vt-b{width:38px !important;height:36px !important;font-size:22px !important}
+.trip-options .tv-opt .vt-v{height:22px !important;min-width:74px !important;padding:0 6px !important;gap:4px;font-size:15px}
+.trip-options .tv-opt input#tripVisitMins{width:30px !important;padding:0 !important;border:0 !important;background:transparent !important;border-radius:0 !important;text-align:right;font:700 15px/1 Inter,system-ui,sans-serif !important;color:#1b694a;pointer-events:none;-moz-appearance:textfield;appearance:textfield}
+.trip-options .tv-opt input#tripVisitMins::-webkit-outer-spin-button,.trip-options .tv-opt input#tripVisitMins::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.trip-options .tv-opt .vt-b[disabled]{opacity:.35}
+.tw-row{flex-wrap:wrap;min-height:58px}
+.tw-main{display:flex;align-items:center;gap:8px;width:100%}
+.tw-ico{width:20px;height:20px;flex:none;color:#1b694a}
+.tw-ico svg,.tw-btn svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tw-now{flex:1;font-weight:700;font-size:16px;color:#1b694a;text-align:left;background:none;border:0;padding:0;font-family:inherit}
+.tw-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:999px;border:1.5px solid #d9b45a;background:#fbf6e8;color:#1b694a;font:700 14px/1 Inter,system-ui,sans-serif;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none;box-sizing:border-box}
+.tw-btn .tw-bi{width:17px;height:17px;display:block}
+.tw-btn.icon{width:38px;padding:0}
+.tw-btn.on{background:#1b694a;color:#fff;border-color:#d9b45a}
+.tw-seg{display:inline-flex;flex:none;border:1.5px solid #d9b45a;border-radius:999px;background:#fbf6e8;padding:2px;gap:0}
+.tw-seg button{border:0;background:transparent;color:#1b694a;font:700 13px/1 Inter,system-ui,sans-serif;height:32px;padding:0 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tw-seg button.on{background:#1b694a;color:#fff}
+.tw-line{position:relative;flex:1;min-width:0;height:42px;border-radius:999px;background:#1b694a;color:#fff;border:1.5px solid #d9b45a;display:flex;align-items:center;justify-content:center;font:700 15px/1 Inter,system-ui,sans-serif;white-space:nowrap;box-sizing:border-box;overflow:hidden}
+.tw-line.idle{background:#fbf6e8;color:#6b6b6b;font-weight:600}
+.tw-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;cursor:pointer}
+.tw-mic{width:42px;height:42px;padding:0}
+.tw-mic.listening{background:#1b694a;color:#fff;box-shadow:0 0 0 4px rgba(27,105,74,.22)}
+.tw-heard{width:100%;text-align:center;font-weight:600;font-size:15px;color:#333;margin-top:2px}
+.tw-confirm{width:100%;margin-top:8px;height:42px}
+.tw-sum{flex:1;min-width:0;text-align:left;font-weight:800;font-size:16.5px;color:#1b694a;background:none;border:0;padding:0;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-err{width:100%;text-align:center;font-size:13px;color:#9a3412;font-weight:600;margin-top:4px}
+/* 5.5.0 layer: full-page trip map + Distances switch */
+#tripRouteMap.tp-full,#tripPreviewMap.tp-full{position:fixed !important;inset:0 0 calc(53px + env(safe-area-inset-bottom)) 0 !important;width:100vw !important;height:auto !important;z-index:99990 !important;border-radius:0 !important;border:0 !important;margin:0 !important}
+.map-fs{position:absolute;left:10px;top:54px;z-index:6;width:36px;height:36px;border-radius:50%;border:1.5px solid #e2cc94;background:#fffaf0;color:#a98a3c;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 6px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.map-fs svg{width:18px;height:18px;display:block}
+.map-fs.tp-on{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:99995;width:auto;height:auto;border-radius:999px;padding:8px 14px;gap:7px;border-color:#c19a4b;background:#fffdf6;color:#1b694a;font:600 13px Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.map-fs .fs-lab{display:none}.map-fs.tp-on .fs-lab{display:inline}
+.detour-toggle.tp-dt{background:#fffdf6 !important;border:1.5px solid #c19a4b !important;color:#1b694a !important;padding:7px 10px 7px 14px !important}
+.detour-toggle.tp-dt svg{display:none}
+.detour-toggle.tp-dt .dt-lab::after{content:"";display:inline-block;width:38px;height:22px;border-radius:999px;vertical-align:middle;margin-left:9px;background:radial-gradient(circle at 11px 50%,#fff 8.5px,transparent 9px),#cbd5e1}
+.detour-toggle.tp-dt.on .dt-lab::after{background:radial-gradient(circle at 27px 50%,#fff 8.5px,transparent 9px),#1b694a}
 </style>
 </head>
 <body>
@@ -2709,8 +2747,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.98 -->
-      <div class="side-version" data-build="5.4.98">Version 1.0</div>
+      <!-- build 5.5.0 -->
+      <div class="side-version" data-build="5.5.0">Version 1.0</div>
     </div>
   </aside>
 
@@ -3018,7 +3056,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
         <div class="trip-options">
           <div class="trip-options-title">Trip options</div>
           <div class="trip-opt-row"><span class="trip-opt-label">Return to start<small>Adds the drive back to your start</small></span><label class="switch"><input id="tripReturn" type="checkbox"><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
-          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Time per visit<small>Default for every stop</small></label><span class="trip-min-wrap"><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"><span>min</span></span></div>
+          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Time per visit<small>Default for every stop</small></label><span class="trip-vt tv-opt" role="group" aria-label="Time per visit"><button type="button" class="vt-b tv-b" data-d="-5" aria-label="5 minutes less">&minus;</button><span class="vt-v"><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15" readonly inputmode="none" tabindex="-1" aria-label="Minutes per visit"><span>min</span></span><button type="button" class="vt-b tv-b" data-d="5" aria-label="5 minutes more">+</button></span></div>
+          <div class="trip-opt-row tw-row" id="tripWhen"></div>
         </div>
         <button type="button" id="planTripBtn" class="btn btn-green btn-large">Plan trip</button>
         <button type="button" id="tripPreviewShowBtn" class="btn btn-outline btn-large tm-link" style="margin-top:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></svg><span>Preview trip</span><svg class="tm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -6080,19 +6119,131 @@ function vtHtml(c,def){
   const v=visitFor(c,def), custom=tripVisit[c.id]!=null&&tripVisit[c.id]!==def;
   return '<div class="trip-vt'+(custom?' custom':'')+'" role="group" aria-label="Visit time"><button type="button" class="vt-b" data-cid="'+c.id+'" data-d="-5" aria-label="5 minutes less"'+(v<=0?' disabled':'')+'>&minus;</button><span class="vt-v">'+VT_CLOCK+'<span>'+v+' min</span></span><button type="button" class="vt-b" data-cid="'+c.id+'" data-d="5" aria-label="5 minutes more"'+(v>=120?' disabled':'')+'>+</button></div>';
 }
+/* 5.5.0 SCHEDULE TRIP: default is leave now. "Schedule trip" opens one small Leave|Arrive toggle, one time line (tap = the phone's own
+   date/time picker) and a mic (free browser speech only, never the paid Gemini). tripWhenState=null means leave now. */
+let tripWhenState=null, tripWhenDraft=null, tripWhenOpen=false, tripWhenHeard='', tripWhenErr='', tripWhenListening=false, tripRec=null;
+const TW_SPEECH=(typeof window!=='undefined')&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
+const TW_I={
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  out:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  flag:'<svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
+  mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
+};
+function twFmt(ts){
+  const d=new Date(ts), n=new Date(); const t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  const d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(), d1=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+  const diff=Math.round((d1-d0)/86400000);
+  if(diff===0) return 'Today '+t;
+  if(diff===1) return 'Tomorrow '+t;
+  if(diff>1&&diff<7) return d.toLocaleDateString([],{weekday:'short'})+' '+t;
+  return d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+t;
+}
+function twLocalInput(ts){ const d=new Date(ts); const z=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes()); }
+function twDefaultTs(){ const d=new Date(Date.now()+3600000); d.setMinutes(0,0,0); d.setHours(d.getHours()+1); return d.getTime(); }
+/* Plain words to a time. Returns ms or null. No AI: a fixed rule set. */
+function twParse(text){
+  let t=String(text||'').toLowerCase().replace(/\./g,'').replace(/,/g,' ').replace(/\s+/g,' ').trim(); if(!t) return null;
+  const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+  t=t.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,(m)=>String(W[m]));
+  t=t.replace(/\bhalf past (\d{1,2})\b/g,'$1:30').replace(/\bquarter past (\d{1,2})\b/g,'$1:15').replace(/\b(\d{1,2}) (thirty|fifteen|forty five|forty-five)\b/g,(m,h,w)=>h+':'+(w==='thirty'?'30':w==='fifteen'?'15':'45'));
+  const now=new Date(); let base=new Date(now.getFullYear(),now.getMonth(),now.getDate()); let dateGiven=false;
+  const days=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+  if(/\bday after tomorrow\b/.test(t)){ base.setDate(base.getDate()+2); dateGiven=true; }
+  else if(/\btomorrow\b/.test(t)){ base.setDate(base.getDate()+1); dateGiven=true; }
+  else if(/\b(today|tonight)\b/.test(t)){ dateGiven=true; }
+  else { for(let i=0;i<7;i++){ if(new RegExp('\\b'+days[i]+'\\b').test(t)||new RegExp('\\b'+days[i].slice(0,3)+'\\b').test(t)){ let add=(i-now.getDay()+7)%7; base.setDate(base.getDate()+add); dateGiven=true; base._wd=true; break; } } }
+  let h=null,m=0,ap=null;
+  if(/\bnoon\b/.test(t)){ h=12; ap='pm'; }
+  else if(/\bmidnight\b/.test(t)){ h=12; ap='am'; }
+  else { const mt=t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|a m|p m)?\b/); if(mt){ h=parseInt(mt[1],10); m=mt[2]?parseInt(mt[2],10):0; if(mt[3]) ap=mt[3][0]==='a'?'am':'pm'; } }
+  if(h==null||h>23||m>59) return null;
+  if(ap==null){
+    if(/\b(evening|tonight|afternoon|night)\b/.test(t)&&h<12) ap='pm';
+    else if(/\bmorning\b/.test(t)) ap='am';
+  }
+  const mk=(day,hh)=>new Date(day.getFullYear(),day.getMonth(),day.getDate(),hh,m,0,0).getTime();
+  if(h>12) ap='24';
+  if(ap==='am') h=h%12; else if(ap==='pm') h=(h%12)+12;
+  else if(ap!=='24'){
+    if(dateGiven){ h=(h>=7&&h<=11)?h:(h===12?12:(h<=6?h+12:h)); }
+    else { const a=mk(base,h%12), b=mk(base,(h%12)+12), lim=Date.now()+300000; const c=[a,b].filter(x=>x>lim).sort((x,y)=>x-y)[0]; if(c) return c; const n2=new Date(base); n2.setDate(n2.getDate()+1); return mk(n2,(h<=6||h===12)?(h%12)+12:h%12); }
+  }
+  let ts=mk(base,h);
+  if(base._wd&&ts<=Date.now()+300000){ base.setDate(base.getDate()+7); ts=mk(base,h); }
+  return ts;
+}
+function twRender(){
+  const el=document.getElementById('tripWhen'); if(!el) return;
+  const I=TW_I; let h='';
+  const seg=(mode)=>'<span class="tw-seg" role="group" aria-label="Leave or arrive"><button type="button" class="tw-mode'+(mode==='leave'?' on':'')+'" data-m="leave">Leave</button><button type="button" class="tw-mode'+(mode==='arrive'?' on':'')+'" data-m="arrive">Arrive</button></span>';
+  if(tripWhenOpen&&tripWhenDraft){
+    const d=tripWhenDraft; const hasTs=d.ts!=null;
+    h+='<div class="tw-main">'+seg(d.mode)+'<span class="tw-line'+(hasTs&&!tripWhenListening?'':' idle')+'" id="twLine">'+(tripWhenListening?'Listening...':(hasTs?twFmt(d.ts):'Pick time'))+'<input type="datetime-local" class="tw-native" id="twNative" aria-label="Pick day and time" min="'+twLocalInput(Date.now())+'" value="'+twLocalInput(hasTs?d.ts:twDefaultTs())+'"></span>';
+    if(TW_SPEECH) h+='<button type="button" class="tw-btn icon tw-mic'+(tripWhenListening?' listening':'')+'" id="twMic" aria-label="Say the time"><span class="tw-bi">'+I.mic+'</span></button>';
+    h+='</div>';
+    if(tripWhenHeard) h+='<div class="tw-heard">"'+escapeHtml(tripWhenHeard)+'"</div>';
+    if(tripWhenErr) h+='<div class="tw-err">'+escapeHtml(tripWhenErr)+'</div>';
+    if(hasTs&&tripWhenHeard&&!tripWhenListening) h+='<button type="button" class="tw-btn tw-confirm" id="twConfirm"><span class="tw-bi">'+I.ok+'</span>Confirm</button>';
+  } else if(tripWhenState){
+    const w=tripWhenState;
+    h+='<div class="tw-main"><span class="tw-ico">'+(w.mode==='arrive'?I.flag:I.out)+'</span><button type="button" class="tw-sum" id="twSum">'+(w.mode==='arrive'?'Arrive ':'Leave ')+twFmt(w.ts)+'</button><button type="button" class="tw-btn icon" id="twClear" aria-label="Back to leave now"><span class="tw-bi">'+I.x+'</span></button></div>';
+  } else {
+    h+='<div class="tw-main"><span class="tw-ico">'+I.clock+'</span><span class="tw-now">Leave now</span><button type="button" class="tw-btn" id="twOpen"><span class="tw-bi">'+I.cal+'</span>Schedule trip</button></div>';
+  }
+  el.innerHTML=h;
+}
+function twRefreshResult(){ const r=document.getElementById('tripResult'); if(r&&r.querySelector('.trip-result-item')) renderTripResult(); }
+function twFinalize(){
+  const d=tripWhenDraft; if(!d||d.ts==null) return;
+  if(d.ts<Date.now()+300000){ tripWhenErr='Pick a later time'; twRender(); return; }
+  tripWhenState={mode:d.mode,ts:d.ts}; tripWhenDraft=null; tripWhenOpen=false; tripWhenHeard=''; tripWhenErr=''; twStopRec(); twRender(); twRefreshResult();
+}
+function twStopRec(){ try{ if(tripRec) tripRec.abort(); }catch(e){} tripRec=null; tripWhenListening=false; }
+function twListen(){
+  if(!TW_SPEECH) return;
+  if(tripWhenListening){ twStopRec(); twRender(); return; }
+  try{
+    const rec=new TW_SPEECH(); tripRec=rec; rec.lang=(navigator.language||'en-US'); rec.interimResults=false; rec.maxAlternatives=1; rec.continuous=false;
+    tripWhenHeard=''; tripWhenErr=''; tripWhenListening=true; twRender();
+    rec.onresult=ev=>{ try{ const txt=ev.results[0][0].transcript; tripWhenHeard=txt; const ts=twParse(txt); if(ts!=null){ tripWhenDraft.ts=ts; tripWhenErr=ts<Date.now()+300000?'Pick a later time':''; } else { tripWhenErr='Try again'; } }catch(e){ tripWhenErr='Try again'; } };
+    rec.onerror=ev=>{ tripWhenListening=false; tripRec=null; tripWhenErr=(ev&&ev.error==='not-allowed')?'Mic is off for this site':(ev&&ev.error==='no-speech'?'Try again':'Mic not available'); twRender(); };
+    rec.onend=()=>{ tripWhenListening=false; tripRec=null; twRender(); };
+    rec.start();
+  }catch(e){ tripWhenListening=false; tripRec=null; tripWhenErr='Mic not available'; twRender(); }
+}
+document.addEventListener('click',e=>{
+  const t=e.target; if(!t||!t.closest) return;
+  const tvb=t.closest('.tv-b');
+  if(tvb){ const inp=document.getElementById('tripVisitMins'); if(inp){ const cur=parseFloat(inp.value); const v=Math.max(0,Math.min(120,(isNaN(cur)?15:cur)+parseInt(tvb.getAttribute('data-d'),10))); inp.value=String(v); inp.dispatchEvent(new Event('input',{bubbles:true})); document.querySelectorAll('.tv-b').forEach(b=>{ const d=parseInt(b.getAttribute('data-d'),10); b.disabled=(d<0&&v<=0)||(d>0&&v>=120); }); } return; }
+  const wrap=t.closest('#tripWhen'); if(!wrap) return;
+  if(t.closest('#twOpen')){ tripWhenDraft={mode:'leave',ts:null}; tripWhenOpen=true; tripWhenHeard=''; tripWhenErr=''; twRender(); return; }
+  if(t.closest('#twSum')){ tripWhenDraft={mode:tripWhenState.mode,ts:tripWhenState.ts}; tripWhenOpen=true; tripWhenHeard=''; tripWhenErr=''; twRender(); return; }
+  if(t.closest('#twClear')){ tripWhenState=null; tripWhenDraft=null; tripWhenOpen=false; twRender(); twRefreshResult(); return; }
+  const md=t.closest('.tw-mode'); if(md){ tripWhenDraft.mode=md.getAttribute('data-m'); tripWhenErr=''; twRender(); if(tripWhenDraft.ts!=null&&!tripWhenHeard) twFinalize(); return; }
+  if(t.closest('#twMic')){ twListen(); return; }
+  if(t.closest('#twConfirm')){ twFinalize(); return; }
+});
+document.addEventListener('change',e=>{
+  if(e.target&&e.target.id==='twNative'){ const v=e.target.value; if(!v) return; const ts=new Date(v).getTime(); if(isNaN(ts)) return; if(!tripWhenDraft) tripWhenDraft={mode:'leave',ts:null}; tripWhenDraft.ts=ts; tripWhenHeard=''; twStopRec(); twFinalize(); }
+});
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',twRender); else twRender();
+function twKey(){ return tripWhenState?('#'+tripWhenState.mode+tripWhenState.ts):''; }
 const routeCache={}, routeTried={};
-async function requestTripRoute(key,pts){
+async function requestTripRoute(key,pts,extra){
   routeTried[key]=1;
   if(!pts||pts.length<2||pts.length>27) return;
   try{
     const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),9000);
-    const r=await fetch(MAILER_URL+'/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({points:pts.map(p=>({lat:p.lat,lng:p.lng}))}),signal:ctl.signal});
+    const r=await fetch(MAILER_URL+'/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({points:pts.map(p=>({lat:p.lat,lng:p.lng}))},extra||{})),signal:ctl.signal});
     clearTimeout(to);
     if(!r.ok) return; const d=await r.json();
     if(!d||!d.ok||!d.legs||typeof d.totalSec!=='number') return;
     routeCache[key]=d;
     const resEl=document.getElementById('tripResult');
-    if(resEl&&resEl.querySelector('.trip-result-item')){ const cur=buildTripPts(); if(cur&&cur.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join('|')===key) renderTripResult(); }
+    if(resEl&&resEl.querySelector('.trip-result-item')){ const cur=buildTripPts(); if(cur&&cur.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join('|')+twKey()===key) renderTripResult(); }
   }catch(e){}
 }
 function renderTripResult(){
@@ -6109,10 +6260,12 @@ function renderTripResult(){
   const numVisits=numContactStops;
   /* 5.4.98: real road times. The Worker asks Google Routes (traffic-aware) once per unique trip; the result is cached,
      so tapping visit minutes never asks again. Any failure keeps the old straight-line estimate. */
-  const _rk=pts.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join('|');
+  const _rk=pts.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join('|')+twKey();
+  const _vt0=pts.reduce((t,p)=>t+(p.contact?visitFor(p.contact,visitMins):0),0);
+  const _twx=tripWhenState?(tripWhenState.mode==='arrive'?{arriveBy:new Date(tripWhenState.ts-_vt0*60000).toISOString()}:{departAt:new Date(tripWhenState.ts).toISOString()}):null;
   let gRoute=routeCache[_rk]||null;
   if(gRoute&&!(gRoute.legs&&gRoute.legs.length===legs.length)) gRoute=null;
-  if(!gRoute&&!routeTried[_rk]) requestTripRoute(_rk,pts);
+  if(!gRoute&&!routeTried[_rk]) requestTripRoute(_rk,pts,_twx);
   if(gRoute){ total=0; gRoute.legs.forEach((l,i)=>{ legs[i]=l.m/1609.344; total+=legs[i]; }); }
   const driveMins=gRoute?gRoute.totalSec/60:total/25*60;
   const visitTotal=pts.reduce((t,p)=>t+(p.contact?visitFor(p.contact,visitMins):0),0);
@@ -6137,7 +6290,7 @@ function renderTripResult(){
     html+=(isDestContact||isDestCustom||c)?`<div class="trip-row-wrap"><div class="trip-swipe-delete" aria-hidden="true"><span>Delete</span><span>Delete</span></div>${rowHtml}</div>`:rowHtml;
   });
   html+='<p class="trip-swipe-hint">Swipe a stop left or right to remove it. Hold and drag to reorder.</p>';
-  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${gRoute?' with traffic':''}${numVisits&&visitTotal?` • plus ${numVisits} visit${numVisits===1?'':'s'} = ${fmtTime(visitTotal)} of visiting`:''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
+  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${gRoute?(tripWhenState?' in typical traffic':' with traffic'):''}${numVisits&&visitTotal?` • plus ${numVisits} visit${numVisits===1?'':'s'} = ${fmtTime(visitTotal)} of visiting`:''}${tripWhenState?'<br><strong>'+(tripWhenState.mode==='arrive'?'Leave around '+twFmt(tripWhenState.ts-totalMins*60000):'Done around '+twFmt(tripWhenState.ts+totalMins*60000))+'</strong>':''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
   const origin=tripStart.lat+','+tripStart.lng;
   const stopPts=pts.slice(1).filter(pt=>!(returnHome&&false)).map(pt=>pt.lat+','+pt.lng);
   if(returnHome){ /* stopPts already includes every stop incl. destination */ }
@@ -7089,7 +7242,7 @@ async function startHelpVoiceRecord(){
 /* v5.4.22: small toggle on both trip preview maps - show/hide the dotted detour lines + distances (remembered) */
 (function(){
   const DOT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.5 17.5 17.5 6.5" stroke-dasharray="1.5 3.5"/></svg>';
-  function sync(){ document.querySelectorAll('.detour-toggle').forEach(b=>{ const on=tripDetourOn(); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); b.title=on?'Hide detour lines and distances':'Show detour lines and distances'; const l=b.querySelector('.dt-lab'); if(l) l.textContent=on?'Hide distances':'Show distances'; }); }
+  function sync(){ document.querySelectorAll('.detour-toggle').forEach(b=>{ const on=tripDetourOn(); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); b.title=on?'Hide detour lines and distances':'Show detour lines and distances'; const l=b.querySelector('.dt-lab'); if(l) l.textContent='Distances'; }); }
   function redraw(){ window.__noFit=true; setTimeout(function(){ window.__noFit=false; },1500); try{ if($('tripRouteMapWrap')&&$('tripRouteMapWrap').style.display!=='none') drawTripRouteMap(); }catch(e){}
     try{ const w=$('tripPreviewWrap'); if(w&&w.style.display!=='none'){ const p=buildTripPts(); if(p) drawTripPreview(p); } }catch(e){} }
   ['tripRouteMap','tripPreviewMap'].forEach(id=>{ const m=$(id); if(!m||!m.parentElement) return; const mt=getComputedStyle(m).marginTop; const host=document.createElement('div'); host.className='map-rel'; host.style.cssText='position:relative;margin-top:'+mt; m.style.marginTop='0'; m.parentElement.insertBefore(host,m); host.appendChild(m);
@@ -7149,6 +7302,18 @@ function fitTopbar(){ try{
   if(need>room && room>40){ const k=Math.max(.55,room/need); t.style.setProperty('font-size',(base*k).toFixed(2)+'px','important'); if(he) he.style.setProperty('font-size',(baseHe*k).toFixed(2)+'px','important'); }
 }catch(e){} }
 window.addEventListener('resize',fitTopbar); window.addEventListener('load',()=>{fitTopbar(); setTimeout(fitTopbar,600); setTimeout(fitTopbar,2500);}); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitTopbar); setTimeout(fitTopbar,300);
+
+/* 5.5.0: open the top trip map full page; Distances switch shows while it is open */
+(function(){ const m=document.getElementById('tripRouteMap'); if(!m||!m.parentElement) return; const host=m.parentElement;
+  const b=document.createElement('button'); b.type='button'; b.className='map-fs'; b.setAttribute('aria-label','Open map full page');
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="fs-lab">Close</span>'; host.appendChild(b);
+  b.addEventListener('click',function(e){ e.stopPropagation();
+    const on=!m.classList.contains('tp-full'); m.classList.toggle('tp-full',on); b.classList.toggle('tp-on',on);
+    try{ const dt=host.querySelector('.detour-toggle'); if(dt) dt.classList.toggle('tp-dt',on); }catch(x){}
+    document.body.style.overflow=on?'hidden':''; b.setAttribute('aria-label',on?'Close full page map':'Open map full page');
+    setTimeout(function(){ try{ if(mapEngine==='google'){ if(typeof gRouteMap!=='undefined'&&gRouteMap) google.maps.event.trigger(gRouteMap,'resize'); } else if(typeof tripRouteMap!=='undefined'&&tripRouteMap) tripRouteMap.invalidateSize(); window.__noFit=false; drawTripRouteMap(); }catch(x){} },80);
+  });
+})();
 
 /* v5.4.58: expand / close the trip preview map */
 (function(){ const b=document.getElementById('tripExpandBtn'); if(!b) return;
