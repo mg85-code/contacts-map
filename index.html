@@ -2574,6 +2574,19 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 .dl-ol li{display:flex;align-items:center;gap:10px;height:30px;font-size:14px;color:#3a3626;pointer-events:none;user-select:none}
 .dl-ol li b{width:20px;height:20px;border-radius:50%;background:#1b694a;color:#fbf6e8;font-size:12px;line-height:20px;text-align:center;flex:none}
 .dl-ol li svg{width:18px;height:18px;fill:none;stroke:#1b694a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* 5.4.91 (preview): confirm your email */
+#verifyScreen{display:none;position:fixed;inset:0;z-index:500;background:#fdf8ec;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+#verifyScreen.open{display:flex}
+#verifyScreen .vf-card{width:100%;max-width:400px;text-align:center;background:#fff;border:1.5px solid #d9b45a;border-radius:22px;padding:26px 22px 20px;box-sizing:border-box}
+#verifyScreen .vf-ic{width:60px;height:60px;margin:0 auto 12px;border-radius:18px;background:#1b694a;display:flex;align-items:center;justify-content:center}
+#verifyScreen .vf-ic svg{width:30px;height:30px;fill:none;stroke:#fbf6e8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#verifyScreen h2{margin:0 0 8px;font:700 23px Georgia,serif;color:#1b694a}
+#verifyScreen p{margin:0 0 12px;color:#4a4636;font-size:15px;line-height:1.45}
+#verifyScreen .vf-mail{font-weight:700;color:#1b694a;word-break:break-all}
+#verifyScreen .btn{width:100%;margin-top:8px}
+#verifyScreen .vf-note{font-size:13px;color:#7a6a40;margin:12px 0 4px}
+#verifyScreen .vf-msg{min-height:18px;font-size:13.5px;color:#1b694a;margin-top:6px}
+#verifyScreen .vf-out{background:none;border:0;color:#6b5a2e;text-decoration:underline;font:inherit;font-size:14px;padding:8px;cursor:pointer;margin-top:4px}
 </style>
 </head>
 <body>
@@ -2672,8 +2685,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.90 -->
-      <div class="side-version" data-build="5.4.90">Version 1.0</div>
+      <!-- build 5.4.91 -->
+      <div class="side-version" data-build="5.4.91">Version 1.0</div>
     </div>
   </aside>
 
@@ -3196,6 +3209,18 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 
 <!-- BONUSES PAGE -->
 
+<div id="verifyScreen" role="dialog" aria-modal="true" aria-label="Confirm your email">
+  <div class="vf-card">
+    <div class="vf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
+    <h2>Check your email</h2>
+    <p>We sent a link to <span id="vfEmail" class="vf-mail"></span>. Tap it, then come back here.</p>
+    <button type="button" id="vfDone" class="btn btn-green">I confirmed my email</button>
+    <button type="button" id="vfResend" class="btn btn-outline">Send the link again</button>
+    <div id="vfMsg" class="vf-msg" role="status"></div>
+    <div class="vf-note">Nothing there? Check your spam or junk folder.</div>
+    <button type="button" id="vfOut" class="vf-out">Log out</button>
+  </div>
+</div>
 <div id="delAcctModal" role="dialog" aria-modal="true" aria-label="Delete my account">
   <div class="del-card">
     <div class="del-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></div>
@@ -3452,7 +3477,7 @@ $('createBtn').addEventListener('click', async()=>{
   if(!email||!pw){ showAuthError('Enter an email and a password (at least 6 characters), then tap Create account.'); return; }
   $('authStatus').textContent='Creating your account…';
   window._pendingName={first:fn,last:ln};
-  try{ const cred=await auth.createUserWithEmailAndPassword(email,pw); try{ await cred.user.updateProfile({displayName:fn+' '+ln}); }catch(e2){} toast('Account created - welcome!'); $('authStatus').textContent=''; }catch(e){ $('authStatus').textContent=''; showAuthError(friendlyAuthError(e)); }
+  try{ const cred=await auth.createUserWithEmailAndPassword(email,pw); try{ await cred.user.updateProfile({displayName:fn+' '+ln}); }catch(e2){} try{ await cred.user.sendEmailVerification(); }catch(e3){} toast('Account created - check your email to confirm it.'); $('authStatus').textContent=''; }catch(e){ $('authStatus').textContent=''; showAuthError(friendlyAuthError(e)); }
 });
 $('forgotBtn').addEventListener('click', async()=>{
   showAuthError(''); if(!auth) return;
@@ -7125,6 +7150,28 @@ async function deleteMyAccount(pw){
     catch(e){ go.disabled=false; go.textContent='Delete everything';
       const c=(e&&e.code)||''; msg.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?'That password is not right.':/too-many/.test(c)?'Too many tries. Please wait a minute.':'Could not finish. Nothing more was removed after the error. Please try again.'; }
   });
+})();
+
+/* ---- confirm your email (5.4.91 preview) ----
+   New accounts (created after VERIFY_FROM) must click the link Firebase emails them before the app opens.
+   Accounts made before that date, and the admin login, are never asked. This is a screen in the app,
+   not a Firestore rule: it keeps casual fake sign-ups out but cannot stop someone calling Firebase directly. */
+const VERIFY_FROM=Date.parse('2026-11-30T17:45:39Z');
+function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').toLowerCase()===ADMIN_EMAIL) return false; const t=Date.parse((u.metadata&&u.metadata.creationTime)||''); return !isNaN(t)&&t>=VERIFY_FROM; }
+(function(){
+  if(!auth) return;
+  const box=$('verifyScreen'), msg=$('vfMsg'); let poll=null,cool=0,coolT=null;
+  const say=t=>{ msg.textContent=t||''; };
+  function show(u){ $('vfEmail').textContent=u.email||''; box.classList.add('open'); if(!poll){ poll=setInterval(check,5000); startCool(); } }
+  function hide(){ box.classList.remove('open'); say(''); if(poll){ clearInterval(poll); poll=null; } }
+  async function check(manual){ const u=auth.currentUser; if(!u) return; try{ await u.reload(); }catch(e){ if(manual) say('Could not check. Try again.'); return; } if(u.emailVerified){ hide(); try{ toast('Email confirmed - welcome!'); }catch(e){} } else if(manual) say('Not confirmed yet. Tap the link in the email first.'); }
+  function startCool(){ const b=$('vfResend'); cool=60; b.disabled=true; clearInterval(coolT); coolT=setInterval(()=>{ cool--; if(cool<=0){ clearInterval(coolT); b.disabled=false; b.textContent='Send the link again'; } else b.textContent='Send again in '+cool+'s'; },1000); b.textContent='Send again in 60s'; }
+  auth.onAuthStateChanged(u=>{ if(needsVerify(u)) show(u); else hide(); });
+  $('vfDone').addEventListener('click',()=>check(true));
+  $('vfResend').addEventListener('click',async()=>{ const u=auth.currentUser; if(!u) return; try{ await u.sendEmailVerification(); say('Sent. Check your inbox.'); startCool(); }catch(e){ say(/too-many/.test((e&&e.code)||'')?'Too many tries. Please wait a few minutes.':'Could not send. Try again in a moment.'); } });
+  $('vfOut').addEventListener('click',async()=>{ hide(); try{ await auth.signOut(); }catch(e){} });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&box.classList.contains('open')) check(); });
+  window.__vfSend=async()=>{ const u=auth.currentUser; if(u&&needsVerify(u)){ try{ await u.sendEmailVerification(); startCool(); }catch(e){ say('Could not send the email. Use "Send the link again".'); } } };
 })();
 </script>
 </body>
