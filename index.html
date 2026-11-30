@@ -2709,8 +2709,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.97 -->
-      <div class="side-version" data-build="5.4.97">Version 1.0</div>
+      <!-- build 5.4.98 -->
+      <div class="side-version" data-build="5.4.98">Version 1.0</div>
     </div>
   </aside>
 
@@ -3450,7 +3450,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
 <script>
-/* 5.4.97: branded emails through our own sender (Cloudflare Worker + Resend). Any failure falls back to Firebase's own email. */
+/* 5.4.98: branded emails through our own sender (Cloudflare Worker + Resend). Any failure falls back to Firebase's own email. */
 const MAILER_URL='https://rebbe-mailer.mg85.workers.dev';
 async function mailerCall(path,body){ try{ const r=await fetch(MAILER_URL+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); if(r.ok) return true; if(r.status===429) return 'wait'; return false; }catch(e){ return false; } }
 async function sendVerifyMail(user){ let r=false; try{ r=await mailerCall('/verify',{idToken:await user.getIdToken()}); }catch(e){} if(r===true) return; if(r==='wait'){ const err=new Error('wait'); err.code='auth/too-many-requests'; throw err; } await user.sendEmailVerification(); }
@@ -6107,12 +6107,13 @@ function renderTripResult(){
   for(let i=1;i<pts.length;i++){ const d=haversineMiles(pts[i-1].lat,pts[i-1].lng,pts[i].lat,pts[i].lng); legs.push(d); total+=d; }
   const visitMins=parseFloat($('tripVisitMins').value)||0;
   const numVisits=numContactStops;
-  /* 5.4.97: real road times. The Worker asks Google Routes (traffic-aware) once per unique trip; the result is cached,
+  /* 5.4.98: real road times. The Worker asks Google Routes (traffic-aware) once per unique trip; the result is cached,
      so tapping visit minutes never asks again. Any failure keeps the old straight-line estimate. */
   const _rk=pts.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join('|');
-  const gRoute=routeCache[_rk]||null;
+  let gRoute=routeCache[_rk]||null;
+  if(gRoute&&!(gRoute.legs&&gRoute.legs.length===legs.length)) gRoute=null;
   if(!gRoute&&!routeTried[_rk]) requestTripRoute(_rk,pts);
-  if(gRoute&&gRoute.legs&&gRoute.legs.length===legs.length){ total=0; gRoute.legs.forEach((l,i)=>{ legs[i]=l.m/1609.344; total+=legs[i]; }); }
+  if(gRoute){ total=0; gRoute.legs.forEach((l,i)=>{ legs[i]=l.m/1609.344; total+=legs[i]; }); }
   const driveMins=gRoute?gRoute.totalSec/60:total/25*60;
   const visitTotal=pts.reduce((t,p)=>t+(p.contact?visitFor(p.contact,visitMins):0),0);
   const totalMins=driveMins+visitTotal;
