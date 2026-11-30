@@ -2685,8 +2685,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.92 -->
-      <div class="side-version" data-build="5.4.92">Version 1.0</div>
+      <!-- build 5.4.93 -->
+      <div class="side-version" data-build="5.4.93">Version 1.0</div>
     </div>
   </aside>
 
@@ -5294,18 +5294,7 @@ window.addEventListener('appinstalled', ()=>{ deferredInstallPrompt=null; const 
 function isStandalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }catch(e){ return false; } }
 function openInstall(){
   if(isStandalone()){ toast('The app is already installed on this device ✓'); return; }
-  if(deferredInstallPrompt){
-    const p=deferredInstallPrompt; deferredInstallPrompt=null;
-    /* The browser's own app-install sheet (the BeforeInstallPrompt event's method) - not a text dialog */
-    const showInstallSheet=p.prompt;
-    try{
-      if(typeof showInstallSheet==='function'){
-        showInstallSheet.call(p);
-        if(p.userChoice) p.userChoice.then(c=>{ if(!c||c.outcome!=='accepted') $('installModal').classList.add('open'); }).catch(()=>{});
-      } else $('installModal').classList.add('open');
-    }catch(e){ $('installModal').classList.add('open'); }
-    return;
-  }
+  /* 5.4.93: our sheet always comes first. The browser's own install prompt is no longer fired from this button (it hid the Android/iPhone sheet). */
   const _st=$('dlIosSteps'); if(_st) _st.classList.remove('open'); const _ib=$('installIos'); if(_ib) _ib.setAttribute('aria-expanded','false');
   $('installModal').classList.add('open');
 }
