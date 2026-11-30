@@ -2566,6 +2566,14 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 .del-go[disabled]{opacity:.6}
 #delAcctCancel{width:100%}
 .foot-priv{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+/* 5.4.90: numbered, plain-text iPhone steps (instructions, not buttons) */
+.dl-steps{display:block !important;text-align:center}
+.dl-steps.open{max-height:190px}
+.dl-sh{font-size:13px;font-weight:700;color:#1b694a;margin:0 0 8px;letter-spacing:.01em}
+.dl-ol{list-style:none;margin:0 auto;padding:0;display:inline-block;text-align:left}
+.dl-ol li{display:flex;align-items:center;gap:10px;height:30px;font-size:14px;color:#3a3626;pointer-events:none;user-select:none}
+.dl-ol li b{width:20px;height:20px;border-radius:50%;background:#1b694a;color:#fbf6e8;font-size:12px;line-height:20px;text-align:center;flex:none}
+.dl-ol li svg{width:18px;height:18px;fill:none;stroke:#1b694a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 </style>
 </head>
 <body>
@@ -2664,8 +2672,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.89 -->
-      <div class="side-version" data-build="5.4.89">Version 1.0</div>
+      <!-- build 5.4.90 -->
+      <div class="side-version" data-build="5.4.90">Version 1.0</div>
     </div>
   </aside>
 
@@ -3317,12 +3325,13 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
         <span class="dl-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</span>
       </button>
     </div>
-    <div id="dlIosSteps" class="dl-steps" aria-label="Safari: Share, then Add to Home Screen">
-      <span class="dl-col"><span class="dl-step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span><i>Share</i></span>
-      <svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <span class="dl-col"><span class="dl-step"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><i>Add to Home Screen</i></span>
-      <svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <span class="dl-col"><span class="dl-step dl-app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.700-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></span><i>Open</i></span>
+    <div id="dlIosSteps" class="dl-steps" aria-label="On iPhone, 3 quick steps in Safari">
+      <div class="dl-sh">On iPhone, 3 quick steps</div>
+      <ol class="dl-ol">
+        <li><b>1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg><span>Tap Share</span></li>
+        <li><b>2</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Tap Add to Home Screen</span></li>
+        <li><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tap Add</span></li>
+      </ol>
     </div>
     <div class="dl-note">Android: tap Allow when asked</div>
     <button type="button" id="closeInstall2" class="btn btn-green dl-done" aria-label="Done">Done</button>
