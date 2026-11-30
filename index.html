@@ -2441,6 +2441,16 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 #tripResult .trip-waze-btn{flex:none;width:42px;height:42px;border-radius:50%;background:#fffaf0;border:1.5px solid #c19a4b;color:#1b694a;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;align-self:center;margin-left:8px;-webkit-tap-highlight-color:transparent}
 #tripResult .trip-waze-btn svg{width:21px;height:21px}
 #tripResult .trip-waze-btn:active{background:#f6eedb}
+
+/* 5.4.76: the two navigation buttons sit side by side, equal size; tidy Waze icon */
+#tripResult .tripnav-row{display:flex;gap:10px;margin-top:14px}
+#tripResult .tripnav-row>a{flex:1 1 0;min-width:0;width:auto !important;margin-top:0 !important;padding:13px 8px !important;gap:8px !important;white-space:nowrap;font-size:15px !important}
+#tripResult .tripnav-row>a i{font-style:normal;font-weight:700;font-size:12.5px;opacity:.9}
+#tripResult .tripbtn-waze .wz-ic{width:23px;height:23px;flex:none;--wze:#1b694a}
+#tripResult .trip-waze-btn .wz-ic{width:24px;height:24px;--wze:#fffaf0}
+#tripResult .wz-ic .wz-eye{fill:var(--wze)}
+#tripResult .wz-ic .wz-smile{stroke:var(--wze)}
+#tripResult .tripwaze-note{margin:8px 4px 0;text-align:center;font-size:11.5px;line-height:1.3;color:#7a6a45}
 </style>
 </head>
 <body>
@@ -2539,8 +2549,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.75 -->
-      <div class="side-version" data-build="5.4.75">Version 1.0</div>
+      <!-- build 5.4.76 -->
+      <div class="side-version" data-build="5.4.76">Version 1.0</div>
     </div>
   </aside>
 
@@ -5250,6 +5260,7 @@ function renderTripRouteCard(){
   rows.push({k:'d',lab:'Destination',txt:dp?dp.label:'Choose where you are going',empty:!dp});
   el.innerHTML=rows.map(r=>'<div class="rt-row rt-'+r.k+'"><div class="rt-txt"><div class="rt-lab">'+r.lab+'</div><div class="rt-val'+(r.empty?' rt-empty':'')+'">'+escapeHtml(r.txt)+'</div></div></div>').join('');
 }
+const WZ_SVG='<svg class="wz-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-4.7 0-8.4 3.3-8.4 7.5 0 2.1.9 3.9 2.4 5.2-.1 1.1-.7 2-1.6 2.7 1.7.1 3.2-.5 4.3-1.3.9.3 2 .4 3.3.4 4.7 0 8.4-3.3 8.4-7.5S16.7 3.2 12 3.2z"/><circle class="wz-eye" cx="9.1" cy="10" r="1.15"/><circle class="wz-eye" cx="14.9" cy="10" r="1.15"/><path class="wz-smile" d="M8.9 12.6c.8 1 1.9 1.5 3.1 1.5s2.3-.5 3.1-1.5" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>';
 function wazeUrl(lat,lng){ return 'https://waze.com/ul?ll='+encodeURIComponent(Number(lat).toFixed(6)+','+Number(lng).toFixed(6))+'&navigate=yes'; }
 function renderTripPlanner(){
   try{ renderTripRouteCard(); }catch(e){}
@@ -5899,7 +5910,7 @@ function renderTripResult(){
     const isDestCustom=!c&&!!destPt&&!dest&&p.name===('Destination - '+destPt.label);
     const rowAttrs=isDestContact?` data-destcid="${c.id}"`:(isDestCustom?' data-destcustom="1"':(c?` data-cid="${c.id}"`:''));
     const hint=(isDestContact||isDestCustom)?'':(c?gripHtml:'');
-    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${(p.lat!=null&&p.lng!=null)?`<a class="trip-waze-btn" target="_blank" rel="noopener" href="${wazeUrl(p.lat,p.lng)}" aria-label="Navigate to stop ${i} in Waze" title="Open stop ${i} in Waze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c-4.5 0-8 3.1-8 7.1 0 1.9.8 3.5 2.2 4.7-.1 1-.6 1.8-1.4 2.5 1.5.1 2.9-.4 4-1.2.9.3 2 .4 3.2.4 4.5 0 8-3.1 8-7.1S16.5 3.6 12 3.6z"/><circle cx="9.3" cy="10.2" r=".6" fill="currentColor"/><circle cx="14.7" cy="10.2" r=".6" fill="currentColor"/><path d="M9.2 13c.8.9 1.7 1.3 2.8 1.3s2-.4 2.8-1.3"/></svg></a>`:''}${hint}</div>`;
+    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${(p.lat!=null&&p.lng!=null)?`<a class="trip-waze-btn" target="_blank" rel="noopener" href="${wazeUrl(p.lat,p.lng)}" aria-label="Navigate to stop ${i} in Waze" title="Open stop ${i} in Waze">${WZ_SVG}</a>`:''}${hint}</div>`;
     /* Every stop that can be swiped away - visits AND the destination, which
        is the last stop in the list - sits in a wrap over the red Delete
        layer, so the reveal shows on every stop, the last one included. */
@@ -5916,10 +5927,12 @@ function renderTripResult(){
   else destinationParam=origin;
   let gUrl='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(destinationParam)+'&travelmode=driving';
   if(waypoints.length) gUrl+='&waypoints='+encodeURIComponent(waypoints.join('|'));
+  html+='<div class="tripnav-row">';
   html+=`<a class="tripbtn-gmaps" target="_blank" rel="noopener" href="${gUrl}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><path fill="#FBBC05" d="M5 9a7 7 0 0 1 2-4.9l3.2 3.9z"/><path fill="#4285F4" d="M12 2a7 7 0 0 1 5 2.1L13.6 8z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg><span><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b><i>Maps</i></span></a>`;
-  { const _stops=pts.slice(1).filter(pt=>pt.lat!=null&&pt.lng!=null); if(_stops.length){ const _n=_stops.length;
-    html+=`<a class="tripbtn-waze" target="_blank" rel="noopener" href="${wazeUrl(_stops[0].lat,_stops[0].lng)}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c-4.5 0-8 3.1-8 7.1 0 1.9.8 3.5 2.2 4.7-.1 1-.6 1.8-1.4 2.5 1.5.1 2.9-.4 4-1.2.9.3 2 .4 3.2.4 4.5 0 8-3.1 8-7.1S16.5 3.6 12 3.6z"/><circle cx="9.3" cy="10.2" r=".6" fill="currentColor"/><circle cx="14.7" cy="10.2" r=".6" fill="currentColor"/><path d="M9.2 13c.8.9 1.7 1.3 2.8 1.3s2-.4 2.8-1.3"/></svg><span>Open in Waze${_n>1?' (stop 1)':''}</span></a>`;
-    if(_n>1) html+='<div class="tripwaze-note">Waze goes one stop at a time. Tap the Waze icon on any stop to drive there next.</div>'; } }
+  { const _stops=pts.slice(1).filter(pt=>pt.lat!=null&&pt.lng!=null); const _n=_stops.length;
+    if(_n){ html+=`<a class="tripbtn-waze" target="_blank" rel="noopener" href="${wazeUrl(_stops[0].lat,_stops[0].lng)}">${WZ_SVG}<span>Waze${_n>1?' <i>(stop 1)</i>':''}</span></a>`; }
+    html+='</div>';
+    if(_n>1) html+='<div class="tripwaze-note">Waze opens stop 1. Use the Waze icon on a stop for the next.</div>'; }
   html+=`<div class="tripbtn-row"><button type="button" id="tripPreviewBtn2" class="tripbtn-half">${TRIPBTN_ICONS.map}<span>Map</span></button><button type="button" id="tripEditBtn2" class="tripbtn-half">${TRIPBTN_ICONS.edit}<span>Edit</span></button></div>`;
   html+=`<button type="button" id="tripResetBtn" class="tripbtn-exit">${TRIPBTN_ICONS.x}<span>Exit</span></button>`;
   resEl.innerHTML=html;
