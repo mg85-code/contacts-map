@@ -2602,6 +2602,15 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 /* 5.4.94: visit time pill, gold outline, bold minus/plus with thin dividers */
 #tripResult .trip-vt{border-color:#d9b45a !important;background:#fff}
 .trip-vt{padding:0;gap:0;overflow:hidden}.trip-vt .vt-b{width:24px !important;height:28px !important;border:0 !important;background:transparent !important;font-size:19px;border-radius:0 !important;padding:0 0 2px}.trip-vt .vt-v{border-left:1px solid #e6d3a0;border-right:1px solid #e6d3a0;height:18px;padding:0 6px;min-width:0}
+/* 5.4.95: smaller call/Waze, stack centred with equal space above, between and below */
+#tripResult .trip-result-item{min-height:88px;box-sizing:border-box}
+#tripResult .trip-result-item .trip-right{align-self:stretch;margin-top:-8px;margin-bottom:-8px;justify-content:space-evenly;gap:0}
+#tripResult .trip-right .trip-vt{margin:0 !important;top:0 !important}
+#tripResult .call-trip{width:36px !important;height:36px !important;min-height:36px !important}
+#tripResult .call-trip svg{width:17px;height:17px}
+#tripResult .trip-waze-btn{width:36px !important;height:36px !important}
+#tripResult .trip-waze-btn svg{width:34px !important;height:34px !important;border-radius:10px}
+#tripResult .trip-btns{gap:8px}
 </style>
 </head>
 <body>
@@ -2700,8 +2709,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.94 -->
-      <div class="side-version" data-build="5.4.94">Version 1.0</div>
+      <!-- build 5.4.95 -->
+      <div class="side-version" data-build="5.4.95">Version 1.0</div>
     </div>
   </aside>
 
