@@ -2472,6 +2472,19 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 .bonus-app-txt span{font-size:13px;line-height:1.3;color:#6f6247}
 .bonus-app-go{flex:none;color:#c19a4b;display:flex}
 .bonus-app-go svg{width:22px;height:22px}
+
+/* 5.4.79: recognizable app-icon tiles (my own drawings, not the official logo files) */
+#tripResult .navtile svg,#tripResult .navtile.nt-wz svg{box-sizing:border-box;width:58px;height:58px;padding:0;border:0;background:none;border-radius:15px;box-shadow:0 3px 8px rgba(40,50,60,.22)}
+#tripResult .trip-waze-btn{background:none;border:0;width:42px;height:42px;padding:0}
+#tripResult .trip-waze-btn svg{width:40px;height:40px;border-radius:11px;box-shadow:0 2px 5px rgba(40,50,60,.25)}
+
+/* 5.4.80: Android APK download */
+.apk-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 6px;padding:12px 16px;border-radius:14px;background:#1b694a;color:#fbf6e8;font-weight:700;font-size:15px;text-decoration:none}
+.apk-btn svg{width:18px;height:18px;stroke:#fbf6e8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.apk-note{text-align:center;font-size:13px;color:#6b6a4f}
+
+/* 5.4.80: Beta pill */
+.beta-pill{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:999px;border:1px solid #c9a24a;background:#fbf3dc;color:#8a6a1f;font-style:normal;font-family:Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
 </style>
 </head>
 <body>
@@ -2570,8 +2583,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.78 -->
-      <div class="side-version" data-build="5.4.78">Version 1.0</div>
+      <!-- build 5.4.80 -->
+      <div class="side-version" data-build="5.4.80">Version 1.0</div>
     </div>
   </aside>
 
@@ -3124,7 +3137,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
   <div style="max-width:760px;margin:0 auto;padding:32px 14px 0">
     <a class="bonus-app-card" href="https://therebbeswaze.app/divreitorah" target="_blank" rel="noopener" aria-label="Open the Divrei Torah app">
       <span class="bonus-app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v12.4c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7z"/><path d="M12 6.5v12.4"/><path class="bk-gold" d="M16.2 9.2l.5 1.1 1.2.2-.9.8.2 1.2-1-.6-1 .6.2-1.2-.9-.8 1.2-.2z" fill="currentColor" stroke="none"/></svg></span>
-      <span class="bonus-app-txt"><b>Divrei Torah</b><span>Weekly Divrei Torah, with the source one tap away</span></span>
+      <span class="bonus-app-txt"><b>Divrei Torah <i class="beta-pill">Beta</i></b><span>Weekly Divrei Torah, with the source one tap away</span></span>
       <span class="bonus-app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </a>
   </div>
@@ -3207,6 +3220,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
         <li>Tap <strong>“Install app”</strong> (on some phones it says “Add to Home screen”).</li>
         <li>Tap <strong>Install</strong> - the app icon appears on your home screen.</li>
       </ol>
+      <a class="apk-btn" href="/TheRebbesWaze.apk" download="TheRebbesWaze.apk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Download for Android (APK)</a>
+      <div class="apk-note">Android only. Your phone will ask you to allow the install.</div>
     </div>
     <div id="installIos" style="margin-top:16px">
       <strong>On iPhone (in Safari):</strong>
@@ -5289,6 +5304,8 @@ function renderTripRouteCard(){
   el.innerHTML=rows.map(r=>'<div class="rt-row rt-'+r.k+'"><div class="rt-txt"><div class="rt-lab">'+r.lab+'</div><div class="rt-val'+(r.empty?' rt-empty':'')+'">'+escapeHtml(r.txt)+'</div></div></div>').join('');
 }
 const WZ_SVG='<svg class="wz-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-4.7 0-8.4 3.3-8.4 7.5 0 2.1.9 3.9 2.4 5.2-.1 1.1-.7 2-1.6 2.7 1.7.1 3.2-.5 4.3-1.3.9.3 2 .4 3.3.4 4.7 0 8.4-3.3 8.4-7.5S16.7 3.2 12 3.2z"/><circle class="wz-eye" cx="9.1" cy="10" r="1.15"/><circle class="wz-eye" cx="14.9" cy="10" r="1.15"/><path class="wz-smile" d="M8.9 12.6c.8 1 1.9 1.5 3.1 1.5s2.3-.5 3.1-1.5" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const WZ_TILE_SVG='<svg class="wz-tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#33CCFF"/><path fill="#fff" d="M32 11c-11.6 0-20.4 8-20.4 18.2 0 5 2.1 9.2 5.6 12.3-.1 2.7-1.3 5-3.4 6.8 3.9.3 7.4-.9 10.1-3 2.6.9 5.2 1.3 8.1 1.3 11.6 0 20.4-8 20.4-18.2S43.600 11 32 11z"/><circle cx="24.500" cy="27" r="2.700" fill="#1d2b36"/><circle cx="39.500" cy="27" r="2.700" fill="#1d2b36"/><path d="M23.500 34.500c2.100 3 5 4.400 8.500 4.400s6.400-1.400 8.500-4.400" fill="none" stroke="#1d2b36" stroke-width="2.800" stroke-linecap="round"/><circle cx="24" cy="49.500" r="4.600" fill="#1d2b36" stroke="#fff" stroke-width="2"/><circle cx="41" cy="49.500" r="4.600" fill="#1d2b36" stroke="#fff" stroke-width="2"/></svg>';
+const GM_TILE_SVG='<svg class="gm-tile" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="gmClip"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#gmClip)"><rect width="64" height="64" fill="#f3efe4"/><path d="M0 40L26 64H0z" fill="#34A853"/><path d="M0 0h30L0 26z" fill="#a8dab5"/><path d="M64 10v22L40 64h24z" fill="#4285F4" opacity=".9"/><path d="M-4 52L44 -2" stroke="#FBBC04" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-4 52L44 -2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="0.1 6"/><path d="M14 64l50-44" stroke="#fff" stroke-width="5" fill="none"/></g><path d="M32 8c-8.300 0-15 6.500-15 14.600 0 10.600 15 28.400 15 28.400s15-17.800 15-28.400C47 14.500 40.300 8 32 8z" fill="#EA4335"/><path d="M32 8c-8.300 0-15 6.500-15 14.600 0 2.300.6 4.600 1.700 6.900L32 22.600z" fill="#C5221F" opacity=".35"/><circle cx="32" cy="22.500" r="5.600" fill="#7f1d1d"/><circle cx="32" cy="22.500" r="4.600" fill="#fff"/></svg>';
 function wazeUrl(lat,lng){ return 'https://waze.com/ul?ll='+encodeURIComponent(Number(lat).toFixed(6)+','+Number(lng).toFixed(6))+'&navigate=yes'; }
 function renderTripPlanner(){
   try{ renderTripRouteCard(); }catch(e){}
@@ -5938,7 +5955,7 @@ function renderTripResult(){
     const isDestCustom=!c&&!!destPt&&!dest&&p.name===('Destination - '+destPt.label);
     const rowAttrs=isDestContact?` data-destcid="${c.id}"`:(isDestCustom?' data-destcustom="1"':(c?` data-cid="${c.id}"`:''));
     const hint=(isDestContact||isDestCustom)?'':(c?gripHtml:'');
-    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${(p.lat!=null&&p.lng!=null)?`<a class="trip-waze-btn" target="_blank" rel="noopener" href="${wazeUrl(p.lat,p.lng)}" aria-label="Navigate to stop ${i} in Waze" title="Open stop ${i} in Waze">${WZ_SVG}</a>`:''}${hint}</div>`;
+    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${(p.lat!=null&&p.lng!=null)?`<a class="trip-waze-btn" target="_blank" rel="noopener" href="${wazeUrl(p.lat,p.lng)}" aria-label="Navigate to stop ${i} in Waze" title="Open stop ${i} in Waze">${WZ_TILE_SVG}</a>`:''}${hint}</div>`;
     /* Every stop that can be swiped away - visits AND the destination, which
        is the last stop in the list - sits in a wrap over the red Delete
        layer, so the reveal shows on every stop, the last one included. */
@@ -5957,8 +5974,8 @@ function renderTripResult(){
   if(waypoints.length) gUrl+='&waypoints='+encodeURIComponent(waypoints.join('|'));
   let _navTiles='';
   { const _stops=pts.slice(1).filter(pt=>pt.lat!=null&&pt.lng!=null); const _n=_stops.length;
-    _navTiles='<div class="tripnav-tiles"><a class="navtile nt-gm" target="_blank" rel="noopener" href="'+gUrl+'" aria-label="Open the whole trip in Google Maps">'+'<svg class="nt-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><path fill="#FBBC05" d="M5 9a7 7 0 0 1 2-4.9l3.2 3.9z"/><path fill="#4285F4" d="M12 2a7 7 0 0 1 5 2.1L13.6 8z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg>'+'<span>Google Maps</span></a>';
-    if(_n) _navTiles+='<a class="navtile nt-wz" target="_blank" rel="noopener" href="'+wazeUrl(_stops[0].lat,_stops[0].lng)+'" aria-label="Open stop 1 in Waze">'+WZ_SVG+'<span>Waze'+(_n>1?' (stop 1)':'')+'</span></a>';
+    _navTiles='<div class="tripnav-tiles"><a class="navtile nt-gm" target="_blank" rel="noopener" href="'+gUrl+'" aria-label="Open the whole trip in Google Maps">'+GM_TILE_SVG+'<span>Google Maps</span></a>';
+    if(_n) _navTiles+='<a class="navtile nt-wz" target="_blank" rel="noopener" href="'+wazeUrl(_stops[0].lat,_stops[0].lng)+'" aria-label="Open stop 1 in Waze">'+WZ_TILE_SVG+'<span>Waze'+(_n>1?' (stop 1)':'')+'</span></a>';
     _navTiles+='</div>';
     if(_n>1) _navTiles+='<div class="tripwaze-note">Waze opens stop 1. Tap the Waze icon on a stop for the next.</div>'; }
   html+=`<div class="tripbtn-row"><button type="button" id="tripPreviewBtn2" class="tripbtn-half">${TRIPBTN_ICONS.map}<span>Map</span></button><button type="button" id="tripEditBtn2" class="tripbtn-half">${TRIPBTN_ICONS.edit}<span>Edit</span></button></div>`;
