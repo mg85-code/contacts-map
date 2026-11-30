@@ -2709,8 +2709,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.95 -->
-      <div class="side-version" data-build="5.4.95">Version 1.0</div>
+      <!-- build 5.4.96 -->
+      <div class="side-version" data-build="5.4.96">Version 1.0</div>
     </div>
   </aside>
 
@@ -3450,6 +3450,10 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
 <script>
+/* 5.4.96: branded emails through our own sender (Cloudflare Worker + Resend). Any failure falls back to Firebase's own email. */
+const MAILER_URL='https://rebbe-mailer.mg85.workers.dev';
+async function mailerCall(path,body){ try{ const r=await fetch(MAILER_URL+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); if(r.ok) return true; if(r.status===429) return 'wait'; return false; }catch(e){ return false; } }
+async function sendVerifyMail(user){ let r=false; try{ r=await mailerCall('/verify',{idToken:await user.getIdToken()}); }catch(e){} if(r===true) return; if(r==='wait'){ const err=new Error('wait'); err.code='auth/too-many-requests'; throw err; } await user.sendEmailVerification(); }
 const firebaseConfig={apiKey:"AIzaSyDrisvfPogoX_bpiyQO2tpJrLbw_Dy6P2s",authDomain:"map-for-rabbi-goldstein.firebaseapp.com",projectId:"map-for-rabbi-goldstein",storageBucket:"map-for-rabbi-goldstein.firebasestorage.app",messagingSenderId:"990836761457",appId:"1:990836761457:web:e7be3c8f150f2d8f24ccd0",measurementId:"G-LQ8G25J9D1"};
 let auth=null,db=null,currentUser=null,contacts=[],unsub=null;
 let map=null,markers=[],driveMap=null,driveMarkers=[],userMarker=null,driveUserMarker=null,driveMarkersSig='';
@@ -3500,13 +3504,13 @@ $('createBtn').addEventListener('click', async()=>{
   if(!email||!pw){ showAuthError('Enter an email and a password (at least 6 characters), then tap Create account.'); return; }
   $('authStatus').textContent='Creating your account…';
   window._pendingName={first:fn,last:ln};
-  try{ const cred=await auth.createUserWithEmailAndPassword(email,pw); try{ await cred.user.updateProfile({displayName:fn+' '+ln}); }catch(e2){} try{ await cred.user.sendEmailVerification(); }catch(e3){} toast('Account created - check your email to confirm it.'); $('authStatus').textContent=''; }catch(e){ $('authStatus').textContent=''; showAuthError(friendlyAuthError(e)); }
+  try{ const cred=await auth.createUserWithEmailAndPassword(email,pw); try{ await cred.user.updateProfile({displayName:fn+' '+ln}); }catch(e2){} try{ await sendVerifyMail(cred.user); }catch(e3){} toast('Account created - check your email to confirm it.'); $('authStatus').textContent=''; }catch(e){ $('authStatus').textContent=''; showAuthError(friendlyAuthError(e)); }
 });
 $('forgotBtn').addEventListener('click', async()=>{
   showAuthError(''); if(!auth) return;
   const email=$('emailInput').value.trim();
   if(!email){ showAuthError('Type your email above first, then tap Forgot password - we’ll email you a reset link.'); return; }
-  try{ await auth.sendPasswordResetEmail(email); toast('Password reset email sent - check your inbox.'); }catch(e){ showAuthError(friendlyAuthError(e)); }
+  try{ { const mr=await mailerCall('/reset',{email}); if(mr!==true) await auth.sendPasswordResetEmail(email); } toast('Password reset email sent - check your inbox.'); }catch(e){ showAuthError(friendlyAuthError(e)); }
 });
 $('logoutBtn').addEventListener('click', async()=>{ try{ closeSidePanel(); closeSiblingPages('none'); }catch(e){} if(auth) await auth.signOut(); toast('Logged out.'); });
 $('passwordInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('loginBtn').click(); });
@@ -7192,10 +7196,10 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   function startCool(){ const b=$('vfResend'); cool=60; b.disabled=true; clearInterval(coolT); coolT=setInterval(()=>{ cool--; if(cool<=0){ clearInterval(coolT); b.disabled=false; b.textContent='Send the link again'; } else b.textContent='Send again in '+cool+'s'; },1000); b.textContent='Send again in 60s'; }
   auth.onAuthStateChanged(u=>{ if(needsVerify(u)) show(u); else hide(); });
   $('vfDone').addEventListener('click',()=>check(true));
-  $('vfResend').addEventListener('click',async()=>{ const u=auth.currentUser; if(!u) return; try{ await u.sendEmailVerification(); say('Sent. Check your inbox.'); startCool(); }catch(e){ say(/too-many/.test((e&&e.code)||'')?'Too many tries. Please wait a few minutes.':'Could not send. Try again in a moment.'); } });
+  $('vfResend').addEventListener('click',async()=>{ const u=auth.currentUser; if(!u) return; try{ await sendVerifyMail(u); say('Sent. Check your inbox.'); startCool(); }catch(e){ say(/too-many/.test((e&&e.code)||'')?'Too many tries. Please wait a few minutes.':'Could not send. Try again in a moment.'); } });
   $('vfOut').addEventListener('click',async()=>{ hide(); try{ await auth.signOut(); }catch(e){} });
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&box.classList.contains('open')) check(); });
-  window.__vfSend=async()=>{ const u=auth.currentUser; if(u&&needsVerify(u)){ try{ await u.sendEmailVerification(); startCool(); }catch(e){ say('Could not send the email. Use "Send the link again".'); } } };
+  window.__vfSend=async()=>{ const u=auth.currentUser; if(u&&needsVerify(u)){ try{ await sendVerifyMail(u); startCool(); }catch(e){ say('Could not send the email. Use "Send the link again".'); } } };
 })();
 </script>
 </body>
