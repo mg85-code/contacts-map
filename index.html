@@ -2587,6 +2587,21 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 #verifyScreen .vf-note{font-size:13px;color:#7a6a40;margin:12px 0 4px}
 #verifyScreen .vf-msg{min-height:18px;font-size:13.5px;color:#1b694a;margin-top:6px}
 #verifyScreen .vf-out{background:none;border:0;color:#6b5a2e;text-decoration:underline;font:inherit;font-size:14px;padding:8px;cursor:pointer;margin-top:4px}
+/* 5.4.94 (preview): visit time per stop, under the call and Waze buttons (variant B: white pill, gold line ovals, clock) */
+#tripResult .trip-right{display:flex;flex-direction:column;align-items:center;align-self:stretch;gap:0;flex:none}
+#tripResult .trip-right .trip-vt{margin:auto 0;position:relative;top:4px}
+#tripResult .trip-btns{display:flex;align-items:center;gap:10px}
+.trip-vt{display:inline-flex;align-items:center;gap:2px;padding:1px;border-radius:999px;border:1px solid #e2cf9a;background:#fff;color:#1b694a;font:700 12.5px/1 Inter,system-ui,sans-serif;margin:0;height:30px;box-sizing:border-box}
+.trip-vt .vt-v{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:52px;white-space:nowrap}
+.trip-vt .vt-v svg{width:12px;height:12px;display:block}
+.trip-vt .vt-b{width:24px;height:20px;border-radius:999px;border:1px solid #d9b45a;background:#fbf6e8;color:#1b694a;font:700 15px/1 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 0 1px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.trip-vt .vt-b[disabled]{opacity:.35}
+#tripResult .trip-result-item{padding-top:8px !important;padding-bottom:8px !important}
+#tripResult .trip-vt .vt-b{width:24px !important;height:24px !important;min-width:0 !important;min-height:0 !important;border-radius:999px !important;flex:none}
+#tripResult .trip-vt{height:30px;min-height:0}
+/* 5.4.94: visit time pill, gold outline, bold minus/plus with thin dividers */
+#tripResult .trip-vt{border-color:#d9b45a !important;background:#fff}
+.trip-vt{padding:0;gap:0;overflow:hidden}.trip-vt .vt-b{width:24px !important;height:28px !important;border:0 !important;background:transparent !important;font-size:19px;border-radius:0 !important;padding:0 0 2px}.trip-vt .vt-v{border-left:1px solid #e6d3a0;border-right:1px solid #e6d3a0;height:18px;padding:0 6px;min-width:0}
 </style>
 </head>
 <body>
@@ -2685,8 +2700,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.4.93 -->
-      <div class="side-version" data-build="5.4.93">Version 1.0</div>
+      <!-- build 5.4.94 -->
+      <div class="side-version" data-build="5.4.94">Version 1.0</div>
     </div>
   </aside>
 
@@ -2994,7 +3009,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
         <div class="trip-options">
           <div class="trip-options-title">Trip options</div>
           <div class="trip-opt-row"><span class="trip-opt-label">Return to start<small>Adds the drive back to your start</small></span><label class="switch"><input id="tripReturn" type="checkbox"><span class="switch-track"></span><span class="switch-thumb"></span></label></div>
-          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Time per visit<small>Minutes at each stop</small></label><span class="trip-min-wrap"><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"><span>min</span></span></div>
+          <div class="trip-opt-row"><label class="trip-opt-label" for="tripVisitMins">Time per visit<small>Default for every stop</small></label><span class="trip-min-wrap"><input id="tripVisitMins" type="number" min="0" max="120" step="5" value="15"><span>min</span></span></div>
         </div>
         <button type="button" id="planTripBtn" class="btn btn-green btn-large">Plan trip</button>
         <button type="button" id="tripPreviewShowBtn" class="btn btn-outline btn-large tm-link" style="margin-top:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></svg><span>Preview trip</span><svg class="tm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -6042,6 +6057,16 @@ const TRIPBTN_ICONS={
   edit:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>',
   x:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'
 };
+/* 5.4.94 (preview): a visit length for each stop. tripVisit holds only the stops the person changed;
+   every other stop uses the "Time per visit" default. - / + on a stop change it in 5-minute steps (0-120). */
+const tripVisit={};
+document.addEventListener('input',e=>{ if(e.target&&e.target.id==='tripVisitMins'){ for(const k in tripVisit) delete tripVisit[k]; const r=document.getElementById('tripResult'); if(r&&r.querySelector('.trip-result-item')) renderTripResult(); } });
+function visitFor(c,def){ const v=tripVisit[c.id]; return (v==null)?def:v; }
+const VT_CLOCK='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function vtHtml(c,def){
+  const v=visitFor(c,def), custom=tripVisit[c.id]!=null&&tripVisit[c.id]!==def;
+  return '<div class="trip-vt'+(custom?' custom':'')+'" role="group" aria-label="Visit time"><button type="button" class="vt-b" data-cid="'+c.id+'" data-d="-5" aria-label="5 minutes less"'+(v<=0?' disabled':'')+'>&minus;</button><span class="vt-v">'+VT_CLOCK+'<span>'+v+' min</span></span><button type="button" class="vt-b" data-cid="'+c.id+'" data-d="5" aria-label="5 minutes more"'+(v>=120?' disabled':'')+'>+</button></div>';
+}
 function renderTripResult(){
   const resEl=$('tripResult'); if(!resEl) return;
   const pts=buildTripPts();
@@ -6055,7 +6080,8 @@ function renderTripResult(){
   const visitMins=parseFloat($('tripVisitMins').value)||0;
   const numVisits=numContactStops;
   const driveMins=total/25*60;
-  const totalMins=driveMins+visitMins*numVisits;
+  const visitTotal=pts.reduce((t,p)=>t+(p.contact?visitFor(p.contact,visitMins):0),0);
+  const totalMins=driveMins+visitTotal;
   let html='<h3 style="margin-top:16px">Your trip</h3>';
   /* No instruction words under the heading - the rows speak in icons: a
      dotted grip on a stop means hold & drag to reorder, twin chevrons on
@@ -6069,14 +6095,14 @@ function renderTripResult(){
     const isDestCustom=!c&&!!destPt&&!dest&&p.name===('Destination - '+destPt.label);
     const rowAttrs=isDestContact?` data-destcid="${c.id}"`:(isDestCustom?' data-destcustom="1"':(c?` data-cid="${c.id}"`:''));
     const hint=(isDestContact||isDestCustom)?'':(c?gripHtml:'');
-    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div>${c&&c.phone?`<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0"><a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a></div>`:''}${(p.lat!=null&&p.lng!=null)?`<a class="trip-waze-btn" target="_blank" rel="noopener" href="${wazeUrl(p.lat,p.lng)}" aria-label="Navigate to stop ${i} in Waze" title="Open stop ${i} in Waze">${WZ_TILE_SVG}</a>`:''}${hint}</div>`;
+    const rowHtml=`<div class="trip-result-item"${rowAttrs}><div class="trip-num">${i}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="muted"><span class="pm-dist">${legs[i-1].toFixed(1)} mi</span> from the stop before${c?'<br><span class="addr-flex"><span>'+escapeHtml(fullAddress(c))+'</span>'+(fullAddress(c)?`<button type="button" class="copy-addr-btn copy-inline trip-copy-btn" data-addr="${escapeHtml(fullAddress(c))}" aria-label="Copy address" title="Copy address">${COPY_ICON_SVG}</button>`:'')+'</span>':''}</div></div><div class="trip-right"><div class="trip-btns">${c&&c.phone?`<a class="btn btn-green btn-small call-trip" href="tel:${escapeHtml(c.phone)}" aria-label="Call ${escapeHtml(p.name||'contact')}" title="Call">${PHONE_SVG}</a>`:''}${(p.lat!=null&&p.lng!=null)?`<a class="trip-waze-btn" target="_blank" rel="noopener" href="${wazeUrl(p.lat,p.lng)}" aria-label="Navigate to stop ${i} in Waze" title="Open stop ${i} in Waze">${WZ_TILE_SVG}</a>`:''}</div>${c?vtHtml(c,visitMins):''}</div>${hint}</div>`;
     /* Every stop that can be swiped away - visits AND the destination, which
        is the last stop in the list - sits in a wrap over the red Delete
        layer, so the reveal shows on every stop, the last one included. */
     html+=(isDestContact||isDestCustom||c)?`<div class="trip-row-wrap"><div class="trip-swipe-delete" aria-hidden="true"><span>Delete</span><span>Delete</span></div>${rowHtml}</div>`:rowHtml;
   });
   html+='<p class="trip-swipe-hint">Swipe a stop left or right to remove it. Hold and drag to reorder.</p>';
-  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${numVisits&&visitMins?` • plus ${numVisits} visit${numVisits===1?'':'s'} × ${visitMins} min = ${fmtTime(visitMins*numVisits)} of visiting`:''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
+  html+=`<div style="margin-top:14px;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--cream)"><strong style="font-size:17px">Total: ${total.toFixed(1)} mi</strong><div class="muted" style="margin-top:4px">Driving about ${fmtTime(driveMins)}${numVisits&&visitTotal?` • plus ${numVisits} visit${numVisits===1?'':'s'} = ${fmtTime(visitTotal)} of visiting`:''}<br><strong>Whole trip: about ${fmtTime(totalMins)}</strong>${returnHome?' • includes the drive back to your start':' • one-way - ends at your last stop'}</div></div>`;
   const origin=tripStart.lat+','+tripStart.lng;
   const stopPts=pts.slice(1).filter(pt=>!(returnHome&&false)).map(pt=>pt.lat+','+pt.lng);
   if(returnHome){ /* stopPts already includes every stop incl. destination */ }
@@ -6098,6 +6124,7 @@ function renderTripResult(){
   resEl.innerHTML=html;
   resEl.querySelectorAll('.trip-copy-btn').forEach(b=>b.addEventListener('click',()=>copyTextToClipboard(b.getAttribute('data-addr'),b)));
   resEl.querySelectorAll('.trip-result-item[data-cid]').forEach(row=>attachTripRowGestures(row));
+  resEl.querySelectorAll('.vt-b').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); const id=b.getAttribute('data-cid'), d=parseInt(b.getAttribute('data-d'),10); const def=parseFloat($('tripVisitMins').value)||0; const cur=(tripVisit[id]==null)?def:tripVisit[id]; const nv=Math.max(0,Math.min(120,cur+d)); if(nv===def) delete tripVisit[id]; else tripVisit[id]=nv; renderTripResult(); }));
   resEl.querySelectorAll('.trip-result-item[data-destcid]').forEach(row=>attachTripDestSwipe(row,'contact'));
   resEl.querySelectorAll('.trip-result-item[data-destcustom]').forEach(row=>attachTripDestSwipe(row,'custom'));
   resEl.querySelectorAll('.trip-result-item[data-cid],.trip-result-item[data-destcid]').forEach(row=>{
