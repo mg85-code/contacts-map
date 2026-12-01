@@ -2775,6 +2775,13 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 #tripPanel.trip-ready .sx .sx-line{margin-top:5px}
 #tripPanel.trip-ready #tripPreviewWrap{margin-top:10px}
 
+/* 5.6.1: Preview route expands in place - a small down chevron says "opens
+   right here" (not a new page) and flips up while the map is open; the map
+   eases open under the button. */
+#tripRouteMapBtn .tm-chev,#tripPreviewShowBtn .tm-chev{display:block;transform:rotate(90deg);transition:transform .18s ease}
+#tripRouteMapBtn.rv-open .tm-chev{transform:rotate(-90deg)}
+@keyframes rvOpenIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#tripRouteMapWrap{animation:rvOpenIn .18s ease}
 </style>
 </head>
 <body>
@@ -2873,8 +2880,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.6.0 -->
-      <div class="side-version" data-build="5.6.0">Version 1.0</div>
+      <!-- build 5.6.1 -->
+      <div class="side-version" data-build="5.6.1">Version 1.0</div>
     </div>
   </aside>
 
@@ -6269,13 +6276,23 @@ function gDrawTripRouteMap(){
 }
 function toggleTripRouteMap(){
   const wrap=$('tripRouteMapWrap'), btn=$('tripRouteMapBtn'); if(!wrap||!btn) return;
-  if(wrap.style.display!=='none'){ wrap.style.display='none'; if(btn._origHtml) btn.innerHTML=btn._origHtml; return; }
+  if(wrap.style.display!=='none'){ wrap.style.display='none'; btn.classList.remove('rv-open'); if(btn._origHtml) btn.innerHTML=btn._origHtml; return; }
   if(!tripStart&&!tripDestPoint()){ toast('Set your start and destination first'); return; }
   wrap.style.display='block';
+  btn.classList.add('rv-open');
   if(!btn._origHtml) btn._origHtml=btn.innerHTML;
   { const sp=btn.querySelector('span'); if(sp) sp.textContent='Hide preview'; }
   initTripRouteMap();
   setTimeout(()=>{ try{ if(tripRouteMap) tripRouteMap.invalidateSize(); }catch(e){} try{ if(gRouteMap) google.maps.event.trigger(gRouteMap,'resize'); }catch(e){} drawTripRouteMap(); },90);
+  /* 5.6.1: the map opens right under the button, on the same page - if it
+     opened out of view, glide the panel just enough that the button and the
+     top of the map are seen together. Never navigates anywhere. */
+  setTimeout(()=>{ try{
+    const wr=wrap.getBoundingClientRect();
+    let sc=wrap.parentElement, scB={top:0,bottom:window.innerHeight};
+    while(sc&&sc!==document.body&&sc!==document.documentElement){ const cs=getComputedStyle(sc); if(/(auto|scroll)/.test(cs.overflowY)&&sc.scrollHeight>sc.clientHeight+4){ scB=sc.getBoundingClientRect(); break; } sc=sc.parentElement; }
+    if(wr.top<scB.top+6||wr.bottom>scB.bottom-6) scrollNear(wrap,88);
+  }catch(e){} },170);
 }
 const _swb=$('tripSwapBtn'); if(_swb) _swb.addEventListener('click', swapTripEnds);
 const _trmb=$('tripRouteMapBtn'); if(_trmb) _trmb.addEventListener('click', toggleTripRouteMap);
