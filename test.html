@@ -2783,7 +2783,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 @keyframes rvOpenIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 #tripRouteMapWrap{animation:rvOpenIn .18s ease}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -7707,7 +7707,7 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   --rw-ink:#17251E; --rw-muted:#4F5A54; --rw-deep:#14432F; --rw-green:#1F6B4A;
   --rw-gold:#D9A93F; --rw-gold-hi:#E2B957; --rw-gold-text:#8A6514;
   --rw-line:#EEEBE4; --rw-soft:#F3F1EC; --rw-mint:#E8F1EC;
-  --rw-font:'Assistant',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --rw-font:'Rubik','Assistant',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --rw-deeper:#0E3022;
   --rw-top:62px; --rw-tabs:72px; --rw-sheet:168px;
   --rw-map-h:max(330px, calc(100dvh - var(--rw-top) - var(--rw-tabs) - var(--rw-sheet)));
 }
@@ -7753,13 +7753,15 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   background:#fff !important; border:0 !important; border-radius:0 !important;
   box-shadow:none !important; padding:0 16px 14px !important;
 }
-#appScreen>.wrap>.workspace>div>.panel:first-child>.map-wrap{margin:0 -16px -22px !important; width:auto !important; max-width:none !important}
+#appScreen>.wrap>.workspace>div>.panel:first-child>.map-wrap{margin:0 -16px 0 !important; width:auto !important; max-width:none !important}
 #appScreen #map{
   height:var(--rw-map-h) !important; border:0 !important; border-radius:0 !important;
+  transition:height .28s cubic-bezier(.2,.8,.2,1);
 }
+#appScreen .rw-dragging #map{transition:none}
 /* "Your map" heading becomes a small count pill on the map */
 #appScreen>.wrap>.workspace>div>.panel:first-child>div:first-child{
-  position:absolute; z-index:450; left:12px; top:calc(var(--rw-map-h) - 82px);
+  position:absolute; z-index:450; left:12px; top:calc(var(--rw-map-h) - 54px); transition:top .28s cubic-bezier(.2,.8,.2,1);
   pointer-events:none;
 }
 #appScreen>.wrap>.workspace>div>.panel:first-child>div:first-child h2{
@@ -7773,7 +7775,7 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 
 /* Area chips float across the top of the map in one scrollable row */
 #appScreen #areaChips{
-  position:absolute; z-index:450; top:12px; left:0; right:0; margin:0 !important;
+  position:absolute; z-index:450; top:12px; left:0; right:58px; margin:0 !important;
   display:flex; flex-wrap:nowrap !important; gap:8px; overflow-x:auto; padding:0 12px 6px;
   scrollbar-width:none; -webkit-overflow-scrolling:touch;
 }
@@ -7785,28 +7787,25 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   box-shadow:0 1px 6px rgba(20,40,30,.16) !important;
 }
 #appScreen #areaChips .chip.active{background:var(--rw-deep) !important; color:#fff !important; font-weight:800 !important}
-/* map controls sit below the chips */
-#appScreen #map .leaflet-top{top:56px}
+/* the chips row stops before the map's +/- buttons (top right, both map types) */
 #appScreen #map .leaflet-control-zoom{border:0 !important; box-shadow:0 2px 8px rgba(20,40,30,.18) !important; border-radius:12px; overflow:hidden}
 #appScreen #map .leaflet-control-zoom a{color:var(--rw-deep)}
 
-/* bottom map controls (locate me, credits) stay above the sheet */
-#appScreen #map .leaflet-bottom{bottom:24px}
 
 /* the closed side menu's shadow no longer peeks in at the left edge */
 .side-panel:not(.open){box-shadow:none !important}
 
 /* ---------- Bottom sheet look under the map ---------- */
-#appScreen .panel #openNearBtn.mp-row{position:relative; z-index:460; margin-top:36px !important}
-#openNearBtn::before{
-  content:""; position:absolute; left:-17px; right:-17px; top:-37px; height:37px;
-  background:#fff; border-radius:24px 24px 0 0; box-shadow:0 -6px 14px rgba(20,40,30,.12);
-  clip-path:inset(-20px 0 0 0); pointer-events:none;
+#appScreen .panel #openNearBtn.mp-row{margin-top:4px !important}
+/* the handle at the top of the panel: drag it, or tap it, to resize the map */
+#appScreen .rw-sheet-grab{
+  display:flex; align-items:center; justify-content:center; width:calc(100% + 32px); margin:0 -16px; height:30px;
+  background:#fff; border:0; padding:0; cursor:grab; touch-action:none; position:relative; z-index:2;
+  box-shadow:0 -6px 14px rgba(20,40,30,.10); -webkit-tap-highlight-color:transparent; min-height:30px !important;
 }
-#openNearBtn::after{
-  content:""; position:absolute; left:50%; top:-26px; width:40px; height:5px; margin-left:-20px;
-  border-radius:3px; background:#D6D1C6; pointer-events:none;
-}
+#appScreen .rw-sheet-grab::before{content:""; width:44px; height:5px; border-radius:3px; background:#D6D1C6}
+#appScreen .rw-sheet-grab:focus-visible::before{background:var(--rw-green)}
+#appScreen .rw-dragging .rw-sheet-grab{cursor:grabbing}
 #appScreen .mp-row{
   font-family:var(--rw-font) !important; min-height:56px !important; border-radius:16px !important;
   box-shadow:none !important; font-size:17px !important; font-weight:700 !important;
@@ -7875,6 +7874,10 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 /* while a pin's info bubble is open, the chips step aside so they don't cover it */
 #appScreen .panel:has(.leaflet-popup) #areaChips,
 #appScreen .panel:has(.gm-style-iw) #areaChips{opacity:0; pointer-events:none; transition:opacity .15s}
+/* soft fade where the chips row is cut off, so it reads as "swipe for more" */
+#appScreen #areaChips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+/* the footer starts fully below the fold, never half-peeking under the buttons */
+#appScreen>.wrap>.footer{margin-top:36px !important}
 
 /* ==========================================================
    REDESIGN 2026 – step 2: My Contacts and a contact's page.
@@ -8054,17 +8057,17 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 
 /* ---------- Person's page: header band and cards ---------- */
 #contactViewOverlay{background:#F6F5F1 !important}
-#contactViewOverlay .plain-topbar{background:var(--rw-deep) !important; border-bottom:0 !important}
+#contactViewOverlay .plain-topbar{background:var(--rw-deeper) !important; border-bottom:0 !important}
 #contactViewOverlay .plain-back,#contactViewOverlay .plain-back *{color:#fff !important}
 #contactViewOverlay .plain-back svg{stroke:#fff !important}
 #contactViewBody .rw-hero{
-  position:relative; background:var(--rw-deep); color:#fff; text-align:center;
+  position:relative; background:var(--rw-deeper); color:#fff; text-align:center;
   margin:-14px -14px 0; padding:6px 20px 58px;
 }
 #contactViewBody .rw-hero .cv-corner-row{position:absolute; top:2px; right:14px; margin:0 !important}
 #contactViewBody .rw-hero .cv-edit-btn{background:rgba(255,255,255,.14) !important; color:#fff !important}
 #contactViewBody .rw-hero .cv-photo{width:104px !important; height:104px !important; border:3px solid var(--rw-gold-hi) !important}
-#contactViewBody .rw-hero .cv-photo-badge{background:var(--rw-gold-hi) !important; color:var(--rw-deep) !important; border-color:var(--rw-deep) !important}
+#contactViewBody .rw-hero .cv-photo-badge{background:var(--rw-gold-hi) !important; color:var(--rw-deep) !important; border-color:var(--rw-deeper) !important}
 #contactViewBody .rw-hero .cv-photo-badge svg{stroke:var(--rw-deep)}
 #contactViewBody .rw-hero .cv-photo-wrap~div{color:rgba(255,255,255,.82) !important; font-size:17px !important; margin-top:4px !important}
 #contactViewBody .rw-hero .cv-photo-wrap+div{color:#fff !important; font-size:30px !important; margin-top:10px !important; line-height:1.1 !important}
@@ -8082,6 +8085,7 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 #contactViewBody .rw-switch-row{margin-top:12px !important}
 #contactViewBody .cv-del-row{border-top:0 !important; margin-top:20px !important}
 #contactViewBody .cv-notes-card{margin-bottom:0 !important}
+#phonePickUnsupported{background:var(--rw-soft) !important; color:var(--rw-muted) !important; border-radius:12px !important; font-size:14px}
 
 /* ==========================================================
    REDESIGN 2026 – step 3: Trip planner and the planned trip.
@@ -8169,6 +8173,81 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 #tripPanel .sx-f .sx-bar,#tripPanel .sx-b .sx-bar,#tripPanel .sx-d .sx-bar{border:1px solid var(--rw-line) !important; border-radius:16px !important; background:#fff !important}
 #tripPanel .sx-hero{background:transparent !important; border:0 !important}
 #tripPanel .sx-f .sx-leave{background:#FBF1D9 !important; border:0 !important; color:var(--rw-gold-text) !important}
+#tripPanel .ts-1>div:first-child,#tripPanel .ts-1>div:first-child *,#tripPanel label[for="tripDestSearch"],#tripPanel label[for="tripDestSearch"] *{color:var(--rw-muted) !important}
+#tripPanel .settings-grid>.trip-step.ts-1>div:first-child,#tripPanel .settings-grid>.trip-step.ts-2>label[for=tripDestSearch]{color:var(--rw-muted) !important; font-size:13px !important; letter-spacing:0 !important; text-transform:none !important}
+
+/* ==========================================================
+   REDESIGN 2026 – step 4: Driving mode, dark and glanceable.
+   Style only: every button, alert and setting works as before.
+   ========================================================== */
+#drivingOverlay{
+  --dr-bg:#0D241A; --dr-card:#163527; --dr-line:rgba(243,240,232,.14); --dr-text:#F3F0E8; --dr-muted:#B9C8C0;
+  background:var(--dr-bg) !important; color:var(--dr-text) !important; font-family:var(--rw-font);
+}
+#drivingOverlay button,#drivingOverlay input,#drivingOverlay a{font-family:var(--rw-font)}
+#drivingOverlay .muted{color:var(--dr-muted) !important}
+
+/* header */
+#drivingOverlay .drive-head{background:var(--dr-bg) !important; background-image:none !important; border-bottom:0 !important; box-shadow:none !important; color:var(--dr-text) !important}
+#drivingOverlay .drive-head *::before,#drivingOverlay .drive-head *::after{display:none !important}
+#drivingOverlay .drive-head>div>div{font-family:var(--rw-font) !important; font-weight:800 !important; color:var(--dr-text) !important}
+#stopDriving{background:transparent !important; color:var(--dr-text) !important; border:2px solid rgba(243,240,232,.35) !important; box-shadow:none !important; font-weight:800 !important; border-radius:24px !important}
+#stopDriving .stop-ico{background:#E5705F !important}
+
+/* the alert */
+#alertBanner{background:var(--dr-card) !important; background-image:none !important; border:0 !important; border-radius:24px !important; box-shadow:0 10px 30px rgba(0,0,0,.35) !important; color:var(--dr-text) !important}
+#alertBanner .alert-head-row b{font-family:var(--rw-font) !important; color:var(--rw-gold-hi) !important; font-weight:700 !important; font-size:15px !important}
+#alertCount{background:rgba(226,185,87,.18) !important; color:var(--rw-gold-hi) !important; border:0 !important; box-shadow:none !important}
+#alertName{font-family:var(--rw-font) !important; color:#fff !important; font-weight:800 !important; font-size:26px !important}
+#alertDist{color:var(--rw-gold-hi) !important}
+#alertAddrLine,#alertAddrInline{color:var(--dr-muted) !important}
+#alertCopyAddr{background:transparent !important; border:1px solid var(--dr-line) !important; box-shadow:none !important; color:var(--dr-muted) !important}
+#alertBanner .alert-btns .btn{border-radius:18px !important; box-shadow:none !important; font-weight:800 !important}
+#alertCall{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important; min-height:60px !important; font-size:19px !important}
+#alertCall svg{stroke:#1F1606 !important}
+#alertDir{background:var(--dr-text) !important; background-image:none !important; color:var(--dr-bg) !important; border:0 !important; min-height:60px !important; font-size:19px !important}
+#alertDir svg{stroke:var(--dr-bg) !important; fill:none}
+#dismissAlert{background:transparent !important; color:var(--dr-text) !important; border:2px solid var(--dr-line) !important}
+#dismissAllAlerts{background:transparent !important; color:var(--dr-muted) !important; border:0 !important}
+
+/* map */
+#driveMap{border:0 !important; border-radius:20px !important; margin:0 12px !important; width:auto !important; overflow:hidden}
+
+/* distance settings */
+#drivingOverlay div[style*="background:var(--card)"]{background:var(--dr-card) !important; border:0 !important; border-radius:16px !important}
+#drivingOverlay .drive-fold{color:var(--dr-text) !important; background:transparent !important; font-weight:600 !important}
+#drivingOverlay .drive-fold-chev{color:var(--rw-gold-hi) !important}
+#drivingOverlay .drive-view,#drivingOverlay .drive-dist{background:transparent !important; color:var(--dr-text) !important; border:1.5px solid var(--dr-line) !important; box-shadow:none !important; border-radius:14px !important}
+#drivingOverlay .drive-view.active,#drivingOverlay .drive-dist.active{background:var(--rw-gold-hi) !important; color:#1F1606 !important; border-color:var(--rw-gold-hi) !important}
+#customViewDrive,#customDistDrive{background:rgba(255,255,255,.08) !important; border:0 !important; color:var(--dr-text) !important}
+#drivingOverlay label{color:var(--dr-muted) !important}
+#applyCustomViewDrive,#applyCustomDistDrive{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important}
+
+/* stop button at the bottom */
+#stopDrivingLow{background:#B5473A !important; background-image:none !important; box-shadow:none !important; border-radius:18px !important}
+
+/* who's around to visit */
+#drivingOverlay h2,#drivingOverlay h3{font-family:var(--rw-font) !important; color:var(--dr-text) !important; font-weight:800 !important}
+#driveList .near-item{background:var(--dr-card) !important; border:0 !important; border-radius:18px !important; box-shadow:none !important; color:var(--dr-text) !important}
+#driveList .near-item strong{color:#fff !important; font-family:var(--rw-font) !important}
+#driveList .near-item .muted{color:var(--dr-muted) !important}
+#driveList .near-item span[style*="gold2"]{color:var(--rw-gold-hi) !important}
+#driveList .near-item b[style]{color:var(--rw-gold-hi) !important}
+#driveList .copy-addr-btn{background:transparent !important; border:1px solid var(--dr-line) !important; box-shadow:none !important; color:var(--dr-muted) !important}
+#driveList .call-drive{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important; box-shadow:none !important}
+#driveList .call-drive svg{stroke:#1F1606 !important}
+#driveList .wa-drive{background:rgba(255,255,255,.08) !important; border:0 !important; box-shadow:none !important}
+#driveList .dir-drive{background:rgba(255,255,255,.08) !important; background-image:none !important; color:var(--dr-text) !important; border:0 !important; box-shadow:none !important}
+#driveList .dir-drive svg{stroke:var(--dr-text) !important}
+#drivingOverlay #driveList a.call-drive.btn{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important; box-shadow:none !important; border-radius:12px !important}
+#drivingOverlay #driveList a.call-drive.btn svg{stroke:#1F1606 !important}
+#drivingOverlay #driveList a.wa-drive{background:rgba(255,255,255,.08) !important; border:0 !important; border-radius:12px !important; box-shadow:none !important}
+#drivingOverlay #driveList a.dir-drive.btn{background:rgba(255,255,255,.08) !important; background-image:none !important; color:var(--dr-text) !important; border:0 !important; box-shadow:none !important; border-radius:12px !important}
+/* while driving, the tab bar goes dark too */
+body:has(#drivingOverlay.open) .tab-bar{background:#0D241A !important; box-shadow:0 -1px 0 rgba(243,240,232,.12) !important}
+body:has(#drivingOverlay.open) .tab-btn{color:#B9C8C0 !important}
+body:has(#drivingOverlay.open) .tab-btn.active{color:#fff !important; background:rgba(255,255,255,.1) !important}
+body:has(#drivingOverlay.open) .tab-btn.active svg{stroke:#fff}
 
 </style>
 <script id="redesign-2026-js">
@@ -8223,6 +8302,78 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   }
   const orig=window.renderContactView;
   window.renderContactView=function(){ const r=orig.apply(this,arguments); enhance(); return r; };
+})();
+
+/* REDESIGN 2026: resizable map on the Map screen.
+   Drag the handle above "Who's near me" (or tap it) to make the map
+   bigger or smaller; it settles on one of three sizes. Opening
+   "Who's near me" shrinks the map so the list shows; closing it
+   brings the map back. Only the map's height changes. */
+(function(){
+  const panel=document.querySelector('#appScreen>.wrap>.workspace>div>.panel:first-child');
+  const near=document.getElementById('openNearBtn'), mapEl=document.getElementById('map');
+  if(!panel||!near||!mapEl) return;
+  const grab=document.createElement('button');
+  grab.type='button'; grab.className='rw-sheet-grab';
+  grab.setAttribute('aria-label','Make the map bigger or smaller');
+  near.parentNode.insertBefore(grab,near);
+
+  const TOP=62, TABS=72, SHEET=168;
+  function sizes(){
+    const full=Math.max(330, window.innerHeight-TOP-TABS-SHEET);
+    return {full:full, mid:Math.max(200,Math.round(full*0.5)), min:150};
+  }
+  let state='full';
+  function refreshMap(){
+    try{ if(typeof map!=='undefined'&&map&&map.invalidateSize) map.invalidateSize({pan:false}); }catch(e){}
+    try{ if(typeof gMap!=='undefined'&&gMap&&window.google&&google.maps) google.maps.event.trigger(gMap,'resize'); }catch(e){}
+  }
+  function setH(px){ panel.style.setProperty('--rw-map-h',Math.round(px)+'px'); }
+  function snapTo(name){
+    state=name; setH(sizes()[name]);
+    setTimeout(refreshMap,300);
+  }
+  function currentH(){ return mapEl.getBoundingClientRect().height; }
+
+  let startY=0, startH=0, moved=false, dragging=false, raf=0;
+  grab.addEventListener('pointerdown',e=>{
+    dragging=true; moved=false; startY=e.clientY; startH=currentH();
+    panel.classList.add('rw-dragging'); try{ grab.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  grab.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    const dy=e.clientY-startY; if(Math.abs(dy)>4) moved=true;
+    const s=sizes(); setH(Math.min(s.full,Math.max(s.min,startH+dy)));
+    if(!raf) raf=requestAnimationFrame(()=>{ raf=0; refreshMap(); });
+  });
+  function endDrag(e){
+    if(!dragging) return; dragging=false; panel.classList.remove('rw-dragging');
+    if(!moved) return;
+    const s=sizes(), h=currentH(), dy=e.clientY-startY;
+    let pick;
+    if(Math.abs(dy)>40){
+      const order=['min','mid','full'], i=order.indexOf(state);
+      pick= dy>0 ? order[Math.min(2,i+1)] : order[Math.max(0,i-1)];
+      /* a long drag can skip a step */
+      const nearest=order.reduce((a,b)=>Math.abs(s[b]-h)<Math.abs(s[a]-h)?b:a);
+      if(Math.abs(s[nearest]-h)<Math.abs(s[pick]-h)) pick=nearest;
+    } else {
+      pick=['min','mid','full'].reduce((a,b)=>Math.abs(s[b]-h)<Math.abs(s[a]-h)?b:a);
+    }
+    snapTo(pick);
+  }
+  grab.addEventListener('pointerup',endDrag);
+  grab.addEventListener('pointercancel',endDrag);
+  /* a tap (or Enter / Space) switches between the big and the half map */
+  grab.addEventListener('click',()=>{ if(moved){ moved=false; return; } snapTo(state==='full'?'mid':'full'); });
+
+  /* smart sizes: the list gets room when it opens, the map comes back when it closes */
+  near.addEventListener('click',()=>{ if(state==='full') snapTo('mid'); });
+  const closeNear=document.getElementById('closeNearBtn');
+  if(closeNear) closeNear.addEventListener('click',()=>snapTo('full'));
+
+  window.addEventListener('resize',()=>{ if(!dragging) setH(sizes()[state]); });
+  setH(sizes().full);
 })();
 
 </script>
