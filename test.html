@@ -8088,6 +8088,31 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 #contactViewBody .cv-notes-card{margin-bottom:0 !important}
 #phonePickUnsupported{background:var(--rw-soft) !important; color:var(--rw-muted) !important; border-radius:12px !important; font-size:14px}
 
+/* ---------- Contact page "I": sand header, map card, light ---------- */
+#contactViewOverlay .plain-topbar{background:#F4EEDF !important; border-bottom:0 !important}
+#contactViewOverlay .plain-back,#contactViewOverlay .plain-back *{color:var(--rw-deep) !important}
+#contactViewOverlay .plain-back svg{stroke:var(--rw-deep) !important}
+#contactViewBody .rw-hero{background:#F4EEDF !important; color:var(--rw-ink) !important; padding:0 20px 78px !important; border-radius:0 0 50% 50% / 0 0 44px 44px; display:flex; flex-direction:column; align-items:center}
+#contactViewBody .rw-hero .cv-edit-btn{background:#fff !important; color:var(--rw-deep) !important; border:1px solid #E8DFC8 !important}
+#contactViewBody .rw-hero .cv-photo{border-color:var(--rw-gold-hi) !important}
+#contactViewBody .rw-hero .cv-photo-badge{background:#fff !important; color:var(--rw-deep) !important; border-color:#E8DFC8 !important}
+#contactViewBody .rw-hero .cv-photo-badge svg{stroke:var(--rw-deep) !important}
+#contactViewBody .rw-hero .cv-photo-wrap+div{color:var(--rw-deep) !important}
+#contactViewBody .rw-hero .cv-photo-wrap~div{color:#5C5442 !important}
+#contactViewBody .rw-hero .cv-photo-wrap+div{color:var(--rw-deep) !important}
+#contactViewBody .rw-gbtn{margin-top:12px; display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:18px; border:1px solid #E8DFC8; background:#FFFDF7; color:var(--rw-deep); font-family:var(--rw-font); font-size:14px; font-weight:700; cursor:pointer; max-width:100%}
+#contactViewBody .rw-gbtn span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#contactViewBody .rw-mapcard{position:relative; z-index:1; margin-top:-62px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 6px 18px rgba(20,40,30,.10)}
+#contactViewBody .rw-minimap{height:110px; width:100%; cursor:pointer; background:#ECE7DC}
+#contactViewBody .rw-minimap .leaflet-control-attribution{font-size:9px; padding:0 4px}
+#contactViewBody .rw-mapcard .rw-addr-zone{margin:0 !important; border:0 !important; border-radius:0 !important; background:#fff !important}
+.rw-minipin span{display:block; width:26px; height:26px; border-radius:13px; background:var(--rw-gold-hi); border:3px solid #fff; box-sizing:border-box; box-shadow:0 2px 6px rgba(20,40,30,.35)}
+#contactViewBody .rw-actions{margin-top:12px !important}
+#contactViewBody .rw-act{background:#fff; box-shadow:0 2px 10px rgba(20,40,30,.08)}
+#contactViewBody .rw-act-call{background:var(--rw-deep) !important; color:#fff !important}
+#contactViewBody .rw-act-call svg{stroke:#fff !important}
+#contactViewBody .rw-act-wa{background:#fff !important; color:#1F8A4C !important}
+
 /* ==========================================================
    REDESIGN 2026 – step 3: Trip planner and the planned trip.
    Style only: every control and handler stays as it is.
@@ -8571,6 +8596,38 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
         catch(err){ e.target.checked=!on; toast('Could not save - check your connection and try again.'); }
       });
       if(notes) notes.after(sw); else body.appendChild(sw);
+
+      /* Contact page "I": groups button in the header, a map card with the address */
+      const heroEl=body.querySelector('.rw-hero');
+      if(heroEl&&typeof window.rwOpenContactGroups==='function'){
+        const gs=(window.rwGroupsOf?window.rwGroupsOf(c):[]);
+        const gb=document.createElement('button'); gb.type='button'; gb.className='rw-gbtn';
+        gb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span></span>';
+        gb.querySelector('span').textContent=gs.length?(gs[0]+(gs.length>1?' +'+(gs.length-1):'')):'Add to a group';
+        gb.setAttribute('aria-label',gs.length?'Groups: '+gs.join(', ')+'. Change groups':'Add to a group');
+        gb.addEventListener('click',()=>window.rwOpenContactGroups(c));
+        heroEl.appendChild(gb);
+      }
+      const addrBox=body.querySelector('.rw-addr-zone');
+      const mc=document.createElement('div'); mc.className='rw-mapcard';
+      if(c.lat!=null&&c.lng!=null&&window.L){
+        const md=document.createElement('div'); md.className='rw-minimap'; md.setAttribute('role','button'); md.setAttribute('tabindex','0'); md.setAttribute('aria-label','Directions to '+(c.name||'this contact'));
+        mc.appendChild(md);
+        const go=()=>{ const d=body.querySelector('.cv-dir-btn'); if(d) d.click(); };
+        md.addEventListener('click',go); md.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+        setTimeout(()=>{
+          try{
+            if(window.__rwMini){ try{ window.__rwMini.remove(); }catch(e){} }
+            const m=L.map(md,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,attributionControl:true}).setView([c.lat,c.lng],15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+            L.marker([c.lat,c.lng],{icon:L.divIcon({className:'rw-minipin',html:'<span></span>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(m);
+            window.__rwMini=m; setTimeout(()=>{ try{ m.invalidateSize(); }catch(e){} },250);
+          }catch(e){ md.remove(); }
+        },60);
+      }
+      if(addrBox){ addrBox.parentNode.insertBefore(mc,addrBox); mc.appendChild(addrBox); }
+      else if(mc.firstChild){ const r=body.querySelector('.rw-actions'); if(r) r.parentNode.insertBefore(mc,r); }
+      const rowEl=body.querySelector('.rw-actions'); if(rowEl&&mc.parentNode) mc.after(rowEl);
     }catch(e){}
   }
   const orig=window.renderContactView;
@@ -8976,6 +9033,45 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
     });
     await Promise.all(jobs);
   }
+
+  /* ---- one person's groups (the Groups button on their page) ---- */
+  function openContactGroups(c){
+    if(!c) return;
+    closeGroupSheet();
+    const mine=new Set(groupsOf(c).map(lc));
+    sheet=document.createElement('div'); sheet.className='rw-sheet-wrap'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','Groups for '+(c.name||'this contact'));
+    const groups=allGroups();
+    sheet.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet rw-sheet-short"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
+      '<div class="rw-sheet-top"><span class="rw-spacer"></span><strong>Groups</strong><button type="button" class="rw-link rw-done" style="text-align:right">Done</button></div>'+
+      '<p class="rw-muted" style="margin:6px 0 4px">Choose the groups '+esc(c.name||'this person')+' belongs to.</p>'+
+      '<div class="rw-plist" style="max-height:44vh">'+(groups.length?groups.map(g=>'<label class="rw-pick"><span class="rw-pname">'+esc(g)+'</span><input type="checkbox" data-g="'+esc(g)+'"'+(mine.has(lc(g))?' checked':'')+'></label>').join(''):'<p class="rw-muted">No groups yet. Make the first one below.</p>')+'</div>'+
+      '<label class="rw-lbl" for="rwNewG">New group</label><div style="display:flex;gap:8px;align-items:center"><input id="rwNewG" class="rw-input" maxlength="40" placeholder="e.g. Tefillin Fridays" autocomplete="off" style="margin-top:6px"><button type="button" class="rw-primary rw-addg" style="height:50px;padding:0 18px;margin-top:6px">Add</button></div>'+
+      '</div>';
+    document.body.appendChild(sheet);
+    const cur=()=>contacts.find(x=>x.id===c.id)||c;
+    async function setGroups(next){
+      const person=cur();
+      try{ await updateContact(person.id,{groups:next}); person.groups=next; try{ renderList(); renderMapChips(); }catch(e){} }
+      catch(err){ toast('Could not save - check your connection and try again.'); throw err; }
+    }
+    sheet.querySelector('.rw-plist').addEventListener('change',async e=>{
+      const g=e.target.getAttribute('data-g'); if(!g) return;
+      const now=groupsOf(cur()).filter(x=>lc(x)!==lc(g)); if(e.target.checked) now.push(g);
+      try{ await setGroups(now); }catch(err){ e.target.checked=!e.target.checked; }
+    });
+    sheet.querySelector('.rw-addg').addEventListener('click',async()=>{
+      const i=sheet.querySelector('#rwNewG'); const name=i.value.trim().replace(/\s+/g,' ');
+      if(!name){ toast('Type a group name'); return; }
+      const now=groupsOf(cur()); if(now.some(x=>lc(x)===lc(name))){ toast('Already in '+name); return; }
+      const existing=allGroups().find(x=>lc(x)===lc(name))||name;
+      try{ await setGroups(now.concat([existing])); toast('Added to '+existing); closeGroupSheet(); try{ renderContactView(); }catch(e){} }catch(e){}
+    });
+    const done=()=>{ closeGroupSheet(); try{ renderContactView(); }catch(e){} };
+    sheet.querySelector('.rw-done').addEventListener('click',done);
+    sheet.querySelector('.rw-sheet-dim').addEventListener('click',done);
+  }
+  window.rwOpenContactGroups=openContactGroups;
+  window.rwGroupsOf=groupsOf;
 
   /* ---------------- SWIPE ACTIONS on My Contacts ---------------- */
   const SW_KEY='rw_swipe_actions';
