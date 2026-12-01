@@ -1833,6 +1833,7 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus,
    cards, trip action buttons, swipe-layer rim fix ===== */
 .btn-gold-arrow{flex:none;width:46px;height:46px;min-height:46px;border-radius:13px;border:none;background:linear-gradient(180deg,#f0d492,#d9ae55);color:#241a05;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(122,90,26,.28);cursor:pointer;padding:0}
 .btn-gold-arrow:active{transform:scale(.96)}
+#tripSetStartBtn,#tripDestSetBtn{display:none !important}
 #tripResult .trip-result-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px}
 #tripResult .trip-result-item strong{display:block;font-size:15.5px;line-height:1.25}
 #tripResult .trip-result-item .muted{font-size:12.5px;line-height:1.4;margin-top:1px}
@@ -2747,8 +2748,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.5.4 -->
-      <div class="side-version" data-build="5.5.4">Version 1.0</div>
+      <!-- build 5.5.5 -->
+      <div class="side-version" data-build="5.5.5">Version 1.0</div>
     </div>
   </aside>
 
@@ -5721,6 +5722,16 @@ const _tss=$('tripSetStartBtn'); if(_tss) _tss.addEventListener('click', async()
     else $('tripStartLabel').textContent='Could not find that address - check it and try again.';
   }catch(e){ $('tripStartLabel').textContent='Could not look up that address right now - check your connection and try again.'; }
 });
+/* v5.5.5: the two gold arrow buttons are gone from view (still in the page so the code below keeps working).
+   A typed address is now set by: Enter/Go on the keyboard, tapping a suggestion, or simply leaving the box (it
+   looks the address up on its own). The box is only looked up when its text changed since the last lookup. */
+(function(){
+  const wire=(inpId,btnId,skip)=>{ const inp=$(inpId), btn=$(btnId); if(!inp||!btn) return; let last=null, t=null;
+    inp.addEventListener('change',()=>{ clearTimeout(t); t=setTimeout(()=>{ const q=inp.value.trim(); if(!q||q===last||(skip&&skip(q))) return; last=q; btn.click(); },350); });
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ last=inp.value.trim(); } }); };
+  wire('tripStartAddr','tripSetStartBtn',q=>tripStart&&q===tripStart.label);
+  wire('tripDestSearch','tripDestSetBtn',q=>!!tripDestId);
+})();
 const _tsa=$('tripStartAddr'); if(_tsa) _tsa.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$('tripSetStartBtn'); if(b) b.click(); } });
 function fmtTime(mins){ mins=Math.round(mins); if(mins<60) return mins+' min'; const h=Math.floor(mins/60), m=mins%60; return h+' hr'+(m?' '+m+' min':''); }
 function drawTripLine(pts){
