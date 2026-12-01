@@ -8435,6 +8435,92 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 .rw-wsheet .error-box{border-radius:12px !important; font-family:var(--rw-font)}
 .rw-wsheet .login-box label{text-transform:none !important; letter-spacing:0 !important}
 
+/* ==========================================================
+   REDESIGN 2026 – step 6: the menu pages
+   (Settings, My account, Bonuses) and the Feedback and Help chats.
+   Light: white header, soft background, white cards.
+   ========================================================== */
+#settingsOverlay,#accountOverlay,#bonusesOverlay{background:#F6F5F1 !important; font-family:var(--rw-font); color:var(--rw-ink)}
+#settingsOverlay *,#accountOverlay *,#bonusesOverlay *{font-family:var(--rw-font)}
+#settingsOverlay .contacts-head,#accountOverlay .contacts-head,#bonusesOverlay .contacts-head{
+  background:#fff !important; background-image:none !important; color:var(--rw-deep) !important; border-bottom:1px solid var(--rw-line) !important; box-shadow:none !important;
+}
+#settingsOverlay .contacts-head *::before,#settingsOverlay .contacts-head *::after,
+#accountOverlay .contacts-head *::before,#accountOverlay .contacts-head *::after,
+#bonusesOverlay .contacts-head *::before,#bonusesOverlay .contacts-head *::after{display:none !important}
+#settingsOverlay .contacts-head>div>div,#accountOverlay .contacts-head>div>div,#bonusesOverlay .contacts-head>div>div{font-family:var(--rw-font) !important; font-weight:800 !important; color:var(--rw-deep) !important}
+#settingsOverlay .contacts-head svg.ic,#accountOverlay .contacts-head svg.ic,#bonusesOverlay .contacts-head svg.ic{stroke:var(--rw-deep) !important}
+#settingsOverlay .back-btn,#accountOverlay .back-btn,#bonusesOverlay .back-btn{background:var(--rw-soft) !important; color:var(--rw-deep) !important; border:0 !important; box-shadow:none !important; border-radius:20px !important; font-weight:700 !important}
+#settingsOverlay .back-btn .back-arrow,#accountOverlay .back-btn .back-arrow,#bonusesOverlay .back-btn .back-arrow{display:inline-block !important}
+#settingsOverlay .ai-top,#accountOverlay .ai-top,#bonusesOverlay .ai-top{background:var(--rw-soft) !important; border:0 !important; box-shadow:none !important; color:#8A6514 !important}
+#settingsOverlay .ai-top svg stop,#accountOverlay .ai-top svg stop,#bonusesOverlay .ai-top svg stop{stop-color:#C9A13F !important}
+#settingsOverlay .footer,#accountOverlay .footer,#bonusesOverlay .footer{color:var(--rw-muted) !important; background:transparent !important}
+#settingsOverlay .footer strong,#accountOverlay .footer strong,#bonusesOverlay .footer strong{color:var(--rw-deep) !important}
+
+/* Settings: each section a clean row; the open one gets a soft band */
+#settingsOverlay .panel,#settingsSlot #alertsPanel{background:#fff !important; border:0 !important; border-radius:16px !important; box-shadow:none !important; padding:4px 0 !important; overflow:hidden}
+#settingsOverlay .sub-list{gap:0 !important}
+#settingsOverlay .sub-item{background:transparent !important; border:0 !important; border-top:1px solid var(--rw-line) !important; border-radius:0 !important; box-shadow:none !important; margin:0 !important}
+#settingsOverlay .sub-item:first-child{border-top:0 !important}
+#settingsOverlay .sub-row{background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--rw-ink) !important; font-weight:700 !important; font-size:17px !important; padding:15px 16px !important; border-radius:0 !important}
+#settingsOverlay .sub-row .chev{color:#B5AFA3 !important}
+#settingsOverlay .sub-row[aria-expanded="true"]{background:#FBF6E9 !important; color:var(--rw-deep) !important}
+#settingsOverlay .sub-body{padding:6px 16px 16px !important; background:#FBF6E9 !important}
+#settingsOverlay .dist-select,#settingsOverlay .sound-select,#settingsOverlay input[type=number],#settingsOverlay input[type=text]{
+  background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:12px !important; box-shadow:none !important; color:var(--rw-ink) !important; min-height:46px;
+}
+#settingsOverlay .dist-btn{background:#fff !important; border:1px solid var(--rw-line) !important; box-shadow:none !important; color:var(--rw-deep) !important; border-radius:12px !important}
+#settingsOverlay .dist-btn.active{background:var(--rw-deep) !important; color:#fff !important; border-color:var(--rw-deep) !important}
+#settingsOverlay .btn-gold,#settingsOverlay .btn-green{background:var(--rw-deep) !important; background-image:none !important; color:#fff !important; border:0 !important; box-shadow:none !important; border-radius:12px !important}
+#settingsOverlay .btn-outline,#settingsOverlay .sound-hear{background:#fff !important; color:var(--rw-deep) !important; border:1px solid var(--rw-line) !important; box-shadow:none !important; border-radius:12px !important}
+#settingsOverlay .custom-sound-box{background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:14px !important; box-shadow:none !important}
+#settingsOverlay .rw-set{border:0 !important; margin-top:12px !important}
+
+/* My account */
+#accountOverlay .panel,#accountOverlay .acct-card{background:#fff !important; border:0 !important; border-radius:16px !important; box-shadow:none !important}
+#accountOverlay .acct-row{border-color:var(--rw-line) !important}
+#accountOverlay .acct-k{color:var(--rw-muted) !important; font-weight:600 !important}
+#accountOverlay .acct-v{color:var(--rw-ink) !important; font-weight:700 !important}
+#accountOverlay .btn-outline{background:var(--rw-soft) !important; color:var(--rw-deep) !important; border:0 !important; box-shadow:none !important; border-radius:14px !important; font-weight:700 !important}
+#accountOverlay .btn-gold{background:var(--rw-deep) !important; background-image:none !important; color:#fff !important; border:0 !important; box-shadow:none !important; border-radius:14px !important}
+#accountOverlay input{background:var(--rw-soft) !important; border:0 !important; border-radius:12px !important; box-shadow:none !important}
+#accountOverlay #logoutBtn{background:#fff !important; color:#B5473A !important; border:1px solid #F0D3CE !important}
+#accountOverlay .acct-links a,#accountOverlay .acct-links button{color:var(--rw-muted) !important}
+#accountOverlay .acct-del-link{color:#B5473A !important}
+
+/* Bonuses */
+#bonusesOverlay .bonus-app-card{background:#fff !important; background-image:none !important; border:0 !important; border-radius:18px !important; box-shadow:0 2px 10px rgba(20,40,30,.06) !important}
+#bonusesOverlay .bonus-app-ic,#bonusesOverlay .bk-gold{background:#FBF1D9 !important; color:#8A6514 !important; border:0 !important; box-shadow:none !important}
+#bonusesOverlay .bonus-app-ic svg{stroke:#8A6514 !important}
+#bonusesOverlay .bonus-app-txt strong,#bonusesOverlay .bonus-app-txt b,#bonusesOverlay .bonus-app-txt>div:first-child{font-family:var(--rw-font) !important; color:var(--rw-ink) !important; font-weight:800 !important}
+#bonusesOverlay .beta-pill{background:#E3ECFF !important; color:#1D4ED8 !important; border:0 !important; box-shadow:none !important}
+#bonusesOverlay .bonus-app-go{color:#B5AFA3 !important}
+#bonusesOverlay h2,#bonusesOverlay h3{font-family:var(--rw-font) !important; color:var(--rw-deep) !important}
+
+/* Feedback and Help chats */
+#chatWindow,#helpWindow{font-family:var(--rw-font); background:#fff !important; border:0 !important; border-radius:22px !important; box-shadow:0 20px 50px rgba(20,40,30,.25) !important; overflow:hidden}
+#chatWindow *,#helpWindow *{font-family:var(--rw-font)}
+#chatWindow .chat-head,#helpWindow .chat-head{background:#fff !important; background-image:none !important; color:var(--rw-deep) !important; border-bottom:1px solid var(--rw-line) !important}
+#chatWindow .chat-head *,#helpWindow .chat-head *{color:var(--rw-deep) !important}
+#chatWindow .chat-head div[style*="Georgia"],#helpWindow .chat-head div[style*="Georgia"]{font-family:var(--rw-font) !important; font-weight:800 !important}
+#chatWindow .chat-head .btn,#helpWindow .chat-head .btn{background:var(--rw-soft) !important; border:0 !important; box-shadow:none !important}
+#helpWindow .ai-pill{background:#FBF1D9 !important; color:#8A6514 !important; background-image:none !important}
+#helpWindow .ai-spark stop{stop-color:#C9A13F !important}
+#chatWindow .chat-thread,#helpWindow .chat-thread{background:#F6F5F1 !important}
+#chatWindow .chat-msg,#helpWindow .chat-msg{border-radius:16px !important; box-shadow:none !important}
+#chatWindow .chat-app,#helpWindow .chat-app{background:#fff !important; border:0 !important; color:var(--rw-ink) !important}
+#chatWindow .chat-msg:not(.chat-app),#helpWindow .chat-msg:not(.chat-app){background:var(--rw-deep) !important; color:#fff !important; border:0 !important}
+#chatWindow .chat-input-row,#helpWindow .chat-input-row{background:#fff !important; border-top:1px solid var(--rw-line) !important}
+#chatWindow .chat-input-wrap,#helpWindow .chat-input-wrap{background:var(--rw-soft) !important; border:0 !important; box-shadow:none !important}
+#chatWindow .chat-send,#helpWindow .chat-send,#chatWindow .chat-round-btn.chat-send,#helpWindow .chat-round-btn.chat-send{background:var(--rw-deep) !important; background-image:none !important; color:#fff !important; border:0 !important; box-shadow:none !important}
+#chatWindow .chat-send svg,#helpWindow .chat-send svg{stroke:#fff !important}
+#helpWindow .chat-speak-btn{background:var(--rw-soft) !important; border:0 !important; color:var(--rw-deep) !important}
+/* the AI button in every header: gold, never purple */
+.ai-top .ai-spark stop,.ai-top svg stop{stop-color:#E2B957 !important}
+#chatWindow .chat-input-wrap,#helpWindow .chat-input-wrap{outline:0 !important}
+#chatWindow .chat-input,#helpWindow .chat-input{border:0 !important; background:transparent !important; box-shadow:none !important; outline:0 !important}
+#chatWindow .chat-input-wrap:focus-within,#helpWindow .chat-input-wrap:focus-within{box-shadow:0 0 0 2px var(--rw-green) !important}
+
 </style>
 <script id="redesign-2026-js">
 /* REDESIGN 2026: the person's page gets one row of four labeled buttons
@@ -9098,6 +9184,19 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   if(img){ img.style.display='none'; img.setAttribute('aria-hidden','true'); }
   const s=document.createElement('span'); s.className='rw-pinlogo'; s.setAttribute('role','img'); s.setAttribute('aria-label',"The Rebbe's Waze logo"); s.innerHTML=svg;
   box.appendChild(s);
+})();
+
+/* Help window: a friendly message for everyone instead of the
+   admin-only "add the AI key" instructions */
+(function(){
+  const hw=document.getElementById('helpWindow'); if(!hw) return;
+  const fix=()=>{ hw.querySelectorAll('.chat-msg').forEach(m=>{ if(/App keys|AI key still needs/i.test(m.textContent||'')&&!m.dataset.rwFixed){
+    m.dataset.rwFixed='1';
+    const keep=m.querySelector('.chat-speak-row');
+    const p=document.createElement('div'); p.textContent='The help assistant isn’t available yet. Please check back soon.';
+    [...m.childNodes].forEach(n=>{ if(n!==keep) n.remove(); }); m.insertBefore(p,keep||null);
+  } }); };
+  new MutationObserver(fix).observe(hw,{childList:true,subtree:true}); fix();
 })();
 
 
