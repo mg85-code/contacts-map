@@ -2747,8 +2747,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.5.3 -->
-      <div class="side-version" data-build="5.5.3">Version 1.0</div>
+      <!-- build 5.5.4 -->
+      <div class="side-version" data-build="5.5.4">Version 1.0</div>
     </div>
   </aside>
 
@@ -6380,7 +6380,7 @@ function renderTripResult(){
   });
   drawTripLine(pts);
   /* v5.5.2: if the in-planner map is open, redraw it too so it always matches the list order (reorder, swipe-remove, visit changes) */
-  try{ const _pw=$('tripPreviewWrap'); if(_pw&&_pw.style.display!=='none'){ drawTripPreview(pts); } }catch(e){}
+  try{ const _pw=$('tripPreviewWrap'); if(_pw&&_pw.style.display!=='none'){ const _pn=window.__noFit; window.__noFit=!window.__refitTrip; try{ drawTripPreview(pts); }finally{ window.__noFit=_pn; } } }catch(e){} /* v5.5.4: keep the person's zoom and position */
 }
 /* PLAN MY TRIP - a fresh plan starts from the automatic best order; from
    there the person's own arrangement (tripPlanOrder) takes over. */
@@ -6392,7 +6392,7 @@ const _ptb=$('planTripBtn'); if(_ptb) _ptb.addEventListener('click', ()=>{
   tripPlanOrder=null;
   tripPlanOrder=orderTripStops(stops).map(c=>c.id);
   try{ renderTripRouteCard(); }catch(e){}
-  renderTripResult();
+  window.__refitTrip=true; try{ renderTripResult(); }finally{ window.__refitTrip=false; }
   /* The results land below the fold - bring them into view so it's obvious
      the trip was planned */
   const _res=$('tripResult'); if(_res) setTimeout(()=>{ try{ scrollNear(_res,170); }catch(e){} },80);
