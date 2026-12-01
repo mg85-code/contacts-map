@@ -8027,6 +8027,7 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
    WhatsApp, Directions, Notes and the map switch live on the person's page;
    they stay in the list's code, only hidden here. ---------- */
 #contactList .contact-card{position:relative; padding:12px 60px 12px 0 !important}
+#contactList .contact-card.rw-swipe{padding:0 !important}
 #contactList .actions{margin:0 !important}
 #contactList .actions>*:not(a[href^="tel:"]){display:none !important}
 #contactList .actions a[href^="tel:"]{position:absolute !important; right:0; top:50%; transform:translateY(-50%); width:46px !important; height:46px !important; border-radius:23px !important; background:var(--rw-mint) !important; color:var(--rw-deep) !important}
@@ -8177,77 +8178,164 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 #tripPanel .settings-grid>.trip-step.ts-1>div:first-child,#tripPanel .settings-grid>.trip-step.ts-2>label[for=tripDestSearch]{color:var(--rw-muted) !important; font-size:13px !important; letter-spacing:0 !important; text-transform:none !important}
 
 /* ==========================================================
-   REDESIGN 2026 – step 4: Driving mode, dark and glanceable.
-   Style only: every button, alert and setting works as before.
+   REDESIGN 2026 – step 4: Driving mode, map first.
+   The map fills the screen, the alert floats on top like a phone
+   notification (white with a blue stripe), and the people around
+   you sit in a panel at the bottom. Every control still works.
    ========================================================== */
-#drivingOverlay{
-  --dr-bg:#0D241A; --dr-card:#163527; --dr-line:rgba(243,240,232,.14); --dr-text:#F3F0E8; --dr-muted:#B9C8C0;
-  background:var(--dr-bg) !important; color:var(--dr-text) !important; font-family:var(--rw-font);
+#drivingOverlay.open{
+  display:flex !important; flex-direction:column; overflow:hidden !important; background:#fff !important;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)) !important; box-sizing:border-box; font-family:var(--rw-font); color:var(--rw-ink);
 }
 #drivingOverlay button,#drivingOverlay input,#drivingOverlay a{font-family:var(--rw-font)}
-#drivingOverlay .muted{color:var(--dr-muted) !important}
 
 /* header */
-#drivingOverlay .drive-head{background:var(--dr-bg) !important; background-image:none !important; border-bottom:0 !important; box-shadow:none !important; color:var(--dr-text) !important}
+#drivingOverlay .drive-head{flex:none; background:#fff !important; background-image:none !important; border-bottom:1px solid var(--rw-line) !important; box-shadow:none !important; color:var(--rw-deep) !important; min-height:64px; z-index:2}
 #drivingOverlay .drive-head *::before,#drivingOverlay .drive-head *::after{display:none !important}
-#drivingOverlay .drive-head>div>div{font-family:var(--rw-font) !important; font-weight:800 !important; color:var(--dr-text) !important}
-#stopDriving{background:transparent !important; color:var(--dr-text) !important; border:2px solid rgba(243,240,232,.35) !important; box-shadow:none !important; font-weight:800 !important; border-radius:24px !important}
-#stopDriving .stop-ico{background:#E5705F !important}
+#drivingOverlay .drive-head>div>div{font-family:var(--rw-font) !important; font-weight:800 !important; color:var(--rw-deep) !important; font-size:20px !important}
+#drivingOverlay .drive-head svg{stroke:var(--rw-deep) !important}
+#stopDriving{background:#fff !important; color:#B5473A !important; border:2px solid #E4E0D7 !important; box-shadow:none !important; font-weight:800 !important; border-radius:24px !important; padding:10px 18px !important; font-size:16px !important}
+#stopDriving .stop-ico{background:#B5473A !important}
 
-/* the alert */
-#alertBanner{background:var(--dr-card) !important; background-image:none !important; border:0 !important; border-radius:24px !important; box-shadow:0 10px 30px rgba(0,0,0,.35) !important; color:var(--dr-text) !important}
-#alertBanner .alert-head-row b{font-family:var(--rw-font) !important; color:var(--rw-gold-hi) !important; font-weight:700 !important; font-size:15px !important}
-#alertCount{background:rgba(226,185,87,.18) !important; color:var(--rw-gold-hi) !important; border:0 !important; box-shadow:none !important}
-#alertName{font-family:var(--rw-font) !important; color:#fff !important; font-weight:800 !important; font-size:26px !important}
-#alertDist{color:var(--rw-gold-hi) !important}
-#alertAddrLine,#alertAddrInline{color:var(--dr-muted) !important}
-#alertCopyAddr{background:transparent !important; border:1px solid var(--dr-line) !important; box-shadow:none !important; color:var(--dr-muted) !important}
-#alertBanner .alert-btns .btn{border-radius:18px !important; box-shadow:none !important; font-weight:800 !important}
-#alertCall{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important; min-height:60px !important; font-size:19px !important}
-#alertCall svg{stroke:#1F1606 !important}
-#alertDir{background:var(--dr-text) !important; background-image:none !important; color:var(--dr-bg) !important; border:0 !important; min-height:60px !important; font-size:19px !important}
-#alertDir svg{stroke:var(--dr-bg) !important; fill:none}
-#dismissAlert{background:transparent !important; color:var(--dr-text) !important; border:2px solid var(--dr-line) !important}
-#dismissAllAlerts{background:transparent !important; color:var(--dr-muted) !important; border:0 !important}
+/* the map fills the space between header and bottom panel */
+#driveMap{flex:1 1 auto !important; height:auto !important; min-height:180px; width:100% !important; margin:0 !important; border:0 !important; border-radius:0 !important; position:relative; z-index:0}
 
-/* map */
-#driveMap{border:0 !important; border-radius:20px !important; margin:0 12px !important; width:auto !important; overflow:hidden}
+/* the alert: floating white card with a blue stripe */
+#alertBanner{
+  position:absolute !important; left:12px !important; right:12px !important; top:76px !important; z-index:5 !important; margin:0 !important;
+  background:#fff !important; background-image:none !important; color:var(--rw-ink) !important;
+  border:0 !important; border-top:6px solid #2563EB !important; border-radius:22px !important; box-shadow:0 14px 34px rgba(20,40,80,.28) !important;
+}
+#alertBanner .alert-head-row b{font-family:var(--rw-font) !important; color:#1D4ED8 !important; font-weight:800 !important; font-size:14px !important}
+#alertCount{background:#E3ECFF !important; color:#1D4ED8 !important; border:0 !important; box-shadow:none !important; font-weight:800 !important}
+#alertName{font-family:var(--rw-font) !important; color:var(--rw-ink) !important; font-weight:800 !important; font-size:24px !important}
+#alertDist{color:#1D4ED8 !important; font-weight:700 !important}
+#alertAddrLine,#alertAddrInline{color:var(--rw-muted) !important}
+#alertCopyAddr{background:transparent !important; border:1px solid var(--rw-line) !important; box-shadow:none !important; color:var(--rw-muted) !important}
+#alertBanner .alert-btns .btn{border-radius:16px !important; box-shadow:none !important; font-weight:800 !important}
+#alertCall{background:#2563EB !important; background-image:none !important; color:#fff !important; border:0 !important; min-height:56px !important; font-size:18px !important}
+#alertCall svg{stroke:#fff !important}
+#alertDir{background:#E3ECFF !important; background-image:none !important; color:#1D4ED8 !important; border:0 !important; min-height:56px !important; font-size:18px !important}
+#alertDir svg{stroke:#1D4ED8 !important; fill:none}
+#dismissAlert{background:#F3F1EC !important; color:var(--rw-ink) !important; border:0 !important; min-height:44px !important}
+#dismissAllAlerts{background:transparent !important; color:var(--rw-muted) !important; border:0 !important; min-height:44px !important}
+#alertAvatar .avatar{border-color:#2563EB !important}
 
-/* distance settings */
-#drivingOverlay div[style*="background:var(--card)"]{background:var(--dr-card) !important; border:0 !important; border-radius:16px !important}
-#drivingOverlay .drive-fold{color:var(--dr-text) !important; background:transparent !important; font-weight:600 !important}
-#drivingOverlay .drive-fold-chev{color:var(--rw-gold-hi) !important}
-#drivingOverlay .drive-view,#drivingOverlay .drive-dist{background:transparent !important; color:var(--dr-text) !important; border:1.5px solid var(--dr-line) !important; box-shadow:none !important; border-radius:14px !important}
-#drivingOverlay .drive-view.active,#drivingOverlay .drive-dist.active{background:var(--rw-gold-hi) !important; color:#1F1606 !important; border-color:var(--rw-gold-hi) !important}
-#customViewDrive,#customDistDrive{background:rgba(255,255,255,.08) !important; border:0 !important; color:var(--dr-text) !important}
-#drivingOverlay label{color:var(--dr-muted) !important}
-#applyCustomViewDrive,#applyCustomDistDrive{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important}
+/* bottom panel: who's around first, then the settings */
+#drivingOverlay>div:last-child{
+  flex:none; max-height:42%; overflow-y:auto; position:relative; z-index:3; margin-top:-18px;
+  background:#fff; border-radius:22px 22px 0 0; box-shadow:0 -6px 18px rgba(20,40,30,.12);
+  padding:22px 16px 12px !important; display:flex; flex-direction:column;
+}
+#drivingOverlay>div:last-child::before{content:""; position:absolute; top:8px; left:50%; width:40px; height:5px; margin-left:-20px; border-radius:3px; background:#D6D1C6}
+#drivingOverlay>div:last-child>h2{order:1; margin:0 0 4px !important; font-family:var(--rw-font) !important; font-size:18px !important; font-weight:800 !important; color:var(--rw-deep) !important}
+#drivingOverlay>div:last-child>#driveList{order:2}
+#drivingOverlay>div:last-child>div:not(#driveList){order:3}
+#drivingOverlay>div:last-child>#stopDrivingLow{order:4}
+#drivingOverlay>div:last-child>p{order:5}
 
-/* stop button at the bottom */
-#stopDrivingLow{background:#B5473A !important; background-image:none !important; box-shadow:none !important; border-radius:18px !important}
+#drivingOverlay div[style*="background:var(--card)"]{background:var(--rw-soft) !important; border:0 !important; border-radius:14px !important; margin-top:10px !important}
+#drivingOverlay .drive-fold{color:var(--rw-deep) !important; background:transparent !important; font-weight:700 !important}
+#drivingOverlay .drive-view,#drivingOverlay .drive-dist{background:#fff !important; color:var(--rw-deep) !important; border:1px solid var(--rw-line) !important; box-shadow:none !important; border-radius:12px !important}
+#drivingOverlay .drive-view.active,#drivingOverlay .drive-dist.active{background:var(--rw-deep) !important; color:#fff !important; border-color:var(--rw-deep) !important}
+#customViewDrive,#customDistDrive{background:#fff !important; border:1px solid var(--rw-line) !important}
+#applyCustomViewDrive,#applyCustomDistDrive{background:var(--rw-deep) !important; background-image:none !important; color:#fff !important; border:0 !important}
+#stopDrivingLow{background:#fff !important; color:#B5473A !important; border:2px solid #F0D3CE !important; box-shadow:none !important; border-radius:16px !important; font-size:17px !important; padding:12px !important}
+#stopDrivingLow *{color:#B5473A !important}
 
-/* who's around to visit */
-#drivingOverlay h2,#drivingOverlay h3{font-family:var(--rw-font) !important; color:var(--dr-text) !important; font-weight:800 !important}
-#driveList .near-item{background:var(--dr-card) !important; border:0 !important; border-radius:18px !important; box-shadow:none !important; color:var(--dr-text) !important}
-#driveList .near-item strong{color:#fff !important; font-family:var(--rw-font) !important}
-#driveList .near-item .muted{color:var(--dr-muted) !important}
-#driveList .near-item span[style*="gold2"]{color:var(--rw-gold-hi) !important}
-#driveList .near-item b[style]{color:var(--rw-gold-hi) !important}
-#driveList .copy-addr-btn{background:transparent !important; border:1px solid var(--dr-line) !important; box-shadow:none !important; color:var(--dr-muted) !important}
-#driveList .call-drive{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important; box-shadow:none !important}
-#driveList .call-drive svg{stroke:#1F1606 !important}
-#driveList .wa-drive{background:rgba(255,255,255,.08) !important; border:0 !important; box-shadow:none !important}
-#driveList .dir-drive{background:rgba(255,255,255,.08) !important; background-image:none !important; color:var(--dr-text) !important; border:0 !important; box-shadow:none !important}
-#driveList .dir-drive svg{stroke:var(--dr-text) !important}
-#drivingOverlay #driveList a.call-drive.btn{background:var(--rw-gold-hi) !important; background-image:none !important; color:#1F1606 !important; border:0 !important; box-shadow:none !important; border-radius:12px !important}
-#drivingOverlay #driveList a.call-drive.btn svg{stroke:#1F1606 !important}
-#drivingOverlay #driveList a.wa-drive{background:rgba(255,255,255,.08) !important; border:0 !important; border-radius:12px !important; box-shadow:none !important}
-#drivingOverlay #driveList a.dir-drive.btn{background:rgba(255,255,255,.08) !important; background-image:none !important; color:var(--dr-text) !important; border:0 !important; box-shadow:none !important; border-radius:12px !important}
-/* while driving, the tab bar goes dark too */
-body:has(#drivingOverlay.open) .tab-bar{background:#0D241A !important; box-shadow:0 -1px 0 rgba(243,240,232,.12) !important}
-body:has(#drivingOverlay.open) .tab-btn{color:#B9C8C0 !important}
-body:has(#drivingOverlay.open) .tab-btn.active{color:#fff !important; background:rgba(255,255,255,.1) !important}
-body:has(#drivingOverlay.open) .tab-btn.active svg{stroke:#fff}
+/* the people around you: plain rows */
+#driveList .near-item{background:#fff !important; border:0 !important; border-bottom:1px solid var(--rw-line) !important; border-radius:0 !important; box-shadow:none !important; padding:10px 0 !important}
+#driveList .near-item:last-child{border-bottom:0 !important}
+#driveList .near-item strong{color:var(--rw-ink) !important; font-family:var(--rw-font) !important; font-size:17px !important}
+#driveList .near-item span[style*="gold2"]{color:var(--rw-gold-text) !important}
+#driveList .near-item b[style]{color:#1D4ED8 !important}
+#driveList .copy-addr-btn{background:transparent !important; border:0 !important; box-shadow:none !important}
+#drivingOverlay #driveList a.call-drive.btn{background:var(--rw-mint) !important; background-image:none !important; color:var(--rw-deep) !important; border:0 !important; box-shadow:none !important; border-radius:12px !important}
+#drivingOverlay #driveList a.call-drive.btn svg{stroke:var(--rw-deep) !important}
+#drivingOverlay #driveList a.wa-drive{background:#F3F1EC !important; border:0 !important; border-radius:12px !important; box-shadow:none !important}
+#drivingOverlay #driveList a.dir-drive.btn{background:#F3F1EC !important; background-image:none !important; color:var(--rw-deep) !important; border:0 !important; box-shadow:none !important; border-radius:12px !important}
+/* compact alert so the map stays visible */
+#alertBanner{padding:12px 14px !important}
+#alertBanner .alert-top{gap:10px !important}
+#alertBanner #alertAvatar .avatar,#alertBanner #alertAvatar>*{width:46px !important; height:46px !important; min-width:46px !important}
+#alertName{font-size:21px !important}
+#alertText{font-size:15px !important; line-height:1.25 !important}
+#alertAddrLine{font-size:14px !important; margin-top:2px !important}
+#alertBanner .alert-btns{gap:8px !important; margin-top:10px !important}
+#alertCall,#alertDir{min-height:50px !important; font-size:17px !important}
+#dismissAlert,#dismissAllAlerts{min-height:38px !important; font-size:14px !important; padding:6px 10px !important}
+#drivingOverlay>div:last-child{max-height:36%}
+/* the alert covers the top of the map, so the +/- buttons move to the bottom (both map types) */
+#driveMap .leaflet-top.leaflet-left{top:auto !important; bottom:16px !important}
+#driveMap .gm-bundled-control{top:auto !important; bottom:60px !important}
+/* the panel starts where the map ends, so Google's logo and credits stay visible */
+#drivingOverlay>div:last-child{margin-top:0}
+/* hint that the alert can be swiped away */
+#alertBanner .alert-head-row{position:relative}
+#alertBanner::after{content:"swipe to skip ‹ ›"; position:absolute; top:12px; right:16px; font-family:var(--rw-font); font-size:12px; font-weight:600; color:#8A8F8B; pointer-events:none}
+
+/* ---------- Groups chips (My Contacts) ---------- */
+.rw-gchips{display:flex; gap:8px; overflow-x:auto; padding:12px 0 6px; scrollbar-width:none; font-family:var(--rw-font)}
+.rw-gchips::-webkit-scrollbar{display:none}
+.rw-gchip{flex:none; height:38px; padding:0 16px; border-radius:19px; border:0; background:var(--rw-soft); color:var(--rw-ink); font:inherit; font-size:15px; font-weight:600; cursor:pointer; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+.rw-gchip.on{background:var(--rw-deep); color:#fff; font-weight:800}
+.rw-gchip.rw-gplus{width:38px; padding:0; background:#fff; border:2px dashed #C9C3B6; color:var(--rw-deep); font-size:22px; line-height:1}
+.rw-ginfo{display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:var(--rw-font); font-size:14px; color:var(--rw-muted); padding:2px 0 4px}
+.rw-ginfo[hidden]{display:none}
+.rw-gedit{border:0; background:transparent; color:var(--rw-green); font:inherit; font-weight:700; padding:8px 0; cursor:pointer}
+.rw-gempty{font-family:var(--rw-font); color:var(--rw-muted); text-align:center; padding:24px 0}
+
+/* group chips on the Map, mixed into the area row */
+#appScreen #areaChips .chip.rw-mapg{background:#fff !important; color:var(--rw-deep) !important; box-shadow:inset 0 0 0 2px var(--rw-deep),0 1px 6px rgba(20,40,30,.16) !important}
+#appScreen #areaChips .chip.rw-mapg.rw-on{background:var(--rw-deep) !important; color:#fff !important; font-weight:800 !important}
+#appScreen #areaChips.rw-has-group .chip.active:not(.rw-mapg){background:#fff !important; color:var(--rw-ink) !important; font-weight:600 !important}
+
+/* ---------- Bottom sheets (new group, address) ---------- */
+.rw-sheet-wrap{position:fixed; inset:0; z-index:900; font-family:var(--rw-font); color:var(--rw-ink)}
+.rw-sheet-dim{position:absolute; inset:0; background:rgba(14,48,34,.45)}
+.rw-sheet{position:absolute; left:0; right:0; bottom:0; top:8%; max-width:560px; margin:0 auto; background:#fff; border-radius:24px 24px 0 0; padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; box-sizing:border-box}
+.rw-sheet.rw-sheet-short{top:auto}
+.rw-sheet-grab{width:40px; height:5px; border-radius:3px; background:#D6D1C6; margin:0 auto 12px; flex:none}
+.rw-sheet-top{display:flex; justify-content:space-between; align-items:center; flex:none}
+.rw-sheet-top strong{font-size:20px; font-weight:800; color:var(--rw-deep)}
+.rw-spacer{width:60px}
+.rw-link{border:0; background:transparent; font:inherit; font-size:16px; font-weight:700; color:var(--rw-muted); padding:10px 0; cursor:pointer; min-width:60px; text-align:left}
+.rw-danger{color:#B5473A; text-align:center; width:100%}
+.rw-lbl{display:block; margin-top:14px; font-size:14px; font-weight:700; color:var(--rw-muted)}
+.rw-input{width:100%; box-sizing:border-box; margin-top:6px; height:50px; border:0; border-radius:14px; background:var(--rw-soft); padding:0 14px; font:inherit; font-size:17px; color:var(--rw-ink)}
+.rw-row-between{display:flex; justify-content:space-between; align-items:baseline; margin-top:16px}
+.rw-h{font-size:17px; font-weight:800; color:var(--rw-deep)}
+.rw-count{font-size:14px; color:var(--rw-muted)}
+.rw-gsearch{height:44px; font-size:16px; margin-top:8px}
+.rw-plist{flex:1; overflow-y:auto; margin-top:4px; -webkit-overflow-scrolling:touch}
+.rw-pick{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 2px; border-bottom:1px solid var(--rw-line); cursor:pointer}
+.rw-pname{font-size:17px; font-weight:600}
+.rw-pname small{display:block; font-size:13px; font-weight:400; color:var(--rw-muted)}
+.rw-pick input{width:24px; height:24px; accent-color:var(--rw-deep); flex:none}
+.rw-sheet-foot{flex:none; padding-top:12px; display:flex; flex-direction:column; gap:6px}
+.rw-sheet-foot.rw-two{flex-direction:row}
+.rw-sheet-foot.rw-two>*{flex:1}
+.rw-primary{height:54px; border:0; border-radius:16px; background:var(--rw-deep); color:#fff; font:inherit; font-size:17px; font-weight:800; cursor:pointer}
+.rw-primary:disabled{opacity:.5}
+.rw-secondary{height:54px; border:0; border-radius:16px; background:var(--rw-soft); color:var(--rw-deep); font:inherit; font-size:17px; font-weight:800; cursor:pointer}
+.rw-addr-big{font-size:22px; font-weight:700; line-height:1.3; margin:6px 0 8px}
+.rw-muted{color:var(--rw-muted); font-size:14px}
+
+/* ---------- Swipe on a contact ---------- */
+#contactList .contact-card.rw-swipe{padding:0 !important; overflow:hidden; position:relative}
+#contactList .contact-card.rw-swipe>.rw-fg{position:relative; z-index:1; background:#fff; padding:12px 60px 12px 0; will-change:transform; touch-action:pan-y}
+#contactList .rw-swbg{position:absolute; inset:0; z-index:0; display:flex; align-items:center; padding:0 22px; color:#fff; font-family:var(--rw-font); font-size:16px; font-weight:800; background:transparent}
+#contactList .rw-swbg.rw-left{justify-content:flex-start}
+#contactList .rw-swbg.rw-right{justify-content:flex-end}
+#contactList .rw-swbg.rw-armed{font-size:17px}
+
+/* ---------- Settings card ---------- */
+.rw-set{max-width:760px; margin:0 auto 16px; padding:16px; background:#fff; border:1px solid var(--rw-line,#EEEBE4); border-radius:16px; font-family:var(--rw-font)}
+.rw-set h3{margin:0; font-size:18px; font-weight:800; color:var(--rw-deep)}
+.rw-set .rw-muted{margin:4px 0 8px}
+.rw-set-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--rw-line,#EEEBE4); font-size:16px; font-weight:600}
+.rw-set-row select{height:44px; border:0; border-radius:12px; background:var(--rw-soft,#F3F1EC); padding:0 12px; font:inherit; font-size:16px; color:var(--rw-ink)}
+.rw-sheet .rw-input{-webkit-appearance:none; appearance:none; background:var(--rw-soft) !important}
 
 </style>
 <script id="redesign-2026-js">
@@ -8374,6 +8462,291 @@ body:has(#drivingOverlay.open) .tab-btn.active svg{stroke:#fff}
 
   window.addEventListener('resize',()=>{ if(!dragging) setH(sizes()[state]); });
   setH(sizes().full);
+})();
+
+
+/* ==========================================================
+   NEW 2026: GROUPS (like WhatsApp lists) and SWIPE ACTIONS.
+   Groups live on each contact as a list of group names
+   (contact.groups), saved with the same updateContact() the app
+   already uses, so they sync to every phone on the account.
+   Picking a group narrows My Contacts and the Map; "All" is the
+   default. Swipe choices are saved on this phone.
+   ========================================================== */
+(function(){
+  if(typeof renderList!=='function'||typeof filteredContacts!=='function') return;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const lc=s=>String(s||'').trim().toLowerCase();
+  let activeGroup='';
+  function groupsOf(c){ return Array.isArray(c&&c.groups)?c.groups.filter(g=>typeof g==='string'&&g.trim()):[]; }
+  function allGroups(){
+    const m=new Map();
+    (typeof contacts!=='undefined'&&contacts?contacts:[]).forEach(c=>groupsOf(c).forEach(g=>{ if(!m.has(lc(g))) m.set(lc(g),g.trim()); }));
+    return [...m.values()].sort((a,b)=>a.localeCompare(b));
+  }
+  function inGroup(c,g){ g=g==null?activeGroup:g; return !g||groupsOf(c).some(x=>lc(x)===lc(g)); }
+  function membersOf(g){ return contacts.filter(c=>inGroup(c,g)); }
+
+  /* ---- the Map uses filteredContacts() for its pins: add the group to it ---- */
+  const origFiltered=window.filteredContacts;
+  window.filteredContacts=function(){ const l=origFiltered.apply(this,arguments); return activeGroup?l.filter(c=>inGroup(c)):l; };
+
+  function setGroup(g,opts){
+    activeGroup=g||'';
+    try{ renderList(); }catch(e){}
+    try{ renderMarkers(); }catch(e){}
+    renderMapChips();
+    if(opts&&opts.fit&&activeGroup) fitToGroup();
+  }
+  function fitToGroup(){
+    const pts=membersOf(activeGroup).filter(c=>c.lat!=null&&c.lng!=null&&c.onMap!==false);
+    if(!pts.length) return;
+    try{
+      if(typeof gMap!=='undefined'&&gMap&&window.google){ const b=new google.maps.LatLngBounds(); pts.forEach(c=>b.extend({lat:c.lat,lng:c.lng})); gMap.fitBounds(b,60); if(pts.length===1) gMap.setZoom(15); }
+      else if(typeof map!=='undefined'&&map&&window.L){ map.fitBounds(L.latLngBounds(pts.map(c=>[c.lat,c.lng])),{padding:[50,50],maxZoom:15}); }
+    }catch(e){}
+  }
+
+  /* ---- My Contacts: chips row (All, groups, +) ---- */
+  const gRow=document.createElement('div'); gRow.className='rw-gchips'; gRow.setAttribute('role','group'); gRow.setAttribute('aria-label','Groups');
+  const gInfo=document.createElement('div'); gInfo.className='rw-ginfo';
+  const gEmpty=document.createElement('p'); gEmpty.className='rw-gempty'; gEmpty.hidden=true;
+  function placeContactsRow(){
+    const list=document.getElementById('contactList'); if(!list||gRow.isConnected) return;
+    list.parentNode.insertBefore(gRow,list); list.parentNode.insertBefore(gInfo,list); list.parentNode.insertBefore(gEmpty,list.nextSibling);
+  }
+  function chipBtn(label,g,active,extra){
+    const b=document.createElement('button'); b.type='button'; b.className='rw-gchip'+(active?' on':'')+(extra?' '+extra:'');
+    b.textContent=label; b.setAttribute('aria-pressed',active?'true':'false');
+    return b;
+  }
+  function attachLongPress(el,fn){
+    let t=null, fired=false;
+    el.addEventListener('pointerdown',()=>{ fired=false; t=setTimeout(()=>{ fired=true; fn(); },550); });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{ clearTimeout(t); }));
+    el.addEventListener('contextmenu',e=>{ e.preventDefault(); clearTimeout(t); fired=true; fn(); });
+    el.addEventListener('click',e=>{ if(fired){ e.preventDefault(); e.stopImmediatePropagation(); fired=false; } },true);
+  }
+  function renderContactsChips(){
+    placeContactsRow();
+    const groups=allGroups();
+    if(activeGroup&&!groups.some(g=>lc(g)===lc(activeGroup))) activeGroup='';
+    gRow.innerHTML='';
+    const all=chipBtn('All','',!activeGroup); all.addEventListener('click',()=>setGroup('')); gRow.appendChild(all);
+    groups.forEach(g=>{
+      const b=chipBtn(g,g,lc(g)===lc(activeGroup));
+      b.addEventListener('click',()=>setGroup(lc(g)===lc(activeGroup)?'':g));
+      attachLongPress(b,()=>openGroupSheet(g));
+      gRow.appendChild(b);
+    });
+    const plus=chipBtn('+','',false,'rw-gplus'); plus.setAttribute('aria-label','New group'); plus.title='New group';
+    plus.addEventListener('click',()=>openGroupSheet(null)); gRow.appendChild(plus);
+    if(activeGroup){
+      const n=membersOf(activeGroup).length;
+      gInfo.innerHTML='<span>'+esc(activeGroup)+' – '+n+(n===1?' person':' people')+'</span><button type="button" class="rw-gedit">Edit group</button>';
+      gInfo.querySelector('.rw-gedit').addEventListener('click',()=>openGroupSheet(activeGroup));
+      gInfo.hidden=false;
+    } else { gInfo.hidden=true; gInfo.innerHTML=''; }
+  }
+  const origRenderList=window.renderList;
+  window.renderList=function(){
+    const r=origRenderList.apply(this,arguments);
+    try{
+      renderContactsChips();
+      const list=document.getElementById('contactList'); let shown=0;
+      if(list) list.querySelectorAll('.contact-card[data-cid]').forEach(card=>{
+        const c=contacts.find(x=>x.id===card.getAttribute('data-cid'));
+        const ok=!c||inGroup(c); card.style.display=ok?'':'none'; if(ok) shown++;
+      });
+      gEmpty.hidden=!(activeGroup&&shown===0);
+      gEmpty.textContent=activeGroup?'Nobody in '+activeGroup+' matches your search.':'';
+      enhanceSwipe();
+    }catch(e){}
+    return r;
+  };
+
+  /* ---- Map: group chips join the area chips, right after "All" ---- */
+  function renderMapChips(){
+    const row=document.getElementById('areaChips'); if(!row) return;
+    row.querySelectorAll('.rw-mapg').forEach(x=>x.remove());
+    const groups=allGroups(); const allChip=row.querySelector('.chip');
+    let after=allChip;
+    groups.forEach(g=>{
+      const b=document.createElement('button'); b.type='button'; b.className='chip rw-mapg'+(lc(g)===lc(activeGroup)?' rw-on':'');
+      b.textContent=g; b.setAttribute('aria-label','Show only the group '+g); b.setAttribute('aria-pressed',lc(g)===lc(activeGroup)?'true':'false');
+      b.addEventListener('click',e=>{ e.stopPropagation(); setGroup(lc(g)===lc(activeGroup)?'':g,{fit:true}); });
+      if(after&&after.nextSibling) row.insertBefore(b,after.nextSibling); else row.appendChild(b);
+      after=b;
+    });
+    row.classList.toggle('rw-has-group',!!activeGroup);
+  }
+  (function hookAreaAll(){
+    const row=document.getElementById('areaChips'); if(!row) return;
+    row.addEventListener('click',e=>{
+      const t=e.target.closest('.chip'); if(!t||t.classList.contains('rw-mapg')) return;
+      if(t===row.querySelector('.chip')&&activeGroup) setGroup('');
+      else setTimeout(renderMapChips,0);
+    });
+  })();
+
+  /* ---- New / edit group sheet ---- */
+  let sheet=null;
+  function openGroupSheet(oldName){
+    closeGroupSheet();
+    const editing=!!oldName;
+    const chosen=new Set(editing?membersOf(oldName).map(c=>c.id):[]);
+    sheet=document.createElement('div'); sheet.className='rw-sheet-wrap'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label',editing?'Edit group':'New group');
+    sheet.innerHTML=
+      '<div class="rw-sheet-dim"></div><div class="rw-sheet">'+
+      '<div class="rw-sheet-grab" aria-hidden="true"></div>'+
+      '<div class="rw-sheet-top"><button type="button" class="rw-link rw-cancel">Cancel</button><strong>'+(editing?'Edit group':'New group')+'</strong><span class="rw-spacer"></span></div>'+
+      '<label class="rw-lbl" for="rwGName">Group name</label><input id="rwGName" class="rw-input" maxlength="40" autocomplete="off" placeholder="e.g. Tefillin Fridays" value="'+esc(oldName||'')+'">'+
+      '<div class="rw-row-between"><span class="rw-h">Add people</span><span class="rw-count"></span></div>'+
+      '<input class="rw-input rw-gsearch" type="search" placeholder="Search contacts" aria-label="Search contacts">'+
+      '<div class="rw-plist"></div>'+
+      '<div class="rw-sheet-foot"><button type="button" class="rw-primary rw-save">'+(editing?'Save group':'Create group')+'</button>'+
+      (editing?'<button type="button" class="rw-link rw-danger rw-del">Delete group</button>':'')+'</div></div>';
+    document.body.appendChild(sheet);
+    const plist=sheet.querySelector('.rw-plist'), count=sheet.querySelector('.rw-count'), search=sheet.querySelector('.rw-gsearch');
+    function drawList(){
+      const q=lc(search.value);
+      const people=contacts.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).filter(c=>!q||lc((c.name||'')+' '+(c.street||'')).includes(q));
+      plist.innerHTML=people.map(c=>'<label class="rw-pick"><span class="rw-pname">'+esc(c.name||'(no name)')+'<small>'+esc(c.street||'')+'</small></span><input type="checkbox" data-id="'+esc(c.id)+'"'+(chosen.has(c.id)?' checked':'')+'></label>').join('')||'<p class="rw-muted">No contacts match.</p>';
+      count.textContent=chosen.size+' chosen';
+    }
+    plist.addEventListener('change',e=>{ const id=e.target.getAttribute('data-id'); if(!id) return; e.target.checked?chosen.add(id):chosen.delete(id); count.textContent=chosen.size+' chosen'; });
+    search.addEventListener('input',drawList);
+    sheet.querySelector('.rw-cancel').addEventListener('click',closeGroupSheet);
+    sheet.querySelector('.rw-sheet-dim').addEventListener('click',closeGroupSheet);
+    sheet.querySelector('.rw-save').addEventListener('click',async e=>{
+      const name=sheet.querySelector('#rwGName').value.trim().replace(/\s+/g,' ');
+      if(!name){ toast('Give the group a name'); return; }
+      if(!chosen.size){ toast('Pick at least one person'); return; }
+      if(lc(name)!==lc(oldName)&&allGroups().some(g=>lc(g)===lc(name))){ toast('You already have a group called '+name); return; }
+      e.target.disabled=true;
+      try{ await saveGroup(oldName,name,chosen); toast(editing?'Group saved':'Group created'); closeGroupSheet(); setGroup(name); }
+      catch(err){ e.target.disabled=false; toast('Could not save - check your connection and try again.'); }
+    });
+    const del=sheet.querySelector('.rw-del');
+    if(del) del.addEventListener('click',async()=>{
+      if(!confirm('Delete the group "'+oldName+'"? The people stay in your contacts.')) return;
+      try{ await saveGroup(oldName,null,new Set()); toast('Group deleted'); closeGroupSheet(); setGroup(''); }
+      catch(err){ toast('Could not delete - check your connection and try again.'); }
+    });
+    drawList();
+    setTimeout(()=>{ const i=sheet&&sheet.querySelector('#rwGName'); if(i&&!editing) i.focus(); },50);
+  }
+  function closeGroupSheet(){ if(sheet){ sheet.remove(); sheet=null; } }
+  async function saveGroup(oldName,newName,ids){
+    const jobs=[];
+    contacts.forEach(c=>{
+      const cur=groupsOf(c);
+      let next=cur.filter(g=>lc(g)!==lc(oldName)&&(!newName||lc(g)!==lc(newName)));
+      if(newName&&ids.has(c.id)) next.push(newName);
+      const same=cur.length===next.length&&cur.every((g,i)=>g===next[i]);
+      if(!same){ jobs.push(updateContact(c.id,{groups:next})); c.groups=next; }
+    });
+    await Promise.all(jobs);
+  }
+
+  /* ---------------- SWIPE ACTIONS on My Contacts ---------------- */
+  const SW_KEY='rw_swipe_actions';
+  const ACTIONS={
+    call:{label:'Call',color:'#14432F'}, whatsapp:{label:'WhatsApp',color:'#1F9D55'}, directions:{label:'Directions',color:'#2563EB'},
+    showaddr:{label:'Show address',color:'#8A6514'}, copy:{label:'Copy address',color:'#4F5A54'}, none:{label:'Nothing',color:'#9AA19D'}
+  };
+  function swipeSettings(){
+    let s=null; try{ s=JSON.parse(localStorage.getItem(SW_KEY)||'null'); }catch(e){}
+    s=s&&typeof s==='object'?s:{};
+    return {right:ACTIONS[s.right]?s.right:'call', left:ACTIONS[s.left]?s.left:'directions'};
+  }
+  function saveSwipe(s){ try{ localStorage.setItem(SW_KEY,JSON.stringify(s)); }catch(e){} }
+
+  function enhanceSwipe(){
+    document.querySelectorAll('#contactList .contact-card[data-cid]').forEach(card=>{
+      if(card.querySelector(':scope>.rw-fg')) return;
+      const fg=document.createElement('div'); fg.className='rw-fg';
+      while(card.firstChild) fg.appendChild(card.firstChild);
+      const bg=document.createElement('div'); bg.className='rw-swbg'; bg.setAttribute('aria-hidden','true');
+      card.appendChild(bg); card.appendChild(fg); card.classList.add('rw-swipe');
+    });
+  }
+  function runAction(kind,c){
+    const addr=(typeof fullAddress==='function'?fullAddress(c):'')||'';
+    if(kind==='call'){ if(!c.phone){ toast('No phone number saved for '+(c.name||'this contact')); return; } location.href='tel:'+String(c.phone).replace(/[^\d+]/g,''); }
+    else if(kind==='whatsapp'){ if(!c.phone){ toast('No phone number saved for '+(c.name||'this contact')); return; } window.open(whatsappUrl(c),'_blank','noopener'); }
+    else if(kind==='directions'){ if(c.lat==null&&!addr){ toast('No address saved for '+(c.name||'this contact')); return; } window.open(directionsUrl(c),'_blank','noopener'); }
+    else if(kind==='copy'){ if(!addr){ toast('No address saved'); return; } Promise.resolve(copyTextToClipboard(addr)).then(()=>toast('Address copied - paste it anywhere you like')).catch(()=>toast('Could not copy')); }
+    else if(kind==='showaddr'){ showAddress(c,addr); }
+  }
+  function showAddress(c,addr){
+    closeGroupSheet();
+    sheet=document.createElement('div'); sheet.className='rw-sheet-wrap'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','Address');
+    sheet.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet rw-sheet-short"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
+      '<span class="rw-lbl">'+esc(c.name||'')+'</span><div class="rw-addr-big">'+esc(addr||'No address saved')+'</div>'+
+      '<div class="rw-sheet-foot rw-two"><button type="button" class="rw-primary rw-copy">Copy address</button><button type="button" class="rw-secondary rw-close">Close</button></div></div>';
+    document.body.appendChild(sheet);
+    sheet.querySelector('.rw-sheet-dim').addEventListener('click',closeGroupSheet);
+    sheet.querySelector('.rw-close').addEventListener('click',closeGroupSheet);
+    sheet.querySelector('.rw-copy').addEventListener('click',()=>{ runAction('copy',c); closeGroupSheet(); });
+  }
+  (function hookSwipe(){
+    const list=document.getElementById('contactList'); if(!list) return;
+    let st=null, lastSwipe=0;
+    const TH=88;
+    list.addEventListener('touchstart',e=>{
+      const fg=e.target.closest('.rw-fg'); if(!fg||e.touches.length!==1) return;
+      if(e.target.closest('a,button,input,label.switch')&&!e.target.closest('.contact-open')){ /* still allow swipe from buttons */ }
+      st={fg, card:fg.parentElement, bg:fg.parentElement.querySelector('.rw-swbg'), x:e.touches[0].clientX, y:e.touches[0].clientY, dx:0, mode:null, set:swipeSettings()};
+    },{passive:true});
+    list.addEventListener('touchmove',e=>{
+      if(!st) return;
+      const dx=e.touches[0].clientX-st.x, dy=e.touches[0].clientY-st.y;
+      if(!st.mode){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; st.mode=Math.abs(dx)>Math.abs(dy)*1.2?'h':'v'; }
+      if(st.mode!=='h') return;
+      e.preventDefault();
+      const kind=dx>0?st.set.right:st.set.left;
+      if(kind==='none'){ st.dx=dx*0.15; } else { st.dx=Math.abs(dx)>140?Math.sign(dx)*(140+(Math.abs(dx)-140)*0.3):dx; }
+      st.fg.style.transition='none'; st.fg.style.transform='translateX('+st.dx+'px)';
+      const a=ACTIONS[kind];
+      st.bg.style.background=a.color; st.bg.className='rw-swbg '+(dx>0?'rw-left':'rw-right')+(Math.abs(st.dx)>=TH?' rw-armed':'');
+      st.bg.textContent=kind==='none'?'':a.label;
+    },{passive:false});
+    function end(){
+      if(!st) return; const s=st; st=null;
+      if(s.mode!=='h') return;
+      lastSwipe=Date.now();
+      s.fg.style.transition='transform .22s ease'; s.fg.style.transform='translateX(0)';
+      const kind=s.dx>0?s.set.right:s.set.left;
+      if(Math.abs(s.dx)>=TH&&kind!=='none'){
+        const c=contacts.find(x=>x.id===s.card.getAttribute('data-cid'));
+        if(c) runAction(kind,c);
+        try{ navigator.vibrate&&navigator.vibrate(15); }catch(e){}
+      }
+    }
+    list.addEventListener('touchend',end); list.addEventListener('touchcancel',end);
+    list.addEventListener('click',e=>{ if(Date.now()-lastSwipe<450){ e.preventDefault(); e.stopPropagation(); } },true);
+  })();
+
+  /* ---- Settings: "Swipe on a contact" ---- */
+  (function swipeSettingsUI(){
+    const slot=document.getElementById('settingsSlot'); if(!slot) return;
+    const box=document.createElement('section'); box.className='rw-set'; box.setAttribute('aria-labelledby','rwSwipeH');
+    const opts=k=>Object.keys(ACTIONS).map(a=>'<option value="'+a+'"'+(a===k?' selected':'')+'>'+ACTIONS[a].label+'</option>').join('');
+    const s=swipeSettings();
+    box.innerHTML='<h3 id="rwSwipeH">Swipe on a contact</h3><p class="rw-muted">Pick what happens when you swipe a name in My Contacts.</p>'+
+      '<label class="rw-set-row"><span>Swipe right →</span><select id="rwSwipeRight">'+opts(s.right)+'</select></label>'+
+      '<label class="rw-set-row"><span>← Swipe left</span><select id="rwSwipeLeft">'+opts(s.left)+'</select></label>';
+    slot.parentNode.insertBefore(box,slot.nextSibling);
+    function save(){ const n={right:box.querySelector('#rwSwipeRight').value,left:box.querySelector('#rwSwipeLeft').value}; saveSwipe(n); toast('Swipe right: '+ACTIONS[n.right].label+' · swipe left: '+ACTIONS[n.left].label); }
+    box.querySelector('#rwSwipeRight').addEventListener('change',save);
+    box.querySelector('#rwSwipeLeft').addEventListener('change',save);
+  })();
+
+  try{ renderList(); renderMapChips(); }catch(e){}
+  /* keep the map chips in step whenever contacts change */
+  const origRenderAll=window.renderAll;
+  if(typeof origRenderAll==='function') window.renderAll=function(){ const r=origRenderAll.apply(this,arguments); try{ renderMapChips(); }catch(e){} return r; };
 })();
 
 </script>
