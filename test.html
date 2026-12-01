@@ -8337,6 +8337,48 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 .rw-set-row select{height:44px; border:0; border-radius:12px; background:var(--rw-soft,#F3F1EC); padding:0 12px; font:inherit; font-size:16px; color:var(--rw-ink)}
 .rw-sheet .rw-input{-webkit-appearance:none; appearance:none; background:var(--rw-soft) !important}
 
+/* ---------- Side menu (Menu 5) ---------- */
+#sidePanel.rw-menu{width:min(320px,86vw) !important; max-width:86vw !important; background:#F6F5F1 !important; font-family:var(--rw-font); color:var(--rw-ink)}
+#sidePanel.rw-menu .side-head{background:transparent !important; border-bottom:0 !important; box-shadow:none !important; padding:calc(18px + env(safe-area-inset-top,0px)) 16px 10px !important; display:flex; align-items:center; justify-content:space-between; gap:10px}
+#sidePanel.rw-menu #sideTitleBtn{display:none !important}
+#sidePanel.rw-menu .rw-mbrand{display:flex; align-items:center; gap:10px; min-width:0}
+#sidePanel.rw-menu .rw-mname{font-size:18px; font-weight:800; color:var(--rw-deep); white-space:nowrap}
+#sidePanel.rw-menu .rw-mhe{font-family:'Frank Ruhl Libre',serif; font-size:15px; color:#8A6514; text-align:left}
+#sidePanel.rw-menu #closeSideBtn{background:#fff !important; color:var(--rw-deep) !important; border:1px solid var(--rw-line) !important; box-shadow:none !important; border-radius:18px !important; padding:8px 14px !important; font-weight:700 !important; min-height:40px !important; font-family:var(--rw-font) !important}
+#sidePanel.rw-menu .menu-list{display:none !important}
+#sidePanel.rw-menu .side-scroll{padding:4px 14px 8px !important; background:transparent !important}
+#sidePanel.rw-menu .rw-mlists{display:flex; flex-direction:column; gap:12px}
+#sidePanel.rw-menu .rw-mcard{background:#fff; border-radius:16px; overflow:hidden}
+#sidePanel.rw-menu .rw-mrow{position:relative; display:flex; align-items:center; gap:14px; width:100%; padding:13px 14px; border:0; border-top:1px solid var(--rw-line); background:#fff; color:var(--rw-ink); font:inherit; font-size:17px; font-weight:600; text-align:left; cursor:pointer; min-height:52px}
+#sidePanel.rw-menu .rw-mrow:first-child{border-top:0}
+#sidePanel.rw-menu .rw-mrow:active{background:#F3F1EC}
+#sidePanel.rw-menu .rw-mrow.on{background:#FBF6E9; font-weight:800}
+#sidePanel.rw-menu .rw-mrow.on::before{content:""; position:absolute; left:0; top:10px; bottom:10px; width:4px; border-radius:0 4px 4px 0; background:#D9A93F}
+#sidePanel.rw-menu .rw-mic{display:flex; color:var(--rw-green)}
+#sidePanel.rw-menu .rw-mlabel{flex:1}
+#sidePanel.rw-menu .rw-mchev{color:#C9C3B6; font-size:20px}
+#sidePanel.rw-menu .rw-mtitle{font-size:13px; font-weight:800; color:var(--rw-muted); padding:2px 6px -4px}
+#sidePanel.rw-menu .side-footer{background:transparent !important; border-top:0 !important; padding:8px 20px calc(14px + env(safe-area-inset-bottom,0px)) !important; display:flex; justify-content:space-between; align-items:center}
+#sidePanel.rw-menu .side-feedback,#sidePanel.rw-menu .side-download{display:none !important}
+#sidePanel.rw-menu .rw-mlogout{border:0; background:transparent; color:#B5473A; font:inherit; font-size:16px; font-weight:700; padding:10px 0; cursor:pointer}
+#sidePanel.rw-menu .side-version{color:#8A8F8B !important; font-size:13px !important; letter-spacing:0 !important; text-transform:none !important; margin:0 !important; font-family:var(--rw-font) !important}
+
+/* ---------- Areas on the map ---------- */
+#appScreen #areaChips .chip.rw-aplus{width:38px; padding:0 !important; justify-content:center; font-size:22px !important; font-weight:600 !important; color:var(--rw-deep) !important; background:#fff !important; box-shadow:inset 0 0 0 2px #C9C3B6,0 1px 6px rgba(20,40,30,.14) !important}
+#appScreen #areaChips .chip.rw-custom:not(.active){box-shadow:inset 0 0 0 2px #D9A93F,0 1px 6px rgba(20,40,30,.16) !important}
+.rw-hidden{margin-top:8px; display:flex; flex-direction:column; gap:6px}
+.rw-unhide{border:0; background:var(--rw-soft); border-radius:12px; padding:10px 12px; font:inherit; font-size:15px; font-weight:700; color:var(--rw-deep); text-align:left; cursor:pointer}
+.rw-sheet .rw-secondary{margin-top:4px}
+
+/* tap-to-copy: addresses show they can be tapped */
+.contact-addr,.cl-addr,.addr-flex>span:first-child,#alertAddrInline,.rw-addr-zone{cursor:copy}
+#sidePanel.rw-menu .side-footer{flex-direction:row !important}
+#appScreen .topbar-logo{background:rgba(255,255,255,.08) !important; display:flex !important; align-items:center; justify-content:center; overflow:hidden}
+#appScreen .topbar-logo .rw-pinlogo{display:flex}
+#sidePanel.rw-menu .side-footer{display:flex !important; justify-content:space-between !important; align-items:center !important; width:auto !important}
+#sidePanel.rw-menu .rw-mlogout{white-space:nowrap; flex:none}
+#sidePanel.rw-menu .side-footer>.side-version{margin-left:auto !important; text-align:right !important; flex:none; width:auto !important}
+
 </style>
 <script id="redesign-2026-js">
 /* REDESIGN 2026: the person's page gets one row of four labeled buttons
@@ -8377,6 +8419,7 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
         hero.after(row);
       } else body.prepend(row);
 
+      const cbtn=body.querySelector('.cv-copy-btn'); if(cbtn&&cbtn.parentElement) (cbtn.closest('div[style*="border"]')||cbtn.parentElement).classList.add('rw-addr-zone');
       const sw=document.createElement('div'); sw.className='rw-switch-row';
       sw.innerHTML='<span id="rwOnMapLbl">Show on my map and in driving alerts</span><label class="switch"><input type="checkbox" aria-labelledby="rwOnMapLbl"'+(c.onMap!==false?' checked':'')+'><span class="switch-track"></span><span class="switch-thumb"></span></label>';
       const inp=sw.querySelector('input');
@@ -8489,7 +8532,6 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 
   /* ---- the Map uses filteredContacts() for its pins: add the group to it ---- */
   const origFiltered=window.filteredContacts;
-  window.filteredContacts=function(){ const l=origFiltered.apply(this,arguments); return activeGroup?l.filter(c=>inGroup(c)):l; };
 
   function setGroup(g,opts){
     activeGroup=g||'';
@@ -8565,29 +8607,173 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
     return r;
   };
 
-  /* ---- Map: group chips join the area chips, right after "All" ---- */
+  /* ---------------- AREAS on the Map: automatic + your own ----------------
+     Automatic areas: the NYC boroughs and Long Island as before; anyone
+     else is grouped by their town (Monsey, Lakewood, ...). Your own areas:
+     a name plus a box on the map. Long-press a chip to rename, hide or
+     delete. Saved to the account when allowed, and on this phone. */
+  const AREA_KEY='rw_areas';
+  let areaPrefs={hidden:[],names:{},custom:[]};
+  try{ const s=JSON.parse(localStorage.getItem(AREA_KEY)||'null'); if(s&&typeof s==='object') areaPrefs=Object.assign({hidden:[],names:{},custom:[]},s); }catch(e){}
+  async function saveAreaPrefs(){
+    try{ localStorage.setItem(AREA_KEY,JSON.stringify(areaPrefs)); }catch(e){}
+    try{ if(typeof db!=='undefined'&&db&&currentUser) await db.collection('users').doc(currentUser.uid).set({rwAreas:areaPrefs},{merge:true}); }catch(e){ /* kept on this phone */ }
+  }
+  async function loadAreaPrefs(){
+    try{
+      if(typeof db==='undefined'||!db||!currentUser) return;
+      const d=await db.collection('users').doc(currentUser.uid).get();
+      const a=d&&d.exists&&d.data()&&d.data().rwAreas;
+      if(a&&typeof a==='object'){ areaPrefs=Object.assign({hidden:[],names:{},custom:[]},a); try{ localStorage.setItem(AREA_KEY,JSON.stringify(areaPrefs)); }catch(e){} renderMapChips(); }
+    }catch(e){}
+  }
+  (function watchLogin(){ let last=null; setInterval(()=>{ const u=(typeof currentUser!=='undefined'&&currentUser)?currentUser.uid:null; if(u!==last){ last=u; if(u) loadAreaPrefs(); } },1500); })();
+  const titleCase=t=>String(t||'').trim().toLowerCase().replace(/(^|[\s\-'])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+  function knownArea(c){
+    const city=(c.city||'').toLowerCase(), z=String(c.zip||'');
+    if(city.includes('staten island')||z.startsWith('103')) return 'Staten Island';
+    if(city.includes('bronx')||z.startsWith('104')) return 'Bronx';
+    if(city.includes('brooklyn')||z.startsWith('112')) return 'Brooklyn';
+    if(city.includes('queens')||city.includes('flushing')||city.includes('astoria')||city.includes('jamaica')||/^(113|111|114|116)/.test(z)) return 'Queens';
+    if(city.includes('manhattan')||city==='new york'||/^(100|101|102)/.test(z)) return 'Manhattan';
+    if(/^(115|117|118|110)/.test(z)||/hempstead|huntington|babylon|smithtown/.test(city)) return 'Long Island';
+    return '';
+  }
+  function autoArea(c){ return knownArea(c)||titleCase(c.city)||String(c.state||'').toUpperCase()||'Other'; }
+  function customById(id){ return (areaPrefs.custom||[]).find(a=>'custom:'+a.id===id); }
+  function inBox(c,b){ return c.lat!=null&&c.lng!=null&&b&&c.lat>=b[0]&&c.lat<=b[2]&&c.lng>=b[1]&&c.lng<=b[3]; }
+  function areaMatch(c,id){
+    if(!id||id==='All') return true;
+    if(id.startsWith('custom:')){ const a=customById(id); return a?inBox(c,a.b):true; }
+    const key=id.startsWith('auto:')?id.slice(5):lc(id);
+    return lc(autoArea(c))===key;
+  }
+  function areaList(){
+    const counts=new Map();
+    contacts.forEach(c=>{ const n=autoArea(c), k=lc(n); const e=counts.get(k)||{name:n,n:0}; e.n++; counts.set(k,e); });
+    const auto=[...counts.entries()].filter(([k])=>!(areaPrefs.hidden||[]).includes(k))
+      .sort((a,b)=>b[1].n-a[1].n||a[1].name.localeCompare(b[1].name))
+      .map(([k,v])=>({id:'auto:'+k,name:(areaPrefs.names||{})[k]||v.name,auto:true,key:k}));
+    const custom=(areaPrefs.custom||[]).map(a=>({id:'custom:'+a.id,name:a.name,auto:false}));
+    return custom.concat(auto);
+  }
+  /* the Map's pins: area (old or new) and group together */
+  window.filteredContacts=function(){
+    const cf=currentFilter; let l;
+    try{ currentFilter='All'; l=origFiltered.apply(this,arguments); } finally{ currentFilter=cf; }
+    l=l.filter(c=>areaMatch(c,cf));
+    return activeGroup?l.filter(c=>inGroup(c)):l;
+  };
+  const origZoom=window.zoomToArea;
+  function fitTo(pts,box){
+    try{
+      if(typeof gMap!=='undefined'&&gMap&&window.google){
+        if(box){ gMap.fitBounds(new google.maps.LatLngBounds({lat:box[0],lng:box[1]},{lat:box[2],lng:box[3]})); return; }
+        if(pts.length===1){ gMap.panTo({lat:pts[0].lat,lng:pts[0].lng}); gMap.setZoom(14); return; }
+        if(pts.length){ const b=new google.maps.LatLngBounds(); pts.forEach(c=>b.extend({lat:c.lat,lng:c.lng})); gMap.fitBounds(b,60); }
+        return;
+      }
+      if(typeof map!=='undefined'&&map&&window.L){
+        if(box){ map.flyToBounds(L.latLngBounds([box[0],box[1]],[box[2],box[3]]),{duration:0.7}); return; }
+        if(pts.length===1){ map.flyTo([pts[0].lat,pts[0].lng],14,{duration:0.7}); return; }
+        if(pts.length) map.flyToBounds(L.latLngBounds(pts.map(c=>[c.lat,c.lng])).pad(0.2),{duration:0.7});
+      }
+    }catch(e){}
+  }
+  window.zoomToArea=function(id){
+    if(!id||id==='All'){ try{ return origZoom('All'); }catch(e){ return; } }
+    const cust=id.startsWith('custom:')?customById(id):null;
+    fitTo(contacts.filter(c=>c.lat!=null&&c.lng!=null&&areaMatch(c,id)), cust?cust.b:null);
+  };
+  function mapView(){
+    try{
+      if(typeof gMap!=='undefined'&&gMap&&gMap.getBounds&&gMap.getBounds()){ const b=gMap.getBounds(), s=b.getSouthWest(), n=b.getNorthEast(); return [s.lat(),s.lng(),n.lat(),n.lng()]; }
+      if(typeof map!=='undefined'&&map&&map.getBounds){ const b=map.getBounds(); return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]; }
+    }catch(e){}
+    return null;
+  }
+
   function renderMapChips(){
     const row=document.getElementById('areaChips'); if(!row) return;
-    row.querySelectorAll('.rw-mapg').forEach(x=>x.remove());
-    const groups=allGroups(); const allChip=row.querySelector('.chip');
-    let after=allChip;
-    groups.forEach(g=>{
-      const b=document.createElement('button'); b.type='button'; b.className='chip rw-mapg'+(lc(g)===lc(activeGroup)?' rw-on':'');
-      b.textContent=g; b.setAttribute('aria-label','Show only the group '+g); b.setAttribute('aria-pressed',lc(g)===lc(activeGroup)?'true':'false');
-      b.addEventListener('click',e=>{ e.stopPropagation(); setGroup(lc(g)===lc(activeGroup)?'':g,{fit:true}); });
-      if(after&&after.nextSibling) row.insertBefore(b,after.nextSibling); else row.appendChild(b);
-      after=b;
+    const groups=allGroups(), areas=areaList();
+    if(currentFilter!=='All'&&!String(currentFilter).startsWith('custom:')&&!areas.some(a=>a.id===currentFilter||lc(a.name)===lc(currentFilter))) currentFilter='All';
+    row.innerHTML='';
+    const mk=(label,cls,on,aria)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip '+cls+(on?' active':''); b.textContent=label; b.setAttribute('aria-pressed',on?'true':'false'); if(aria) b.setAttribute('aria-label',aria); row.appendChild(b); return b; };
+    const allOn=currentFilter==='All'&&!activeGroup;
+    mk('All','rw-all',allOn,'Show everyone').addEventListener('click',()=>{ activeGroup=''; pickArea('All'); });
+    groups.forEach(g=>{ const on=lc(g)===lc(activeGroup); const b=mk(g,'rw-mapg'+(on?' rw-on':''),false,'Show only the group '+g); b.addEventListener('click',()=>setGroup(on?'':g,{fit:true})); });
+    areas.forEach(a=>{
+      const on=currentFilter===a.id||lc(currentFilter)===lc(a.name);
+      const b=mk(a.name,'rw-area'+(a.auto?'':' rw-custom'),on,'Show and zoom to '+a.name);
+      b.addEventListener('click',()=>pickArea(on?'All':a.id));
+      attachLongPress(b,()=>openAreaSheet(a));
     });
+    mk('+','rw-aplus',false,'Add your own area').addEventListener('click',()=>openAreaSheet(null));
     row.classList.toggle('rw-has-group',!!activeGroup);
   }
-  (function hookAreaAll(){
-    const row=document.getElementById('areaChips'); if(!row) return;
-    row.addEventListener('click',e=>{
-      const t=e.target.closest('.chip'); if(!t||t.classList.contains('rw-mapg')) return;
-      if(t===row.querySelector('.chip')&&activeGroup) setGroup('');
-      else setTimeout(renderMapChips,0);
+  function pickArea(id){
+    currentFilter=id||'All';
+    try{ renderAll(); }catch(e){}
+    renderMapChips();
+    try{ zoomToArea(currentFilter); }catch(e){}
+  }
+
+  function openAreaSheet(a){
+    closeGroupSheet();
+    const isNew=!a, isAuto=a&&a.auto;
+    sheet=document.createElement('div'); sheet.className='rw-sheet-wrap'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label',isNew?'New area':'Edit area');
+    const hidden=(areaPrefs.hidden||[]);
+    sheet.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet rw-sheet-short"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
+      '<div class="rw-sheet-top"><button type="button" class="rw-link rw-cancel">Cancel</button><strong>'+(isNew?'New area':'Edit area')+'</strong><span class="rw-spacer"></span></div>'+
+      '<label class="rw-lbl" for="rwAName">Area name</label><input id="rwAName" class="rw-input" maxlength="30" autocomplete="off" placeholder="e.g. Crown Heights" value="'+esc(a?a.name:'')+'">'+
+      (isNew?'<label class="rw-lbl" for="rwAFind">Where is it? <span style="font-weight:400">(a town or neighborhood)</span></label><input id="rwAFind" class="rw-input" autocomplete="off" placeholder="e.g. Monsey, NY">'+
+        '<p class="rw-muted" style="margin:8px 2px 0">Or leave this empty to save exactly what the map shows right now.</p>':'')+
+      (isAuto?'<p class="rw-muted" style="margin:8px 2px 0">Made automatically from your contacts’ addresses. Clear the name to go back to “'+esc(a.key?titleCase(a.key):'')+'”.</p>':'')+
+      '<div class="rw-sheet-foot"><button type="button" class="rw-primary rw-save">'+(isNew?'Add area':'Save')+'</button>'+
+      (a&&!isAuto?'<button type="button" class="rw-secondary rw-reframe">Use what the map shows now</button><button type="button" class="rw-link rw-danger rw-del">Delete area</button>':'')+
+      (isAuto?'<button type="button" class="rw-link rw-danger rw-hide">Hide this area</button>':'')+
+      (isNew&&hidden.length?'<div class="rw-hidden"><span class="rw-lbl">Hidden areas</span>'+hidden.map(k=>'<button type="button" class="rw-unhide" data-k="'+esc(k)+'">Show '+esc(titleCase(k))+' again</button>').join('')+'</div>':'')+
+      '</div></div>';
+    document.body.appendChild(sheet);
+    const close=closeGroupSheet;
+    sheet.querySelector('.rw-cancel').addEventListener('click',close);
+    sheet.querySelector('.rw-sheet-dim').addEventListener('click',close);
+    sheet.querySelectorAll('.rw-unhide').forEach(b=>b.addEventListener('click',async()=>{ areaPrefs.hidden=hidden.filter(k=>k!==b.dataset.k); await saveAreaPrefs(); close(); renderMapChips(); toast('Area shown again'); }));
+    const save=sheet.querySelector('.rw-save');
+    save.addEventListener('click',async()=>{
+      const name=sheet.querySelector('#rwAName').value.trim().replace(/\s+/g,' ');
+      if(isAuto){
+        areaPrefs.names=areaPrefs.names||{};
+        if(name) areaPrefs.names[a.key]=name; else delete areaPrefs.names[a.key];
+        await saveAreaPrefs(); close(); renderMapChips(); toast('Area saved'); return;
+      }
+      if(!name){ toast('Give the area a name'); return; }
+      if(isNew){
+        let box=null; const q=(sheet.querySelector('#rwAFind').value||'').trim();
+        save.disabled=true;
+        if(q){
+          try{ const r=await nominatimSearch(q,1); const hit=r&&r[0];
+            if(hit&&hit.boundingbox){ const bb=hit.boundingbox.map(Number); box=[bb[0],bb[2],bb[1],bb[3]]; }
+            else if(hit){ const la=+hit.lat, lo=+hit.lon; box=[la-0.02,lo-0.03,la+0.02,lo+0.03]; }
+          }catch(e){}
+          if(!box){ save.disabled=false; toast('Could not find '+q+' - try another spelling'); return; }
+        } else box=mapView();
+        if(!box){ save.disabled=false; toast('Open the map first, then try again'); return; }
+        const id=Date.now().toString(36);
+        areaPrefs.custom=(areaPrefs.custom||[]).concat([{id,name,b:box.map(n=>Math.round(n*1e5)/1e5)}]);
+        await saveAreaPrefs(); close(); pickArea('custom:'+id); toast('Area added'); return;
+      }
+      const c=customById(a.id); if(c) c.name=name;
+      await saveAreaPrefs(); close(); renderMapChips(); toast('Area saved');
     });
-  })();
+    const rf=sheet.querySelector('.rw-reframe');
+    if(rf) rf.addEventListener('click',async()=>{ const c=customById(a.id), v=mapView(); if(c&&v){ c.b=v.map(n=>Math.round(n*1e5)/1e5); await saveAreaPrefs(); close(); pickArea(a.id); toast('Area updated'); } });
+    const del=sheet.querySelector('.rw-del');
+    if(del) del.addEventListener('click',async()=>{ if(!confirm('Delete the area "'+a.name+'"?')) return; areaPrefs.custom=(areaPrefs.custom||[]).filter(x=>'custom:'+x.id!==a.id); if(currentFilter===a.id) currentFilter='All'; await saveAreaPrefs(); close(); pickArea(currentFilter); toast('Area deleted'); });
+    const hide=sheet.querySelector('.rw-hide');
+    if(hide) hide.addEventListener('click',async()=>{ areaPrefs.hidden=(areaPrefs.hidden||[]).concat([a.key]); if(currentFilter===a.id) currentFilter='All'; await saveAreaPrefs(); close(); pickArea(currentFilter); toast('Area hidden - add it back with +'); });
+    setTimeout(()=>{ const i=sheet&&sheet.querySelector('#rwAName'); if(i&&isNew) i.focus(); },50);
+  }
 
   /* ---- New / edit group sheet ---- */
   let sheet=null;
@@ -8747,6 +8933,115 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   /* keep the map chips in step whenever contacts change */
   const origRenderAll=window.renderAll;
   if(typeof origRenderAll==='function') window.renderAll=function(){ const r=origRenderAll.apply(this,arguments); try{ renderMapChips(); }catch(e){} return r; };
+})();
+
+
+/* ==========================================================
+   NEW 2026: the side menu (design "Menu 5") and tap-an-address-to-copy.
+   Each menu row presses the original menu button, which stays in the
+   page hidden, so every page opens exactly as before.
+   ========================================================== */
+(function(){
+  const sp=document.getElementById('sidePanel'); if(!sp) return;
+  const head=sp.querySelector('.side-head'), scroll=sp.querySelector('.side-scroll'), foot=sp.querySelector('.side-footer');
+  sp.classList.add('rw-menu');
+  const SV=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+  const IC={
+    contacts:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    trip:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    help:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+    feedback:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    bonus:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 8 8 12 8zM12 8s2-5 4.5-4S16 8 12 8z"/>',
+    download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+    account:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+    dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+    key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M19 4l2 2"/>'
+  };
+  const LOGO='<svg width="26" height="32" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 3C17.6 3 6 14.4 6 28.6 6 47 32 77 32 77s26-30 26-48.4C58 14.4 46.4 3 32 3Z" fill="none" stroke="#C9A13F" stroke-width="5"/><circle cx="32" cy="28" r="9" fill="none" stroke="#C9A13F" stroke-width="5"/></svg>';
+  if(head){
+    const brand=document.createElement('div'); brand.className='rw-mbrand';
+    brand.innerHTML=LOGO+'<div><div class="rw-mname">The Rebbe’s Waze</div><div class="rw-mhe" lang="he" dir="rtl">נלכה באורחותיו</div></div>';
+    head.insertBefore(brand,head.firstChild);
+  }
+  const lists=document.createElement('div'); lists.className='rw-mlists';
+  if(scroll) scroll.insertBefore(lists,scroll.firstChild);
+  const out=document.createElement('button'); out.type='button'; out.className='rw-mlogout'; out.textContent='Log out';
+  out.addEventListener('click',()=>{ const b=document.getElementById('logoutBtn'); if(b) b.click(); });
+  if(foot) foot.insertBefore(out,foot.firstChild);
+
+  const shown=el=>{ if(!el) return false; let e=el; while(e&&e!==sp){ if(e.style&&e.style.display==='none') return false; e=e.parentElement; } return getComputedStyle(el).display!=='none'; };
+  function currentPage(){
+    const open=id=>{ const e=document.getElementById(id); return e&&e.classList.contains('open'); };
+    if(open('settingsOverlay')) return 'settings';
+    if(open('tripOverlay')) return 'trip';
+    if(open('contactsOverlay')||open('contactViewOverlay')) return 'contacts';
+    return '';
+  }
+  function card(items,cur){
+    const c=document.createElement('div'); c.className='rw-mcard';
+    items.forEach(([key,label,id,icon])=>{
+      const orig=document.getElementById(id); if(!orig) return;
+      const b=document.createElement('button'); b.type='button'; b.className='rw-mrow'+(key===cur?' on':'');
+      if(key===cur) b.setAttribute('aria-current','page');
+      b.innerHTML='<span class="rw-mic">'+SV(IC[icon])+'</span><span class="rw-mlabel">'+label+'</span><span class="rw-mchev" aria-hidden="true">›</span>';
+      b.addEventListener('click',()=>orig.click());
+      c.appendChild(b);
+    });
+    return c;
+  }
+  function build(){
+    const cur=currentPage();
+    lists.innerHTML='';
+    lists.appendChild(card([['contacts','Contacts','drawerOpenContacts','contacts'],['trip','Trip planner','drawerTripBtn','trip'],['settings','Settings','drawerSettingsBtn','settings']],cur));
+    const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus']];
+    if(shown(document.getElementById('downloadBtnSide'))) second.push(['download','Get the app','downloadBtnSide','download']);
+    second.push(['account','My account','drawerAccountBtn','account']);
+    lists.appendChild(card(second,cur));
+    const admin=[];
+    if(shown(document.getElementById('drawerInboxBtn'))) admin.push(['dash','Dashboard','drawerInboxBtn','dash']);
+    if(shown(document.getElementById('adminKeysItem'))) admin.push(['keys','App keys','adminKeysItem','key']);
+    if(admin.length){ const t=document.createElement('div'); t.className='rw-mtitle'; t.textContent='Admin'; lists.appendChild(t); lists.appendChild(card(admin,cur)); }
+  }
+  if(typeof window.openSidePanel==='function'){
+    const o=window.openSidePanel;
+    window.openSidePanel=function(){ try{ build(); }catch(e){} return o.apply(this,arguments); };
+  }
+  /* the menu can also be opened by older code or the edge swipe: rebuild whenever it opens */
+  new MutationObserver(()=>{ if(sp.classList.contains('open')) { try{ build(); }catch(e){} } }).observe(sp,{attributes:true,attributeFilter:['class']});
+  build();
+})();
+
+/* Tap any address to copy it: list rows, a person's page, Who's near me,
+   trip stops, the driving alert and list, and map bubbles. Uses the
+   address's own copy button when there is one, so the message is the same. */
+(function(){
+  const ZONES='.contact-addr,.cl-addr,.ps-addr,.addr-flex,#alertAddrLine,.rw-addr-zone,#driveList .near-item .muted';
+  document.addEventListener('click',e=>{
+    const t=e.target; if(!t||!t.closest) return;
+    let zone=t.closest(ZONES);
+    if(!zone){ const pop=t.closest('.leaflet-popup-content,.gm-popup'); if(pop&&t.matches('div[style*="text-align:center"]')&&t.querySelector('.copy-addr-btn')) zone=t; }
+    if(!zone) return;
+    /* a real button or link inside the address (like its copy icon) keeps working as itself */
+    const inter=t.closest('button,a,input,select,textarea,label.switch');
+    if(inter&&zone.contains(inter)) return;
+    const btn=zone.querySelector('.copy-addr-btn');
+    let text='';
+    if(!btn){ text=(zone.textContent||'').replace(/\s+/g,' ').trim(); if(!text) return; }
+    e.preventDefault(); e.stopPropagation();
+    if(btn){ btn.click(); return; }
+    try{ Promise.resolve(copyTextToClipboard(text,null)); }catch(err){}
+  },true);
+})();
+
+/* The header logo: the plain gold pin replaces the personal photo */
+(function(){
+  const box=document.querySelector('#appScreen .topbar-logo'); if(!box) return;
+  const img=box.querySelector('img');
+  const svg='<svg width="22" height="28" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 3C17.6 3 6 14.4 6 28.6 6 47 32 77 32 77s26-30 26-48.4C58 14.4 46.4 3 32 3Z" fill="none" stroke="#E2B957" stroke-width="6"/><circle cx="32" cy="28" r="9" fill="none" stroke="#E2B957" stroke-width="6"/></svg>';
+  if(img){ img.style.display='none'; img.setAttribute('aria-hidden','true'); }
+  const s=document.createElement('span'); s.className='rw-pinlogo'; s.setAttribute('role','img'); s.setAttribute('aria-label',"The Rebbe's Waze logo"); s.innerHTML=svg;
+  box.appendChild(s);
 })();
 
 </script>
