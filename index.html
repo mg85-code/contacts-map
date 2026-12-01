@@ -2747,8 +2747,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.5.2 -->
-      <div class="side-version" data-build="5.5.2">Version 1.0</div>
+      <!-- build 5.5.3 -->
+      <div class="side-version" data-build="5.5.3">Version 1.0</div>
     </div>
   </aside>
 
@@ -5386,7 +5386,7 @@ const _im=$('installModal'); if(_im) _im.addEventListener('click', e=>{ if(e.tar
 
 /* TRIP PLANNER */
 let tripStart=null, tripDestId='', tripDestCustom=null, tripStopIds=new Set(), tripLine=null;
-let tripPlanOrder=null; /* the planned trip's stop order (contact ids) once the person has arranged it - their order wins over the automatic best order */
+let tripPlanOrder=null; /* the planned trip's stop order (contact ids) once the person has arranged it - their order wins over the automatic order */
 let tripExtraIds=new Set(); /* v5.4.10: stops added by search that the Detour filter would hide */
 let tripStopsQuery='';  /* step-4 search text for the people-to-visit list */
 let tripShowMode='all', tripShowCustomMiles=NaN; /* v5.2.3: blank Within box, no hidden default */
@@ -5768,12 +5768,42 @@ let tripPreviewMap=null, tripPreviewLine=null, tripPreviewMarkers=[], lastTripPt
    slotted in by nearest-next. With no hand order, it is the automatic best
    order - always drive to the nearest next stop. */
 function orderTripStops(stops){
+  /* v5.5.3: whole-trip order. Your own arrangement (tripPlanOrder) stays first. The stops still to place are
+     ordered to make the WHOLE trip short by straight-line distance: from the last placed point, through every
+     remaining stop, on to the destination (if any) and back to the start (if Return is ticked). Up to 8 stops it
+     tries every order; with more it starts nearest-next and keeps swapping/moving stops while that shortens it.
+     Straight-line only: no streets, one-way rules or traffic are used to choose the order. */
   const remaining=stops.slice(); const ordered=[];
   if(tripPlanOrder&&tripPlanOrder.length){
     tripPlanOrder.forEach(id=>{ const i=remaining.findIndex(c=>c.id===id); if(i>-1) ordered.push(remaining.splice(i,1)[0]); });
   }
-  let cur=ordered.length?{lat:ordered[ordered.length-1].lat,lng:ordered[ordered.length-1].lng}:{lat:tripStart.lat,lng:tripStart.lng};
-  while(remaining.length){ let bi=0,bd=Infinity; remaining.forEach((c,i)=>{ const d=haversineMiles(cur.lat,cur.lng,c.lat,c.lng); if(d<bd){bd=d;bi=i;} }); const nxt=remaining.splice(bi,1)[0]; ordered.push(nxt); cur={lat:nxt.lat,lng:nxt.lng}; }
+  if(remaining.length<2||!tripStart){
+    if(remaining.length===1) ordered.push(remaining[0]);
+    return ordered;
+  }
+  const cur=ordered.length?{lat:ordered[ordered.length-1].lat,lng:ordered[ordered.length-1].lng}:{lat:tripStart.lat,lng:tripStart.lng};
+  const tail=[]; let dp=null; try{ dp=tripDestPoint(); }catch(e){}
+  if(dp) tail.push({lat:dp.lat,lng:dp.lng});
+  const rh=$('tripReturn'); if(rh&&rh.checked) tail.push({lat:tripStart.lat,lng:tripStart.lng});
+  const n=remaining.length;
+  const dd=(a,b)=>haversineMiles(a.lat,a.lng,b.lat,b.lng);
+  const cost=perm=>{ let c=0, p=cur; for(let k=0;k<perm.length;k++){ const q=remaining[perm[k]]; c+=dd(p,q); p=q; } for(let k=0;k<tail.length;k++){ c+=dd(p,tail[k]); p=tail[k]; } return c; };
+  let best=null;
+  if(n<=8){
+    let bc=Infinity; const perm=[], used=new Array(n).fill(false);
+    const rec=(p,c)=>{ if(c>=bc) return; if(perm.length===n){ let q=p, t=c; for(let k=0;k<tail.length;k++){ t+=dd(q,tail[k]); q=tail[k]; } if(t<bc){ bc=t; best=perm.slice(); } return; }
+      for(let i=0;i<n;i++){ if(used[i]) continue; used[i]=true; perm.push(i); rec(remaining[i],c+dd(p,remaining[i])); perm.pop(); used[i]=false; } };
+    rec(cur,0);
+  } else {
+    const left=[...Array(n).keys()]; best=[]; let p=cur;
+    while(left.length){ let bi=0,bd=Infinity; left.forEach((i,k)=>{ const d=dd(p,remaining[i]); if(d<bd){bd=d;bi=k;} }); const i=left.splice(bi,1)[0]; best.push(i); p=remaining[i]; }
+    let bc=cost(best), improved=true, guard=0;
+    while(improved&&guard++<60){ improved=false;
+      for(let a=0;a<n-1;a++) for(let b=a+1;b<n;b++){ const t=best.slice(0,a).concat(best.slice(a,b+1).reverse(),best.slice(b+1)); const c=cost(t); if(c<bc-1e-9){ best=t; bc=c; improved=true; } }
+      for(let a=0;a<n;a++) for(let b=0;b<n;b++){ if(a===b) continue; const t=best.slice(); const x=t.splice(a,1)[0]; t.splice(b,0,x); const c=cost(t); if(c<bc-1e-9){ best=t; bc=c; improved=true; } }
+    }
+  }
+  best.forEach(i=>ordered.push(remaining[i]));
   return ordered;
 }
 function tripFilterAllows(c){ /* v5.2.3: the trip holds only people the step-3 choice allows */
@@ -6847,7 +6877,7 @@ const HELP_SYSTEM_PROMPT=[
 '- Who\'s near me now?: the big button under the map on the main page. It uses the phone\'s location and lists the closest contacts first; it can be sorted by distance or by name.',
 '- Driving mode: tap the big green "Start driving" button under the map. The map follows you, and when you come within the alert distance of a contact who is on your map, an alert pops up with a sound and the person\'s name and distance, with Call, Directions and Dismiss buttons, and a copy button beside the address. If several people are near, their alerts come one at a time - Dismiss shows the next person, and "Dismiss all" clears the whole line at once. Be honest about the limit: alerts work ONLY while the app is open on the screen - the app cannot alert when it is closed. Tap "Stop" to leave driving mode.',
 '- Settings live in the Menu (the gold Menu button at the top) → "Settings" - it opens its own page with everything about alerts: Alert distance (1, 2, 5 or 10 miles, or a custom number typed in the Custom distance box); Map view while driving (how much map shows around you); Alert sound - on/off, pick from the list of sounds or choose your own sound or music file from the phone, "Hear it" previews it; Notifications - turn them on or off.',
-'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". The From box: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. The Destination box: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). The Detour section: "How far out of your way are you ready to go?" - En route, 1, 2, 5 or 10 mi, your own number of miles typed into the Within box, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. The Stops list: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Return to start at the end" and the minutes at each visit. "Plan trip - best order" works out the best visiting order with the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip - best order") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
+'- Trip Planner: the Trip tab at the bottom, or Menu → "Trip planner". The From box: the start - "Current location" for where you are now (the start box then shows the street address of where you are now; it keeps the words "Current location" only if no address can be found), or type a start address (suggestions appear; or "Set start"), or search your contacts by name under "or start from one of your contacts" and tap the person. The Destination box: the main destination - type a name in the search box and tap the contact (the chosen destination is named under the box, with a Clear button), or type any destination address (suggestions appear; tap "Use this address"). The Detour section: "How far out of your way are you ready to go?" - En route, 1, 2, 5 or 10 mi, your own number of miles typed into the Within box, or Everyone; the people list then shows only the people inside that distance, each marked "On your way" or how far off the road they are. The Stops list: tick who to visit - there is a search box above the list, type a name to find someone fast; you can also set "Return to start at the end" and the minutes at each visit. "Plan trip" picks a short visiting order for the whole trip (it compares orders by straight-line distance, counting your destination and the return to start; it does not use street layout or traffic to choose the order, so it is a good order, not a guaranteed fastest one), then shows the total road time and distance, and its Google Maps button opens the whole route in Google Maps. In the planned list ("Your trip") you can change the plan by hand: swipe a person sideways to take them off the trip, or press and hold a person and drag them up or down - your own order wins and the route and times update to match. There is one map button, "Show trip on map", which draws the trip on a map right there in the planner (Hide map closes it and the page stays where it is); "Edit trip" changes the plan and "Exit trip - reset map" clears it.',
 '- Notes: every contact has a Notes button (on their card and on their page). Write a note and save it. Tapping an older note opens it, with Edit and Delete inside.',
 '- Photos: in the add/edit form, "Pin picture" is the picture shown on the map pin. "Profile photo" can be the Same as pin picture, a Different picture, or None.',
 '- Feedback: Menu → "Feedback" - type a message or record a voice note; it goes to Mendel, who runs the app.',
