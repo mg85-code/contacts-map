@@ -2748,8 +2748,8 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.5.6 -->
-      <div class="side-version" data-build="5.5.6">Version 1.0</div>
+      <!-- build 5.5.7 -->
+      <div class="side-version" data-build="5.5.7">Version 1.0</div>
     </div>
   </aside>
 
@@ -5454,6 +5454,7 @@ function swapTripEnds(){
   const dp=tripDestPoint();
   if(!tripStart||!dp){ toast('Set From and Destination first'); return; }
   const oldStart={lat:tripStart.lat,lng:tripStart.lng,label:tripStart.label};
+  window.__destGen=(window.__destGen||0)+1; /* v5.5.7 */
   tripStart={lat:dp.lat,lng:dp.lng,label:dp.label};
   tripDestId=''; tripDestCustom={lat:oldStart.lat,lng:oldStart.lng,label:oldStart.label};
   tripPlanOrder=null;
@@ -5467,6 +5468,7 @@ function swapTripEnds(){
   try{ const w=$('tripRouteMapWrap'); if(w&&w.style.display!=='none'){ window.__noFit=false; drawTripRouteMap(); } }catch(e){}
 }
 function clearTripDestCustom(silent){
+  window.__destGen=(window.__destGen||0)+1; /* v5.5.7 */
   tripDestCustom=null;
   const inp=$('tripDestAddr'); if(inp) inp.value='';
   const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent='';
@@ -5603,11 +5605,11 @@ wireContactSearch('tripStartSearch','tripStartResults', c=>{
 (function(){
   const inp=$('tripDestSearch'), box=$('tripDestResults'); if(!inp||!box) return;
   let destAcTimer=null;
-  const pickContact=c=>{ box.style.display='none'; tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null; inp.value=c.name||'';  autoTickOnWay(); renderTripPlanner(); toast('Destination set'); };
+  const pickContact=c=>{ window.__destGen=(window.__destGen||0)+1; box.style.display='none'; tripDestId=c.id; clearTripDestCustom(true); tripPlanOrder=null; inp.value=c.name||'';  autoTickOnWay(); renderTripPlanner(); toast('Destination set'); };
   const render=()=>{
     const q=inp.value.trim();
-    if(tripDestCustom && q!==tripDestCustom.label){ tripDestCustom=null; const clr=$('tripDestClearBtn'); if(clr) clr.style.display='none'; const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent=''; }
-    if(tripDestId){ const dc=tripDestContact(); if(dc&&q!==(dc.name||'')){ tripDestId=''; tripPlanOrder=null; const cw=$('tripDestChosenWrap'); if(cw) cw.style.display='none'; } } /* v5.5.6: editing the text releases the picked contact */
+    if(tripDestCustom && q!==tripDestCustom.label){ tripDestCustom=null; window.__destGen=(window.__destGen||0)+1; const clr=$('tripDestClearBtn'); if(clr) clr.style.display='none'; const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent=''; }
+    if(tripDestId){ const dc=tripDestContact(); if(dc&&q!==(dc.name||'')){ tripDestId=''; tripPlanOrder=null; window.__destGen=(window.__destGen||0)+1; const cw=$('tripDestChosenWrap'); if(cw) cw.style.display='none'; } } /* v5.5.6: editing the text releases the picked contact */
     box.innerHTML='';
     if(!q){ box.style.display='none'; return; }
     contactMatches(q).forEach(c=>{
@@ -5623,24 +5625,24 @@ wireContactSearch('tripStartSearch','tripStartResults', c=>{
       if(inp.value.trim()!==q) return;
       const addRow=(text,onPick)=>{
         const btn=document.createElement('button'); btn.type='button'; btn.textContent=''+text;
-        btn.addEventListener('click', async()=>{ box.style.display='none'; await onPick(); });
+        btn.addEventListener('click', async()=>{ box.style.display='none'; const g=(window.__destGen=(window.__destGen||0)+1); await onPick(g); }); /* v5.5.7: latest deliberate pick wins, whatever resolves last */
         box.appendChild(btn); box.style.display='block';
       };
       const gList=await googlePlaceSuggestions(q);
-      if(gList){ gList.forEach(sug=>addRow(sug.text, async()=>{
+      if(gList){ gList.forEach(sug=>addRow(sug.text, async(g)=>{
         const d=await googlePlaceDetails(sug.placeId);
-        if(tripDestId||!inp.value.trim()) return; /* v5.5.6: user cleared or picked a contact while this loaded */
+        if(g!==window.__destGen||tripDestId||!inp.value.trim()) return; /* v5.5.7: a newer deliberate pick/clear wins */
         if(d){ setTripDestCustom(d.lat,d.lng,d.formatted||sug.text); return; }
-        try{ const res=await nominatimSearch(sug.text,1); if(res&&res[0]&&!tripDestId&&inp.value.trim()) setTripDestCustom(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name); }catch(e){}
+        try{ const res=await nominatimSearch(sug.text,1); if(g===window.__destGen&&res&&res[0]&&!tripDestId&&inp.value.trim()) setTripDestCustom(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name); }catch(e){}
       })); return; }
-      try{ const res=await nominatimSearch(q,5); res.forEach(item=>addRow(item.display_name, async()=>{ if(!tripDestId&&inp.value.trim()) setTripDestCustom(parseFloat(item.lat),parseFloat(item.lon),item.display_name); })); }catch(e){}
+      try{ const res=await nominatimSearch(q,5); res.forEach(item=>addRow(item.display_name, async(g)=>{ if(g===window.__destGen&&!tripDestId&&inp.value.trim()) setTripDestCustom(parseFloat(item.lat),parseFloat(item.lon),item.display_name); })); }catch(e){}
     },350);
   };
   inp.addEventListener('input', render);
   inp.addEventListener('focus', render);
   inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$('tripDestSetBtn'); if(b) b.click(); } });
 })();
-const _tdcc=$('tripDestClearContactBtn'); if(_tdcc) _tdcc.addEventListener('click', ()=>{ tripDestId=''; tripPlanOrder=null; const ds=$('tripDestSearch'); if(ds) ds.value=''; const sab=$('tripDestSetBtn'); if(sab) sab.style.display=''; renderTripPlanner(); }); /* v5.2.3 */
+const _tdcc=$('tripDestClearContactBtn'); if(_tdcc) _tdcc.addEventListener('click', ()=>{ window.__destGen=(window.__destGen||0)+1; tripDestId=''; tripPlanOrder=null; const ds=$('tripDestSearch'); if(ds) ds.value=''; const sab=$('tripDestSetBtn'); if(sab) sab.style.display=''; renderTripPlanner(); }); /* v5.2.3 */
 const _tStopSearch=$('tripStopsSearch'); if(_tStopSearch) _tStopSearch.addEventListener('input', ()=>{ tripStopsQuery=_tStopSearch.value; renderTripPlanner(); });
 document.querySelectorAll('#tripShowBtns .dist-btn').forEach(b=>b.addEventListener('click', ()=>{ tripShowMode=b.getAttribute('data-trip-show'); saveTripShow(); renderTripPlanner(); }));
 const _tShowCustom=$('tripShowCustom'); if(_tShowCustom) _tShowCustom.addEventListener('input', e=>{ const v=parseFloat(e.target.value); if(isNaN(v)){ tripShowCustomMiles=NaN; tripShowMode='all'; } else { tripShowCustomMiles=v; tripShowMode='custom'; } /* v5.2.3: blank box = no custom filter */ saveTripShow(); renderTripPlanner(); });
@@ -5677,12 +5679,13 @@ const _tda=$('tripDestAddr'); if(_tda) _tda.addEventListener('input', ()=>{
 const _tdsb=$('tripDestSetBtn'); if(_tdsb) _tdsb.addEventListener('click', async()=>{
   if(tripDestId) return; /* v5.2.3: a contact is already the destination */
   const q=$('tripDestSearch').value.trim();
+  const gen=window.__autoCommit?(window.__destGen=window.__destGen||0):(window.__destGen=(window.__destGen||0)+1); /* v5.5.7: only deliberate actions invalidate in-flight work */
   if(!q){ toast('Type a destination address first'); return; }
   if(tripDestCustom){ setTripDestCustom(tripDestCustom.lat,tripDestCustom.lng,tripDestCustom.label); return; }
   const lbl=$('tripDestAddrLabel'); if(lbl) lbl.textContent='Finding that address…';
-  const g=await googleResolveAddress(q); if(g){ if(tripDestId||tripDestCustom||$('tripDestSearch').value.trim()!==q) return; /* v5.5.6: stale lookup must not overwrite a clear/swap/pick */ setTripDestCustom(g.lat,g.lng,g.label); return; }
+  const g=await googleResolveAddress(q); if(g){ if(gen!==window.__destGen||tripDestId||tripDestCustom||$('tripDestSearch').value.trim()!==q) return; /* v5.5.6/5.5.7: stale lookup must not overwrite a clear/swap/pick */ setTripDestCustom(g.lat,g.lng,g.label); return; }
   try{ const res=await nominatimSearch(q,1);
-    if(res&&res[0]){ if(tripDestId||tripDestCustom||$('tripDestSearch').value.trim()!==q) return; setTripDestCustom(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name); }
+    if(res&&res[0]){ if(gen!==window.__destGen||tripDestId||tripDestCustom||$('tripDestSearch').value.trim()!==q) return; setTripDestCustom(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name); }
     else if(lbl) lbl.textContent='Could not find that address - check it and try again, or tap one of the suggestions while typing.';
   }catch(e){ if(lbl) lbl.textContent='Could not look up that address right now - check your connection and try again.'; }
 });
@@ -5729,7 +5732,7 @@ const _tss=$('tripSetStartBtn'); if(_tss) _tss.addEventListener('click', async()
    looks the address up on its own). The box is only looked up when its text changed since the last lookup. */
 (function(){
   const wire=(inpId,btnId,skip)=>{ const inp=$(inpId), btn=$(btnId); if(!inp||!btn) return; let last=null, t=null;
-    inp.addEventListener('change',()=>{ clearTimeout(t); t=setTimeout(()=>{ const q=inp.value.trim(); if(!q||q===last||(skip&&skip(q))) return; last=q; btn.click(); },350); });
+    inp.addEventListener('change',()=>{ clearTimeout(t); t=setTimeout(()=>{ const q=inp.value.trim(); if(!q||q===last||(skip&&skip(q))) return; last=q; window.__autoCommit=true; btn.click(); window.__autoCommit=false; },350); });
     inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ last=inp.value.trim(); } }); };
   wire('tripStartAddr','tripSetStartBtn',q=>tripStart&&q===tripStart.label);
   wire('tripDestSearch','tripDestSetBtn',q=>!!tripDestId||(tripDestCustom&&q===tripDestCustom.label));
