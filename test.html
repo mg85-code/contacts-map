@@ -7876,6 +7876,355 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 #appScreen .panel:has(.leaflet-popup) #areaChips,
 #appScreen .panel:has(.gm-style-iw) #areaChips{opacity:0; pointer-events:none; transition:opacity .15s}
 
+/* ==========================================================
+   REDESIGN 2026 – step 2: My Contacts and a contact's page.
+   Every button, switch and link stays; only the look changes.
+   ========================================================== */
+#contactsOverlay,#contactViewOverlay{background:#fff !important; font-family:var(--rw-font); color:var(--rw-ink)}
+#contactsOverlay button,#contactsOverlay input,#contactViewOverlay button{font-family:var(--rw-font)}
+
+/* ---------- Header ---------- */
+#contactsOverlay .contacts-head{
+  background:var(--rw-deep) !important; color:#fff !important; border-bottom:0 !important; box-shadow:none !important;
+}
+#contactsOverlay .contacts-head::before,#contactsOverlay .contacts-head::after{display:none !important}
+#contactsOverlay .contacts-head>div>div{font-family:var(--rw-font) !important; font-weight:800; font-size:22px !important; color:#fff}
+#contactsOverlay .contacts-head .ai-top,#contactViewOverlay .ai-top{
+  background:rgba(255,255,255,.1) !important; border:0 !important; box-shadow:none !important; color:var(--rw-gold-hi) !important;
+}
+#contactsOverlay .ai-top svg stop{stop-color:var(--rw-gold-hi) !important}
+#contactsOverlay .ai-top svg path{fill:var(--rw-gold-hi)}
+
+/* ---------- Search and sort ---------- */
+#contactsOverlay label[for="contactsSearchInput"]{font-size:14px; color:var(--rw-muted); font-weight:700}
+#contactsOverlay #contactsSearchInput{
+  background:var(--rw-soft) !important; border:0 !important; border-radius:14px !important; box-shadow:none !important;
+  min-height:48px; padding-left:14px; color:var(--rw-ink);
+}
+#contactsOverlay #clearContactsSearch{
+  background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--rw-green) !important; font-weight:700 !important;
+}
+#contactsOverlay .sort-bar{
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px !important; margin-top:12px !important;
+  background:var(--rw-soft) !important; border:0 !important; border-radius:12px !important; padding:4px !important; box-shadow:none !important;
+}
+#contactsOverlay .sort-bar>span{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+#contactsOverlay .sort-bar .dist-btn{
+  min-height:40px !important; border:0 !important; border-radius:9px !important; background:transparent !important;
+  box-shadow:none !important; color:var(--rw-muted) !important; font-weight:600 !important; font-size:15px !important; justify-content:center;
+}
+#contactsOverlay .sort-bar .dist-btn.active{
+  background:#fff !important; color:var(--rw-deep) !important; font-weight:800 !important; box-shadow:0 1px 4px rgba(20,40,30,.14) !important;
+}
+
+/* ---------- Contact rows ---------- */
+#contactList{padding-bottom:110px}
+#contactList .contact-card{
+  background:#fff !important; border:0 !important; border-bottom:1px solid var(--rw-line) !important; border-radius:0 !important;
+  box-shadow:none !important; padding:14px 0 12px !important; margin:0 !important;
+}
+#contactList .contact-card .avatar{width:48px !important; height:48px !important; flex:none; border-color:transparent !important}
+#contactList .contact-name{font-family:var(--rw-font) !important; font-size:17px !important; font-weight:700 !important; color:var(--rw-ink) !important}
+#contactList .contact-addr{font-size:14px !important; color:var(--rw-muted) !important}
+#contactList .card-copy-btn{
+  background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--rw-muted) !important;
+  min-height:32px !important; width:32px; height:32px;
+}
+#contactList .actions{display:flex !important; gap:8px !important; margin:10px 0 0 57px !important; flex-wrap:nowrap}
+#contactList .actions .icon-act{
+  flex:none !important; width:52px !important; min-width:0 !important; height:42px !important; min-height:42px !important;
+  border:0 !important; border-radius:12px !important; box-shadow:none !important; padding:0 !important;
+  display:inline-flex !important; align-items:center; justify-content:center; position:relative;
+  background:var(--rw-soft) !important; color:var(--rw-deep) !important;
+}
+#contactList .actions .icon-act svg{width:20px !important; height:20px !important}
+#contactList .actions a[href^="tel:"]{background:var(--rw-deep) !important; color:#fff !important}
+#contactList .actions a[href^="tel:"] svg{stroke:#fff}
+#contactList .actions .wa-btn{background:var(--rw-mint) !important; color:#1F8A4C !important}
+#contactList .toggle-row{
+  margin:8px 0 0 57px !important; padding:0 !important; border:0 !important; background:transparent !important;
+  font-size:13px !important; color:var(--rw-muted) !important;
+}
+
+/* Add button: above the tab bar, never covering the last row */
+#contactsAddBtn{background:var(--rw-deep) !important; border:0 !important; box-shadow:0 6px 18px rgba(20,40,30,.28) !important}
+
+/* ---------- A contact's own page ---------- */
+#contactViewOverlay .plain-topbar{background:#fff !important; border-bottom:1px solid var(--rw-line) !important; box-shadow:none !important}
+#contactViewOverlay .plain-back{color:var(--rw-deep) !important; font-family:var(--rw-font) !important; font-weight:700 !important}
+#contactViewBody .cv-edit-btn{
+  background:var(--rw-soft) !important; color:var(--rw-deep) !important; border:0 !important; border-radius:18px !important;
+  padding:0 16px !important; min-height:36px !important; font-weight:700 !important; font-family:var(--rw-font) !important;
+}
+#contactViewBody .cv-photo{border:3px solid var(--rw-gold-hi) !important; box-shadow:none !important}
+#contactViewBody .cv-photo-badge{background:var(--rw-deep) !important; color:#fff !important; border-color:#fff !important}
+#contactViewBody .cv-photo-wrap+div{font-family:var(--rw-font) !important; font-weight:800 !important; color:var(--rw-ink)}
+#contactViewBody .cv-photo-wrap~div{color:var(--rw-muted)}
+#contactViewBody .cv-photo-wrap+div{color:var(--rw-ink) !important}
+#contactViewBody>div[style*="border:1px solid"],#contactViewBody div[style*="background:var(--paper)"]{
+  background:var(--rw-soft) !important; border:0 !important; border-radius:14px !important;
+}
+#contactViewBody .note-box-label{text-transform:none !important; letter-spacing:0 !important; font-size:13px !important; font-weight:700 !important; color:var(--rw-muted) !important}
+#contactViewBody .cv-copy-btn{background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--rw-muted) !important}
+#contactViewBody .cv-icon-row{display:flex !important; justify-content:center; gap:12px !important}
+#contactViewBody .cv-icon-btn{
+  width:64px !important; height:56px !important; border-radius:16px !important; border:0 !important; box-shadow:none !important;
+  background:var(--rw-mint) !important; color:#1F8A4C !important;
+}
+#contactViewBody .cv-icon-call{background:var(--rw-deep) !important; color:#fff !important}
+#contactViewBody .cv-icon-call svg{stroke:#fff}
+#contactViewBody .cv-dir-btn{
+  background:var(--rw-soft) !important; color:var(--rw-deep) !important; border:0 !important; box-shadow:none !important;
+  border-radius:16px !important; font-family:var(--rw-font) !important; font-weight:800 !important;
+}
+#contactViewBody .cv-notes-card{
+  background:var(--rw-soft) !important; border:0 !important; border-radius:14px !important; box-shadow:none !important; font-family:var(--rw-font) !important;
+}
+#contactViewBody .cvn-open{color:var(--rw-green) !important}
+#contactViewBody .cv-del-row{border-top-color:var(--rw-line) !important}
+#contactsOverlay .sort-bar .dist-btn{font-size:14px !important; padding:0 6px !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; gap:5px}
+#contactsOverlay .sort-bar .dist-btn svg{width:15px !important; height:15px !important; flex:none}
+#contactsOverlay .contacts-head *::before,#contactsOverlay .contacts-head *::after{display:none !important}
+#contactsOverlay .contacts-head{background-image:none !important}
+
+/* ---------- Add sheet, edit form, notes windows ---------- */
+#addOverlay,#editOverlay{background:#fff !important; font-family:var(--rw-font); color:var(--rw-ink)}
+#addOverlay .plain-topbar,#editOverlay .plain-topbar{background:#fff !important; border-bottom:1px solid var(--rw-line) !important; box-shadow:none !important}
+#addOverlay .plain-back,#editOverlay .plain-back{color:var(--rw-deep) !important; font-family:var(--rw-font) !important; font-weight:700 !important}
+#addOverlay .panel,#editOverlay .panel{background:#fff !important; border:0 !important; box-shadow:none !important; border-radius:0 !important}
+#addOverlay *,#editOverlay *,#notesModal *,#noteViewModal *{font-family:var(--rw-font) !important}
+#addOverlay h2,#addOverlay h3,#editOverlay h2,#editOverlay h3,#notesModal h2,#notesModal h3,#noteViewModal h2,#noteViewModal h3,#notesTitle{
+  color:var(--rw-deep) !important; font-weight:800 !important; letter-spacing:0 !important;
+}
+#addOverlay label,#editOverlay label{color:var(--rw-muted); font-weight:700}
+#addOverlay input:not([type=checkbox]):not([type=radio]):not([type=file]),#editOverlay input:not([type=checkbox]):not([type=radio]):not([type=file]),
+#addOverlay textarea,#editOverlay textarea,#notesModal textarea,#noteViewModal textarea{
+  background:var(--rw-soft) !important; border:0 !important; border-radius:12px !important; box-shadow:none !important; color:var(--rw-ink);
+}
+#addOverlay .btn,#editOverlay .btn,#notesModal .btn,#noteViewModal .btn{
+  border-radius:14px !important; box-shadow:none !important; font-weight:700 !important;
+}
+#addOverlay .btn-outline,#editOverlay .btn-outline,#notesModal .btn-outline,#noteViewModal .btn-outline{
+  background:var(--rw-soft) !important; border:0 !important; color:var(--rw-deep) !important;
+}
+#addOverlay .btn-gold,#addOverlay .btn-green,#editOverlay .btn-gold,#editOverlay .btn-green,
+#notesModal .btn-gold,#notesModal .btn-green,#noteViewModal .btn-gold,#noteViewModal .btn-green{
+  background:var(--rw-deep) !important; border:0 !important; color:#fff !important;
+}
+#notesModal>div,#noteViewModal>div{border-radius:22px !important; border:0 !important; box-shadow:0 20px 50px rgba(20,40,30,.25) !important}
+#notesList>*{background:var(--rw-soft) !important; border:0 !important; border-radius:14px !important; box-shadow:none !important}
+#notesModal .note-date,#noteViewModal .note-date,#notesList .note-date{color:var(--rw-gold-text) !important}
+#addSheetBody,#editSheetBody{border:0 !important; box-shadow:none !important; background:#fff !important}
+#addOverlay .form-actions-bar,#editOverlay .form-actions-bar{
+  background:#fff !important; border:0 !important; border-top:1px solid var(--rw-line) !important;
+  box-shadow:0 -6px 16px rgba(20,40,30,.06) !important; border-radius:0 !important;
+}
+
+/* ---------- Simpler contact rows: name, address, one Call button.
+   WhatsApp, Directions, Notes and the map switch live on the person's page;
+   they stay in the list's code, only hidden here. ---------- */
+#contactList .contact-card{position:relative; padding:12px 60px 12px 0 !important}
+#contactList .actions{margin:0 !important}
+#contactList .actions>*:not(a[href^="tel:"]){display:none !important}
+#contactList .actions a[href^="tel:"]{position:absolute !important; right:0; top:50%; transform:translateY(-50%); width:46px !important; height:46px !important; border-radius:23px !important; background:var(--rw-mint) !important; color:var(--rw-deep) !important}
+#contactList .actions a[href^="tel:"] svg{stroke:var(--rw-deep) !important}
+#contactList .toggle-row,#contactList .card-copy-btn{display:none !important}
+#contactList .contact-addr{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#contactList .contact-addr .addr-flex,#contactList .contact-addr .addr-flex>span{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* ---------- Person's page: four labeled actions + map switch ---------- */
+#contactViewBody .cv-icon-row,#contactViewBody .cv-dir-btn{display:none !important}
+#contactViewBody .rw-actions{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:18px}
+#contactViewBody .rw-act{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:74px;
+  border:0; border-radius:16px; background:var(--rw-soft); color:var(--rw-deep); text-decoration:none;
+  font-family:var(--rw-font); font-size:13px; font-weight:700; padding:8px 4px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+#contactViewBody .rw-act .rw-ic{display:flex; width:24px; height:24px}
+#contactViewBody .rw-act svg{width:24px !important; height:24px !important}
+#contactViewBody .rw-act-call{background:var(--rw-deep); color:#fff}
+#contactViewBody .rw-act-call svg{stroke:#fff}
+#contactViewBody .rw-act-wa{background:var(--rw-mint); color:#14532d}
+#contactViewBody .rw-act:disabled{opacity:.4; cursor:default}
+#contactViewBody .rw-act:active{transform:scale(.97)}
+#contactViewBody .rw-switch-row{
+  display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; padding:12px 16px;
+  background:var(--rw-soft); border-radius:14px; font-family:var(--rw-font); font-size:16px; font-weight:600; color:var(--rw-ink);
+}
+
+/* ---------- Person's page: header band and cards ---------- */
+#contactViewOverlay{background:#F6F5F1 !important}
+#contactViewOverlay .plain-topbar{background:var(--rw-deep) !important; border-bottom:0 !important}
+#contactViewOverlay .plain-back,#contactViewOverlay .plain-back *{color:#fff !important}
+#contactViewOverlay .plain-back svg{stroke:#fff !important}
+#contactViewBody .rw-hero{
+  position:relative; background:var(--rw-deep); color:#fff; text-align:center;
+  margin:-14px -14px 0; padding:6px 20px 58px;
+}
+#contactViewBody .rw-hero .cv-corner-row{position:absolute; top:2px; right:14px; margin:0 !important}
+#contactViewBody .rw-hero .cv-edit-btn{background:rgba(255,255,255,.14) !important; color:#fff !important}
+#contactViewBody .rw-hero .cv-photo{width:104px !important; height:104px !important; border:3px solid var(--rw-gold-hi) !important}
+#contactViewBody .rw-hero .cv-photo-badge{background:var(--rw-gold-hi) !important; color:var(--rw-deep) !important; border-color:var(--rw-deep) !important}
+#contactViewBody .rw-hero .cv-photo-badge svg{stroke:var(--rw-deep)}
+#contactViewBody .rw-hero .cv-photo-wrap~div{color:rgba(255,255,255,.82) !important; font-size:17px !important; margin-top:4px !important}
+#contactViewBody .rw-hero .cv-photo-wrap+div{color:#fff !important; font-size:30px !important; margin-top:10px !important; line-height:1.1 !important}
+#contactViewBody .rw-actions{position:relative; z-index:1; margin-top:-40px}
+#contactViewBody .rw-act{background:#fff; box-shadow:0 4px 14px rgba(20,40,30,.12)}
+#contactViewBody .rw-act-call{background:var(--rw-gold-hi); color:var(--rw-deep)}
+#contactViewBody .rw-act-call svg{stroke:var(--rw-deep) !important}
+#contactViewBody .rw-act-wa{background:#fff; color:#1F8A4C}
+#contactViewBody>div[style*="border:1px solid"],#contactViewBody div[style*="background:var(--paper)"],
+#contactViewBody .cv-notes-card,#contactViewBody .rw-switch-row{
+  background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:16px !important; box-shadow:none !important;
+}
+#contactViewBody>div[style*="border:1px solid"]{margin-top:16px !important}
+#contactViewBody .cv-notes-card{margin-top:12px !important}
+#contactViewBody .rw-switch-row{margin-top:12px !important}
+#contactViewBody .cv-del-row{border-top:0 !important; margin-top:20px !important}
+#contactViewBody .cv-notes-card{margin-bottom:0 !important}
+
+/* ==========================================================
+   REDESIGN 2026 – step 3: Trip planner and the planned trip.
+   Style only: every control and handler stays as it is.
+   ========================================================== */
+#tripOverlay{background:#F6F5F1 !important; font-family:var(--rw-font); color:var(--rw-ink)}
+#tripOverlay button,#tripOverlay input,#tripOverlay select{font-family:var(--rw-font)}
+#tripOverlay .contacts-head{background:var(--rw-deep) !important; border-bottom:0 !important; box-shadow:none !important; background-image:none !important}
+#tripOverlay .contacts-head *::before,#tripOverlay .contacts-head *::after{display:none !important}
+#tripOverlay .trip-page-title{font-family:var(--rw-font) !important; font-weight:800 !important; color:#fff !important}
+#tripOverlay .ai-top{background:rgba(255,255,255,.1) !important; border:0 !important; box-shadow:none !important; color:var(--rw-gold-hi) !important}
+#tripOverlay .ai-top svg stop{stop-color:var(--rw-gold-hi) !important}
+#tripOverlay .trip-motif-wrap{display:none !important}
+#tripPanel{background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important}
+
+/* cards */
+#tripPanel .settings-grid>.trip-step,#tripPanel .trip-opt-summary,#tripPanel .trip-options,
+#tripPanel .rt-card,#tripPanel .trip-collapsed-line,#tripPanel .trip-result-item{
+  background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:16px !important; box-shadow:none !important;
+}
+#tripPanel .settings-grid>.trip-step:has(#tripRouteMapBtn){background:transparent !important; border:0 !important}
+#tripPanel .settings-grid>.trip-step.ts-final{background:transparent !important; border:0 !important; padding-left:0 !important; padding-right:0 !important}
+/* From + Destination share one card, with a thin line between */
+#tripPanel .settings-grid>.trip-step.ts-1{border-radius:16px 16px 0 0 !important; border-bottom:0 !important; margin-bottom:0 !important}
+#tripPanel .settings-grid>.trip-step.ts-2{border-radius:0 0 16px 16px !important; border-top:1px solid var(--rw-line) !important; margin-top:-12px !important}
+
+/* labels: plain, not gold capitals */
+#tripPanel .ts-1>div:first-child,#tripPanel label[for="tripDestSearch"],#tripPanel .ts-3>div:first-child,#tripPanel .ts-4>div:first-child,
+#tripPanel .trip-options-title{
+  color:var(--rw-muted) !important; text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; font-weight:700 !important;
+}
+#tripPanel .ts-3>div:first-child,#tripPanel .ts-4>div:first-child{color:var(--rw-deep) !important; font-size:17px !important; font-weight:800 !important}
+
+/* inputs */
+#tripStartAddr,#tripDestSearch,#tripStopsSearch,#tripShowCustom,#tripPanel .dist-select{
+  background:var(--rw-soft) !important; border:0 !important; border-radius:12px !important; box-shadow:none !important; color:var(--rw-ink) !important;
+}
+#tripPanel .tm-locate{background:var(--rw-mint) !important; color:var(--rw-deep) !important; border:0 !important; border-radius:18px !important; box-shadow:none !important; min-height:40px !important; font-weight:700 !important}
+#tripPanel .trip-swap{background:#fff !important; border:1px solid var(--rw-line) !important; box-shadow:0 2px 6px rgba(20,40,30,.1) !important; color:var(--rw-deep) !important}
+
+/* quiet text buttons: Preview route / Preview trip */
+#tripPanel .tm-link{background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--rw-deep) !important; font-weight:800 !important}
+
+/* people to visit */
+#tripPanel .checklist{border:0 !important; background:transparent !important}
+#tripPanel .trip-stop{background:transparent !important; border:0 !important; border-bottom:1px solid var(--rw-line) !important; border-radius:0 !important; box-shadow:none !important}
+#tripPanel .trip-stop:last-child{border-bottom:0 !important}
+#tripPanel .trip-stop .stop-main strong{color:var(--rw-ink) !important; font-weight:700 !important}
+#tripPanel .stop-detour{color:var(--rw-muted) !important; font-weight:700 !important}
+#tripPanel .trip-stop input[type=checkbox]{
+  border:1.5px solid #C9D6CF !important;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314432F' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/16px no-repeat !important;
+}
+#tripPanel .trip-stop input[type=checkbox]:checked{
+  border-color:var(--rw-deep) !important;
+  background:#14432F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat !important;
+}
+
+/* main button */
+#planTripBtn{background:var(--rw-deep) !important; background-image:none !important; border:0 !important; border-radius:16px !important; box-shadow:none !important; min-height:56px !important; font-size:18px !important; font-weight:800 !important; color:#fff !important}
+
+/* ---------- planned trip ---------- */
+#tripPanel .tcl-edit{background:var(--rw-soft) !important; color:var(--rw-deep) !important; border:0 !important; border-radius:18px !important; font-weight:700 !important}
+#tripPanel .sx-hero{border-color:var(--rw-line) !important}
+#tripPanel .sx-hero *{text-transform:none !important; letter-spacing:0 !important}
+#tripPanel .sx-hero strong,#tripPanel .sx-hero b{color:var(--rw-deep) !important}
+#tripResult h3{color:var(--rw-deep) !important; font-family:var(--rw-font) !important; font-weight:800 !important; font-size:19px !important}
+#tripResult .trip-result-item strong{color:var(--rw-ink) !important; font-weight:800 !important}
+#tripResult .pm-dist{color:var(--rw-muted) !important; font-weight:700 !important}
+#tripResult.rv3 .trip-result-item .trip-num{background:#fff !important; background-image:none !important; border:2px solid var(--rw-deep) !important; color:var(--rw-deep) !important; box-shadow:none !important}
+#tripResult.rv3 .trip-result-item.tr-first .trip-num,#tripResult.rv3 .trip-result-item.tr-last .trip-num{background:var(--rw-deep) !important; color:#fff !important; border-color:var(--rw-deep) !important}
+#tripResult .call-trip{background:var(--rw-mint) !important; background-image:none !important; border:0 !important; box-shadow:none !important; color:var(--rw-deep) !important}
+#tripResult .call-trip svg{stroke:var(--rw-deep) !important}
+#tripResult .trip-vt{background:var(--rw-soft) !important; border:0 !important; box-shadow:none !important}
+#tripResult .trip-vt .vt-b{color:var(--rw-deep) !important}
+#tripResult .trip-vt.custom{background:#FBF1D9 !important}
+#tripResult .trip-grip{color:#C9C3B6 !important}
+#tripResult .trip-copy-btn{background:transparent !important; border:0 !important; box-shadow:none !important}
+#tripResult .tripbtn-half{background:#fff !important; border:1px solid var(--rw-line) !important; box-shadow:none !important; color:var(--rw-deep) !important; border-radius:14px !important; font-weight:800 !important}
+#tripResult .tripnav-head{color:var(--rw-muted) !important; letter-spacing:0 !important; text-transform:none !important; font-size:14px !important}
+#tripResult .navtile{box-shadow:0 2px 8px rgba(20,40,30,.08) !important}
+#tripResult .tripbtn-exit{color:var(--rw-muted) !important}
+
+/* whole-trip summary: one clean white box */
+#tripPanel .sx-f .sx-bar,#tripPanel .sx-b .sx-bar,#tripPanel .sx-d .sx-bar{border:1px solid var(--rw-line) !important; border-radius:16px !important; background:#fff !important}
+#tripPanel .sx-hero{background:transparent !important; border:0 !important}
+#tripPanel .sx-f .sx-leave{background:#FBF1D9 !important; border:0 !important; color:var(--rw-gold-text) !important}
+
 </style>
+<script id="redesign-2026-js">
+/* REDESIGN 2026: the person's page gets one row of four labeled buttons
+   (Call, WhatsApp, Directions, Notes) and the "show on my map" switch.
+   The original buttons stay on the page, hidden; Notes presses the original
+   notes card, so every existing handler keeps doing the work. */
+(function(){
+  if(typeof window.renderContactView!=='function') return;
+  function enhance(){
+    try{
+      const body=document.getElementById('contactViewBody'); if(!body||body.querySelector('.rw-actions')) return;
+      const c=(typeof contacts!=='undefined'&&contacts&&typeof contactViewId!=='undefined')?contacts.find(x=>x.id===contactViewId):null;
+      if(!c) return;
+      const call=body.querySelector('.cv-icon-call'), wa=body.querySelector('.cv-icon-wa'),
+            dir=body.querySelector('.cv-dir-btn'), notes=body.querySelector('.cv-notes-card');
+      const row=document.createElement('div'); row.className='rw-actions';
+      function add(label,icon,el,kind){
+        let b;
+        if(el&&el.tagName==='A'){ b=document.createElement('a'); b.href=el.getAttribute('href'); if(el.getAttribute('target')){ b.target=el.getAttribute('target'); b.rel='noopener'; } }
+        else { b=document.createElement('button'); b.type='button'; if(el) b.addEventListener('click',()=>el.click()); else b.disabled=true; }
+        b.className='rw-act rw-act-'+kind;
+        b.setAttribute('aria-label',(el&&el.getAttribute('aria-label'))||label);
+        b.innerHTML='<span class="rw-ic" aria-hidden="true">'+(icon||'')+'</span><span>'+label+'</span>';
+        row.appendChild(b);
+      }
+      add('Call',typeof PHONE_SVG!=='undefined'?PHONE_SVG:'',call,'call');
+      add('WhatsApp',wa?wa.innerHTML:'',wa,'wa');
+      add('Directions',typeof DIRECTIONS_SVG!=='undefined'?DIRECTIONS_SVG:'',dir,'dir');
+      add('Notes',typeof NOTES_SVG!=='undefined'?NOTES_SVG:'',notes,'notes');
+      const head=body.querySelector('.cv-photo-wrap'); const headBox=head?head.parentElement:null;
+      const corner=body.querySelector('.cv-corner-row');
+      if(headBox&&headBox.parentElement===body){
+        /* green header band: Edit, photo, name and phone (moved, not copied, so their taps still work) */
+        const hero=document.createElement('div'); hero.className='rw-hero';
+        body.insertBefore(hero, (corner&&corner.parentElement===body)?corner:headBox);
+        if(corner&&corner.parentElement===body) hero.appendChild(corner);
+        hero.appendChild(headBox);
+        hero.after(row);
+      } else body.prepend(row);
+
+      const sw=document.createElement('div'); sw.className='rw-switch-row';
+      sw.innerHTML='<span id="rwOnMapLbl">Show on my map and in driving alerts</span><label class="switch"><input type="checkbox" aria-labelledby="rwOnMapLbl"'+(c.onMap!==false?' checked':'')+'><span class="switch-track"></span><span class="switch-thumb"></span></label>';
+      const inp=sw.querySelector('input');
+      inp.addEventListener('change',async e=>{
+        const on=e.target.checked;
+        try{ await updateContact(c.id,{onMap:on}); toast(on?'Added to your map':'Removed from map'); }
+        catch(err){ e.target.checked=!on; toast('Could not save - check your connection and try again.'); }
+      });
+      if(notes) notes.after(sw); else body.appendChild(sw);
+    }catch(e){}
+  }
+  const orig=window.renderContactView;
+  window.renderContactView=function(){ const r=orig.apply(this,arguments); enhance(); return r; };
+})();
+
+</script>
 </body>
 </html>
