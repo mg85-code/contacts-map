@@ -9228,6 +9228,120 @@ html:not(#rw4) #tripResult .navtile{font-size:14px !important; line-height:1.15}
 html:not(#rw4):not(#rw5) #drivingOverlay>div.rw-dpanel>.rw-dbar{order:-1 !important}
 html:not(#rw4):not(#rw5) #drivingOverlay>div.rw-dpanel>.rw-dgrab{order:-2 !important}
 
+/* ---- Add to trip ---- */
+#personSheet .rw-ps-add{display:block; width:100%; height:48px; margin-top:10px; border:1px solid #CFE3D7; border-radius:14px; background:#F1F8F3; color:#1F5B3F; font-family:var(--rw-font); font-size:15.5px; font-weight:500; cursor:pointer}
+#personSheet .rw-ps-add.in{background:#1F7A4D; border-color:#1F7A4D; color:#fff}
+.rw-pop-add{display:block; width:100%; margin-top:8px; height:36px; border:1px solid #CFE3D7; border-radius:12px; background:#F1F8F3; color:#1F5B3F; font-family:var(--rw-font); font-size:14px; font-weight:500; cursor:pointer}
+
+/* ---- Driving: a calmer top, distances behind the status bar ---- */
+html:not(#rw5) #drivingOverlay .drive-head{display:none !important}
+html:not(#rw5) #alertBanner{top:calc(12px + env(safe-area-inset-top,0px)) !important}
+html:not(#rw5) #drivingOverlay .rw-dpanel>div:not(#driveList):not(.rw-dbar){display:none !important}
+html:not(#rw5) #drivingOverlay .rw-dpanel>#wakeStatus,html:not(#rw5) #drivingOverlay .rw-dpanel>#driveStatus{display:none !important}
+html:not(#rw5) #drivingOverlay .rw-dbar-t{cursor:pointer}
+html:not(#rw5) #drivingOverlay .rw-dbar-edit{color:var(--rw-muted); font-size:12px; margin-left:2px}
+
+/* ---- Trip planner: tidy card, one column of map buttons ---- */
+html:not(#rw5) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .ts-2>*:not(.trip-inrow){display:none !important}
+html:not(#rw5) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto #tripStartLabel{display:none !important}
+#tripPanel:not(.trip-ready) .rw-mapcol{position:absolute; right:10px; z-index:500; display:flex; flex-direction:column; gap:8px; top:calc(var(--rw-ftop,72px) + var(--rw-fh,124px) - var(--rw-thead,62px) + 104px)}
+#tripPanel.trip-ready .rw-mapcol{display:none}
+html:not(#rw5) .rw-mapcol>.detour-toggle:not(.tp-dt),html:not(#rw5) .rw-mapcol>.map-fs:not(.tp-on),html:not(#rw5) .rw-mapcol>.recenter-btn{position:static !important; transform:none !important; margin:0 !important; width:42px !important; height:42px !important; border-radius:21px !important; float:none !important}
+html:not(#rw5) .rw-mapcol>.recenter-btn{background:#fff !important; border:0 !important; box-shadow:0 2px 8px rgba(20,40,30,.18) !important}
+/* full screen: a clear Distances button, not a tiny switch */
+html:not(#rw5) .detour-toggle.tp-dt{position:fixed !important; top:calc(70px + env(safe-area-inset-top,0px)) !important; left:50% !important; right:auto !important; transform:translateX(-50%) !important; z-index:99999 !important; width:auto !important; height:40px !important; padding:0 16px 0 12px !important; border-radius:20px !important; background:#fff !important; color:var(--rw-deep) !important; box-shadow:0 4px 14px rgba(0,0,0,.2) !important; display:flex !important; align-items:center; gap:8px; font-family:var(--rw-font); font-size:14.5px; font-weight:500}
+html:not(#rw5) .detour-toggle.tp-dt::after{content:"Distances: off"}
+html:not(#rw5) .detour-toggle.tp-dt.on::after{content:"Distances: on"}
+html:not(#rw5) .detour-toggle.tp-dt.on{background:#1F5B3F !important; color:#fff !important; box-shadow:0 0 0 2px #E2B957,0 4px 14px rgba(0,0,0,.2) !important}
+html:not(#rw5) .detour-toggle.tp-dt.on svg{stroke:#fff !important}
+html:not(#rw5) .detour-toggle.tp-dt>*:not(svg){display:none !important}
+
+/* ---- Contacts list: neat accents instead of full colored rows ---- */
+#contactList .contact-card.rw-card-due>.rw-fg,#contactList .contact-card.rw-card-planned>.rw-fg{background:#fff !important}
+#contactList .contact-card.rw-card-due>.rw-fg{box-shadow:inset 4px 0 0 #E2B957 !important; background:linear-gradient(90deg,#FFF8E7 0,#fff 60%) !important}
+#contactList .contact-card.rw-card-planned>.rw-fg{box-shadow:inset 4px 0 0 #7FB79A !important; background:linear-gradient(90deg,#F1F8F3 0,#fff 60%) !important}
+#contactList .contact-card.rw-card-due>.rw-fg,#contactList .contact-card.rw-card-planned>.rw-fg{padding-left:12px !important}
+.rw-sheet-top.rw-center{justify-content:center}
+.rw-mapcol:has(.tp-on),.rw-mapcol:has(.tp-dt){z-index:100000 !important}
+
+/* ==========================================================
+   Compact on phones: smaller, calmer controls so the screen
+   doesn't feel busy. (Tablets and computers keep the roomier size.)
+   ========================================================== */
+@media (max-width:520px){
+  /* header */
+  html:not(#rwc) #appScreen>.topbar{min-height:54px !important; padding:6px 10px !important}
+  html:not(#rwc) #appScreen>.topbar .menu-btn{width:38px !important; height:38px !important; min-height:38px !important}
+  html:not(#rwc) #appScreen>.topbar .topbar-logo{width:34px !important; height:34px !important}
+  html:not(#rwc) #appScreen>.topbar .topbar-title{font-size:17px !important}
+  html:not(#rwc) #aiTopBtn,html:not(#rwc) .ai-top{height:34px !important; min-height:34px !important; padding:0 12px 0 9px !important; font-size:14px !important; border-radius:17px !important}
+  html:not(#rwc) #aiTopBtn svg,html:not(#rwc) .ai-top svg{width:15px !important; height:15px !important}
+  /* map: area chips smaller and lighter */
+  html:not(#rwc) #appScreen #areaChips{top:10px !important; gap:6px !important; padding:0 10px 4px !important}
+  html:not(#rwc) #appScreen #areaChips .chip{height:30px !important; min-height:30px !important; padding:0 11px !important; font-size:13.5px !important; font-weight:500 !important; border-radius:15px !important; box-shadow:0 1px 4px rgba(20,40,30,.14) !important}
+  html:not(#rwc) #appScreen #areaChips .chip.rw-aplus{width:30px !important; font-size:18px !important}
+  /* map buttons */
+  html:not(#rwc) .leaflet-control-zoom a{width:30px !important; height:30px !important; line-height:30px !important; font-size:17px !important}
+  html:not(#rwc) #appScreen .rw-distbtn{width:36px !important; height:36px !important; top:50px !important; left:10px !important}
+  html:not(#rwc) #appScreen .rw-distbtn svg{width:16px; height:16px}
+  html:not(#rwc) .recenter-btn{width:38px !important; height:38px !important}
+  html:not(#rwc) .rw-mapcol{gap:6px !important}
+  html:not(#rwc) .rw-mapcol>.detour-toggle:not(.tp-dt),html:not(#rwc) .rw-mapcol>.map-fs:not(.tp-on),html:not(#rwc) .rw-mapcol>.recenter-btn{width:38px !important; height:38px !important}
+  html:not(#rwc) #mapCount{font-size:12.5px !important; padding:4px 10px !important}
+  /* the two big buttons and the panel */
+  html:not(#rwc) #appScreen .panel #openNearBtn.mp-row,html:not(#rwc) #appScreen .panel #startDrivingTop.mp-row{min-height:50px !important; font-size:15.5px !important; border-radius:16px !important; padding:6px 12px 6px 6px !important}
+  html:not(#rwc) #appScreen .mp-row>span:first-child{width:36px !important; height:36px !important; border-radius:11px !important}
+  html:not(#rwc) #appScreen .rw-sheet-grab{height:24px !important}
+  /* tab bar */
+  html:not(#rwc) .tab-bar{padding-top:4px !important}
+  html:not(#rwc) .tab-btn{font-size:11.5px !important; padding-top:5px !important; padding-bottom:5px !important}
+  html:not(#rwc) .tab-btn svg{width:21px !important; height:21px !important}
+  /* trip planner */
+  html:not(#rwc) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStartAddr,html:not(#rwc) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripDestSearch{height:42px !important; font-size:15.5px !important}
+  html:not(#rwc) #tripOverlay.rw-plana #tripPanel #tripShowBtns .dist-btn{height:32px !important; min-height:32px !important; padding:0 12px !important; font-size:14px !important}
+  html:not(#rwc) #tripOverlay .contacts-head .trip-page-title{font-size:20px !important}
+  html:not(#rwc) #tripPanel .ts-3>div:first-child,html:not(#rwc) #tripPanel .ts-4>div:first-child{font-size:16px !important}
+  html:not(#rwc) #tripPanel .trip-stop{padding-top:8px !important; padding-bottom:8px !important}
+  /* contacts */
+  html:not(#rwc) #contactsOverlay .contacts-head .rw-ctitle{font-size:22px !important}
+  html:not(#rwc) #contactsOverlay #contactsSearchInput{min-height:44px !important}
+  html:not(#rwc) .rw-gchip{height:32px !important; font-size:14px !important; padding:0 13px !important}
+  html:not(#rwc) .rw-gchip.rw-gplus{width:32px !important; padding:0 !important}
+  html:not(#rwc) #contactsAddBtn{width:52px !important; height:52px !important; min-height:52px !important}
+  /* driving */
+  html:not(#rwc) #drivingOverlay .rw-dbar{height:44px !important}
+  html:not(#rwc) #drivingOverlay .rw-dstop{height:34px !important; font-size:14px !important}
+  html:not(#rwc) #alertCall,html:not(#rwc) #alertDir{min-height:44px !important; font-size:16px !important}
+}
+
+/* ==========================================================
+   Get the app: two clean rows, steps open under iPhone
+   ========================================================== */
+html:not(#rwg) #installModal .install-card{max-width:400px !important; padding:20px 18px 16px !important; border-radius:24px !important}
+html:not(#rwg) #installModal .dl-title{font-size:21px !important; margin:2px 44px 0 2px !important}
+html:not(#rwg) #installModal .dl-title::after{font-size:14px; margin-top:3px}
+html:not(#rwg) #installModal .dl-x{position:absolute !important; top:14px !important; right:14px !important}
+html:not(#rwg) #installModal .dl-grid{display:flex !important; flex-direction:column !important; gap:10px !important; margin-top:16px !important}
+html:not(#rwg) #installModal .dl-tile{display:grid !important; grid-template-columns:46px 1fr auto; grid-template-rows:auto auto; column-gap:12px; align-items:center; text-align:left !important; padding:12px 12px !important; min-height:0 !important; border-radius:16px !important; background:#fff !important; border:1px solid var(--rw-line) !important; width:100%; font-family:var(--rw-font)}
+html:not(#rwg) #installModal .dl-ic{grid-row:1 / span 2; width:46px !important; height:46px !important; border-radius:13px !important; background:#14432F !important; color:#fff !important}
+html:not(#rwg) #installModal .dl-ic svg{width:24px !important; height:24px !important; fill:#fff !important; color:#fff !important}
+html:not(#rwg) #installModal .dl-ic svg *{fill:#fff !important}
+html:not(#rwg) #installModal .dl-tile b{grid-column:2; font-size:16.5px !important; font-weight:600 !important; color:var(--rw-ink) !important; line-height:1.2}
+html:not(#rwg) #installModal #installAndroid b::after{content:"Download and install"; display:block; font-size:13px; font-weight:400; color:var(--rw-muted); margin-top:2px}
+html:not(#rwg) #installModal #installIos b::after{content:"Add to your Home Screen"; display:block; font-size:13px; font-weight:400; color:var(--rw-muted); margin-top:2px}
+html:not(#rwg) #installModal .dl-chip{grid-column:3; grid-row:1 / span 2; height:36px !important; padding:0 14px !important; border-radius:18px !important; font-size:14px !important; font-weight:500 !important; display:inline-flex !important; align-items:center; gap:6px; background:var(--rw-mint) !important; color:var(--rw-deep) !important; margin:0 !important}
+html:not(#rwg) #installModal .dl-chip svg{width:15px !important; height:15px !important; stroke:currentColor}
+html:not(#rwg) #installModal #installIos[aria-expanded="true"]{border-color:#9CCBB0 !important; background:#F4FAF6 !important}
+html:not(#rwg) #installModal .dl-steps{margin-top:8px !important; padding:12px 14px !important; border-radius:14px !important; background:#F6F3EC !important}
+html:not(#rwg) #installModal .dl-steps:not(.show):not(.open):not([style*="block"]){display:none !important}
+html:not(#rwg) #installModal .dl-sh{font-size:14px !important; font-weight:600 !important; margin-bottom:6px !important}
+html:not(#rwg) #installModal .dl-ol{display:flex !important; flex-direction:column; gap:6px !important; margin:0 !important; padding:0 !important}
+html:not(#rwg) #installModal .dl-ol li{display:flex !important; align-items:center; gap:10px; font-size:14.5px !important; background:#fff; border-radius:12px; padding:8px 10px !important}
+html:not(#rwg) #installModal .dl-ol li b{width:24px !important; height:24px !important; min-width:24px; border-radius:12px !important; font-size:13px !important; display:flex !important; align-items:center; justify-content:center}
+html:not(#rwg) #installModal .dl-ol li svg{width:18px !important; height:18px !important; stroke:var(--rw-deep)}
+html:not(#rwg) #installModal .dl-note{text-align:center !important; margin-top:12px !important}
+html:not(#rwg) #installModal .dl-done{height:48px !important; margin-top:10px !important; background:#F3F1EC !important; color:var(--rw-deep) !important; font-size:15.5px !important}
+
 </style>
 <script id="redesign-2026-js">
 /* REDESIGN 2026: the person's page gets one row of four labeled buttons
@@ -10247,7 +10361,7 @@ html:not(#rw4):not(#rw5) #drivingOverlay>div.rw-dpanel>.rw-dgrab{order:-2 !impor
     const sh=document.createElement('div'); sh.className='rw-sheet-wrap'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label','Plan the next visit');
     sh.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet rw-sheet-short"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
       (opts.after?'<div class="rw-saved"><span class="rw-saved-ic" aria-hidden="true">✓</span><div><div class="rw-saved-t">Visit saved</div><div class="rw-saved-s">'+nm+' · today</div></div></div><div class="rw-q">When should you come back?</div>'
-                 :'<div class="rw-sheet-top"><button type="button" class="rw-link rw-cancel">Cancel</button><strong>Next visit</strong><span class="rw-spacer"></span></div><p class="rw-muted" style="margin:6px 0 10px">When should you visit '+nm+' next? On that day they show as due.</p>')+
+                 :'<div class="rw-sheet-top rw-center"><strong>Next visit</strong></div><p class="rw-muted" style="margin:6px 0 10px">When should you visit '+nm+' next? On that day they show as due.</p>')+
       '<div class="rw-nextopts">'+choices.map(o=>'<button type="button" data-d="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
       '<label class="rw-lbl" for="rwNextDate">Or pick a date</label><input id="rwNextDate" class="rw-input" type="date" min="'+iso(day0)+'" value="'+(cur?iso(cur):'')+'">'+
       '<div class="rw-picked" aria-live="polite"></div>'+
@@ -10835,6 +10949,91 @@ html:not(#rw4):not(#rw5) #drivingOverlay>div.rw-dpanel>.rw-dgrab{order:-2 !impor
     const tr=document.getElementById('tripResult'); if(!tr) return;
     const fix=()=>{ tr.querySelectorAll('.navtile').forEach(a=>{ if(a.dataset.rw) return; a.dataset.rw='1'; const sp=a.querySelector('span'); if(sp){ sp.textContent=a.classList.contains('nt-wz')?'Open in Waze':'Open in Google Maps'; } }); };
     new MutationObserver(fix).observe(tr,{childList:true,subtree:true}); fix();
+  })();
+})();
+
+
+/* ==========================================================
+   Round 5: person cards everywhere (with Add to trip), driving
+   settings behind the status bar, trip map buttons in one column.
+   ========================================================== */
+(function(){
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  /* ---------- Add to trip (from any person card or map bubble) ---------- */
+  function inTrip(id){ try{ return tripStopIds.has(id); }catch(e){ return false; } }
+  function addToTrip(id){
+    const c=contacts.find(x=>x.id===id); if(!c) return;
+    try{
+      if(tripStopIds.has(id)){ toast((c.name||'They')+' is already in your trip'); return; }
+      tripStopIds.add(id);
+      const panel=document.getElementById('tripPanel');
+      if(panel&&panel.classList.contains('trip-ready')){
+        if(Array.isArray(tripPlanOrder)&&!tripPlanOrder.includes(id)) tripPlanOrder.push(id);
+        try{ renderTripResult(); }catch(e){}
+        toast('Added '+(c.name||'')+' to your trip – times updated');
+      } else {
+        try{ renderTripPlanner(); }catch(e){}
+        toast('Added '+(c.name||'')+' to your trip');
+      }
+    }catch(e){ toast('Could not add to the trip'); }
+  }
+  window.rwAddToTrip=addToTrip;
+  /* the person card (Who's near me, trip maps, Nearby) */
+  if(typeof window.openPersonSheet==='function'){
+    const o=window.openPersonSheet;
+    window.openPersonSheet=function(id){
+      const r=o.apply(this,arguments);
+      try{
+        const sh=document.getElementById('personSheet'); if(!sh) return r;
+        let b=sh.querySelector('.rw-ps-add');
+        if(!b){ b=document.createElement('button'); b.type='button'; b.className='rw-ps-add'; const more=document.getElementById('psMore'); (more&&more.parentNode?more.parentNode:sh).insertBefore(b,more||null); }
+        const has=inTrip(id);
+        b.textContent=has?'✓ In your trip':'＋ Add to trip';
+        b.classList.toggle('in',has);
+        b.onclick=()=>{ if(!inTrip(id)){ addToTrip(id); b.textContent='✓ In your trip'; b.classList.add('in'); } };
+      }catch(e){}
+      return r;
+    };
+  }
+  /* map bubbles on the main map */
+  if(typeof window.popupHtml==='function'){
+    const o=window.popupHtml;
+    window.popupHtml=function(c){ const h=o.apply(this,arguments); try{ return h+'<button type="button" class="rw-pop-add" data-add-trip="'+esc(c.id)+'">'+(inTrip(c.id)?'✓ In your trip':'＋ Add to trip')+'</button>'; }catch(e){ return h; } };
+  }
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-add-trip]'); if(!b) return; e.preventDefault(); e.stopPropagation(); addToTrip(b.getAttribute('data-add-trip')); b.textContent='✓ In your trip'; },true);
+  /* Nearby rows open the person card instead of leaving the page */
+  document.addEventListener('click',e=>{ const row=e.target.closest('.rw-nb-row'); if(!row) return; e.preventDefault(); e.stopPropagation(); try{ openPersonSheet(row.dataset.id); }catch(err){ try{ openContactView(row.dataset.id); }catch(_){} } },true);
+
+  /* ---------- Driving: tap the status bar for distances ---------- */
+  (function driveSettings(){
+    const bar=document.querySelector('#drivingOverlay .rw-dbar-t'); if(!bar) return;
+    bar.setAttribute('role','button'); bar.setAttribute('tabindex','0'); bar.title='Change distances';
+    bar.insertAdjacentHTML('beforeend','<span class="rw-dbar-edit" aria-hidden="true">▾</span>');
+    const open=()=>{
+      const old=document.querySelector('.rw-sheet-wrap'); if(old) old.remove();
+      const cur=(sel)=>{ const a=document.querySelector(sel+'.active'); return a?a.dataset.miles:''; };
+      const chips=(cls,label)=>'<div class="rw-lbl">'+label+'</div><div class="rw-nextopts">'+['1','2','5','10'].map(m=>'<button type="button" data-cls="'+cls+'" data-m="'+m+'" class="'+(cur('.'+cls)===m?'on':'')+'">'+m+' mi</button>').join('')+'</div>';
+      const sh=document.createElement('div'); sh.className='rw-sheet-wrap'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label','Driving distances');
+      sh.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet rw-sheet-short"><div class="rw-sheet-grab" aria-hidden="true"></div><div class="rw-sheet-top"><span class="rw-spacer"></span><strong>While driving</strong><button type="button" class="rw-link rw-done" style="text-align:right">Done</button></div>'+
+        chips('drive-dist','Alert me when someone is within')+chips('drive-view','Show people within')+'</div>';
+      document.body.appendChild(sh);
+      const close=()=>sh.remove();
+      sh.querySelector('.rw-sheet-dim').addEventListener('click',close); sh.querySelector('.rw-done').addEventListener('click',close);
+      sh.querySelectorAll('.rw-nextopts button').forEach(b=>b.addEventListener('click',()=>{
+        const orig=document.querySelector('#drivingOverlay .'+b.dataset.cls+'[data-miles="'+b.dataset.m+'"]'); if(orig) orig.click();
+        b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      }));
+    };
+    bar.addEventListener('click',open); bar.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  })();
+
+  /* ---------- Trip planner map: one column of buttons on the right ---------- */
+  (function mapColumn(){
+    const wrap=document.getElementById('tripRouteMapWrap'); if(!wrap) return;
+    const col=document.createElement('div'); col.className='rw-mapcol';
+    const host=wrap.querySelector('.map-rel')||wrap; host.appendChild(col);
+    const place=()=>{ ['.detour-toggle','.map-fs','.recenter-btn'].forEach(s=>{ const b=wrap.querySelector(s); if(b&&b.parentNode!==col&&!b.classList.contains('tp-on')&&!b.classList.contains('tp-dt')) col.appendChild(b); }); };
+    new MutationObserver(place).observe(wrap,{childList:true,subtree:true}); place();
   })();
 })();
 
