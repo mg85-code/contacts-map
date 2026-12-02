@@ -8201,6 +8201,9 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 #tripPanel .sx-f .sx-leave{background:#FBF1D9 !important; border:0 !important; color:var(--rw-gold-text) !important}
 #tripPanel .ts-1>div:first-child,#tripPanel .ts-1>div:first-child *,#tripPanel label[for="tripDestSearch"],#tripPanel label[for="tripDestSearch"] *{color:var(--rw-muted) !important}
 #tripPanel .settings-grid>.trip-step.ts-1>div:first-child,#tripPanel .settings-grid>.trip-step.ts-2>label[for=tripDestSearch]{color:var(--rw-muted) !important; font-size:13px !important; letter-spacing:0 !important; text-transform:none !important}
+/* the drag handle: big enough to grab, never scrolls the page */
+#tripResult .trip-grip{touch-action:none !important; cursor:grab; min-width:36px; min-height:48px; display:flex !important; align-items:center; justify-content:center; -webkit-user-select:none; user-select:none}
+#tripResult .trip-result-item.dragging .trip-grip{cursor:grabbing}
 
 /* ==========================================================
    REDESIGN 2026 – step 4: Driving mode, map first.
@@ -9672,6 +9675,56 @@ html:not(#rw1):not(#rw2):not(#rw3):not(#rw4) body .topbar-title-he *{font-family
     }catch(e){} };
     new MutationObserver(sync).observe(nameEl,{childList:true,characterData:true,subtree:true}); sync();
   })();
+})();
+
+
+/* ==========================================================
+   Trip: the dotted handle on a stop drags right away (no hold),
+   and never scrolls the page. Letting go saves the order and the
+   app redraws the route, the times and the map, exactly as the
+   existing hold-and-drag does.
+   ========================================================== */
+(function(){
+  const tr=document.getElementById('tripResult'); if(!tr) return;
+  tr.addEventListener('pointerdown',e=>{
+    const grip=e.target.closest('.trip-grip'); if(!grip) return;
+    const row=grip.closest('.trip-result-item[data-cid]'); if(!row) return;
+    e.stopPropagation(); e.preventDefault();
+    const wrap=row.closest('.trip-row-wrap')||row, list=wrap.parentNode;
+    const before=[...list.querySelectorAll('.trip-result-item[data-cid]')].map(r=>r.getAttribute('data-cid')).join(',');
+    let sy=e.clientY;
+    row.classList.add('dragging'); wrap.style.zIndex='6';
+    try{ grip.setPointerCapture(e.pointerId); }catch(err){}
+    try{ navigator.vibrate&&navigator.vibrate(20); }catch(err){}
+    const block=ev=>{ if(ev.cancelable) ev.preventDefault(); };
+    document.addEventListener('touchmove',block,{passive:false});
+    const move=ev=>{
+      ev.preventDefault();
+      const dy=ev.clientY-sy; wrap.style.transform='translateY('+dy+'px)';
+      const sib=[...list.querySelectorAll('.trip-row-wrap')].filter(w=>w.querySelector('.trip-result-item[data-cid]'));
+      const i=sib.indexOf(wrap); if(i<0) return;
+      const r=wrap.getBoundingClientRect(), mid=r.top+r.height/2;
+      if(dy<0&&i>0){ const p=sib[i-1], pr=p.getBoundingClientRect(); if(mid<pr.top+pr.height/2){ list.insertBefore(wrap,p); sy-=(pr.height+10); wrap.style.transform='translateY('+(ev.clientY-sy)+'px)'; } }
+      else if(dy>0&&i<sib.length-1){ const n=sib[i+1], nr=n.getBoundingClientRect(); if(mid>nr.top+nr.height/2){ list.insertBefore(n,wrap); sy+=(nr.height+10); wrap.style.transform='translateY('+(ev.clientY-sy)+'px)'; } }
+    };
+    const end=(save)=>{
+      grip.removeEventListener('pointermove',move); grip.removeEventListener('pointerup',up); grip.removeEventListener('pointercancel',cancel);
+      document.removeEventListener('touchmove',block);
+      wrap.style.transform=''; wrap.style.zIndex=''; row.classList.remove('dragging');
+      if(!save) return;
+      const order=[...list.querySelectorAll('.trip-result-item[data-cid]')].map(r=>r.getAttribute('data-cid'));
+      if(order.join(',')===before) return;
+      tripPlanOrder=order;
+      try{ renderTripRouteCard(); }catch(err){}
+      try{ renderTripResult(); }catch(err){}
+      toast('Order saved - the route and times follow your order');
+    };
+    const up=()=>end(true), cancel=()=>end(false);
+    grip.addEventListener('pointermove',move); grip.addEventListener('pointerup',up); grip.addEventListener('pointercancel',cancel);
+  },true);
+  /* the hint under the stops says how it works now */
+  const fixHint=()=>{ const h=tr.querySelector('.trip-swipe-hint'); if(h&&!h.dataset.rw){ h.dataset.rw='1'; h.textContent='Drag ⠿ to change the order. Swipe a stop sideways to remove it.'; } };
+  new MutationObserver(fixHint).observe(tr,{childList:true,subtree:true}); fixHint();
 })();
 
 </script>
