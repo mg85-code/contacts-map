@@ -9100,6 +9100,134 @@ html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .settings-grid>
 html:not(#rwp) #tripOverlay.rw-plana:has(#tripRouteMap.tp-full) #tripPanel{position:relative; z-index:300}
 html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)) .footer{display:none !important}
 
+/* ==========================================================
+   Round 4 styles
+   ========================================================== */
+/* ---- Driving: panel with a status bar and Stop; three heights ---- */
+html:not(#rw4) #stopDriving,html:not(#rw4) #stopDrivingLow{display:none !important}
+html:not(#rw4) #drivingOverlay .rw-dpanel{max-height:none !important; transition:height .28s cubic-bezier(.2,.8,.2,1); padding-top:0 !important; background:#F7F0E1 !important}
+html:not(#rw4) #drivingOverlay .rw-dpanel::before{display:none !important}
+html:not(#rw4) #drivingOverlay .rw-dpanel.rw-dh-low{height:150px !important}
+html:not(#rw4) #drivingOverlay .rw-dpanel.rw-dh-mid{height:40% !important}
+html:not(#rw4) #drivingOverlay .rw-dpanel.rw-dh-high{height:72% !important}
+html:not(#rw4) #drivingOverlay .rw-dgrab{order:-2; position:sticky; top:0; z-index:3; display:flex; justify-content:center; align-items:center; width:calc(100% + 32px); margin:0 -16px; height:24px; border:0; background:#F7F0E1; cursor:grab; touch-action:none; flex:none}
+html:not(#rw4) #drivingOverlay .rw-dgrab::before{content:""; width:42px; height:5px; border-radius:3px; background:#D6CDB8}
+html:not(#rw4) #drivingOverlay .rw-dbar{order:-1; position:sticky; top:24px; z-index:3; flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; height:48px; padding:0 6px 0 16px; margin-bottom:10px; border-radius:24px; background:#fff; box-shadow:0 1px 4px rgba(20,40,30,.08)}
+html:not(#rw4) #drivingOverlay .rw-dbar-t{display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:500; color:var(--rw-deep); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+html:not(#rw4) #drivingOverlay .rw-dot{width:9px; height:9px; border-radius:5px; background:#22A06B; flex:none; box-shadow:0 0 0 4px rgba(34,160,107,.15)}
+html:not(#rw4) #drivingOverlay .rw-dstop{flex:none; height:38px; padding:0 16px 0 9px; border:0; border-radius:19px; background:#B5473A; color:#fff; font-family:var(--rw-font); font-size:15px; font-weight:600; display:flex; align-items:center; gap:7px; cursor:pointer}
+html:not(#rw4) #drivingOverlay .rw-dstop-ic,.rw-fstop-ic{width:20px; height:20px; border-radius:10px; background:rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center}
+html:not(#rw4) #drivingOverlay .rw-dstop-ic::before,.rw-fstop-ic::before{content:""; width:7px; height:7px; border-radius:2px; background:#fff}
+html:not(#rw4) #drivingOverlay #driveList .near-item{background:#fff !important; border-radius:14px !important; margin-bottom:6px; padding:10px 12px !important; border:0 !important}
+/* the movable Stop button */
+.rw-fstop{display:none; position:fixed; z-index:30; height:50px; padding:0 18px 0 12px; border:0; border-radius:25px; background:#B5473A; color:#fff; font-family:var(--rw-font); font-size:15.5px; font-weight:600; align-items:center; gap:8px; box-shadow:0 8px 20px rgba(181,71,58,.38); touch-action:none; cursor:grab}
+.rw-fstop.rw-moving{transform:scale(1.06); box-shadow:0 12px 28px rgba(181,71,58,.45)}
+#drivingOverlay.open.rw-float-on .rw-fstop{display:flex}
+#drivingOverlay.rw-float-on .rw-dstop{display:none !important}
+.rw-set-row small{font-size:13px; margin-top:2px}
+
+/* ---- Distance pills: one style everywhere (green with a gold edge) ---- */
+.rw-dpill,.rw-distlab span{display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:12px; background:#1F5B3F; color:#fff !important; border:1.5px solid #E2B957; font-family:var(--rw-font); font-size:12px; font-weight:600; white-space:nowrap; box-shadow:0 1px 4px rgba(20,40,30,.2)}
+.rw-distlab span{transform:translate(-50%,-50%)}
+
+/* ---- Contact page: Nearby, Edit ---- */
+#contactViewBody .rw-mapcard{margin-top:-62px}
+#contactViewBody .rw-nearby{margin-top:12px; background:#fff; border:1px solid var(--rw-line); border-radius:16px; overflow:hidden}
+#contactViewBody .rw-nearby-btn{display:flex; align-items:center; gap:12px; width:100%; padding:13px 16px; border:0; background:#fff; font-family:var(--rw-font); text-align:left; cursor:pointer}
+#contactViewBody .rw-nb-ic{width:36px; height:36px; border-radius:12px; flex:none; background:var(--rw-mint) no-repeat center/20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314432F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")}
+#contactViewBody .rw-nb-t{font-size:16px; font-weight:600; color:var(--rw-deep)}
+#contactViewBody .rw-nb-n{flex:1; font-size:13.5px; color:var(--rw-muted); text-align:right}
+#contactViewBody .rw-nb-chev{color:#C9C3B6; font-size:20px; transition:transform .2s}
+#contactViewBody .rw-nearby.open .rw-nb-chev{transform:rotate(90deg)}
+#contactViewBody .rw-nearby-card{padding:0 16px 12px}
+#contactViewBody .rw-nb-row{display:flex; align-items:center; gap:12px; width:100%; padding:10px 0; border:0; border-top:1px solid var(--rw-line); background:transparent; text-align:left; cursor:pointer; font-family:var(--rw-font)}
+#contactViewBody .rw-nb-av{width:38px; height:38px; border-radius:19px; flex:none; background:#1F6B4A; color:#fff; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #E2B957}
+#contactViewBody .rw-nb-main{flex:1; min-width:0; display:flex; flex-direction:column}
+#contactViewBody .rw-nb-main b{font-size:15.5px; font-weight:500; color:var(--rw-ink)}
+#contactViewBody .rw-nb-main small{font-size:12.5px; color:var(--rw-muted)}
+#contactViewBody .rw-nb-actions{display:flex; gap:8px; margin-top:10px}
+#contactViewBody .rw-nb-actions .rw-primary{flex:1; height:46px; font-size:15px; font-weight:500}
+#contactViewBody .rw-nb-actions .rw-secondary{height:46px; padding:0 16px; font-size:15px; font-weight:500}
+html:not(#rw4) #contactViewBody .cv-edit-btn{display:inline-flex !important; align-items:center; gap:6px; height:36px !important; min-height:36px !important; padding:0 14px 0 12px !important; border-radius:18px !important; background:rgba(255,255,255,.85) !important; border:1px solid #E8DFC8 !important; color:var(--rw-deep) !important; font-size:14px !important; font-weight:500 !important; box-shadow:none !important}
+html:not(#rw4) #contactViewBody .cv-edit-btn::before{content:""; width:15px; height:15px; background:no-repeat center/15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314432F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E")}
+/* next visit sheet */
+.rw-nextopts button.on{background:#DCEFE4 !important; border-color:#9CCBB0 !important; color:var(--rw-deep) !important; font-weight:600}
+.rw-picked{margin-top:10px; min-height:20px; font-size:15px; font-weight:500; color:#1F5B3F}
+.rw-saved{display:flex; align-items:center; gap:12px; margin:2px 0 14px}
+.rw-saved-ic{width:46px; height:46px; border-radius:23px; background:#E8F1EC; color:#1F7A4D; display:flex; align-items:center; justify-content:center; font-size:22px}
+.rw-saved-t{font-size:20px; font-weight:600; color:var(--rw-deep)}
+.rw-saved-s{font-size:14px; color:var(--rw-muted)}
+.rw-q{font-size:16px; font-weight:500; margin:6px 0 10px}
+
+/* ---- Contacts: "Coming up" in its own soft shade ---- */
+#contactList .contact-card.rw-card-planned>.rw-fg{background:#F1F8F3 !important}
+#contactList .rw-sec.rw-sec-1{color:#1F6B4A}
+
+/* ---- Trip planner header ---- */
+html:not(#rw4) #tripOverlay .contacts-head>div:first-child{flex:1; text-align:left !important; display:flex; align-items:center}
+html:not(#rw4) #tripOverlay .contacts-head .trip-page-title{font-size:22px !important; font-weight:600 !important; line-height:1.15 !important; display:flex; flex-direction:column; align-items:flex-start}
+html:not(#rw4) #tripOverlay .contacts-head .trip-page-title::after{content:"Visits along your way"; font-size:13px; font-weight:400; color:var(--rw-muted); margin-top:2px}
+/* ---- From / To card: swap and my-location centered on the right ---- */
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto{padding:10px 56px 10px 10px !important}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .trip-inrow{padding-right:0 !important}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn{position:absolute !important; right:10px !important; left:auto !important; top:50% !important; transform:translateY(-50%) !important; width:40px !important; height:40px !important; margin:0 !important; border-radius:20px !important; background:#fff !important; border:1px solid var(--rw-line) !important; box-shadow:0 2px 6px rgba(20,40,30,.08) !important; display:flex !important; align-items:center; justify-content:center}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripGpsBtn{position:absolute !important; right:62px !important; top:13px !important; width:40px !important; height:40px !important; z-index:2; background:transparent !important}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto:not(:has(#tripStartAddr:placeholder-shown))>#tripGpsBtn{display:none !important}
+/* ---- the sheet: no gray strip, three heights ---- */
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet{bottom:0 !important; padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet.rw-h-low{top:calc(100dvh - 72px - env(safe-area-inset-bottom,0px) - 140px)}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet.rw-h-high{top:calc(var(--rw-ftop,72px) + var(--rw-fh,124px) + 10px)}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #planTripBtn{position:static !important; box-shadow:0 6px 16px rgba(20,67,47,.2) !important}
+/* ---- map buttons: one neat column on the right, under the zoom ---- */
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .detour-toggle:not(.tp-dt),
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .map-fs:not(.tp-on){left:auto !important; right:10px !important}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .detour-toggle:not(.tp-dt){top:104px !important}
+html:not(#rw4) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .map-fs:not(.tp-on){top:150px !important}
+
+/* ---- Planned trip: Waze / Google Maps buttons ---- */
+html:not(#rw4) #tripResult .tripnav-tiles{display:grid !important; grid-template-columns:1fr 1fr; gap:10px !important; width:100%}
+html:not(#rw4) #tripResult .navtile{width:auto !important; flex-direction:row !important; justify-content:center; gap:10px !important; height:56px; padding:0 12px !important; border-radius:16px !important; background:#fff !important; border:1px solid var(--rw-line) !important; font-size:15px !important; font-weight:500 !important; color:var(--rw-deep) !important}
+html:not(#rw4) #tripResult .navtile svg{width:26px !important; height:26px !important; padding:0 !important; border:0 !important; border-radius:7px !important; background:transparent !important; box-shadow:none !important; box-sizing:border-box !important}
+html:not(#rw4) #tripResult .navtile.nt-wz{background:#14432F !important; color:#fff !important; border-color:#14432F !important}
+html:not(#rw4) #tripResult .navtile.nt-wz svg{color:#F1D98F !important}
+html:not(#rw4) #tripResult .tripnav-head{text-align:left !important; margin:16px 2px 8px !important}
+html:not(#rw4) #tripResult .tripwaze-note{text-align:left !important; font-size:12.5px !important}
+
+/* ---- Planned trip: visits ---- */
+.rw-tprog{margin:12px 0 4px; padding:12px 14px; border-radius:16px; background:#fff; border:1px solid var(--rw-line)}
+.rw-tprog-t{display:flex; justify-content:space-between; font-size:14.5px; font-weight:500; color:var(--rw-ink)}
+.rw-tprog-t b{font-weight:600; color:#1F7A4D}
+.rw-tprog-bar{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:5px; margin-top:8px}
+.rw-tprog-bar span{height:7px; border-radius:4px; background:#E8E3D8}
+.rw-tprog-bar span.on{background:#1F7A4D}
+#tripResult .rw-tvisit{display:inline-flex; align-items:center; margin-top:8px; height:34px; padding:0 14px; border-radius:17px; border:1px solid #CFE3D7; background:#F1F8F3; color:#1F5B3F; font-family:var(--rw-font); font-size:14px; font-weight:500; cursor:pointer}
+#tripResult .rw-tvisit.done{background:#1F7A4D; border-color:#1F7A4D; color:#fff; cursor:default}
+#tripResult .trip-result-item.rw-stop-next{box-shadow:0 0 0 2px #E2B957 !important; background:#FFFBF0 !important}
+#tripResult .trip-result-item.rw-stop-done{opacity:.72}
+/* "visit saved" screen */
+.rw-vsaved{position:fixed; inset:0; z-index:950; background:linear-gradient(180deg,#F4EEDF 0%,#FFFFFF 60%); font-family:var(--rw-font); color:var(--rw-ink); overflow:auto}
+.rw-vs-in{max-width:520px; margin:0 auto; min-height:100%; box-sizing:border-box; padding:calc(70px + env(safe-area-inset-top,0px)) 22px calc(26px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; align-items:center; text-align:center}
+.rw-vs-check{width:100px; height:100px; border-radius:50px; background:#E8F1EC; color:#1F7A4D; display:flex; align-items:center; justify-content:center; font-size:50px; box-shadow:0 0 0 12px rgba(31,122,77,.08)}
+.rw-vsaved h2{margin:24px 0 0; font-size:25px; font-weight:600; color:var(--rw-deep)}
+.rw-vsaved p{margin:6px 0 0; font-size:15px; color:#5C5442}
+.rw-vs-bar{width:100%; margin-top:14px}
+.rw-vs-q{width:100%; text-align:left; margin-top:26px; font-size:15.5px; font-weight:500}
+.rw-vsaved .rw-nextopts{width:100%; margin-top:8px}
+.rw-vs-foot{margin-top:auto; padding-top:24px; width:100%; display:flex; flex-direction:column; gap:10px}
+.rw-vs-next{display:flex !important; flex-direction:column; align-items:center; justify-content:center; height:62px !important; text-decoration:none}
+.rw-vs-next span{font-size:17px; font-weight:500}
+.rw-vs-next small{font-size:13px; opacity:.85}
+
+/* ---- Side menu: Log out and version centered at the very bottom ---- */
+html:not(#rw4) #sidePanel.rw-menu .side-footer{flex-direction:column !important; align-items:center !important; justify-content:flex-end !important; gap:4px; padding:14px 22px calc(18px + env(safe-area-inset-bottom,0px)) !important}
+html:not(#rw4) #sidePanel.rw-menu .rw-mlogout{width:100%; height:46px; border-radius:14px; background:#FBEDEA; color:#B5473A; font-size:15.5px; text-align:center; padding:0 !important}
+html:not(#rw4) #sidePanel.rw-menu .side-footer>.side-version{margin:4px 0 0 !important; text-align:center !important}
+html:not(#rw4) #drivingOverlay .rw-dpanel.rw-dh-high{height:64% !important; z-index:6 !important}
+#tripPanel.trip-ready #tripGpsBtn,#tripPanel.trip-ready #tripSwapBtn{display:none !important}
+html:not(#rw4) #tripResult .navtile{font-size:14px !important; line-height:1.15}
+html:not(#rw4):not(#rw5) #drivingOverlay>div.rw-dpanel>.rw-dbar{order:-1 !important}
+html:not(#rw4):not(#rw5) #drivingOverlay>div.rw-dpanel>.rw-dgrab{order:-2 !important}
+
 </style>
 <script id="redesign-2026-js">
 /* REDESIGN 2026: the person's page gets one row of four labeled buttons
@@ -9164,7 +9292,7 @@ html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)) .footer{di
       }
       const addrBox=body.querySelector('.rw-addr-zone');
       const mc=document.createElement('div'); mc.className='rw-mapcard';
-      if(c.lat!=null&&c.lng!=null&&window.L){
+      if(false&&c.lat!=null&&c.lng!=null&&window.L){
         const md=document.createElement('div'); md.className='rw-minimap'; md.setAttribute('role','button'); md.setAttribute('tabindex','0'); md.setAttribute('aria-label','Directions to '+(c.name||'this contact'));
         mc.appendChild(md);
         const go=()=>{ const d=body.querySelector('.cv-dir-btn'); if(d) d.click(); };
@@ -10051,7 +10179,9 @@ html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)) .footer{di
     try{
       const nv=nextOf(c);
       if(nv&&daysSince(nv)>=0){ await updateContact(c.id,{nextVisit:0}); c.nextVisit=0; }
-      await saveVisits(c,[now].concat(visitsOf(c))); toast('Visit saved ✓'); try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){} }
+      await saveVisits(c,[now].concat(visitsOf(c))); try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){}
+      try{ renderContactView(); }catch(e){}
+      openNextSheet(c,{after:true}); return; }
     catch(e){ toast('Could not save - check your connection and try again.'); }
     try{ renderContactView(); }catch(e){}
   }
@@ -10106,26 +10236,39 @@ html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)) .footer{di
     return r;
   };
 
-  function openNextSheet(c){
+  function openNextSheet(c,opts){
+    opts=opts||{};
     const old=document.querySelector('.rw-sheet-wrap'); if(old) old.remove();
     const day0=startOfDay(Date.now());
-    const opts=[['Tomorrow',1],['In 1 week',7],['In 2 weeks',14],['In 1 month',30],['In 3 months',90]];
+    const choices=[['Tomorrow',1],['In 1 week',7],['In 2 weeks',14],['In 1 month',30],['In 3 months',90]];
+    const cur=nextOf(c); let pending=cur||0;
+    const iso=d=>{ const x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+    const nm=(c.name||'them').replace(/[<>&]/g,'');
     const sh=document.createElement('div'); sh.className='rw-sheet-wrap'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label','Plan the next visit');
-    const cur=nextOf(c); const iso=d=>{ const x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
     sh.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet rw-sheet-short"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
-      '<div class="rw-sheet-top"><button type="button" class="rw-link rw-cancel">Cancel</button><strong>Next visit</strong><span class="rw-spacer"></span></div>'+
-      '<p class="rw-muted" style="margin:6px 0 10px">When should you visit '+(c.name||'them').replace(/[<>&]/g,'')+' next? On that day they show as due.</p>'+
-      '<div class="rw-nextopts">'+opts.map(o=>'<button type="button" data-d="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
+      (opts.after?'<div class="rw-saved"><span class="rw-saved-ic" aria-hidden="true">✓</span><div><div class="rw-saved-t">Visit saved</div><div class="rw-saved-s">'+nm+' · today</div></div></div><div class="rw-q">When should you come back?</div>'
+                 :'<div class="rw-sheet-top"><button type="button" class="rw-link rw-cancel">Cancel</button><strong>Next visit</strong><span class="rw-spacer"></span></div><p class="rw-muted" style="margin:6px 0 10px">When should you visit '+nm+' next? On that day they show as due.</p>')+
+      '<div class="rw-nextopts">'+choices.map(o=>'<button type="button" data-d="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
       '<label class="rw-lbl" for="rwNextDate">Or pick a date</label><input id="rwNextDate" class="rw-input" type="date" min="'+iso(day0)+'" value="'+(cur?iso(cur):'')+'">'+
-      '<div class="rw-sheet-foot"><button type="button" class="rw-primary rw-nextsave">Save date</button>'+(cur?'<button type="button" class="rw-link rw-danger rw-nextclear">Clear the planned visit</button>':'')+'</div></div>';
+      '<div class="rw-picked" aria-live="polite"></div>'+
+      '<div class="rw-sheet-foot rw-two"><button type="button" class="rw-primary rw-nextsave" disabled>Save</button><button type="button" class="rw-secondary rw-nextskip">'+(opts.after?'Skip':'Cancel')+'</button></div>'+
+      (cur&&!opts.after?'<button type="button" class="rw-link rw-danger rw-nextclear">Clear the planned visit</button>':'')+'</div>';
     document.body.appendChild(sh);
-    const close=()=>sh.remove();
-    const save=async ts=>{ try{ await updateContact(c.id,{nextVisit:ts}); c.nextVisit=ts; try{ renderList(); renderMarkers(); }catch(e){} toast(ts?'Next visit: '+fmtDate(ts):'Planned visit cleared'); close(); try{ renderContactView(); }catch(e){} }catch(e){ toast('Could not save - check your connection and try again.'); } };
-    sh.querySelector('.rw-sheet-dim').addEventListener('click',close); sh.querySelector('.rw-cancel').addEventListener('click',close);
-    sh.querySelectorAll('.rw-nextopts button').forEach(b=>b.addEventListener('click',()=>save(day0+Number(b.dataset.d)*DAY+12*3600000)));
-    sh.querySelector('.rw-nextsave').addEventListener('click',()=>{ const v=sh.querySelector('#rwNextDate').value; if(!v){ toast('Pick a date or tap one of the choices'); return; } const [y,m,d]=v.split('-').map(Number); save(new Date(y,m-1,d,12).getTime()); });
+    const close=()=>sh.remove(), saveBtn=sh.querySelector('.rw-nextsave'), picked=sh.querySelector('.rw-picked'), dateIn=sh.querySelector('#rwNextDate');
+    const show=()=>{ saveBtn.disabled=!pending||pending===cur; saveBtn.textContent=pending?'Save · '+fmtDate(pending):'Save'; picked.textContent=pending?('Next visit: '+fmtDate(pending)+' ('+(()=>{const a=-daysSince(pending); return a===1?'tomorrow':'in '+a+' days';})()+')'):''; };
+    sh.querySelectorAll('.rw-nextopts button').forEach(b=>b.addEventListener('click',()=>{ pending=day0+Number(b.dataset.d)*DAY+12*3600000; sh.querySelectorAll('.rw-nextopts button').forEach(x=>x.classList.toggle('on',x===b)); dateIn.value=iso(pending); show(); }));
+    dateIn.addEventListener('change',()=>{ if(!dateIn.value) return; const [y,m,d]=dateIn.value.split('-').map(Number); pending=new Date(y,m-1,d,12).getTime(); sh.querySelectorAll('.rw-nextopts button').forEach(x=>x.classList.remove('on')); show(); });
+    const save=async ts=>{ try{ await updateContact(c.id,{nextVisit:ts}); c.nextVisit=ts; try{ renderList(); renderMarkers(); }catch(e){} toast(ts?'Next visit: '+fmtDate(ts):'Planned visit cleared'); close(); try{ renderContactView(); }catch(e){} if(opts.onDone) opts.onDone(); }catch(e){ toast('Could not save - check your connection and try again.'); } };
+    saveBtn.addEventListener('click',()=>{ if(pending) save(pending); });
+    sh.querySelector('.rw-nextskip').addEventListener('click',()=>{ close(); if(opts.onDone) opts.onDone(); });
+    sh.querySelector('.rw-sheet-dim').addEventListener('click',()=>{ close(); if(opts.onDone) opts.onDone(); });
+    const cn=sh.querySelector('.rw-cancel'); if(cn) cn.addEventListener('click',close);
     const cl=sh.querySelector('.rw-nextclear'); if(cl) cl.addEventListener('click',()=>save(0));
+    show();
   }
+  window.rwOpenNextSheet=openNextSheet;
+  window.rwVisitedToday=c=>visitsOf(c).some(t=>daysSince(t)===0);
+  window.rwMarkVisited=async c=>{ const now=Date.now(); const nv=nextOf(c); if(nv&&daysSince(nv)>=0){ await updateContact(c.id,{nextVisit:0}); c.nextVisit=0; } await saveVisits(c,[now].concat(visitsOf(c))); };
 
   /* ---- contacts list: last-visit line + "Due a visit" sort ---- */
   let sortDue=false;
@@ -10136,7 +10279,7 @@ html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)) .footer{di
       const host=card.querySelector('.contact-open')||card; let el=host.querySelector('.rw-lastline');
       if(!el){ el=document.createElement('div'); el.className='rw-lastline'; const a=host.querySelector('.contact-addr'); (a&&a.parentNode?a.parentNode:host).appendChild(el); }
       const t=lastVisit(c), nt=nextText(c); el.textContent=nt||(t?'Visited '+ago(t):'Not visited yet'); el.className='rw-lastline rw-lastv-'+state(c);
-      card.classList.toggle('rw-card-due',sortDue&&state(c)==='due');
+      card.classList.toggle('rw-card-due',sortDue&&state(c)==='due'); card.classList.toggle('rw-card-planned',sortDue&&state(c)==='planned');
     });
     list.querySelectorAll(':scope>.rw-sec').forEach(h=>h.remove());
     if(sortDue){
@@ -10487,29 +10630,212 @@ html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)) .footer{di
   if(t){ [...t.childNodes].forEach(n=>{ if(n.nodeType===3&&/Trip Planner/i.test(n.textContent)) n.textContent='Trip planner'; }); }
 })();
 
-/* Trip planner: the lower part is its own sheet with two heights.
-   It never covers the From / To card. Only its contents scroll. */
+/* Trip planner: the lower part is its own sheet with three heights
+   (low, middle, high). It never covers the From / To card. */
 (function(){
   const ov=document.getElementById('tripOverlay'), panel=document.getElementById('tripPanel');
   if(!ov||!panel) return;
   const grid=panel.querySelector('.settings-grid'); if(!grid) return;
   const parts=['.ts-3','#tripStep4Hint','.ts-4','.ts-final'].map(s=>grid.querySelector(':scope>'+s)).filter(Boolean);
   if(!parts.length) return;
-  const sheet=document.createElement('div'); sheet.className='rw-tsheet';
-  const grab=document.createElement('button'); grab.type='button'; grab.className='rw-tgrab'; grab.setAttribute('aria-label','Show more or less of the list');
+  const sheet=document.createElement('div'); sheet.className='rw-tsheet rw-h-mid';
+  const grab=document.createElement('button'); grab.type='button'; grab.className='rw-tgrab'; grab.setAttribute('aria-label','Make the list bigger or smaller');
   grid.insertBefore(sheet,parts[0]); sheet.appendChild(grab); parts.forEach(p=>sheet.appendChild(p));
-  let full=false;
-  const set=f=>{ full=f; sheet.classList.toggle('rw-full',f); };
-  grab.addEventListener('click',()=>{ if(!moved) set(!full); });
-  sheet.addEventListener('scroll',()=>{ if(!full&&sheet.scrollTop>8) set(true); if(full&&sheet.scrollTop<=0&&sheet.dataset.pull==='1'){} },{passive:true});
-  /* drag the handle */
+  const ORDER=['low','mid','high']; let h='mid';
+  const set=x=>{ h=x; ORDER.forEach(o=>sheet.classList.toggle('rw-h-'+o,o===x)); if(x!=='high') sheet.scrollTop=0; setTimeout(()=>window.dispatchEvent(new Event('resize')),300); };
+  window.rwTripSheet=set;
   let sy=0, moved=false, dragging=false;
   grab.addEventListener('pointerdown',e=>{ dragging=true; moved=false; sy=e.clientY; try{ grab.setPointerCapture(e.pointerId); }catch(_){} });
-  grab.addEventListener('pointermove',e=>{ if(!dragging) return; if(Math.abs(e.clientY-sy)>6) moved=true; });
-  grab.addEventListener('pointerup',e=>{ if(!dragging) return; dragging=false; const dy=e.clientY-sy; if(moved){ if(dy<-30) set(true); else if(dy>30) set(false); } setTimeout(()=>{ moved=false; },0); });
-  /* back to half whenever the planner opens again, or a trip is planned */
-  new MutationObserver(()=>{ if(!ov.classList.contains('open')) { set(false); sheet.scrollTop=0; } }).observe(ov,{attributes:true,attributeFilter:['class']});
-  new MutationObserver(()=>{ set(false); sheet.scrollTop=0; }).observe(panel,{attributes:true,attributeFilter:['class']});
+  grab.addEventListener('pointermove',e=>{ if(dragging&&Math.abs(e.clientY-sy)>6) moved=true; });
+  grab.addEventListener('pointerup',e=>{ if(!dragging) return; dragging=false; const dy=e.clientY-sy, i=ORDER.indexOf(h);
+    if(moved){ if(dy<-30) set(ORDER[Math.min(2,i+(dy<-180?2:1))]); else if(dy>30) set(ORDER[Math.max(0,i-(dy>180?2:1))]); }
+    else set(h==='high'?'mid':(h==='mid'?'high':'mid'));
+    setTimeout(()=>{ moved=false; },0); });
+  sheet.addEventListener('scroll',()=>{ if(h!=='high'&&sheet.scrollTop>8) set('high'); },{passive:true});
+  /* back to the middle when the planner opens, or after a trip is planned / edited */
+  new MutationObserver(()=>{ if(!ov.classList.contains('open')) set('mid'); }).observe(ov,{attributes:true,attributeFilter:['class']});
+  let ready=panel.classList.contains('trip-ready');
+  new MutationObserver(()=>{ const r=panel.classList.contains('trip-ready'); if(r!==ready){ ready=r; set('mid'); } }).observe(panel,{attributes:true,attributeFilter:['class']});
+})();
+
+
+/* ==========================================================
+   Round 4: driving (bar on the panel + movable Stop option),
+   contact page Nearby, trip planner details, trip visits.
+   ========================================================== */
+(function(){
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const stopDriveBtn=()=>document.getElementById('stopDriving')||document.getElementById('stopDrivingLow');
+
+  /* ---------------- Driving: status bar with Stop on the panel; 3 heights ---------------- */
+  (function driving(){
+    const ov=document.getElementById('drivingOverlay'); if(!ov) return;
+    const panel=ov.querySelector(':scope>div:last-child'); if(!panel) return;
+    panel.classList.add('rw-dpanel','rw-dh-mid');
+    const grab=document.createElement('button'); grab.type='button'; grab.className='rw-dgrab'; grab.setAttribute('aria-label','Make the list bigger or smaller');
+    const bar=document.createElement('div'); bar.className='rw-dbar';
+    bar.innerHTML='<span class="rw-dbar-t"><span class="rw-dot" aria-hidden="true"></span><span class="rw-dbar-txt">Driving</span></span><button type="button" class="rw-dstop"><span class="rw-dstop-ic" aria-hidden="true"></span>Stop</button>';
+    panel.insertBefore(bar,panel.firstChild); panel.insertBefore(grab,panel.firstChild);
+    const txt=bar.querySelector('.rw-dbar-txt');
+    const upd=()=>{ try{ txt.textContent='Driving · alerts within '+(typeof alertMiles!=='undefined'?alertMiles:2)+' mi'; }catch(e){} };
+    setInterval(upd,2000); upd();
+    bar.querySelector('.rw-dstop').addEventListener('click',()=>{ const b=stopDriveBtn(); if(b) b.click(); });
+    const ORDER=['low','mid','high']; let h='mid';
+    const set=x=>{ h=x; ORDER.forEach(o=>panel.classList.toggle('rw-dh-'+o,o===x)); setTimeout(()=>window.dispatchEvent(new Event('resize')),320); };
+    let sy=0, moved=false, drag=false;
+    grab.addEventListener('pointerdown',e=>{ drag=true; moved=false; sy=e.clientY; try{ grab.setPointerCapture(e.pointerId); }catch(_){} });
+    grab.addEventListener('pointermove',e=>{ if(drag&&Math.abs(e.clientY-sy)>6) moved=true; });
+    grab.addEventListener('pointerup',e=>{ if(!drag) return; drag=false; const dy=e.clientY-sy, i=ORDER.indexOf(h);
+      if(moved){ if(dy<-30) set(ORDER[Math.min(2,i+1)]); else if(dy>30) set(ORDER[Math.max(0,i-1)]); } else set(h==='mid'?'high':'mid'); setTimeout(()=>{ moved=false; },0); });
+    /* the movable Stop button (a setting) */
+    const KEY='rw_float_stop', POS='rw_float_stop_pos';
+    const fb=document.createElement('button'); fb.type='button'; fb.className='rw-fstop'; fb.setAttribute('aria-label','Stop driving. Drag to move.');
+    fb.innerHTML='<span class="rw-fstop-ic" aria-hidden="true"></span><span>Stop</span>';
+    ov.insertBefore(fb,ov.firstChild);
+    const floatOn=()=>{ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } };
+    const apply=()=>{ const on=floatOn(); ov.classList.toggle('rw-float-on',on); let p=null; try{ p=JSON.parse(localStorage.getItem(POS)||'null'); }catch(e){}
+      p=p||{side:'right',y:0.55}; fb.style.left=p.side==='left'?'12px':'auto'; fb.style.right=p.side==='right'?'12px':'auto'; fb.style.top=Math.round(p.y*100)+'%'; };
+    window.rwApplyFloatStop=apply; apply();
+    let fx=0, fy=0, fm=false, fd=false, startL=0, startT=0;
+    fb.addEventListener('pointerdown',e=>{ fd=true; fm=false; fx=e.clientX; fy=e.clientY; const r=fb.getBoundingClientRect(); startL=r.left; startT=r.top; try{ fb.setPointerCapture(e.pointerId); }catch(_){} });
+    fb.addEventListener('pointermove',e=>{ if(!fd) return; const dx=e.clientX-fx, dy=e.clientY-fy; if(!fm&&Math.hypot(dx,dy)<8) return; fm=true; fb.classList.add('rw-moving');
+      fb.style.right='auto'; fb.style.left=Math.max(6,Math.min(window.innerWidth-fb.offsetWidth-6,startL+dx))+'px'; fb.style.top=Math.max(70,Math.min(window.innerHeight-160,startT+dy))+'px'; });
+    fb.addEventListener('pointerup',()=>{ if(!fd) return; fd=false; fb.classList.remove('rw-moving');
+      if(!fm){ const b=stopDriveBtn(); if(b) b.click(); return; }
+      const r=fb.getBoundingClientRect(); const side=(r.left+r.width/2)<window.innerWidth/2?'left':'right';
+      try{ localStorage.setItem(POS,JSON.stringify({side,y:r.top/window.innerHeight})); }catch(e){} apply(); });
+    /* the setting itself */
+    const slot=document.getElementById('settingsSlot');
+    if(slot){
+      const box=document.createElement('section'); box.className='rw-set';
+      box.innerHTML='<h3>While driving</h3><label class="rw-set-row"><span>Movable Stop button<small class="rw-muted" style="display:block;font-weight:400">A Stop button you can drag anywhere on the screen</small></span><span class="switch"><input type="checkbox" id="rwFloatStop"'+(floatOn()?' checked':'')+'><span class="switch-track"></span><span class="switch-thumb"></span></span></label>';
+      const ref=document.querySelector('.rw-set'); (ref&&ref.parentNode?ref.parentNode:slot.parentNode).insertBefore(box,ref?ref.nextSibling:slot.nextSibling);
+      box.querySelector('#rwFloatStop').addEventListener('change',e=>{ try{ localStorage.setItem(KEY,e.target.checked?'1':'0'); }catch(err){} apply(); toast(e.target.checked?'Movable Stop button on':'Stop is on the driving panel'); });
+    }
+  })();
+
+  /* ---------------- Contact page: Nearby button ---------------- */
+  (function nearby(){
+    if(typeof window.renderContactView!=='function') return;
+    const o=window.renderContactView;
+    window.renderContactView=function(){
+      const r=o.apply(this,arguments);
+      try{
+        const body=document.getElementById('contactViewBody');
+        const c=(typeof contacts!=='undefined'&&typeof contactViewId!=='undefined')?contacts.find(x=>x.id===contactViewId):null;
+        if(!body||!c||body.querySelector('.rw-nearby')||c.lat==null) return r;
+        const near=contacts.filter(x=>x.id!==c.id&&x.lat!=null&&x.lng!=null).map(x=>({x,d:haversineMiles(c.lat,c.lng,x.lat,x.lng)})).filter(o=>o.d<=1).sort((a,b)=>a.d-b.d).slice(0,8);
+        const wrap=document.createElement('section'); wrap.className='rw-nearby';
+        const btn=document.createElement('button'); btn.type='button'; btn.className='rw-nearby-btn'; btn.setAttribute('aria-expanded','false');
+        btn.innerHTML='<span class="rw-nb-ic" aria-hidden="true"></span><span class="rw-nb-t">Nearby</span><span class="rw-nb-n">'+(near.length?near.length+(near.length===1?' person':' people')+' within a mile':'No one else within a mile')+'</span><span class="rw-nb-chev" aria-hidden="true">›</span>';
+        const card=document.createElement('div'); card.className='rw-nearby-card'; card.hidden=window.__rwNbOpen!==c.id; if(!card.hidden){ wrap.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+        const st=x=>(window.rwNextText&&window.rwNextText(x))||(window.rwLastVisitText?window.rwLastVisitText(x):'');
+        card.innerHTML=near.map(o=>'<button type="button" class="rw-nb-row" data-id="'+esc(o.x.id)+'"><span class="rw-nb-av">'+esc((o.x.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span><span class="rw-nb-main"><b>'+esc(o.x.name||'')+'</b><small>'+esc(st(o.x))+'</small></span><span class="rw-dpill">'+(o.d<0.1?'<0.1':o.d.toFixed(1))+' mi</span></button>').join('')+
+          (near.length?'<div class="rw-nb-actions"><button type="button" class="rw-primary rw-nb-trip">Plan a trip with them</button><button type="button" class="rw-secondary rw-nb-map">See on map</button></div>':'');
+        btn.addEventListener('click',()=>{ const open=card.hidden; card.hidden=!open; window.__rwNbOpen=open?c.id:null; btn.setAttribute('aria-expanded',open?'true':'false'); wrap.classList.toggle('open',open); });
+        card.addEventListener('click',e=>{
+          const row=e.target.closest('.rw-nb-row'); if(row){ openContactView(row.dataset.id); return; }
+          if(e.target.closest('.rw-nb-trip')){
+            const ids=[c.id].concat(near.map(o=>o.x.id));
+            try{ closeContactView(); }catch(err){}
+            const t=document.querySelector('.tab-btn[data-tab=trip]'); if(t) t.click();
+            setTimeout(()=>{ try{ ids.forEach(id=>tripStopIds.add(id)); renderTripPlanner(); }catch(err){} toast('Added '+ids.length+' people – now set where you start and finish'); },400);
+            return;
+          }
+          if(e.target.closest('.rw-nb-map')){
+            try{ closeContactView(); }catch(err){} try{ closeSiblingPages&&closeSiblingPages('none'); }catch(err){}
+            const t=document.querySelector('.tab-btn[data-tab=map]'); if(t) t.click();
+            setTimeout(()=>{ try{ if(typeof gMap!=='undefined'&&gMap){ gMap.panTo({lat:c.lat,lng:c.lng}); gMap.setZoom(15); } else if(typeof map!=='undefined'&&map) map.flyTo([c.lat,c.lng],15,{duration:0.7}); }catch(err){} },350);
+          }
+        });
+        wrap.appendChild(btn); wrap.appendChild(card);
+        const anchor=body.querySelector('.rw-mapcard')||body.querySelector('.rw-addr-zone');
+        if(anchor) anchor.after(wrap); else body.appendChild(wrap);
+      }catch(e){}
+      return r;
+    };
+  })();
+
+  /* ---------------- Trip planner: tidy From/To card ---------------- */
+  (function fromTo(){
+    const box=document.querySelector('#tripPanel .rw-fromto'), swap=document.getElementById('tripSwapBtn'), gps=document.getElementById('tripGpsBtn');
+    if(box&&swap) box.appendChild(swap);
+    if(box&&gps) box.appendChild(gps);
+    const pt=document.getElementById('tripPlanBtnRow'); /* nothing to move otherwise */
+  })();
+
+  /* ---------------- Planned trip: Visited on every stop ---------------- */
+  (function tripVisits(){
+    if(typeof window.renderTripResult!=='function') return;
+    const panel=document.getElementById('tripPanel');
+    const fmt=t=>new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    function decorate(){
+      if(!panel||!panel.classList.contains('trip-ready')||!window.rwVisitedToday) return;
+      const rows=[...panel.querySelectorAll('#tripResult .trip-result-item[data-cid]')];
+      if(!rows.length) return;
+      const people=rows.map(r=>contacts.find(x=>x.id===r.getAttribute('data-cid'))).filter(Boolean);
+      const done=people.filter(c=>window.rwVisitedToday(c)).length;
+      let firstOpen=null;
+      rows.forEach(row=>{
+        const c=contacts.find(x=>x.id===row.getAttribute('data-cid')); if(!c) return;
+        const v=window.rwVisitedToday(c);
+        row.classList.toggle('rw-stop-done',v);
+        if(!v&&!firstOpen) firstOpen=row;
+        let b=row.querySelector('.rw-tvisit');
+        if(!b){ b=document.createElement('button'); b.type='button'; b.className='rw-tvisit'; const host=row.querySelector('.rw-eta')||row.querySelector('strong'); (host&&host.parentNode?host.parentNode:row).appendChild(b);
+          b.addEventListener('click',e=>{ e.stopPropagation(); visit(row.getAttribute('data-cid')); }); }
+        b.textContent=v?'✓ Visited':'Mark visited'; b.classList.toggle('done',v); b.disabled=v;
+      });
+      rows.forEach(r=>r.classList.toggle('rw-stop-next',r===firstOpen));
+      let prog=panel.querySelector('.rw-tprog');
+      const sx=panel.querySelector('.sx');
+      if(!prog&&sx){ prog=document.createElement('div'); prog.className='rw-tprog'; sx.after(prog); }
+      if(prog){ prog.innerHTML='<div class="rw-tprog-t"><span>Today’s visits</span><b>'+done+' of '+people.length+'</b></div><div class="rw-tprog-bar">'+people.map((c,i)=>'<span class="'+(window.rwVisitedToday(c)?'on':'')+'"></span>').join('')+'</div>'; }
+    }
+    async function visit(cid){
+      const c=contacts.find(x=>x.id===cid); if(!c||!window.rwMarkVisited) return;
+      try{ await window.rwMarkVisited(c); }catch(e){ toast('Could not save - check your connection and try again.'); return; }
+      try{ navigator.vibrate&&navigator.vibrate(25); }catch(e){}
+      try{ renderTripResult(); }catch(e){}
+      showSaved(c);
+    }
+    function showSaved(c){
+      const rows=[...panel.querySelectorAll('#tripResult .trip-result-item[data-cid]')];
+      const people=rows.map(r=>contacts.find(x=>x.id===r.getAttribute('data-cid'))).filter(Boolean);
+      const done=people.filter(p=>window.rwVisitedToday(p)).length;
+      const next=people.find(p=>!window.rwVisitedToday(p));
+      const old=document.querySelector('.rw-vsaved'); if(old) old.remove();
+      const ov=document.createElement('div'); ov.className='rw-vsaved'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Visit saved');
+      const nm=esc((c.name||'').split(' ')[0]||c.name||'');
+      ov.innerHTML='<div class="rw-vs-in"><div class="rw-vs-check" aria-hidden="true">✓</div><h2>Visit with '+nm+' saved</h2><p>'+done+' of '+people.length+' visits done today</p>'+
+        '<div class="rw-tprog-bar rw-vs-bar">'+people.map(p=>'<span class="'+(window.rwVisitedToday(p)?'on':'')+'"></span>').join('')+'</div>'+
+        '<div class="rw-vs-q">Come back to '+nm+'</div><div class="rw-nextopts">'+[['In 1 week',7],['In 2 weeks',14],['In 1 month',30]].map(o=>'<button type="button" data-d="'+o[1]+'">'+o[0]+'</button>').join('')+'<button type="button" data-d="pick">Pick a date…</button></div>'+
+        '<div class="rw-vs-foot">'+(next?'<a class="rw-primary rw-vs-next" target="_blank" rel="noopener" href="'+esc(directionsUrl(next))+'"><span>Next: '+esc(next.name||'')+'</span><small>Directions</small></a>':'<button type="button" class="rw-primary rw-vs-done">All visits done 🎉</button>')+
+        '<button type="button" class="rw-secondary rw-vs-note">Add a note about this visit</button><button type="button" class="rw-link rw-vs-close">Back to the trip</button></div></div>';
+      document.body.appendChild(ov);
+      const close=()=>ov.remove();
+      ov.querySelector('.rw-vs-close').addEventListener('click',close);
+      const dn=ov.querySelector('.rw-vs-done'); if(dn) dn.addEventListener('click',close);
+      ov.querySelector('.rw-vs-note').addEventListener('click',()=>{ close(); try{ openNotes(c.id); }catch(e){} });
+      ov.querySelectorAll('.rw-nextopts button').forEach(b=>b.addEventListener('click',async()=>{
+        if(b.dataset.d==='pick'){ close(); if(window.rwOpenNextSheet) window.rwOpenNextSheet(c); return; }
+        const d0=new Date(); d0.setHours(12,0,0,0); const ts=d0.getTime()+Number(b.dataset.d)*86400000;
+        try{ await updateContact(c.id,{nextVisit:ts}); c.nextVisit=ts; ov.querySelectorAll('.rw-nextopts button').forEach(x=>x.classList.toggle('on',x===b)); toast('Next visit saved'); }catch(e){ toast('Could not save'); }
+      }));
+    }
+    const o=window.renderTripResult;
+    window.renderTripResult=function(){ const r=o.apply(this,arguments); try{ decorate(); }catch(e){} return r; };
+    if(panel) new MutationObserver(()=>setTimeout(()=>{ try{ decorate(); }catch(e){} },40)).observe(panel,{attributes:true,attributeFilter:['class']});
+    const tr=document.getElementById('tripResult');
+    if(tr) new MutationObserver(m=>{ if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains('rw-tvisit')&&!n.classList.contains('rw-tprog')))) setTimeout(()=>{ try{ decorate(); }catch(e){} },30); }).observe(tr,{childList:true});
+  })();
+
+  /* ---------------- Planned trip: clear Waze / Google Maps buttons ---------------- */
+  (function navButtons(){
+    const tr=document.getElementById('tripResult'); if(!tr) return;
+    const fix=()=>{ tr.querySelectorAll('.navtile').forEach(a=>{ if(a.dataset.rw) return; a.dataset.rw='1'; const sp=a.querySelector('span'); if(sp){ sp.textContent=a.classList.contains('nt-wz')?'Open in Waze':'Open in Google Maps'; } }); };
+    new MutationObserver(fix).observe(tr,{childList:true,subtree:true}); fix();
+  })();
 })();
 
 </script>
