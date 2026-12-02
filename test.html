@@ -2784,6 +2784,14 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 #tripRouteMapWrap{animation:rvOpenIn .18s ease}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style id="redesign-2026-early">/* Loaded first, before the page draws: never show the old welcome screen
+   or the old header photo while the new design is being set up. If the new
+   design ever failed to load, the old screen comes back after 2 seconds. */
+#welcomeScreen:not(.rw-welcome)>*{opacity:0; animation:rwFallbackShow 0s 2s forwards}
+#welcomeScreen:not(.rw-welcome){background:#fff !important; background-image:none !important}
+@keyframes rwFallbackShow{to{opacity:1}}
+#appScreen .topbar-logo img{visibility:hidden}
+</style>
 </head>
 <body>
 
