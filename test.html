@@ -9342,6 +9342,58 @@ html:not(#rwg) #installModal .dl-ol li svg{width:18px !important; height:18px !i
 html:not(#rwg) #installModal .dl-note{text-align:center !important; margin-top:12px !important}
 html:not(#rwg) #installModal .dl-done{height:48px !important; margin-top:10px !important; background:#F3F1EC !important; color:var(--rw-deep) !important; font-size:15.5px !important}
 
+/* ==========================================================
+   Planned trip: compact stop cards
+   ========================================================== */
+html:not(#rwt) #tripResult .trip-result-item{padding:10px 10px 10px 12px !important; gap:10px !important; align-items:center !important; min-height:0 !important}
+html:not(#rwt) #tripResult .trip-row-wrap{margin-bottom:8px !important}
+html:not(#rwt) #tripResult .trip-num{width:26px !important; height:26px !important; min-width:26px !important; font-size:12.5px !important; border-width:2px !important}
+html:not(#rwt) #tripResult .trip-result-item strong{font-size:15.5px !important; margin-bottom:1px !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* time and distance on one short line; the address on one line */
+html:not(#rwt) #tripResult .rw-eta{display:inline !important; font-size:13px !important; margin-right:0 !important}
+html:not(#rwt) #tripResult .trip-result-item .muted{display:inline; font-size:0 !important; line-height:1.35}
+html:not(#rwt) #tripResult .trip-result-item .muted .pm-dist{font-size:13px !important; color:var(--rw-muted) !important}
+html:not(#rwt) #tripResult .trip-result-item .rw-eta+.muted .pm-dist::before{content:" · "}
+html:not(#rwt) #tripResult .trip-result-item .muted .addr-flex{display:flex !important; align-items:center; gap:4px; min-width:0; margin-top:2px; font-size:13px !important; color:var(--rw-muted)}
+html:not(#rwt) #tripResult .trip-result-item .muted .addr-flex>span:first-child{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+html:not(#rwt) #tripResult .trip-copy-btn{width:24px !important; height:24px !important; min-width:24px !important; padding:0 !important}
+html:not(#rwt) #tripResult .trip-copy-btn svg{width:14px !important; height:14px !important}
+html:not(#rwt) #tripResult .rw-tvisit{height:28px !important; margin-top:6px !important; padding:0 11px !important; font-size:13px !important; border-radius:14px !important}
+/* the right side: small round buttons, a slim visit-time control */
+html:not(#rwt) #tripResult .trip-right{display:flex !important; flex-direction:column !important; align-items:flex-end !important; gap:6px !important; flex:none}
+html:not(#rwt) #tripResult .trip-btns{display:flex !important; gap:6px !important}
+html:not(#rwt) #tripResult .call-trip,html:not(#rwt) #tripResult .trip-waze-btn{width:34px !important; height:34px !important; min-width:34px !important; min-height:34px !important; padding:0 !important; border-radius:17px !important; display:flex !important; align-items:center; justify-content:center}
+html:not(#rwt) #tripResult .call-trip svg{width:16px !important; height:16px !important}
+html:not(#rwt) #tripResult .trip-waze-btn svg{width:34px !important; height:34px !important; border-radius:10px}
+html:not(#rwt) #tripResult .trip-vt{height:28px !important; padding:0 2px !important; gap:0 !important; border-radius:14px !important}
+html:not(#rwt) #tripResult .trip-vt .vt-b{width:26px !important; height:26px !important; min-width:26px !important; font-size:15px !important; padding:0 !important}
+html:not(#rwt) #tripResult .trip-vt .vt-v{font-size:12.5px !important; padding:0 4px !important; gap:3px !important}
+html:not(#rwt) #tripResult .trip-vt .vt-v svg{width:12px !important; height:12px !important}
+html:not(#rwt) #tripResult .trip-grip{width:16px !important; min-width:16px !important; margin-left:-2px}
+/* start row: one slim line */
+html:not(#rwt) #tripResult .trip-result-item.tr-first{padding-top:8px !important; padding-bottom:8px !important}
+html:not(#rwt) #tripResult .trip-result-item.tr-first .muted{display:none !important}
+html:not(#rwt) #tripResult .rw-rowfoot{display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap}
+html:not(#rwt) #tripResult .rw-rowfoot .rw-tvisit{margin-top:0 !important}
+html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{margin:0 !important}
+html:not(#rwt) #tripResult .rw-rowfoot{flex-wrap:nowrap; gap:6px}
+html:not(#rwt) #tripResult .rw-rowfoot .rw-footbtns{margin-left:auto !important; gap:6px !important}
+html:not(#rwt) #tripResult .trip-result-item[data-cid] .trip-right:not(:has(*:not(:empty))){display:none !important}
+html:not(#rwt) #tripResult .trip-result-item[data-cid] .trip-right:empty{display:none !important}
+html:not(#rwt) #tripResult .rw-rowfoot .rw-tvisit{white-space:nowrap !important; flex:none; padding:0 10px !important; font-size:12.5px !important}
+html:not(#rwt) #tripResult .rw-rowfoot .trip-vt .vt-v svg{display:none !important}
+html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
+@media (max-width:370px){
+  html:not(#rwt) #tripResult .rw-rowfoot{gap:4px}
+  html:not(#rwt) #tripResult .rw-rowfoot .rw-tvisit:not(.done){font-size:0 !important; padding:0 9px !important}
+  html:not(#rwt) #tripResult .rw-rowfoot .rw-tvisit:not(.done)::before{content:"✓ Visit"; font-size:12.5px}
+  html:not(#rwt) #tripResult .rw-rowfoot .trip-vt .vt-b{width:22px !important; min-width:22px !important}
+  html:not(#rwt) #tripResult .rw-rowfoot .trip-vt .vt-v{padding:0 2px !important; font-size:12px !important}
+  html:not(#rwt) #tripResult .call-trip,html:not(#rwt) #tripResult .trip-waze-btn{width:30px !important; height:30px !important; min-width:30px !important; min-height:30px !important}
+  html:not(#rwt) #tripResult .trip-waze-btn svg{width:30px !important; height:30px !important}
+  html:not(#rwt) #tripResult .trip-result-item{padding-right:6px !important}
+}
+
 </style>
 <script id="redesign-2026-js">
 /* REDESIGN 2026: the person's page gets one row of four labeled buttons
@@ -11035,6 +11087,20 @@ html:not(#rwg) #installModal .dl-done{height:48px !important; margin-top:10px !i
     const place=()=>{ ['.detour-toggle','.map-fs','.recenter-btn'].forEach(s=>{ const b=wrap.querySelector(s); if(b&&b.parentNode!==col&&!b.classList.contains('tp-on')&&!b.classList.contains('tp-dt')) col.appendChild(b); }); };
     new MutationObserver(place).observe(wrap,{childList:true,subtree:true}); place();
   })();
+})();
+
+/* Compact trip stops: Mark visited and the visit time share one small row */
+(function(){
+  const tr=document.getElementById('tripResult'); if(!tr) return;
+  const arrange=()=>{ tr.querySelectorAll('.trip-result-item[data-cid]').forEach(row=>{
+    const content=row.querySelector(':scope>div[style*="flex:1"]')||row.querySelector('.rw-eta')&&row.querySelector('.rw-eta').parentElement;
+    const vt=row.querySelector('.trip-vt'), mv=row.querySelector('.rw-tvisit'); if(!content||!vt) return;
+    let foot=content.querySelector('.rw-rowfoot'); if(!foot){ foot=document.createElement('div'); foot.className='rw-rowfoot'; content.appendChild(foot); }
+    if(mv&&mv.parentNode!==foot) foot.appendChild(mv);
+    if(vt.parentNode!==foot) foot.appendChild(vt);
+    const btns=row.querySelector('.trip-btns'); if(btns&&btns.parentNode!==foot){ btns.classList.add('rw-footbtns'); foot.appendChild(btns); }
+  }); };
+  let t=null; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(arrange,20); }).observe(tr,{childList:true,subtree:true}); arrange();
 })();
 
 </script>
