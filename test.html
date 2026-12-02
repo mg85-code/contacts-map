@@ -8546,6 +8546,117 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
 #chatWindow .chat-input,#helpWindow .chat-input{border:0 !important; background:transparent !important; box-shadow:none !important; outline:0 !important}
 #chatWindow .chat-input-wrap:focus-within,#helpWindow .chat-input-wrap:focus-within{box-shadow:0 0 0 2px var(--rw-green) !important}
 
+/* ---------- One font everywhere: Rubik (Hebrew tagline keeps its serif) ----------
+   The :not(#x) parts only raise this rule's priority above older, very
+   specific font rules; they don't change which elements it applies to. */
+html:not(#rw1):not(#rw2):not(#rw3) body{font-family:var(--rw-font) !important}
+html:not(#rw1):not(#rw2):not(#rw3) body *{font-family:inherit !important}
+html:not(#rw1):not(#rw2):not(#rw3) body .leaflet-container{font-family:var(--rw-font) !important}
+html:not(#rw1):not(#rw2):not(#rw3):not(#rw4) body [lang="he"],
+html:not(#rw1):not(#rw2):not(#rw3):not(#rw4) body [lang="he"] *,
+html:not(#rw1):not(#rw2):not(#rw3):not(#rw4) body .rw-whe,
+html:not(#rw1):not(#rw2):not(#rw3):not(#rw4) body .rw-mhe,
+html:not(#rw1):not(#rw2):not(#rw3):not(#rw4) body .topbar-title-he,
+html:not(#rw1):not(#rw2):not(#rw3):not(#rw4) body .topbar-title-he *{font-family:'Frank Ruhl Libre','Times New Roman',serif !important}
+
+/* ==========================================================
+   Fits any screen: small phones, big phones, tablets, computers.
+   ========================================================== */
+/* --- Map screen: the map always fills the width; the buttons under it stay a comfortable width --- */
+#appScreen>.wrap{max-width:none !important}
+#appScreen>.wrap>.workspace>div>.panel:first-child>#openNearBtn,
+#appScreen>.wrap>.workspace>div>.panel:first-child>#nearSheet,
+#appScreen>.wrap>.workspace>div>.panel:first-child>#startDrivingTop,
+#appScreen>.wrap>.workspace>div>.panel:first-child>#tripMapActions{max-width:560px; margin-left:auto !important; margin-right:auto !important}
+#appScreen>.wrap>.footer{max-width:560px; margin-left:auto !important; margin-right:auto !important}
+
+/* --- Header: the name never runs under the AI button --- */
+#appScreen>.topbar .topbar-title{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#appScreen>.topbar>*:has(.topbar-title){min-width:0; flex:1 1 auto}
+@media (max-width:370px){
+  #appScreen>.topbar .topbar-title{font-size:18px !important}
+  #appScreen>.topbar .topbar-title-he{font-size:12px !important; letter-spacing:.12em !important}
+  #appScreen>.topbar .topbar-logo{width:34px !important; height:34px !important}
+  .ai-top,#aiTopBtn{min-width:44px !important; padding:0 10px !important}
+  .ai-top>*:not(svg),#aiTopBtn>*:not(svg){display:none !important}
+  .ai-top,#aiTopBtn{font-size:0 !important}
+}
+
+/* --- Contacts list: text stops before the Call button --- */
+#contactList .contact-open,#contactList .contact-head,#contactList .contact-head>div{min-width:0}
+#contactList .contact-addr{max-width:100%}
+@media (max-width:370px){
+  #contactsOverlay .sort-bar .dist-btn{font-size:13px !important; white-space:normal !important; line-height:1.15; padding:4px 6px !important}
+  #nearSheet .sort-bar .dist-btn{font-size:14px !important}
+  #contactViewBody .rw-act{font-size:12px; min-height:68px}
+}
+
+/* --- Contact page: the sand header reaches both edges on wide screens --- */
+#contactViewOverlay{overflow-x:hidden}
+#contactViewBody .rw-hero{
+  margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+  padding-left:calc(50vw - 50% + 20px) !important; padding-right:calc(50vw - 50% + 20px) !important;
+}
+#contactViewBody .rw-hero .cv-corner-row{right:calc(50vw - 50% + 14px) !important}
+@media (min-width:700px){ #contactViewBody .rw-hero{border-radius:0 0 50% 50% / 0 0 60px 60px} }
+
+/* --- Driving: the alert and the panel stay a readable width on big screens --- */
+#alertBanner{max-width:540px; margin-left:auto !important; margin-right:auto !important}
+#drivingOverlay>div:last-child{padding-left:max(16px,calc(50% - 290px)) !important; padding-right:max(16px,calc(50% - 290px)) !important}
+
+/* --- Sheets and the menu on big screens --- */
+@media (min-width:700px){
+  .rw-sheet,.rw-wpanel{border-radius:24px !important; bottom:24px !important; left:24px; right:24px}
+  .rw-sheet:not(.rw-sheet-short){top:6% !important}
+}
+/* --- Driving on small phones --- */
+@media (max-width:400px){
+  #alertBanner::after{display:none}
+  #drivingOverlay .drive-head>div>div{font-size:17px !important}
+  #drivingOverlay .drive-head svg.ic{display:none}
+  #alertName{font-size:19px !important}
+  #alertBanner .alert-head-row b{display:none !important}
+}
+@media (max-height:700px){
+  #drivingOverlay>div:last-child{max-height:30%}
+  #alertCall,#alertDir{min-height:44px !important}
+  #dismissAlert,#dismissAllAlerts{min-height:34px !important}
+}
+/* Driving: the map uses the full width on tablets and computers */
+#drivingOverlay.open>#driveMap,#drivingOverlay.open>div:last-child{max-width:none !important; width:100% !important; margin-left:0 !important; margin-right:0 !important; box-sizing:border-box}
+
+/* ---------- Visits ---------- */
+.rw-lastv{margin-top:6px; font-size:14px; font-weight:700; color:#5C5442}
+.rw-lastv.rw-lastv-due{color:#B5473A}
+.rw-lastv.rw-lastv-recent{color:#1F7A4D}
+#contactViewBody .rw-visit-wrap{display:flex; gap:8px; margin-top:10px}
+#contactViewBody .rw-visit-btn{flex:1; height:54px; border:0; border-radius:16px; background:#FBF1D9; color:var(--rw-deep); font-family:var(--rw-font); font-size:17px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px}
+#contactViewBody .rw-visit-btn span{font-size:19px}
+#contactViewBody .rw-visit-btn.done{background:#E8F1EC; color:#1F7A4D; cursor:default}
+#contactViewBody .rw-visit-btn:disabled{opacity:.6}
+#contactViewBody .rw-visit-undo{flex:none; height:54px; padding:0 18px; border:0; border-radius:16px; background:#fff; color:var(--rw-muted); font-family:var(--rw-font); font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 2px 10px rgba(20,40,30,.06)}
+#contactViewBody .rw-visits{margin-top:12px; background:#fff; border:1px solid var(--rw-line); border-radius:16px; padding:12px 16px}
+#contactViewBody .rw-visits-h{font-size:13px; font-weight:700; color:var(--rw-muted)}
+#contactViewBody .rw-visits ul{list-style:none; margin:6px 0 0; padding:0}
+#contactViewBody .rw-visits li{display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--rw-line); font-size:16px}
+#contactViewBody .rw-visits li:first-child{border-top:0}
+#contactViewBody .rw-visits li>span:first-child{flex:1; font-weight:600}
+#contactViewBody .rw-visits-ago{color:var(--rw-muted); font-size:14px}
+#contactViewBody .rw-visit-x{width:32px; height:32px; border:0; border-radius:16px; background:var(--rw-soft); color:var(--rw-muted); font-size:18px; cursor:pointer}
+#contactViewBody .rw-visits p{margin:6px 0 0; color:var(--rw-muted); font-size:15px}
+#contactViewBody .rw-visits-more{margin-top:6px; border:0; background:transparent; color:var(--rw-green); font-family:var(--rw-font); font-weight:700; font-size:15px; padding:6px 0; cursor:pointer}
+#contactList .rw-lastline{font-size:13px; font-weight:600; color:var(--rw-muted); margin-top:1px}
+#contactList .rw-lastline.rw-lastv-due{color:var(--rw-gold-text)}
+#contactList .rw-lastline.rw-lastv-recent{color:#1F7A4D}
+#contactsOverlay .sort-bar.rw-3{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+#contactsOverlay .sort-bar.rw-3 .dist-btn{font-size:13px !important; white-space:normal !important; line-height:1.15; padding:4px 4px !important}
+#contactsOverlay .sort-bar.rw-3 .dist-btn svg{display:none}
+.photo-marker.rw-v-recent{box-shadow:0 0 0 3px #22A06B,0 2px 6px rgba(0,0,0,.25) !important}
+.photo-marker.rw-v-due{box-shadow:0 0 0 3px #E8763C,0 2px 6px rgba(0,0,0,.25) !important}
+.rw-alert-last{font-size:13px; font-weight:700; color:var(--rw-muted); margin-top:2px}
+.rw-alert-last.rw-lastv-due{color:#B5473A}
+.rw-alert-last.rw-lastv-recent{color:#1F7A4D}
+
 </style>
 <script id="redesign-2026-js">
 /* REDESIGN 2026: the person's page gets one row of four labeled buttons
@@ -9368,6 +9479,199 @@ function needsVerify(u){ if(!u||u.emailVerified) return false; if((u.email||'').
   const fe=document.getElementById('firebaseError');
   if(fe){ const note=document.createElement('p'); note.className='rw-wwarn'; note.hidden=true; note.textContent='The backup service can’t be reached right now. Check your internet connection.'; hero.appendChild(note);
     const sync=()=>{ note.hidden=!fe.classList.contains('show'); }; sync(); new MutationObserver(sync).observe(fe,{attributes:true,attributeFilter:['class']}); }
+})();
+
+
+/* ==========================================================
+   AI help through your own server (MAILER_URL + "/ai").
+   The Gemini key now lives only on Cloudflare as GEMINI_KEY,
+   so phones never download it. The help window works as before.
+   ========================================================== */
+(function(){
+  if(typeof window.geminiAttempt!=='function'||typeof MAILER_URL==='undefined') return;
+  window.geminiAttempt=async function(model,contents,withSystem){
+    let token='';
+    try{ if(currentUser&&currentUser.getIdToken) token=await currentUser.getIdToken(); }catch(e){}
+    const body={model:model,contents:contents,idToken:token};
+    if(withSystem&&typeof HELP_SYSTEM_PROMPT!=='undefined') body.system_instruction={parts:[{text:HELP_SYSTEM_PROMPT}]};
+    const ctl=('AbortController' in window)?new AbortController():null;
+    const timer=ctl?setTimeout(()=>{ try{ctl.abort();}catch(e){} },25000):null;
+    let r;
+    try{ r=await fetch(MAILER_URL+'/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}); }
+    finally{ if(timer) clearTimeout(timer); }
+    let data={}; try{ data=await r.json(); }catch(e){}
+    if(!r.ok){
+      const code=data&&data.error;
+      let msg=(code&&code.message)||'';
+      if(code==='nokey') msg='API key not valid - the help assistant is not set up yet';
+      else if(code==='cap') msg='API key not valid - daily limit reached, please try again tomorrow';
+      else if(code==='auth') msg='Please log in again to use the help assistant';
+      const err=new Error('gemini '+r.status); err.status=r.status; err.googleMessage=String(msg||''); err.rwCode=typeof code==='string'?code:''; throw err;
+    }
+    const cand=data&&data.candidates&&data.candidates[0];
+    const parts=(cand&&cand.content&&cand.content.parts)||[];
+    const text=parts.map(p=>p.text||'').join('').trim();
+    if(!text){ const err=new Error('empty reply'); err.status=0; err.googleMessage='empty:'+((cand&&cand.finishReason)||'none'); throw err; }
+    return text;
+  };
+  /* friendly lines for the server's own answers */
+  if(typeof window.helpErrorMessage==='function'){
+    const origMsg=window.helpErrorMessage;
+    window.helpErrorMessage=function(e){
+      const c=e&&e.rwCode;
+      if(c==='nokey') return 'The help assistant isn’t available yet. Please check back soon.';
+      if(c==='cap') return 'You’ve asked a lot of questions today - please try again tomorrow.';
+      if(c==='auth') return 'Please log out and back in, then ask me again.';
+      if(e&&/API key not valid|App keys/i.test(e.googleMessage||'')) return 'The help assistant isn’t available right now. Please try again later.';
+      const t=origMsg.apply(this,arguments);
+      return /App keys|admin/i.test(t)?'The help assistant isn’t available right now. Please try again later.':t;
+    };
+  }
+  /* the assistant is "on" for everyone; the server says if it isn't set up */
+  if(typeof window.loadAppKeys==='function'){
+    const orig=window.loadAppKeys;
+    window.loadAppKeys=async function(){ const r=await orig.apply(this,arguments); try{ appKeys.gemini='server'; }catch(e){} rwAiStatus(); return r; };
+  }
+  try{ if(typeof appKeys!=='undefined'&&appKeys) appKeys.gemini='server'; }catch(e){}
+  /* App keys page (admin): the AI key is no longer saved in the app */
+  function rwAiStatus(){
+    const inp=document.getElementById('aiKeyInput'); if(!inp) return;
+    const field=inp.closest('.field')||inp.parentElement;
+    if(field&&!field.dataset.rwAi){
+      field.dataset.rwAi='1';
+      field.innerHTML='<label>AI key</label><p class="muted" style="margin:6px 0 0;font-weight:600">Kept safely on your Cloudflare server (GEMINI_KEY). It is no longer saved in the app.</p>';
+    }
+  }
+  rwAiStatus();
+  const ob=new MutationObserver(rwAiStatus); const ak=document.getElementById('aiKeyInput'); if(ak&&ak.closest('[id]')) ob.observe(document.body,{childList:true,subtree:false});
+})();
+
+
+/* ==========================================================
+   NEW 2026: VISITS. "Mark as visited today" on a person's page,
+   last-visit lines in lists and the driving alert, a "Due a visit"
+   sort, and pin rings by how recent the last visit was.
+   Saved on each contact as visits:[timestamps], newest first,
+   with the same updateContact() the app already uses.
+   ========================================================== */
+(function(){
+  if(typeof renderList!=='function') return;
+  const DAY=86400000;
+  const visitsOf=c=>Array.isArray(c&&c.visits)?c.visits.filter(n=>typeof n==='number'&&n>0).sort((a,b)=>b-a):[];
+  const lastVisit=c=>{ const v=visitsOf(c); return v.length?v[0]:0; };
+  const startOfDay=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
+  function daysSince(t){ return Math.round((startOfDay(Date.now())-startOfDay(t))/DAY); }
+  function ago(t){
+    const d=daysSince(t);
+    if(d<=0) return 'today'; if(d===1) return 'yesterday'; if(d<14) return d+' days ago';
+    if(d<63) return Math.round(d/7)+' weeks ago'; if(d<365) return Math.round(d/30.4)+' months ago';
+    return 'over a year ago';
+  }
+  function state(c){ const t=lastVisit(c); if(!t) return 'never'; const d=daysSince(t); return d<=7?'recent':(d>30?'due':'mid'); }
+  const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:(new Date(t).getFullYear()!==new Date().getFullYear())?'numeric':undefined});
+  window.rwLastVisitText=c=>{ const t=lastVisit(c); return t?'Last visit: '+ago(t):'No visits yet'; };
+
+  async function saveVisits(c,list){
+    const next=list.slice(0,100);
+    await updateContact(c.id,{visits:next}); c.visits=next;
+    try{ renderList(); renderMarkers(); }catch(e){}
+  }
+  async function markVisited(c){
+    const now=Date.now();
+    try{ await saveVisits(c,[now].concat(visitsOf(c))); toast('Visit saved ✓'); try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){} }
+    catch(e){ toast('Could not save - check your connection and try again.'); }
+    try{ renderContactView(); }catch(e){}
+  }
+  async function removeVisit(c,t){
+    try{ await saveVisits(c,visitsOf(c).filter(x=>x!==t)); toast('Visit removed'); }
+    catch(e){ toast('Could not save - check your connection and try again.'); }
+    try{ renderContactView(); }catch(e){}
+  }
+
+  /* ---- a person's page ---- */
+  let showAll=false, lastId=null;
+  const origView=window.renderContactView;
+  if(typeof origView==='function') window.renderContactView=function(){
+    const r=origView.apply(this,arguments);
+    try{
+      const body=document.getElementById('contactViewBody');
+      const c=(typeof contacts!=='undefined'&&typeof contactViewId!=='undefined')?contacts.find(x=>x.id===contactViewId):null;
+      if(!body||!c||body.querySelector('.rw-visit-btn')) return r;
+      if(c.id!==lastId){ showAll=false; lastId=c.id; }
+      const hero=body.querySelector('.rw-hero'), gbtn=hero&&hero.querySelector('.rw-gbtn');
+      if(hero){ const lv=document.createElement('div'); lv.className='rw-lastv rw-lastv-'+state(c); lv.textContent=window.rwLastVisitText(c); hero.insertBefore(lv,gbtn||null); }
+      const today=visitsOf(c).find(t=>daysSince(t)===0);
+      const wrap=document.createElement('div'); wrap.className='rw-visit-wrap';
+      const btn=document.createElement('button'); btn.type='button'; btn.className='rw-visit-btn'+(today?' done':'');
+      btn.innerHTML=today?'<span aria-hidden="true">✓</span> Visited today':'<span aria-hidden="true">✓</span> Mark as visited today';
+      if(!today) btn.addEventListener('click',()=>{ btn.disabled=true; markVisited(c); });
+      else btn.setAttribute('aria-disabled','true');
+      wrap.appendChild(btn);
+      if(today){ const u=document.createElement('button'); u.type='button'; u.className='rw-visit-undo'; u.textContent='Undo'; u.addEventListener('click',()=>removeVisit(c,today)); wrap.appendChild(u); }
+      const row=body.querySelector('.rw-actions'); if(row) row.after(wrap); else body.appendChild(wrap);
+      /* the Visits card, after the notes */
+      const vs=visitsOf(c);
+      const card=document.createElement('section'); card.className='rw-visits'; card.setAttribute('aria-label','Visits');
+      const shown=showAll?vs:vs.slice(0,4);
+      card.innerHTML='<div class="rw-visits-h">Visits'+(vs.length?' ('+vs.length+')':'')+'</div>'+
+        (vs.length?'<ul>'+shown.map(t=>'<li><span>'+fmtDate(t)+'</span><span class="rw-visits-ago">'+ago(t)+'</span><button type="button" class="rw-visit-x" data-t="'+t+'" aria-label="Remove the visit on '+fmtDate(t)+'">×</button></li>').join('')+'</ul>'
+          +(vs.length>4&&!showAll?'<button type="button" class="rw-visits-more">Show all '+vs.length+'</button>':'')
+          :'<p>No visits yet. Tap “Mark as visited today” after you visit.</p>');
+      card.addEventListener('click',e=>{
+        const x=e.target.closest('.rw-visit-x');
+        if(x){ const t=Number(x.dataset.t); if(confirm('Remove the visit on '+fmtDate(t)+'?')) removeVisit(c,t); return; }
+        if(e.target.closest('.rw-visits-more')){ showAll=true; try{ renderContactView(); }catch(err){} }
+      });
+      const notes=body.querySelector('.cv-notes-card');
+      if(notes) notes.after(card); else wrap.after(card);
+    }catch(e){}
+    return r;
+  };
+
+  /* ---- contacts list: last-visit line + "Due a visit" sort ---- */
+  let sortDue=false;
+  function decorateList(){
+    const list=document.getElementById('contactList'); if(!list) return;
+    list.querySelectorAll('.contact-card[data-cid]').forEach(card=>{
+      const c=contacts.find(x=>x.id===card.getAttribute('data-cid')); if(!c) return;
+      const host=card.querySelector('.contact-open')||card; let el=host.querySelector('.rw-lastline');
+      if(!el){ el=document.createElement('div'); el.className='rw-lastline'; const a=host.querySelector('.contact-addr'); (a&&a.parentNode?a.parentNode:host).appendChild(el); }
+      const t=lastVisit(c); el.textContent=t?'Visited '+ago(t):'Not visited yet'; el.className='rw-lastline rw-lastv-'+state(c);
+    });
+    if(sortDue){
+      const cards=[...list.querySelectorAll(':scope>.contact-card[data-cid]')];
+      cards.sort((a,b)=>{ const ca=contacts.find(x=>x.id===a.dataset.cid), cb=contacts.find(x=>x.id===b.dataset.cid); return lastVisit(ca)-lastVisit(cb); });
+      cards.forEach(cd=>list.appendChild(cd));
+    }
+  }
+  const origList=window.renderList;
+  window.renderList=function(){ const r=origList.apply(this,arguments); try{ decorateList(); }catch(e){} return r; };
+  (function addSort(){
+    const bar=document.querySelector('#contactsOverlay .sort-bar'); if(!bar) return;
+    const b=document.createElement('button'); b.type='button'; b.className='dist-btn rw-due-sort'; b.textContent='Due a visit';
+    bar.appendChild(b); bar.classList.add('rw-3');
+    b.addEventListener('click',()=>{ sortDue=true; bar.querySelectorAll('.dist-btn').forEach(x=>x.classList.toggle('active',x===b)); try{ renderList(); }catch(e){} bar.querySelectorAll('.dist-btn').forEach(x=>x.classList.toggle('active',x===b)); });
+    bar.querySelectorAll('.dist-btn:not(.rw-due-sort)').forEach(x=>x.addEventListener('click',()=>{ sortDue=false; b.classList.remove('active'); },true));
+  })();
+
+  /* ---- pins: a ring by how recent the last visit was ---- */
+  const tag=(html,c)=>String(html).replace('class="photo-marker','class="photo-marker rw-v-'+state(c));
+  if(typeof window.photoIcon==='function'){ const o=window.photoIcon; window.photoIcon=function(c){ const ic=o.apply(this,arguments); try{ ic.options.html=tag(ic.options.html,c); }catch(e){} return ic; }; }
+  if(typeof window.photoMarkerHtml==='function'){ const o=window.photoMarkerHtml; window.photoMarkerHtml=function(c){ return tag(o.apply(this,arguments),c); }; }
+
+  /* ---- driving alert: last visit under the address ---- */
+  (function alertLine(){
+    const nameEl=document.getElementById('alertName'), addr=document.getElementById('alertAddrLine'); if(!nameEl||!addr) return;
+    const line=document.createElement('div'); line.className='rw-alert-last'; addr.after(line);
+    const sync=()=>{ try{
+      const banner=document.getElementById('alertBanner');
+      const cid=banner&&banner.dataset&&banner.dataset.cid;
+      let c=cid?contacts.find(x=>x.id===cid):null;
+      if(!c){ const n=(nameEl.textContent||'').trim(); c=contacts.find(x=>(x.name||'').trim()===n); }
+      line.textContent=c?window.rwLastVisitText(c):''; line.className='rw-alert-last rw-lastv-'+(c?state(c):'never');
+    }catch(e){} };
+    new MutationObserver(sync).observe(nameEl,{childList:true,characterData:true,subtree:true}); sync();
+  })();
 })();
 
 </script>
