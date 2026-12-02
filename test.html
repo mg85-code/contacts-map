@@ -8865,6 +8865,241 @@ h1,h2,h3,.rw-h,#contactViewBody .rw-hero .cv-photo-wrap+div,#tripResult h3,.rw-s
 #tripResult .rw-eta.rw-leave{background:#F3F1EC; color:var(--rw-deep)}
 #tripResult .trip-result-item strong{padding-right:0 !important}
 
+/* ==========================================================
+   Batch 3 styles
+   ========================================================== */
+/* ---- Trip planner: header stays; From/To is one slim card that stays put ---- */
+#tripOverlay.rw-plana .contacts-head{position:sticky !important; top:0; z-index:8}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto{
+  position:fixed; top:var(--rw-ftop,72px); left:10px; right:10px; max-width:560px; margin:0 auto; z-index:6;
+  background:#fff; border-radius:18px; box-shadow:0 8px 24px rgba(20,40,30,.18); padding:8px 10px; pointer-events:auto;
+}
+#tripPanel.trip-ready .rw-fromto{display:contents}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>.trip-step{background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; border-radius:0 !important; position:relative}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>.trip-step::before,#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>.trip-step::after{display:none !important}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .ts-1>div:first-child,
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .ts-1>div:nth-child(2),
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto label[for="tripDestSearch"],
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto #tripSetStartBtn,
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto #tripDestSetBtn{display:none !important}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStartLabel:empty{display:none}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStartLabel{margin:2px 0 4px 34px !important; font-size:12.5px}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .trip-inrow{margin:0 !important; padding-right:46px; align-items:center}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .ts-2 .trip-inrow{margin-top:6px !important}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStartAddr,#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripDestSearch{
+  height:46px; padding:0 36px 0 38px !important; font-size:16px !important; font-weight:400 !important; background-color:var(--rw-soft) !important; background-repeat:no-repeat !important; background-position:13px center !important; background-size:12px 12px !important;
+}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStartAddr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.5' fill='white' stroke='%2314432F' stroke-width='2.4'/%3E%3C/svg%3E") !important}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripDestSearch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='1' y='1' width='10' height='10' rx='2.5' fill='%23D9A93F'/%3E%3C/svg%3E") !important}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-gps{position:absolute; right:0; top:3px; width:40px !important; height:40px !important; min-height:40px !important; padding:0 !important; border-radius:20px !important; background:var(--rw-mint) !important; font-size:0 !important; display:flex !important; align-items:center; justify-content:center}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-gps span{display:none}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-gps svg{width:20px !important; height:20px !important; margin:0 !important}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .trip-swap{position:absolute !important; right:0 !important; top:5px !important; left:auto !important; bottom:auto !important; transform:none !important; width:40px !important; height:40px !important; margin:0 !important; border-radius:20px !important; background:#fff !important; border:1px solid var(--rw-line) !important}
+/* the panel starts below the card; the map shows in between */
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .settings-grid{padding-top:calc(var(--rw-fh,124px) + 14px) !important}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) .settings-grid>.trip-step.ts-3{margin-top:max(150px,calc(100dvh - var(--rw-ftop,72px) - var(--rw-fh,124px) - 72px - 330px)) !important}
+/* one smooth white panel, before and after From/To are set */
+html:not(#rwa) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .settings-grid>#tripStep4Hint,
+html:not(#rwa) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .settings-grid>.trip-step.ts-final{
+  margin:0 -10px !important; border-radius:0 !important; border:0 !important; border-top:1px solid var(--rw-line) !important; box-shadow:none !important; background:#fff !important; position:relative; z-index:2 !important;
+}
+html:not(#rwa) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStep4Hint>div:first-child{color:var(--rw-deep) !important; font-size:17px !important; font-weight:600 !important}
+html:not(#rwa) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .ts-final .trip-opt-summary{background:var(--rw-soft) !important; border:0 !important; border-radius:14px !important; box-shadow:none !important}
+/* map buttons sit just below the From/To card */
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMap:not(.tp-full) .leaflet-top,
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .detour-toggle:not(.tp-dt),
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .map-fs:not(.tp-on){transform:translateY(calc(var(--rw-fh,124px) + 6px))}
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .gm-bundled-control{margin-top:calc(var(--rw-fh,124px) + 6px) !important}
+/* full screen: never squeezed by the normal-size rules, and a clear way back */
+#tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMap.tp-full{position:fixed !important; inset:0 0 calc(72px + env(safe-area-inset-bottom,0px)) 0 !important; height:auto !important; z-index:99990 !important}
+#tripPanel.trip-ready #tripPreviewMap.tp-full{height:auto !important; border-radius:0 !important; box-shadow:none !important}
+#tripPanel.trip-ready #tripPreviewWrap:has(.tp-full)>div:first-child{position:static !important; z-index:auto !important}
+.map-fs.tp-on,#tripExpandBtn.tp-on{position:fixed !important; top:calc(14px + env(safe-area-inset-top,0px)) !important; left:50% !important; right:auto !important; bottom:auto !important; transform:translateX(-50%) !important; z-index:99999 !important;
+  height:44px !important; padding:0 18px !important; border-radius:22px !important; background:var(--rw-deep) !important; color:#fff !important; border:0 !important; box-shadow:0 6px 18px rgba(0,0,0,.25) !important; font-family:var(--rw-font) !important; font-size:15px !important; font-weight:500 !important; display:flex !important; align-items:center; gap:8px}
+.map-fs.tp-on svg,#tripExpandBtn.tp-on svg{stroke:#fff !important}
+.map-fs.tp-on .fs-lab::after{content:" full screen"}
+.map-fs.tp-on .fs-lab{font-size:0}
+.map-fs.tp-on .fs-lab::before{content:"Exit full screen"; font-size:15px}
+.map-fs.tp-on .fs-lab::after{content:""}
+/* map round buttons: one tidy style */
+.detour-toggle,.map-fs:not(.tp-on),.rw-distbtn{width:40px !important; height:40px !important; border-radius:20px !important; border:0 !important; background:#fff !important; color:var(--rw-deep) !important; box-shadow:0 2px 8px rgba(20,40,30,.18) !important}
+.detour-toggle.on,.rw-distbtn.on{background:var(--rw-sel-bg,#DCEFE4) !important; color:var(--rw-deep) !important; box-shadow:inset 0 0 0 1.5px #9CCBB0,0 2px 8px rgba(20,40,30,.18) !important}
+
+/* ---- Main map: distances button and labels ---- */
+#appScreen .rw-distbtn{position:absolute; left:12px; top:62px; z-index:450; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer}
+.rw-distlab span{display:inline-block; transform:translate(-50%,-50%); background:#fff; color:var(--rw-deep); font-family:var(--rw-font); font-size:12px; font-weight:600; padding:2px 7px; border-radius:10px; box-shadow:0 1px 4px rgba(20,40,30,.25); white-space:nowrap}
+
+/* ---- Planned trip: Google Maps / Waze without the boxes ---- */
+#tripResult .tripnav-tiles{display:grid !important; grid-template-columns:1fr 1fr; gap:10px !important; background:transparent !important; border:0 !important; padding:0 !important; box-shadow:none !important}
+#tripResult .navtile{background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:16px !important; box-shadow:none !important; padding:14px 10px !important; display:flex !important; flex-direction:column; align-items:center; gap:8px; font-weight:500 !important; color:var(--rw-deep) !important}
+#tripResult .navtile img,#tripResult .navtile svg,#tripResult .navtile>span:first-child{border:0 !important; box-shadow:none !important; background:transparent !important; outline:0 !important}
+#tripResult .navtile *{border:0 !important; box-shadow:none !important}
+
+/* ---- Who's near me pop-up: four matching buttons ---- */
+#personSheet .ps-actions{display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px !important}
+#personSheet .ps-btn{flex-direction:column !important; justify-content:center; align-items:center; gap:6px !important; min-height:72px !important; padding:8px 4px !important; background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:16px !important; box-shadow:0 1px 4px rgba(20,40,30,.06) !important; color:var(--rw-deep) !important}
+#personSheet .ps-btn b{font-size:13px !important; font-weight:500 !important; color:inherit !important}
+#personSheet .ps-btn>span{color:inherit !important}
+#personSheet .ps-btn>span svg{width:22px !important; height:22px !important; stroke:currentColor !important; fill:none !important}
+#personSheet .ps-wa{color:#1F8A4C !important}
+#personSheet .ps-wa>span svg{fill:currentColor !important; stroke:none !important}
+#personSheet #psCall{background:var(--rw-deep) !important; border-color:var(--rw-deep) !important; color:#fff !important}
+
+/* ---- Contacts list: calmer spacing, an even photo ring, a clean + button ---- */
+#contactList .contact-card.rw-swipe>.rw-fg{padding:14px 60px 14px 2px !important}
+#contactList .contact-head{align-items:center !important; gap:14px !important}
+#contactList .contact-card .avatar{width:48px !important; height:48px !important; border:0 !important; box-shadow:0 0 0 2px #E2B957 !important; margin:0 2px !important}
+#contactList .contact-name{font-size:16.5px !important; line-height:1.25 !important; margin:0 !important}
+#contactList .contact-addr{font-size:14px !important; line-height:1.3 !important; margin-top:2px !important}
+#contactList .rw-lastline{margin-top:3px !important; line-height:1.25}
+#contactsAddBtn{width:58px !important; height:58px !important; min-height:58px !important; padding:0 !important; border-radius:29px !important; border:0 !important; outline:0 !important; background:var(--rw-deep) !important; box-shadow:0 8px 20px rgba(20,67,47,.32) !important; display:flex !important; align-items:center; justify-content:center}
+#contactsAddBtn::before,#contactsAddBtn::after{display:none !important}
+#contactsAddBtn svg{width:24px !important; height:24px !important}
+
+/* ---- Add a contact ---- */
+#addOverlay .rw-addtitle{margin:4px 2px 14px; font-size:24px; font-weight:600; color:var(--rw-deep)}
+#addOverlay .rw-addopt{display:flex !important; align-items:center; gap:14px; width:100%; min-height:72px !important; padding:12px 14px !important; text-align:left; background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:18px !important; box-shadow:0 1px 4px rgba(20,40,30,.05) !important; color:var(--rw-ink) !important; cursor:pointer}
+#addOverlay .rw-addic{width:44px; height:44px; flex:none; border-radius:14px; background:var(--rw-mint) no-repeat center/22px}
+#addOverlay .rw-add-phone .rw-addic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314432F' stroke-width='2' stroke-linecap='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='3'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E")}
+#addOverlay .rw-add-file .rw-addic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314432F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M12 18v-6M9 15l3 3 3-3'/%3E%3C/svg%3E")}
+#addOverlay .rw-add-hand .rw-addic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314432F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E")}
+#addOverlay .rw-addtx{flex:1; display:flex; flex-direction:column; gap:2px}
+#addOverlay .rw-addtx b{font-size:16.5px; font-weight:500; color:var(--rw-ink)}
+#addOverlay .rw-addtx small{font-size:13.5px; color:var(--rw-muted); font-weight:400}
+#addOverlay .rw-addgo{color:#C9C3B6; font-size:22px}
+#addOverlay #phonePickUnsupported{font-size:13.5px !important}
+#addOverlay #formTitle{font-size:20px !important; font-weight:600 !important; color:var(--rw-deep) !important; margin-top:20px !important}
+#addOverlay .field label,#editOverlay .field label{text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; font-weight:500 !important; color:var(--rw-muted) !important}
+#addOverlay .field input,#editOverlay .field input{height:50px; font-size:16.5px !important}
+
+/* ---- Side menu: a roomier top ---- */
+#sidePanel.rw-menu .side-head{padding:calc(22px + env(safe-area-inset-top,0px)) 18px 16px !important; align-items:flex-start !important}
+#sidePanel.rw-menu .rw-mbrand{gap:12px !important; padding-top:2px}
+#sidePanel.rw-menu .rw-mbrand svg{width:30px; height:38px}
+#sidePanel.rw-menu .rw-mname{font-size:19px !important; font-weight:600 !important; line-height:1.2}
+#sidePanel.rw-menu .rw-mhe{font-size:16px !important; margin-top:3px}
+#sidePanel.rw-menu #closeSideBtn{width:40px !important; height:40px !important; min-height:40px !important; padding:0 !important; border-radius:20px !important; font-size:0 !important; display:flex !important; align-items:center; justify-content:center; border:0 !important; background:#fff !important}
+#sidePanel.rw-menu #closeSideBtn::before{content:"×"; font-size:24px; line-height:1; color:var(--rw-muted)}
+#sidePanel.rw-menu #closeSideBtn svg{display:none}
+#sidePanel.rw-menu .rw-mlists{margin-top:6px}
+
+/* ---- Get the app ---- */
+#installModal .install-card{background:#fff !important; border:0 !important; border-radius:24px !important; box-shadow:0 20px 50px rgba(20,40,30,.25) !important; padding:22px 20px 20px !important; font-family:var(--rw-font)}
+#installModal .dl-title{font-size:22px !important; font-weight:600 !important; color:var(--rw-deep) !important; text-align:left !important; margin:0 0 4px !important}
+#installModal .dl-title::after{content:"Put The Rebbe’s Waze on your home screen."; display:block; font-size:14px; font-weight:400; color:var(--rw-muted); margin-top:4px}
+#installModal .dl-x{width:40px !important; height:40px !important; min-height:40px !important; border-radius:20px !important; border:0 !important; background:var(--rw-soft) !important; box-shadow:none !important}
+#installModal .dl-grid{display:grid !important; grid-template-columns:1fr 1fr; gap:10px !important; margin-top:16px !important}
+#installModal .dl-tile{background:#fff !important; border:1px solid var(--rw-line) !important; border-radius:18px !important; box-shadow:0 1px 4px rgba(20,40,30,.06) !important; padding:16px 10px !important; display:flex !important; flex-direction:column; align-items:center; gap:8px; color:var(--rw-ink) !important; text-decoration:none}
+#installModal .dl-tile b{font-size:17px !important; font-weight:500 !important}
+#installModal .dl-ic{width:48px !important; height:48px !important; border-radius:14px !important; background:var(--rw-mint) !important; display:flex !important; align-items:center; justify-content:center; border:0 !important; box-shadow:none !important}
+#installModal .dl-ic svg{width:26px !important; height:26px !important}
+#installModal .dl-chip{background:var(--rw-deep) !important; color:#fff !important; border:0 !important; border-radius:14px !important; padding:5px 14px !important; font-size:13.5px !important; font-weight:500 !important}
+#installModal .dl-steps{background:var(--rw-soft) !important; border:0 !important; border-radius:16px !important; padding:14px !important; margin-top:12px !important}
+#installModal .dl-sh{font-weight:600 !important; color:var(--rw-deep) !important; font-size:15px !important}
+#installModal .dl-ol li{font-size:15px !important; font-weight:400 !important}
+#installModal .dl-ol li b{background:var(--rw-deep) !important; color:#fff !important; border:0 !important; font-weight:500 !important}
+#installModal .dl-note{color:var(--rw-muted) !important; font-size:13.5px !important; margin-top:10px !important}
+#installModal .dl-done{background:var(--rw-deep) !important; background-image:none !important; color:#fff !important; border:0 !important; border-radius:16px !important; box-shadow:none !important; font-weight:500 !important; height:52px; margin-top:14px !important}
+
+/* ==========================================================
+   Polish pass: light headers everywhere, a friendlier Ask button,
+   calmer buttons and tab bar, tidier menu footer.
+   ========================================================== */
+:root{--rw-head-bg:#FBFAF6; --rw-head-line:#ECE8DE}
+/* ---- main header ---- */
+html:not(#rwp) #appScreen>.topbar{background:var(--rw-head-bg) !important; background-image:none !important; color:var(--rw-deep) !important; border-bottom:1px solid var(--rw-head-line) !important; box-shadow:none !important; min-height:62px !important; padding:8px 12px !important}
+html:not(#rwp) #appScreen>.topbar .menu-btn{background:#F1EEE6 !important; color:var(--rw-deep) !important; width:42px !important; height:42px !important; border-radius:21px !important}
+html:not(#rwp) #appScreen>.topbar .menu-btn svg{stroke:var(--rw-deep) !important}
+html:not(#rwp) #appScreen>.topbar .topbar-logo{width:40px !important; height:40px !important; border:0 !important; background:var(--rw-deep) !important; box-shadow:0 0 0 2px #EADBB1 !important}
+html:not(#rwp) #appScreen>.topbar .topbar-title{color:var(--rw-deep) !important; font-size:18.5px !important; font-weight:600 !important; letter-spacing:0 !important}
+html:not(#rwp) #appScreen>.topbar .topbar-title-he{color:#8A6514 !important; opacity:.9}
+/* ---- the Ask button (every header) ---- */
+html:not(#rwp) #aiTopBtn,html:not(#rwp) .ai-top{background:#FBF1D9 !important; color:#6B4E0E !important; border:0 !important; box-shadow:none !important; height:40px !important; min-height:40px !important; padding:0 14px 0 11px !important; border-radius:20px !important; display:inline-flex !important; align-items:center; gap:6px; font-weight:500 !important; font-size:15px !important}
+html:not(#rwp) #aiTopBtn svg,html:not(#rwp) .ai-top svg{width:18px !important; height:18px !important}
+html:not(#rwp) #aiTopBtn svg stop,html:not(#rwp) .ai-top svg stop{stop-color:#C9A13F !important}
+html:not(#rwp) #aiTopBtn svg path,html:not(#rwp) .ai-top svg path{fill:#C9A13F}
+/* ---- page headers: same light style, title on the left ---- */
+html:not(#rwp) #tripOverlay .contacts-head{background:var(--rw-head-bg) !important; border-bottom:1px solid var(--rw-head-line) !important; justify-content:space-between !important; padding-left:18px !important}
+html:not(#rwp) #tripOverlay .contacts-head .trip-page-title{color:var(--rw-deep) !important; font-size:24px !important; font-weight:600 !important}
+html:not(#rwp) #tripOverlay .contacts-head .trip-page-title svg{display:none !important}
+html:not(#rwp) #contactsOverlay .contacts-head,html:not(#rwp) #settingsOverlay .contacts-head,html:not(#rwp) #accountOverlay .contacts-head,html:not(#rwp) #bonusesOverlay .contacts-head{background:var(--rw-head-bg) !important; border-bottom:1px solid var(--rw-head-line) !important}
+html:not(#rwp) #settingsOverlay .contacts-head>div>div,html:not(#rwp) #accountOverlay .contacts-head>div>div,html:not(#rwp) #bonusesOverlay .contacts-head>div>div{font-size:22px !important; font-weight:600 !important}
+html:not(#rwp) #contactViewOverlay .plain-topbar,html:not(#rwp) #addOverlay .plain-topbar,html:not(#rwp) #editOverlay .plain-topbar{border-bottom-color:var(--rw-head-line) !important}
+html:not(#rwp) .plain-back{font-weight:500 !important}
+
+/* ---- Map screen: the two big buttons ---- */
+html:not(#rwp) #appScreen .panel #openNearBtn.mp-row,html:not(#rwp) #appScreen .panel #startDrivingTop.mp-row{min-height:58px !important; border-radius:18px !important; font-size:16.5px !important; font-weight:500 !important; letter-spacing:.005em; padding:8px 14px 8px 8px !important; gap:12px !important}
+html:not(#rwp) #appScreen .panel #openNearBtn.mp-row{background:#fff !important; border:1px solid #E6E1D6 !important; color:var(--rw-deep) !important; box-shadow:0 1px 3px rgba(20,40,30,.05) !important}
+html:not(#rwp) #appScreen .panel #startDrivingTop.mp-row{background:var(--rw-deep) !important; color:#fff !important; box-shadow:0 6px 16px rgba(20,67,47,.22) !important}
+html:not(#rwp) #appScreen .mp-row>span:first-child,html:not(#rwp) #appScreen .mp-row .mp-ic{width:42px !important; height:42px !important; border-radius:13px !important; display:flex !important; align-items:center; justify-content:center; flex:none}
+html:not(#rwp) #appScreen #openNearBtn>span:first-child,html:not(#rwp) #appScreen #openNearBtn .mp-ic{background:var(--rw-mint) !important; color:var(--rw-deep) !important}
+html:not(#rwp) #appScreen #startDrivingTop>span:first-child,html:not(#rwp) #appScreen #startDrivingTop .mp-ic{background:rgba(255,255,255,.12) !important}
+html:not(#rwp) #appScreen .panel #startDrivingTop.mp-row svg{stroke:#F1D98F}
+/* ---- tab bar ---- */
+html:not(#rwp) .tab-bar{background:var(--rw-head-bg) !important; box-shadow:0 -1px 0 var(--rw-head-line) !important}
+html:not(#rwp) .tab-btn{font-weight:500 !important; font-size:12px !important; color:#6B746F !important; border-radius:14px !important}
+html:not(#rwp) .tab-btn svg{stroke-width:1.8 !important}
+html:not(#rwp) .tab-btn.active{background:#E6F1EA !important; color:var(--rw-deep) !important; font-weight:600 !important}
+
+/* ---- side menu: footer lower, with a thin line above ---- */
+html:not(#rwp) #sidePanel.rw-menu{display:flex !important; flex-direction:column}
+html:not(#rwp) #sidePanel.rw-menu .side-scroll{flex:1 1 auto}
+html:not(#rwp) #sidePanel.rw-menu .side-footer{margin-top:auto !important; border-top:1px solid var(--rw-head-line) !important; padding:16px 22px calc(26px + env(safe-area-inset-bottom,0px)) !important}
+html:not(#rwp) #sidePanel.rw-menu .rw-mlogout{font-weight:500 !important}
+
+/* ---- Trip planner leftovers ---- */
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto .trip-swap{top:30px !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-gps{right:50px !important; top:3px !important; width:40px !important; height:40px !important; background:transparent !important; color:var(--rw-green) !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .ts-1 .trip-inrow:not(:has(#tripStartAddr:placeholder-shown)) .rw-gps{display:none !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStartAddr:placeholder-shown{padding-right:48px !important}
+html:not(#rwp) .detour-toggle,html:not(#rwp) .map-fs:not(.tp-on){width:40px !important; height:40px !important; border-radius:20px !important; border:0 !important; background:#fff !important; color:var(--rw-deep) !important; box-shadow:0 2px 8px rgba(20,40,30,.18) !important}
+html:not(#rwp) .detour-toggle.on{background:#DCEFE4 !important; color:var(--rw-deep) !important; box-shadow:inset 0 0 0 1.5px #9CCBB0,0 2px 8px rgba(20,40,30,.18) !important}
+html:not(#rwp) .detour-toggle svg,html:not(#rwp) .map-fs svg{stroke:var(--rw-deep) !important}
+/* ---- Planned trip: time and distance on one tidy line under the name ---- */
+html:not(#rwp) #tripResult .rw-eta{display:inline !important; height:auto !important; padding:0 !important; margin:0 6px 0 0 !important; background:transparent !important; border-radius:0 !important; color:#1F6B4A !important; font-size:14px !important; font-weight:600 !important}
+html:not(#rwp) #tripResult .rw-eta.rw-leave{color:var(--rw-deep) !important}
+html:not(#rwp) #tripResult .trip-result-item strong{display:block !important; font-size:16.5px !important; font-weight:600 !important; margin-bottom:3px !important; line-height:1.25}
+html:not(#rwp) #tripResult .pm-dist{display:inline !important; font-size:13.5px !important; color:var(--rw-muted) !important; font-weight:400 !important}
+html:not(#rwp) #tripResult .pm-dist b,html:not(#rwp) #tripResult .pm-dist strong{display:inline !important; font-size:13.5px !important; font-weight:500 !important; color:var(--rw-muted) !important; margin:0 !important}
+html:not(#rwp) #tripResult .trip-result-item{padding-top:14px !important; padding-bottom:14px !important}
+/* ---- Contacts list: dividers start under the text, more breathing room ---- */
+html:not(#rwp) #contactList .contact-card{border-bottom:0 !important; position:relative}
+html:not(#rwp) #contactList .contact-card::after{content:""; position:absolute; left:66px; right:0; bottom:0; height:1px; background:var(--rw-line)}
+html:not(#rwp) #contactList .contact-card:last-child::after{display:none}
+html:not(#rwp) #contactList .contact-card.rw-swipe>.rw-fg{padding:16px 60px 16px 2px !important}
+/* ---- Trip planner: the lower sheet ---- */
+html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)){overflow:hidden !important}
+#tripPanel.trip-ready .rw-tsheet{display:contents}
+#tripPanel.trip-ready .rw-tgrab{display:none}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet{
+  position:fixed; left:0; right:0; max-width:620px; margin:0 auto; z-index:3; pointer-events:auto;
+  top:max(calc(var(--rw-ftop,72px) + var(--rw-fh,124px) + 150px), calc(100dvh - 72px - env(safe-area-inset-bottom,0px) - 380px));
+  bottom:calc(72px + env(safe-area-inset-bottom,0px));
+  background:#fff; border-radius:24px 24px 0 0; box-shadow:0 -8px 24px rgba(20,40,30,.14);
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; transition:top .28s cubic-bezier(.2,.8,.2,1);
+}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet.rw-full{top:calc(var(--rw-ftop,72px) + var(--rw-fh,124px) + 10px)}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tgrab{position:sticky; top:0; z-index:4; display:flex; justify-content:center; align-items:center; width:100%; height:26px; border:0; padding:0; background:#fff; cursor:grab; touch-action:none}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tgrab::before{content:""; width:42px; height:5px; border-radius:3px; background:#D6D1C6}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet>*{margin:0 !important; border-radius:0 !important; box-shadow:none !important; border:0 !important; background:#fff !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet>*+*:not(.rw-tgrab){border-top:1px solid var(--rw-line) !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet>.ts-3{padding-top:4px !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet>.ts-3::before{display:none !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .settings-grid{padding-top:0 !important}
+/* the map (and its buttons) must take taps, even though the space around the cards lets touches through */
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap,
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap *{pointer-events:auto}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .leaflet-marker-pane,
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .leaflet-overlay-pane svg{pointer-events:none}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .leaflet-marker-icon,
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap .leaflet-interactive{pointer-events:auto}
+/* full screen: the map (and its Exit button) above everything on the page */
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMapWrap:has(#tripRouteMap.tp-full){z-index:200 !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripRouteMap.tp-full{top:0 !important}
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .settings-grid>.trip-step:has(#tripRouteMap.tp-full){z-index:300 !important; position:relative}
+html:not(#rwp) #tripOverlay.rw-plana:has(#tripRouteMap.tp-full) #tripPanel{position:relative; z-index:300}
+html:not(#rwp) #tripOverlay.rw-plana:has(#tripPanel:not(.trip-ready)) .footer{display:none !important}
+
 </style>
 <script id="redesign-2026-js">
 /* REDESIGN 2026: the person's page gets one row of four labeled buttons
@@ -10151,6 +10386,130 @@ h1,h2,h3,.rw-h,#contactViewBody .rw-hero .cv-photo-wrap+div,#tripResult h3,.rw-s
   const o=window.renderTripResult;
   window.renderTripResult=function(){ const r=o.apply(this,arguments); try{ decorate(); }catch(e){} return r; };
   new MutationObserver(()=>{ if(panel.classList.contains('trip-ready')) setTimeout(decorate,30); else { pw.style.display='none'; delete pw.dataset.rwOn; } }).observe(panel,{attributes:true,attributeFilter:['class']});
+})();
+
+
+/* ==========================================================
+   Batch 3: trip planner layout, full screen, distances on the
+   main map, add-contact page, small touches.
+   ========================================================== */
+(function(){
+  const ov=document.getElementById('tripOverlay'), panel=document.getElementById('tripPanel');
+  if(ov&&panel){
+    const grid=panel.querySelector('.settings-grid'), t1=grid&&grid.querySelector('.ts-1'), t2=grid&&grid.querySelector('.ts-2');
+    /* From / To: one slim card that stays put while the panel moves */
+    if(t1&&t2){
+      const box=document.createElement('div'); box.className='rw-fromto';
+      grid.insertBefore(box,t1); box.appendChild(t1); box.appendChild(t2);
+      const gps=document.getElementById('tripGpsBtn'), row=t1.querySelector('.trip-inrow');
+      if(gps&&row){ gps.classList.add('rw-gps'); gps.setAttribute('aria-label','Use my location'); gps.title='Use my location'; row.appendChild(gps); }
+      const measure=()=>{
+        const h=box.getBoundingClientRect().height||124, head=ov.querySelector('.contacts-head');
+        const hh=head?head.getBoundingClientRect().height:62;
+        ov.style.setProperty('--rw-ftop',Math.round(hh+10)+'px');
+        ov.style.setProperty('--rw-fh',Math.round(h)+'px');
+      };
+      new ResizeObserver(measure).observe(box); window.addEventListener('resize',measure); measure();
+    }
+    /* after "Plan trip": open at the top, with the map in view */
+    let wasReady=panel.classList.contains('trip-ready');
+    new MutationObserver(()=>{
+      const r=panel.classList.contains('trip-ready');
+      if(r&&!wasReady){ [60,350,900].forEach(t=>setTimeout(()=>{ ov.scrollTop=0; },t)); }
+      wasReady=r;
+    }).observe(panel,{attributes:true,attributeFilter:['class']});
+    /* full screen: a clear way back */
+    const ex=document.getElementById('tripExpandBtn');
+    if(ex){ const fix=()=>{ const sp=ex.querySelector('span'); if(sp&&sp.textContent.trim()==='Close') sp.textContent='Exit full screen'; }; new MutationObserver(fix).observe(ex,{childList:true,subtree:true,characterData:true}); }
+  }
+
+  /* ---- Main map: distances from me, on / off ---- */
+  (function distances(){
+    const mapEl=document.getElementById('map'); if(!mapEl||!mapEl.parentElement) return;
+    const KEY='rw_my_dist';
+    let on=false; try{ on=localStorage.getItem(KEY)==='1'; }catch(e){}
+    const btn=document.createElement('button'); btn.type='button'; btn.className='rw-distbtn'+(on?' on':'');
+    btn.setAttribute('aria-pressed',on?'true':'false'); btn.setAttribute('aria-label','Show distances from me'); btn.title='Distances from me';
+    btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="5" r="2.4"/><path d="M7 17 17 7" stroke-dasharray="2 3"/></svg>';
+    mapEl.parentElement.appendChild(btn);
+    let lLayer=null, gItems=[];
+    function clear(){ try{ if(lLayer){ lLayer.remove(); lLayer=null; } }catch(e){} gItems.forEach(x=>{ try{ x.setMap(null); }catch(e){} }); gItems=[]; }
+    function draw(){
+      clear(); if(!on) return;
+      const me=(typeof myLoc!=='undefined')?myLoc:null;
+      if(!me){ return; }
+      const list=(typeof filteredContacts==='function'?filteredContacts():[]).filter(c=>c.onMap!==false&&c.lat!=null&&c.lng!=null)
+        .map(c=>({c,d:haversineMiles(me.lat,me.lng,c.lat,c.lng)})).sort((a,b)=>a.d-b.d).slice(0,15);
+      const lab=d=>d<0.1?'<0.1 mi':d.toFixed(1)+' mi';
+      if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google){
+        list.forEach(({c,d})=>{
+          gItems.push(new google.maps.Polyline({map:gMap,path:[{lat:me.lat,lng:me.lng},{lat:c.lat,lng:c.lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:0.8,strokeColor:'#14432F',scale:2},offset:'0',repeat:'10px'}],clickable:false}));
+          gItems.push(new google.maps.Marker({map:gMap,position:{lat:(me.lat+c.lat)/2,lng:(me.lng+c.lng)/2},icon:{path:google.maps.SymbolPath.CIRCLE,scale:0},label:{text:lab(d),color:'#14432F',fontSize:'12px',fontWeight:'600'},clickable:false,zIndex:5}));
+        });
+        return;
+      }
+      if(typeof map!=='undefined'&&map&&window.L){
+        lLayer=L.layerGroup();
+        list.forEach(({c,d})=>{
+          L.polyline([[me.lat,me.lng],[c.lat,c.lng]],{color:'#14432F',weight:2,opacity:0.7,dashArray:'4 6',interactive:false}).addTo(lLayer);
+          L.marker([(me.lat+c.lat)/2,(me.lng+c.lng)/2],{interactive:false,icon:L.divIcon({className:'rw-distlab',html:'<span>'+lab(d)+'</span>',iconSize:null})}).addTo(lLayer);
+        });
+        lLayer.addTo(map);
+      }
+    }
+    btn.addEventListener('click',e=>{ e.stopPropagation(); on=!on; btn.classList.toggle('on',on); btn.setAttribute('aria-pressed',on?'true':'false'); try{ localStorage.setItem(KEY,on?'1':'0'); }catch(err){}
+      if(on&&(typeof myLoc==='undefined'||!myLoc)) toast('Waiting for your location…'); draw(); });
+    if(typeof window.renderMarkers==='function'){ const o=window.renderMarkers; window.renderMarkers=function(){ const r=o.apply(this,arguments); try{ draw(); }catch(e){} return r; }; }
+    let last=''; setInterval(()=>{ const m=(typeof myLoc!=='undefined'&&myLoc)?myLoc.lat.toFixed(4)+','+myLoc.lng.toFixed(4):''; if(m!==last){ last=m; if(on) draw(); } },4000);
+    setTimeout(draw,1500);
+  })();
+
+  /* ---- Add a contact: three clear choices ---- */
+  (function addPage(){
+    const pick=document.getElementById('pickPhoneBtn'), file=document.getElementById('vcfInput'), hand=document.getElementById('toggleManualBtn');
+    const sub=(el,title,text,cls)=>{ if(!el||el.dataset.rw) return; el.dataset.rw='1'; el.classList.add('rw-addopt',cls);
+      const keep=[...el.childNodes].filter(n=>n.nodeType===1&&n.tagName==='INPUT');
+      el.innerHTML='<span class="rw-addic" aria-hidden="true"></span><span class="rw-addtx"><b>'+title+'</b><small>'+text+'</small></span><span class="rw-addgo" aria-hidden="true">›</span>';
+      keep.forEach(n=>el.appendChild(n)); };
+    sub(pick,'From my phone contacts','Pick people from your phone','rw-add-phone');
+    sub(file&&file.closest('label'),'From a contacts file','A .vcf file exported from your phone or email','rw-add-file');
+    sub(hand,'Type it in','Name, phone and address','rw-add-hand');
+    const panel=document.getElementById('addContactsPanel');
+    if(panel&&!panel.querySelector('.rw-addtitle')){ const h=document.createElement('h2'); h.className='rw-addtitle'; h.textContent='Add a contact'; panel.insertBefore(h,panel.firstChild); }
+  })();
+})();
+
+/* Polish: the Ask button, and the Trip header title */
+(function(){
+  document.querySelectorAll('#aiTopBtn span, .ai-top span').forEach(s=>{ if(s.textContent.trim()==='AI') s.textContent='Ask'; });
+  document.querySelectorAll('#aiTopBtn, .ai-top').forEach(b=>{ b.setAttribute('aria-label','Ask for help'); b.title='Ask for help'; });
+  const t=document.querySelector('#tripOverlay .trip-page-title');
+  if(t){ [...t.childNodes].forEach(n=>{ if(n.nodeType===3&&/Trip Planner/i.test(n.textContent)) n.textContent='Trip planner'; }); }
+})();
+
+/* Trip planner: the lower part is its own sheet with two heights.
+   It never covers the From / To card. Only its contents scroll. */
+(function(){
+  const ov=document.getElementById('tripOverlay'), panel=document.getElementById('tripPanel');
+  if(!ov||!panel) return;
+  const grid=panel.querySelector('.settings-grid'); if(!grid) return;
+  const parts=['.ts-3','#tripStep4Hint','.ts-4','.ts-final'].map(s=>grid.querySelector(':scope>'+s)).filter(Boolean);
+  if(!parts.length) return;
+  const sheet=document.createElement('div'); sheet.className='rw-tsheet';
+  const grab=document.createElement('button'); grab.type='button'; grab.className='rw-tgrab'; grab.setAttribute('aria-label','Show more or less of the list');
+  grid.insertBefore(sheet,parts[0]); sheet.appendChild(grab); parts.forEach(p=>sheet.appendChild(p));
+  let full=false;
+  const set=f=>{ full=f; sheet.classList.toggle('rw-full',f); };
+  grab.addEventListener('click',()=>{ if(!moved) set(!full); });
+  sheet.addEventListener('scroll',()=>{ if(!full&&sheet.scrollTop>8) set(true); if(full&&sheet.scrollTop<=0&&sheet.dataset.pull==='1'){} },{passive:true});
+  /* drag the handle */
+  let sy=0, moved=false, dragging=false;
+  grab.addEventListener('pointerdown',e=>{ dragging=true; moved=false; sy=e.clientY; try{ grab.setPointerCapture(e.pointerId); }catch(_){} });
+  grab.addEventListener('pointermove',e=>{ if(!dragging) return; if(Math.abs(e.clientY-sy)>6) moved=true; });
+  grab.addEventListener('pointerup',e=>{ if(!dragging) return; dragging=false; const dy=e.clientY-sy; if(moved){ if(dy<-30) set(true); else if(dy>30) set(false); } setTimeout(()=>{ moved=false; },0); });
+  /* back to half whenever the planner opens again, or a trip is planned */
+  new MutationObserver(()=>{ if(!ov.classList.contains('open')) { set(false); sheet.scrollTop=0; } }).observe(ov,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{ set(false); sheet.scrollTop=0; }).observe(panel,{attributes:true,attributeFilter:['class']});
 })();
 
 </script>
