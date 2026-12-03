@@ -3512,7 +3512,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 <div id="tourDimL" class="tourDim" style="display:none"></div>
 <div id="tourDimR" class="tourDim" style="display:none"></div>
 <div id="tourRing" style="display:none;position:fixed;z-index:385;border:2px solid var(--gold);border-radius:16px;pointer-events:none;animation:tourPulse 1.6s ease-in-out infinite"></div>
-<div id="tourCard" style="display:none;position:fixed;z-index:400;width:300px;max-width:calc(100vw - 20px);background:#fff;border-radius:16px;box-shadow:0 14px 34px rgba(20,30,20,.32);padding:14px 16px">
+<div id="tourCard" style="display:none;position:fixed;z-index:400;width:300px;max-width:calc(100vw - 20px);background:#fff;border-radius:16px;border-top:4px solid var(--gold);box-shadow:0 14px 34px rgba(20,30,20,.32);padding:14px 16px">
   <div id="tourArrow" style="display:none;position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg)"></div>
   <div id="tourTitle" style="font-family:Georgia,serif;font-size:19px;line-height:1.15"></div>
   <p id="tourText" style="margin:5px 0 0;font-size:15px;line-height:1.4"></p>
@@ -5039,15 +5039,15 @@ async function updateAppNow(btn){
    button each step talks about. Offered once on first sign-in; always
    available from Menu -> Tour. */
 const TOUR_STEPS=[
- {t:'Welcome', x:'A quick look around the app. It takes about a minute.'},
- {t:'Your map', x:'Every person you visit is a pin on the map.', go:'home', hi:'map'},
- {t:"Who's near me", x:'Tap here to see who is close to where you are now.', go:'home', hi:'openNearBtn'},
- {t:'Driving mode', x:'Tap Start driving, and the app alerts you when someone to visit is near.', go:'home', hi:'startDrivingTop'},
- {t:'Add people', x:'Add the people you visit, or pick them from your phone contacts.', go:'contacts', hi:'contactsAddBtn'},
- {t:'Plan a trip', x:'Pick people and the app works out the best order to visit them.', go:'trip', hi:'tripStopsSearch'},
- {t:'The Menu', x:'Ask AI, Settings, Support and more live in the Menu.', go:'home', hi:'menuBtnTop'},
- {t:'Support', x:'If the app helps you, you can support it here.', go:'support', hi:'giveOnceBtn'},
- {t:'All set', x:'You can take this tour again any time from the Menu.', go:'home'}
+ {t:'👋 Welcome', x:'A quick look around the app. It takes about a minute.'},
+ {t:'🗺️ Your map', x:'Every person you visit is a pin on the map.', go:'home', hi:'map'},
+ {t:"📍 Who's near me", x:'Tap here to see who is close to where you are now.', go:'home', hi:'openNearBtn'},
+ {t:'🚗 Driving mode', x:'Tap Start driving, and the app alerts you when someone to visit is near.', go:'home', hi:'startDrivingTop'},
+ {t:'👥 Add people', x:'Add the people you visit, or pick them from your phone contacts.', go:'contacts', hi:'contactsAddBtn'},
+ {t:'🧭 Plan a trip', x:'Pick people and the app works out the best order to visit them.', go:'trip', hi:'tripStopsSearch'},
+ {t:'✨ The Menu', x:'Ask AI, Settings, Support and more live in the Menu.', go:'home', hi:'menuBtnTop'},
+ {t:'❤️ Support', x:'If the app helps you, you can support it here.', go:'support', hi:'giveOnceBtn'},
+ {t:'🎉 All set', x:'You can take this tour again any time from the Menu.', go:'home'}
 ];
 let tourI=-1;
 function tourGo(go){
@@ -10326,7 +10326,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
   function build(){
     const cur=currentPage();
     lists.innerHTML='';
-    lists.appendChild(card([['contacts','Contacts','drawerOpenContacts','contacts'],['trip','Trip planner','drawerTripBtn','trip'],['settings','Settings','drawerSettingsBtn','settings']],cur));
+    lists.appendChild(card([['settings','Settings','drawerSettingsBtn','settings']],cur));
     const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus'],['support','Support','drawerSupportBtn','heart'],['tour','Tour','drawerTourBtn','play']];
     if(shown(document.getElementById('downloadBtnSide'))) second.push(['download','Get the app','downloadBtnSide','download']);
     second.push(['account','My account','drawerAccountBtn','account']);
