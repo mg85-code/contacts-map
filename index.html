@@ -10313,6 +10313,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     setTimeout(()=>{ const i=sheet&&sheet.querySelector('#rwAName'); if(i&&isNew) i.focus(); },50);
   }
 
+  window.rwAreaApi={list:areaList,open:openAreaSheet,prefs:()=>areaPrefs,save:saveAreaPrefs,render:renderMapChips,pick:pickArea,cur:()=>currentFilter,title:titleCase};
   /* ---- New / edit group sheet ---- */
   let sheet=null;
   function openGroupSheet(oldName){
@@ -11223,7 +11224,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     let lLayer=null, gItems=[];
     function clear(){ try{ if(lLayer){ lLayer.remove(); lLayer=null; } }catch(e){} gItems.forEach(x=>{ try{ x.setMap(null); }catch(e){} }); gItems=[]; }
     function draw(){
-      clear(); if(!on) return;
+      clear(); if(window.rwDrawDistances) return; if(!on) return;
       const me=(typeof myLoc!=='undefined')?myLoc:null;
       if(!me){ return; }
       const list=(typeof filteredContacts==='function'?filteredContacts():[]).filter(c=>c.onMap!==false&&c.lat!=null&&c.lng!=null)
@@ -12145,6 +12146,69 @@ html.night #drivingOverlay{background:#141a15 !important}
 html.night #alertBanner #alertDir{background:#24324a !important;color:#cfe0ff !important}
 html.night #alertBanner #alertDir svg{stroke:#cfe0ff !important}
 html.night .leaflet-control-attribution a{color:#8fb4ff !important}
+/* Round 12: Contact us */
+#sidePanel a.rw-contact-row{text-decoration:none;color:inherit;display:flex}
+.rw-contact-box{display:flex;align-items:center;gap:12px;padding:4px 0 10px}
+.rw-contact-ic{flex:none;width:42px;height:42px;border-radius:50%;background:#FBF3DF;display:flex;align-items:center;justify-content:center}
+.rw-contact-ic .ic{width:21px;height:21px;stroke:#9A6C10;fill:none;stroke-width:1.8;margin:0 !important}
+.rw-contact-txt{display:flex;flex-direction:column;min-width:0}
+.rw-contact-txt b{font-size:15.5px;font-weight:600;color:var(--r7-ink)}
+.rw-contact-txt small{font-size:14px;color:var(--r7-muted);overflow:hidden;text-overflow:ellipsis}
+.rw-contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rw-contact-btns>*{height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;text-decoration:none}
+.rw-contact-sup{background:var(--r7-card,#fff);border:1px solid var(--line,#e8e2d2);border-radius:20px;padding:14px 16px}
+.rw-contact-sup h3{margin:0 0 6px;font-size:16px}
+html.night .rw-contact-ic{background:#2b2a1f}
+html.night .rw-contact-ic .ic{stroke:#E2B957}
+#sidePanel a.rw-contact-mrow{text-decoration:none;color:inherit}
+#sidePanel a.rw-contact-mrow .rw-mic svg{fill:none}
+#supportOverlay .rw-contact-sup{align-self:stretch;width:auto;box-sizing:border-box}
+/* Round 12b: Next stop card – both map apps, Visited below */
+.rw-ns-apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rw-ns-app{height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1.5px solid #E5DCC7;color:var(--r7-ink);font-size:15px;font-weight:600;text-decoration:none}
+.rw-ns-app svg,.rw-ns-app img{width:24px !important;height:24px !important;flex:none;margin:0 !important}
+html.night .rw-ns-app{background:#232b24;border-color:#334036;color:#ede8d9}
+.rw-nextstop .rw-ns-visit{width:100%;height:44px;border-radius:14px;margin-top:8px;font-size:15px;font-weight:500}
+#supportOverlay .rw-contact-sup{width:100% !important;max-width:none !important}
+/* Round 12c: directions chooser */
+.rw-dirpick .rw-sheet{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.rw-dp-title{font-size:18px;font-weight:600;text-align:center;color:var(--r7-ink);margin:4px 0 14px}
+.rw-dp-apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rw-dp-apps button{height:92px;border-radius:18px;border:1.5px solid #E5DCC7;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:600 15.5px var(--rw-font);color:var(--r7-ink);cursor:pointer}
+.rw-dp-apps button svg,.rw-dp-apps button img{width:36px !important;height:36px !important;margin:0 !important}
+.rw-dp-apps button:active{transform:scale(.97)}
+.rw-dp-keep{display:flex;align-items:center;gap:8px;justify-content:center;margin:14px 0 4px;font-size:13.5px;color:var(--r7-muted)}
+.rw-dp-keep input{width:18px;height:18px;accent-color:#1F6B4A}
+.rw-dp-cancel{display:block;margin:8px auto 0;font-size:15px}
+html.night .rw-dp-apps button{background:#232b24;border-color:#334036;color:#ede8d9}
+#tripResult .trip-waze-btn.rw-stopdir{border-radius:50% !important;background:#EEF4F0 !important;display:flex !important;align-items:center;justify-content:center}
+#tripResult .trip-waze-btn.rw-stopdir svg{width:19px !important;height:19px !important;border-radius:0 !important;stroke:#1F6B4A}
+html.night #tripResult .trip-waze-btn.rw-stopdir{background:#23402e !important}
+html.night #tripResult .trip-waze-btn.rw-stopdir svg{stroke:#8fd1a8}
+.rw-set-nav .rw-seg{grid-template-columns:repeat(3,1fr) !important}
+.rw-ns-apps.one{grid-template-columns:1fr}
+#tripResult .tripnav-tiles.rw-one{grid-template-columns:1fr !important}
+.rw-dp-keep{display:block;text-align:center}
+/* Round 12d: Areas in Settings */
+.rw-ar-list{display:flex;flex-direction:column}
+.rw-ar-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--rw-head-line,#EDE4D0)}
+.rw-ar-row:last-child{border-bottom:0}
+.rw-ar-name{flex:1;min-width:0;font-size:15.5px;color:var(--r7-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-ar-name small{font-size:11.5px;color:#9A6C10;background:#FBF3DF;border-radius:8px;padding:1px 6px;margin-left:4px}
+.rw-ar-off{color:var(--r7-muted)}
+.rw-ar-btn{flex:none;height:32px;padding:0 12px;border-radius:10px;border:1px solid #E5DCC7;background:transparent;font:500 13.5px var(--rw-font);color:#1F6B4A;cursor:pointer}
+.rw-ar-del{color:#B4432F}
+.rw-ar-add{margin-top:10px;width:100%}
+html.night .rw-ar-btn{border-color:#334036;color:#8fd1a8}
+html.night .rw-ar-del{color:#f0a493}
+html.night .rw-ar-name small{background:#2b2a1f;color:#E2B957}
+html.night .rw-ar-row{border-color:#2b362d}
+.rw-sheet-wrap{z-index:100002 !important}
+html:not(#r11) #appScreen .rw-sheet-grab{box-shadow:none !important;outline:0;-webkit-appearance:none;appearance:none;border-radius:0 !important}
+/* main map distance labels: under the pin, never on top of it */
+.rw-pinlab{display:block;transform:translate(-50%,24px);white-space:nowrap;pointer-events:none}
+.rw-distlab2{width:0 !important;height:0 !important;background:none !important;border:0 !important}
+.rw-pinlab .rw-mapdpill{height:22px;padding:0 8px;font-size:12px;box-shadow:0 2px 6px rgba(20,40,30,.25)}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12686,31 +12750,40 @@ html.night .leaflet-control-attribution a{color:#8fb4ff !important}
         .map(c=>({c,d:haversineMiles(me.lat,me.lng,c.lat,c.lng)})).filter(o=>o.d<=10).sort((a,b)=>a.d-b.d).slice(0,15);
       if(list.length){ const far=list[list.length-1].d*1.15; miles=[0.25,0.5,1,2,3,5,10].find(x=>x>=far)||10; }
       const pill=d=>'<span class="rw-dpill rw-mapdpill">'+(d<0.1?'<0.1':d.toFixed(1))+' mi</span>';
-      if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google){
-        items.push(new google.maps.Circle({map:gMap,center:{lat:me.lat,lng:me.lng},radius:miles*1609,strokeColor:'#D9A93F',strokeOpacity:0.85,strokeWeight:2,fillColor:'#E2B957',fillOpacity:0.07,clickable:false}));
+      const G=(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google);
+      /* labels sit just under each person's pin; when two pins are close, only the nearer one gets a label */
+      let zoom=14; try{ zoom=G?gMap.getZoom():map.getZoom(); }catch(e){}
+      const mpp=156543.03*Math.cos(me.lat*Math.PI/180)/Math.pow(2,zoom);
+      const placed=[];
+      const xy=c=>({x:(c.lng-me.lng)*111320*Math.cos(me.lat*Math.PI/180)/mpp, y:-(c.lat-me.lat)*111320/mpp});
+      const box=c=>{ const p=xy(c); return {l:p.x-32,r:p.x+32,t:p.y+13,b:p.y+37}; };
+      const hit=(a,b)=>a.l<b.r&&b.l<a.r&&a.t<b.b&&b.t<a.b;
+      const meBox={l:-14,r:14,t:-14,b:14};
+      const pins=list.map(({c})=>{ const p=xy(c); return {c,l:p.x-20,r:p.x+20,t:p.y-20,b:p.y+20}; });
+      const labelled=list.filter(({c})=>{ const b=box(c); if(hit(b,meBox)||placed.some(p=>hit(p,b))||pins.some(p=>p.c!==c&&hit(p,b))) return false; placed.push(b); return true; });
+      const lab=d=>'<span class="rw-pinlab">'+pill(d)+'</span>';
+      if(G){
+        const circle=new google.maps.Circle({map:gMap,center:{lat:me.lat,lng:me.lng},radius:miles*1609,strokeColor:'#D9A93F',strokeOpacity:0.85,strokeWeight:2,fillColor:'#E2B957',fillOpacity:0.07,clickable:false});
+        items.push(circle); window.__rwDistBounds=circle.getBounds();
         const GM=(typeof defineGMarker==='function')?defineGMarker():null;
-        list.forEach(({c,d})=>{
-          items.push(new google.maps.Polyline({map:gMap,path:[{lat:me.lat,lng:me.lng},{lat:c.lat,lng:c.lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:0.85,strokeColor:'#C19A4B',scale:2},offset:'0',repeat:'9px'}],clickable:false}));
-          if(GM){ const m=new GM(new google.maps.LatLng((me.lat+c.lat)/2,(me.lng+c.lng)/2),pill(d),null); m.setMap(gMap); items.push(m); }
-        });
+        list.forEach(({c})=>items.push(new google.maps.Polyline({map:gMap,path:[{lat:me.lat,lng:me.lng},{lat:c.lat,lng:c.lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:0.7,strokeColor:'#C19A4B',scale:2},offset:'0',repeat:'9px'}],clickable:false})));
+        if(GM) labelled.forEach(({c,d})=>{ const m=new GM(new google.maps.LatLng(c.lat,c.lng),lab(d),null); m.setMap(gMap); items.push(m); });
         return;
       }
       if(typeof map!=='undefined'&&map&&window.L){
-        items.push(L.circle([me.lat,me.lng],{radius:miles*1609,color:'#D9A93F',weight:2,dashArray:'6 6',fillColor:'#E2B957',fillOpacity:0.07,interactive:false}).addTo(map));
-        list.forEach(({c,d})=>{
-          items.push(L.polyline([[me.lat,me.lng],[c.lat,c.lng]],{color:'#C19A4B',weight:2,opacity:0.9,dashArray:'4 6',interactive:false}).addTo(map));
-          items.push(L.marker([(me.lat+c.lat)/2,(me.lng+c.lng)/2],{interactive:false,icon:L.divIcon({className:'rw-distlab2',html:pill(d),iconSize:null})}).addTo(map));
-        });
+        const circle=L.circle([me.lat,me.lng],{radius:miles*1609,color:'#D9A93F',weight:2,dashArray:'6 6',fillColor:'#E2B957',fillOpacity:0.07,interactive:false}).addTo(map);
+        items.push(circle); window.__rwDistBounds=circle.getBounds();
+        list.forEach(({c})=>items.push(L.polyline([[me.lat,me.lng],[c.lat,c.lng]],{color:'#C19A4B',weight:2,opacity:0.75,dashArray:'4 6',interactive:false}).addTo(map)));
+        labelled.forEach(({c,d})=>items.push(L.marker([c.lat,c.lng],{interactive:false,keyboard:false,zIndexOffset:-100,icon:L.divIcon({className:'rw-distlab2',html:lab(d),iconSize:null})}).addTo(map)));
       }
     }
     /* take over from the first version (which drew plain labels on Google maps) */
     const fresh=btn.cloneNode(true); btn.parentNode.replaceChild(fresh,btn);
     document.querySelectorAll('.rw-distlab').forEach(x=>x.closest('.leaflet-marker-icon')&&x.closest('.leaflet-marker-icon').remove());
     fresh.addEventListener('click',e=>{ e.stopPropagation(); const v=!on(); try{ localStorage.setItem(KEY,v?'1':'0'); }catch(err){} fresh.classList.toggle('on',v); fresh.setAttribute('aria-pressed',v?'true':'false'); if(v){ let me=null; try{ me=myLoc; }catch(err){} if(!me) toast('Waiting for your location…'); } draw();
-      if(v){ try{ let me=null; try{ me=myLoc; }catch(e2){} if(me){
-          const pts=[[me.lat,me.lng]].concat((typeof filteredContacts==='function'?filteredContacts():[]).filter(c=>c.onMap!==false&&c.lat!=null&&haversineMiles(me.lat,me.lng,c.lat,c.lng)<=10).map(c=>[c.lat,c.lng]).slice(0,16));
-          if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google){ const b=new google.maps.LatLngBounds(); pts.forEach(p=>b.extend({lat:p[0],lng:p[1]})); gMap.fitBounds(b,60); }
-          else if(typeof map!=='undefined'&&map&&window.L&&pts.length>1){ map.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:17}); } } }catch(err){} } });
+      if(v){ try{ const B=window.__rwDistBounds; if(B){ if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap) gMap.fitBounds(B,24); else if(typeof map!=='undefined'&&map) map.fitBounds(B,{padding:[16,16]}); } }catch(err){} } });
+    /* re-place labels after zooming so they never pile up */
+    setTimeout(()=>{ try{ if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google) gMap.addListener('idle',()=>{ if(on()) draw(); }); else if(typeof map!=='undefined'&&map) map.on('zoomend',()=>{ if(on()) draw(); }); }catch(e){} },2000);
     fresh.classList.toggle('on',on());
     if(typeof window.renderMarkers==='function'){ const o=window.renderMarkers; window.renderMarkers=function(){ const r=o.apply(this,arguments); try{ draw(); }catch(e){} return r; }; }
     window.rwDrawDistances=draw;
@@ -12729,7 +12802,8 @@ html.night .leaflet-control-attribution a{color:#8fb4ff !important}
   const all=()=>{ try{ return Array.isArray(contacts)?contacts:[]; }catch(e){ return []; } };
   /* ---- Directions with: Waze or Google Maps (a setting) ---- */
   const NAV='rw_nav';
-  const navApp=()=>{ try{ return localStorage.getItem(NAV)||'waze'; }catch(e){ return 'waze'; } };
+  const navApp=()=>{ try{ return localStorage.getItem(NAV)||'both'; }catch(e){ return 'both'; } };
+  window.rwNavApp=navApp;
   function navUrl(c){
     if(!c||c.lat==null) return '#';
     if(navApp()==='waze') return (typeof wazeUrl==='function')?wazeUrl(c.lat,c.lng):'https://waze.com/ul?ll='+c.lat+'%2C'+c.lng+'&navigate=yes';
@@ -12739,7 +12813,7 @@ html.night .leaflet-control-attribution a{color:#8fb4ff !important}
   (function setting(){
     const box=document.querySelector('#settingsOverlay .rw-set-appear'); if(!box) return;
     const s=document.createElement('section'); s.className='rw-set rw-set-nav';
-    s.innerHTML='<h3>Directions with</h3><div class="rw-seg" role="group" aria-label="Directions with"><button type="button" data-v="waze">Waze</button><button type="button" data-v="google">Google Maps</button></div><p class="rw-muted rw-set-note">Used by Start trip and the Next stop button.</p>';
+    s.innerHTML='<h3>Which map app do you use?</h3><div class="rw-seg" role="group" aria-label="Which map app do you use"><button type="button" data-v="google">Google Maps</button><button type="button" data-v="waze">Waze</button><button type="button" data-v="both">Both</button></div><p class="rw-muted rw-set-note rw-nav-note"></p>';
     box.parentNode.insertBefore(s,box);
     const paint=()=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===navApp()));
     s.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; try{ localStorage.setItem(NAV,b.dataset.v); }catch(err){} paint(); });
@@ -12770,9 +12844,17 @@ html.night .leaflet-control-attribution a{color:#8fb4ff !important}
     if(!stops().length){ toast('Plan a trip first'); return; }
     tripMode=true;
     const sd=$id('startDrivingTop'); if(sd) sd.click();
-    setTimeout(()=>{ drawCard(); const n=next(); if(n){ window.open(navUrl(n.c),'_blank','noopener'); } },500);
+    setTimeout(()=>{ drawCard(); try{ toast('Trip started – pick Waze or Google Maps for directions'); }catch(e){} },500);
   }
   function next(){ return stops().find(s=>!done(s.c))||null; }
+  function navBtns(c){
+    const gm=(typeof GM_TILE_SVG!=='undefined')?GM_TILE_SVG:'', wz=(typeof WZ_TILE_SVG!=='undefined')?WZ_TILE_SVG:'';
+    const gUrl=(typeof directionsUrl==='function')?directionsUrl(c):'https://www.google.com/maps/dir/?api=1&destination='+c.lat+'%2C'+c.lng;
+    const wUrl=(typeof wazeUrl==='function')?wazeUrl(c.lat,c.lng):'https://waze.com/ul?ll='+c.lat+'%2C'+c.lng+'&navigate=yes';
+    const g='<a class="rw-ns-app" target="_blank" rel="noopener" href="'+esc(gUrl)+'" data-app="google">'+gm+'<span>Google Maps</span></a>';
+    const w='<a class="rw-ns-app" target="_blank" rel="noopener" href="'+esc(wUrl)+'" data-app="waze">'+wz+'<span>Waze</span></a>';
+    const p=navApp(); return '<div class="rw-ns-apps'+(p==='both'?'':' one')+'">'+(p==='waze'?w:(p==='google'?g:g+w))+'</div>';
+  }
   function drawCard(){
     const dp=document.querySelector('#drivingOverlay .rw-dpanel'); if(!dp) return;
     let card=dp.querySelector('.rw-nextstop');
@@ -12786,7 +12868,7 @@ html.night .leaflet-control-attribution a{color:#8fb4ff !important}
     card.innerHTML='<div class="rw-ns-top"><span class="rw-ns-k">Next stop · '+(k+1)+' of '+list.length+'</span>'+(n.eta?'<span class="rw-ns-eta">arrive '+esc(n.eta.replace(/\s?(AM|PM)$/i,''))+'</span>':'')+'</div>'+
       '<div class="rw-ns-name">'+esc(n.c.name||'')+(dist?' <span class="rw-dpill">'+dist+'</span>':'')+'</div>'+
       '<div class="rw-ns-addr">'+esc([n.c.street,n.c.city].filter(Boolean).join(', '))+'</div>'+
-      '<div class="rw-ns-btns"><a class="rw-primary rw-ns-go" target="_blank" rel="noopener" href="'+esc(navUrl(n.c))+'">Navigate · '+(navApp()==='waze'?'Waze':'Google Maps')+'</a><button type="button" class="rw-secondary rw-ns-visit">✓ Visited</button></div>';
+      navBtns(n.c)+'<button type="button" class="rw-secondary rw-ns-visit">✓ Visited '+esc(String(n.c.name||'').split(' ')[0])+'</button>';
     card.querySelector('.rw-ns-visit').onclick=()=>{ const b=n.row.querySelector('.rw-tvisit'); if(b) b.click(); setTimeout(drawCard,900); };
     const t=dp.querySelector('.rw-dbar-txt'); if(t) t.textContent='Trip · '+k+' of '+list.length+' visited';
   }
@@ -12827,6 +12909,140 @@ html.night .leaflet-control-attribution a{color:#8fb4ff !important}
   };
 })();
 (function(){ const f=()=>{ const d=document.getElementById('tripDestAddr'); if(d&&d.placeholder!=='Finish (optional)') d.placeholder='Finish (optional)'; }; f(); setInterval(f,1500); })();
+
+/* Round 12: Contact us by email – in the menu, Settings and the Support page */
+(function(){
+  const MAIL='Info@therebbeswaze.app';
+  const href='mailto:'+MAIL+'?subject='+encodeURIComponent("The Rebbe's Waze");
+  const ico='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  function copy(){ try{ navigator.clipboard.writeText(MAIL); toast('Email address copied'); }catch(e){} }
+  /* menu: add a "Contact us" row after "Share the app" each time the menu is built */
+  const sp=document.getElementById('sidePanel');
+  function addRow(){
+    if(!sp||sp.querySelector('.rw-contact-mrow')) return;
+    const rows=[...sp.querySelectorAll('.rw-mrow')]; const after=rows.find(r=>/Share the app/.test(r.textContent))||rows.find(r=>/Tour/.test(r.textContent)); if(!after) return;
+    const ic=after.querySelector('.rw-mic svg'); const a=document.createElement('a'); a.className='rw-mrow rw-contact-mrow'; a.href=href;
+    a.innerHTML='<span class="rw-mic">'+ico+'</span><span class="rw-mlabel">Contact us</span><span class="rw-mchev" aria-hidden="true">›</span>';
+    if(ic){ const svg=a.querySelector('svg'), cs=getComputedStyle(ic); svg.setAttribute('class',ic.getAttribute('class')||''); svg.style.stroke=cs.stroke; svg.style.strokeWidth=cs.strokeWidth; svg.style.width=cs.width; svg.style.height=cs.height; }
+    after.after(a);
+  }
+  if(sp) new MutationObserver(addRow).observe(sp,{childList:true,subtree:true});
+  addRow();
+  /* a small card used in Settings and Support */
+  function card(){
+    const s=document.createElement('section'); s.className='rw-set rw-contact';
+    s.innerHTML='<h3>Contact us</h3><div class="rw-contact-box"><span class="rw-contact-ic">'+ico+'</span><span class="rw-contact-txt"><b>Questions or ideas?</b><small>'+MAIL+'</small></span></div><div class="rw-contact-btns"><a class="rw-primary" href="'+href+'">Email us</a><button type="button" class="rw-secondary">Copy address</button></div>';
+    s.querySelector('button').addEventListener('click',copy);
+    return s;
+  }
+  const appear=document.querySelector('#settingsOverlay .rw-set-appear');
+  if(appear&&!document.querySelector('#settingsOverlay .rw-contact')) appear.after(card());
+  const sup=document.querySelector('#supportOverlay > div:last-child, #supportOverlay .contacts-head + div');
+  if(sup&&!sup.querySelector('.rw-contact')){ const c=card(); c.classList.add('rw-contact-sup'); sup.appendChild(c); }
+})();
+
+
+/* Round 12c: one rule for directions everywhere – Google Maps or Waze, your choice.
+   Every single-stop Directions link (person card, contact page, driving alert, trip stops,
+   Visit saved, Ask for help) goes through this: "Ask me" shows a small chooser. */
+(function(){
+  const NAV='rw_nav';
+  const pref=()=>{ try{ return localStorage.getItem(NAV)||'both'; }catch(e){ return 'both'; } };
+  try{ if(localStorage.getItem(NAV)==='ask') localStorage.setItem(NAV,'both'); }catch(e){}
+  const isG=u=>/google\.[a-z.]+\/maps\/dir\/\?api=1/.test(u)&&!/waypoints=/.test(u);
+  const isW=u=>/(^|\/\/)(www\.)?waze\.com\/ul/.test(u);
+  function both(u){
+    let dest='';
+    try{ const q=new URL(u).searchParams; dest=isG(u)?(q.get('destination')||''):(q.get('ll')||q.get('q')||''); }catch(e){}
+    const ll=/^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/.test(dest);
+    return { google:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest),
+             waze:'https://waze.com/ul?'+(ll?'ll=':'q=')+encodeURIComponent(dest.replace(/\s/g,''))+'&navigate=yes' };
+  }
+  const realOpen=window.open.bind(window);
+  function go(url){ realOpen(url,'_blank','noopener'); }
+  const ICG=(typeof GM_TILE_SVG!=='undefined')?GM_TILE_SVG:'', ICW=(typeof WZ_TILE_SVG!=='undefined')?WZ_TILE_SVG:'';
+  function chooser(urls){
+    const old=document.querySelector('.rw-dirpick'); if(old) old.remove();
+    const w=document.createElement('div'); w.className='rw-sheet-wrap rw-dirpick'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label','Get directions with');
+    w.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
+      '<div class="rw-dp-title">Get directions with</div>'+
+      '<div class="rw-dp-apps"><button type="button" data-app="google">'+ICG+'<span>Google Maps</span></button><button type="button" data-app="waze">'+ICW+'<span>Waze</span></button></div>'+
+      '<p class="rw-dp-keep">Only use one? Pick it in Settings › Which map app do you use.</p>'+
+      '<button type="button" class="rw-link rw-dp-cancel">Cancel</button></div>';
+    document.body.appendChild(w);
+    const close=()=>w.remove();
+    w.querySelector('.rw-sheet-dim').onclick=close; w.querySelector('.rw-dp-cancel').onclick=close;
+    w.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{
+      const app=b.dataset.app;
+      close(); go(urls[app]);
+    });
+  }
+  function route(url){
+    const u=both(url), p=pref();
+    if(p==='google') return go(u.google);
+    if(p==='waze') return go(u.waze);
+    chooser(u);
+  }
+  window.rwDirections=route; window.rwDirUrls=both;
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    const h=a.href; if(!(isG(h)||isW(h))) return;
+    if(a.closest('.navtile,.rw-ns-app,.rw-dirpick')) return;
+    e.preventDefault(); e.stopPropagation(); route(h);
+  },true);
+  window.open=function(u){ try{ if(typeof u==='string'&&(isG(u)||isW(u))){ route(u); return null; } }catch(e){} return realOpen.apply(window,arguments); };
+  /* trip stops: the stop button is a plain Directions button, not a Waze logo */
+  function paintStops(){
+    const p=pref();
+    document.querySelectorAll('#tripResult .trip-waze-btn').forEach(b=>{
+      if(b.dataset.r12!==p){ b.dataset.r12=p; if(typeof DIRECTIONS_SVG!=='undefined'&&p!=='waze'){ b.innerHTML=DIRECTIONS_SVG; b.classList.add('rw-stopdir'); } else if(p==='waze'&&b.classList.contains('rw-stopdir')){ b.classList.remove('rw-stopdir'); b.innerHTML=ICW; }
+        const al=(b.getAttribute('aria-label')||'').replace(/ in Waze| in Google Maps/,''); if(al!==b.getAttribute('aria-label')) b.setAttribute('aria-label',al); }
+    });
+    document.querySelectorAll('#tripResult .navtile.nt-wz').forEach(t=>{ const v=p==='google'?'none':''; if(t.style.display!==v) t.style.display=v; });
+    document.querySelectorAll('#tripResult .navtile.nt-gm').forEach(t=>{ const v=p==='waze'?'none':''; if(t.style.display!==v) t.style.display=v; });
+    document.querySelectorAll('#tripResult .tripnav-tiles').forEach(t=>t.classList.toggle('rw-one',p!=='both'));
+    const sn=document.querySelector('.rw-nav-note'); if(sn) sn.dataset.t=p==='both'?'Every Directions button lets you pick Google Maps or Waze.':'Every Directions button in the app opens '+(p==='waze'?'Waze':'Google Maps')+'.'; if(sn&&sn.textContent!==sn.dataset.t) sn.textContent=sn.dataset.t;
+    const n=document.querySelector('#tripResult .tripwaze-note');
+    if(n){ const t=p==='waze'?'Waze goes one stop at a time. Tap a stop’s Waze button for the next.':(p==='google'?'Google Maps opens the whole trip. Or tap a stop’s directions button.':'Tap a stop’s directions button for Google Maps or Waze.'); if(n.textContent!==t) n.textContent=t; }
+  }
+  const tr=document.getElementById('tripResult');
+  if(tr) new MutationObserver(()=>paintStops()).observe(tr,{childList:true,subtree:true});
+  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('.rw-set-nav button')) setTimeout(paintStops,50); });
+  paintStops();
+})();
+
+/* Round 12d: Settings › Areas on the map – rename, hide, delete, add, show hidden ones again */
+(function(){
+  const A=window.rwAreaApi; const appear=document.querySelector('#settingsOverlay .rw-set-appear'); if(!A||!appear) return;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const s=document.createElement('section'); s.className='rw-set rw-set-areas';
+  const nav=document.querySelector('#settingsOverlay .rw-set-nav'); (nav||appear).before(s);
+  function count(a){ try{ return (contacts||[]).filter(c=>{ if(a.auto){ return a.key&&A.title&&true; } return false; }).length; }catch(e){ return 0; } }
+  function draw(){
+    const list=A.list(), hidden=(A.prefs().hidden||[]);
+    s.innerHTML='<h3>Areas on the map</h3><p class="rw-muted rw-set-note" style="margin:-2px 0 8px">The buttons above the map on the front screen.</p>'+
+      '<div class="rw-ar-list">'+(list.length?list.map((a,i)=>'<div class="rw-ar-row"><span class="rw-ar-name">'+esc(a.name)+(a.auto?'':' <small>yours</small>')+'</span><button type="button" class="rw-ar-btn" data-i="'+i+'" data-act="edit">Rename</button><button type="button" class="rw-ar-btn rw-ar-del" data-i="'+i+'" data-act="'+(a.auto?'hide':'del')+'">'+(a.auto?'Hide':'Delete')+'</button></div>').join(''):'<p class="rw-muted">No areas yet.</p>')+'</div>'+
+      (hidden.length?'<div class="rw-lbl" style="margin-top:12px">Hidden</div><div class="rw-ar-list">'+hidden.map(k=>'<div class="rw-ar-row"><span class="rw-ar-name rw-ar-off">'+esc(A.title(k))+'</span><button type="button" class="rw-ar-btn" data-k="'+esc(k)+'" data-act="show">Show again</button></div>').join('')+'</div>':'')+
+      '<button type="button" class="rw-set-btn rw-ar-add">+ Add an area</button>';
+    s._list=list;
+  }
+  s.addEventListener('click',async e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    const P=A.prefs();
+    if(b.classList.contains('rw-ar-add')){ A.open(null); return; }
+    const act=b.dataset.act, a=s._list[+b.dataset.i];
+    if(act==='edit'&&a){ A.open(a); return; }
+    if(act==='hide'&&a){ P.hidden=(P.hidden||[]).concat([a.key]); if(A.cur()===a.id) A.pick('All'); await A.save(); A.render(); draw(); toast('“'+a.name+'” hidden'); return; }
+    if(act==='del'&&a){ if(!confirm('Delete the area “'+a.name+'”?')) return; P.custom=(P.custom||[]).filter(x=>'custom:'+x.id!==a.id); if(A.cur()===a.id) A.pick('All'); await A.save(); A.render(); draw(); toast('Area deleted'); return; }
+    if(act==='show'){ P.hidden=(P.hidden||[]).filter(k=>k!==b.dataset.k); await A.save(); A.render(); draw(); toast('Area shown again'); return; }
+  });
+  /* keep the list fresh: when Settings opens, and after the area sheet closes */
+  const so=document.getElementById('settingsOverlay');
+  if(so) new MutationObserver(()=>{ if(so.classList.contains('open')) draw(); }).observe(so,{attributes:true,attributeFilter:['class']});
+  const chips=document.getElementById('areaChips');
+  if(chips) new MutationObserver(()=>{ if(so&&so.classList.contains('open')) draw(); }).observe(chips,{childList:true});
+  draw();
+})();
 </script>
 </body>
 </html>
