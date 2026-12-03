@@ -3336,8 +3336,9 @@ html.night #rwSplash .rw-sp-name,#rwSplash.rw-dark .rw-sp-name{color:#ede8d9}
   </div>
   <nav id="tabBar" class="tab-bar" aria-label="Main pages">
     <button type="button" class="tab-btn active" data-tab="map" aria-label="Map - the main page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Map</span></button>
-    <button type="button" class="tab-btn" data-tab="contacts" aria-label="Contacts - My Contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.6c2.2.2 3.8 1.6 4.3 4.4"/></svg><span>Contacts</span></button>
     <button type="button" class="tab-btn" data-tab="trip" aria-label="Trip - Trip Planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><span>Trip</span></button>
+    <button type="button" class="tab-btn" data-tab="contacts" aria-label="Contacts - My Contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.6c2.2.2 3.8 1.6 4.3 4.4"/></svg><span>Contacts</span></button>
+    
     <button type="button" class="tab-btn" data-tab="more" aria-label="More - the Menu panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>More</span></button>
   </nav>
 </section>
@@ -7776,12 +7777,12 @@ async function startHelpVoiceRecord(){
    edge of the screen. The left-edge strip
    stays with the menu gesture. */
 (function initPageSwipe(){
-  const PAGES=[{tab:'map',el:null},{tab:'contacts',el:'contactsOverlay'},{tab:'trip',el:'tripOverlay'}];
+  const PAGES=[{tab:'map',el:null},{tab:'trip',el:'tripOverlay'},{tab:'contacts',el:'contactsOverlay'}];
   const $id=id=>document.getElementById(id);
   function curIdx(){
     const t=$id('tripOverlay'), c=$id('contactsOverlay');
-    if(t && t.classList.contains('open')) return 2;
-    if(c && c.classList.contains('open')) return 1;
+    if(t && t.classList.contains('open')) return 1;
+    if(c && c.classList.contains('open')) return 2;
     return 0;
   }
   function blocked(t){
@@ -7799,7 +7800,8 @@ async function startHelpVoiceRecord(){
     if(t.closest('.trip-stop')) return true;
     if(t.closest('#sidePanel')) return true;
     for(let p=t;p&&p!==document.body;p=p.parentElement){ const ox=getComputedStyle(p).overflowX; if((ox==='auto'||ox==='scroll')&&p.scrollWidth>p.clientWidth+2) return true; }
-    if(t.closest('#areaChips,.rw-chips,.chips,.dist-btns')) return true;
+    if(t.closest('#areaChips,.rw-chips,.chips,.dist-btns,.rw-near-r')) return true;
+    if(t.closest('#contactList .contact-card')) return true;
     return false;
   }
   let st=null;
@@ -12480,7 +12482,7 @@ html.rw-bs-on #appScreen>.wrap>.workspace>div>.panel:first-child{background:#EFE
 html.night.rw-bs-on #appScreen>.wrap>.workspace>div>.panel:first-child{background:#1a201b !important}
 html.night:not(#r13):not(#r13b) body .ai-top,html.night:not(#r13):not(#r13b) body .ai-top span{color:#E2B957 !important}
 /* while driving, messages show at the top so they never cover the driving buttons */
-html:has(#drivingOverlay.open) #toast{top:calc(12px + env(safe-area-inset-top,0px)) !important;bottom:auto !important}
+html:has(#drivingOverlay.open) #toast{top:44% !important;bottom:auto !important}
 html.night .rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A) !important;border:0}
 @media (min-width:760px){ .rwa-feat.big{grid-column:auto} }
 
@@ -12621,6 +12623,172 @@ html:not(#r15):not(#r15b) body #contactViewOverlay .rw-addr-zone{padding:9px 12p
 html:not(#r15) #contactViewOverlay .rw-addr-zone::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:#1F6B4A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.6'/%3E%3C/svg%3E") center/contain no-repeat}
 html.night:not(#r15) #contactViewOverlay .rw-addr-zone::before{background:#8fd1a8}
 html:not(#r15) #contactViewOverlay .rw-addr-zone>:first-child:not(:only-child){font-size:0 !important;height:0 !important;margin:0 !important;overflow:hidden}
+/* ---------- menu stats: one neat card, three parts, small icons ---------- */
+html:not(#r16) #sidePanel .rw-prof-stats{gap:0 !important;background:#FFFDF8;border-radius:18px;box-shadow:0 1px 2px rgba(20,40,30,.06),0 6px 16px rgba(20,40,30,.06);overflow:hidden;margin-top:14px}
+html:not(#r16) #sidePanel .rw-prof-stats button{position:relative;background:transparent !important;border-radius:0 !important;padding:12px 4px 11px !important;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .2s}
+html:not(#r16) #sidePanel .rw-prof-stats button+button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#EDE4D0}
+html:not(#r16) #sidePanel .rw-prof-stats button:active{background:#F4EEDF !important}
+html:not(#r16) #sidePanel .rw-prof-stats b{display:flex !important;align-items:center;gap:6px;font-size:21px !important;font-weight:600 !important;line-height:1.1;letter-spacing:-.01em;color:#14432F !important}
+html:not(#r16) #sidePanel .rw-prof-stats b::before{content:"";width:16px;height:16px;flex:none;background:currentColor;opacity:.85;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html:not(#r16) #sidePanel .rw-prof-stats span{font-size:12px !important;color:#7A8279 !important;font-weight:500;letter-spacing:.01em}
+html:not(#r16) #sidePanel .rw-prof-stats [data-go="all"] b{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.4'/%3E%3Cpath d='M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6'/%3E%3Ccircle cx='17.5' cy='9' r='2.5'/%3E%3Cpath d='M16 14.6c2.7.1 4.5 2 5 4.8'/%3E%3C/svg%3E")}
+html:not(#r16) #sidePanel .rw-prof-stats .rw-due b{color:#B4432F !important;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+html:not(#r16) #sidePanel .rw-prof-stats button:nth-child(3) b{color:#1F6B4A !important;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+html.night:not(#r16) #sidePanel .rw-prof-stats{background:#1c241e;box-shadow:none}
+html.night:not(#r16) #sidePanel .rw-prof-stats button+button::before{background:#2b362d}
+html.night:not(#r16) #sidePanel .rw-prof-stats b{color:#ede8d9 !important}
+html.night:not(#r16) #sidePanel .rw-prof-stats .rw-due b{color:#F08A73 !important}
+html.night:not(#r16) #sidePanel .rw-prof-stats button:nth-child(3) b{color:#8fd1a8 !important}
+html.night:not(#r16) #sidePanel .rw-prof-stats span{color:#a7ae9c !important}
+/* ---------- Settings drop-downs ---------- */
+html:not(#r16) #settingsOverlay section.rw-fold{padding:0 !important;overflow:hidden}
+html:not(#r16) #settingsOverlay section.rw-fold>h3{display:flex !important;align-items:center;justify-content:space-between;gap:10px;margin:0 !important;padding:16px 18px !important;min-height:56px;box-sizing:border-box;cursor:pointer;font-size:16.5px !important;font-weight:600 !important;text-transform:none !important;letter-spacing:0 !important;color:var(--r7-ink,#14211A) !important;-webkit-tap-highlight-color:transparent}
+html:not(#r16) #settingsOverlay section.rw-fold>h3::after{content:"";width:10px;height:10px;flex:none;border-right:2px solid #A79F8C;border-bottom:2px solid #A79F8C;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s ease}
+html:not(#r16) #settingsOverlay section.rw-fold.open>h3::after{transform:rotate(225deg) translate(-2px,-2px)}
+html:not(#r16) #settingsOverlay section.rw-fold>.rw-set-body{display:none;padding:0 18px 16px}
+html:not(#r16) #settingsOverlay section.rw-fold.open>.rw-set-body{display:block;animation:rwFoldIn .22s ease}
+@keyframes rwFoldIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html.night:not(#r16) #settingsOverlay section.rw-fold>h3{color:#ede8d9 !important}
+/* the older settings rows use the same arrow */
+html:not(#r16) #settingsOverlay .sub-list .chev{font-size:0 !important;width:10px;height:10px;border-right:2px solid #A79F8C;border-bottom:2px solid #A79F8C;transform:rotate(45deg) translate(-2px,-2px);display:inline-block;transition:transform .25s}
+html:not(#r16) #settingsOverlay .sub-list .open .chev,html:not(#r16) #settingsOverlay .sub-list [aria-expanded="true"] .chev{transform:rotate(225deg) translate(-2px,-2px)}
+/* settings drop-downs sit together in one card, like the rows above */
+html:not(#r16) #settingsOverlay section.rw-fold{margin:0 !important;border-radius:0 !important;box-shadow:none !important;border-top:1px solid #EDE4D0 !important}
+html:not(#r16) #settingsOverlay section.rw-fold:not(section.rw-fold+section.rw-fold){margin-top:14px !important;border-radius:18px 18px 0 0 !important;border-top:0 !important}
+html:not(#r16) #settingsOverlay section.rw-fold:not(:has(+section.rw-fold)){border-radius:0 0 18px 18px !important}
+html:not(#r16) #settingsOverlay section.rw-fold>h3{font-size:16px !important;min-height:52px;padding:14px 18px !important}
+html.night:not(#r16) #settingsOverlay section.rw-fold{border-top-color:#2b362d !important}
+/* ---------- never scroll sideways ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){ html,body{overflow-x:clip} }
+#rwAbout{overflow-x:hidden}
+@supports (overflow:clip){ #rwAbout .rwa-main,#rwAbout .rwa-sec,#rwAbout .rwa-hero{overflow-x:clip} }
+#welcomeScreen,#appScreen,[id$="Overlay"]{max-width:100vw;overflow-x:hidden}
+/* ---------- Round 16b: trip planner – calmer, more compact ---------- */
+/* stops list */
+html:not(#r16):not(#r16b) body #tripPanel .trip-stop{min-height:52px !important;padding:7px 2px !important;gap:10px !important}
+html:not(#r16):not(#r16b) body #tripPanel .trip-stop .avatar{width:32px !important;height:32px !important;min-width:32px !important}
+html:not(#r16):not(#r16b) body #tripPanel .trip-stop .avatar svg{width:16px;height:16px}
+html:not(#r16):not(#r16b) body #tripPanel .trip-stop strong{font-size:15px !important;font-weight:600 !important;letter-spacing:-.005em}
+html:not(#r16):not(#r16b) body #tripPanel .trip-stop .muted{font-size:12.5px !important}
+html:not(#r16):not(#r16b) body #tripPanel .trip-stop .stop-detour{font-size:12.5px !important;font-weight:600 !important;color:#8A6514 !important;background:#FBF1D9;border-radius:10px;padding:2px 8px;white-space:nowrap}
+html.night:not(#r16):not(#r16b) body #tripPanel .trip-stop .stop-detour{background:#2b2a1f;color:#E2B957 !important}
+html:not(#r16):not(#r16b) body #tripPanel .trip-stop input[type=checkbox]{width:26px !important;height:26px !important;min-width:26px !important}
+html:not(#r16):not(#r16b) body #tripPanel #tripStopsSearch{height:40px !important;font-size:15px !important}
+html:not(#r16):not(#r16b) body #tripPanel #tripStartAddr,html:not(#r16):not(#r16b) body #tripPanel #tripDestSearch{height:40px !important;font-size:15px !important}
+/* distance pills and main buttons a little shorter */
+html:not(#r16):not(#r16b) body #tripPanel #tripShowBtns .dist-btn{height:32px !important;font-size:14px !important;padding:0 12px !important}
+html:not(#r16):not(#r16b) body #tripPanel #planTripBtn{min-height:48px !important;height:48px !important;font-size:16px !important;border-radius:14px !important}
+html:not(#r16):not(#r16b) body #tripPanel .rw-starttrip{height:46px !important;font-size:16px !important;margin:8px 0 2px !important}
+/* trip summary */
+html:not(#r16):not(#r16b) body #tripPanel .sx-hero .sx-big,html:not(#r16):not(#r16b) body #tripPanel .sx-time{font-size:30px !important}
+html:not(#r16):not(#r16b) body #tripPanel .sx-chip,html:not(#r16):not(#r16b) body #tripPanel .sx-chips>*{font-size:13px !important;padding:4px 10px !important;min-height:0 !important}
+/* trip rows */
+html:not(#r16):not(#r16b) body #tripResult .trip-result-item{padding-top:9px !important;padding-bottom:9px !important}
+html:not(#r16):not(#r16b) body #tripResult .trip-result-item strong{font-size:15px !important;font-weight:600 !important}
+html:not(#r16):not(#r16b) body #tripResult .rw-eta{font-size:12.5px !important}
+html:not(#r16):not(#r16b) body #tripResult h3{font-size:17px !important;margin:14px 0 8px !important}
+html:not(#r16):not(#r16b) body #tripResult .rw-rowfoot button,html:not(#r16):not(#r16b) body #tripResult .rw-rowfoot a{min-height:30px !important}
+html:not(#r16):not(#r16b) body #tripResult .navtile{min-height:44px !important;height:44px !important}
+html:not(#r16):not(#r16b) body #tripResult .tripbtn-half,html:not(#r16):not(#r16b) body #tripResult #tripResetBtn{min-height:38px !important;height:38px !important}
+/* trip summary: one tidy block */
+html:not(#r16):not(#r16b) body #tripPanel .sx.sx-f{padding:4px 2px 0 !important}
+html:not(#r16):not(#r16b) body #tripPanel .sx-hero{display:flex !important;align-items:baseline;gap:10px}
+html:not(#r16):not(#r16b) body #tripPanel .sx-hero small{font-size:13px !important;order:2;color:#7A8279 !important}
+html:not(#r16):not(#r16b) body #tripPanel .sx-hero b{font-size:30px !important;line-height:1.1 !important;letter-spacing:-.02em}
+html:not(#r16):not(#r16b) body #tripPanel .rw-sxchips{display:flex !important;flex-wrap:wrap;gap:6px !important;margin-top:8px !important}
+html:not(#r16):not(#r16b) body #tripPanel .rw-sxchips .rw-chip{font-size:13px !important;padding:4px 10px !important;min-height:0 !important;height:auto !important;line-height:1.35 !important;border-radius:10px !important}
+html:not(#r16):not(#r16b) body #tripPanel .rw-srctag{display:inline-flex !important;font-size:12px !important;padding:3px 9px !important;margin-top:6px !important}
+html:not(#r16):not(#r16b) body #tripPanel .rw-tprog{padding:10px 14px !important;margin-top:12px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel .rw-sxchips .rw-chip{font-size:13px !important;padding:4px 10px !important;min-height:0 !important;height:auto !important;line-height:1.35 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel .rw-srctag{font-size:12px !important;padding:3px 9px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel .rw-tprog{padding:10px 14px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel .rw-starttrip{height:46px !important;min-height:46px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel .sx-hero b{font-size:30px !important}
+/* trip map labels */
+#tripPreviewMap .detour-pill{display:none !important}
+.rw-tlab-w{width:0 !important;height:0 !important;background:none !important;border:0 !important}
+.rw-tlab{position:absolute;left:0;top:0;display:inline-block;transform:translate(-50%,20px);white-space:nowrap;pointer-events:none;font:700 12px var(--rw-font);color:#fff;background:#1F6B4A;border:1.5px solid #E2B957;border-radius:11px;padding:2px 8px;box-shadow:0 2px 6px rgba(20,40,30,.25)}
+.rw-tlab.on{background:#FFFDF8;color:#1F6B4A}
+/* full screen trip map: truly full screen, no strip at the bottom */
+html:not(#r16):not(#r16b) body #tripPreviewMap.tp-full{inset:0 !important;bottom:0 !important}
+html:has(#tripPreviewMap.tp-full) #tabBar{display:none !important}
+html:not(#r16):not(#r16b) body #tripPreviewWrap:has(#tripPreviewMap.tp-full) .recenter-btn{bottom:calc(28px + env(safe-area-inset-bottom,0px)) !important}
+/* Who's near me: within ½ · 1 · 2 · 5 mi · All */
+.rw-near-r{display:flex;align-items:center;gap:6px;margin:10px 0 2px;overflow-x:auto;scrollbar-width:none}
+.rw-near-r::-webkit-scrollbar{display:none}
+.rw-near-r span{font-size:12.5px;color:#7A8279;font-weight:600;margin-right:2px;flex:none}
+.rw-near-r button{flex:none;height:28px;padding:0 11px;border-radius:14px;border:1px solid #E5DCC7;background:transparent;font:600 13px var(--rw-font);color:#4F5A54;cursor:pointer}
+.rw-near-r button.on{background:#14432F;border-color:#14432F;color:#fff}
+html.night .rw-near-r button{border-color:#334036;color:#a7ae9c}
+html.night .rw-near-r button.on{background:#E2B957;border-color:#E2B957;color:#14211A}
+/* Who's near me list: calmer rows */
+html:not(#q1):not(#q2) body #nearList .cl-row{min-height:58px !important;padding:8px 2px !important;gap:12px !important}
+html:not(#q1):not(#q2) body #nearList .cl-row .avatar{width:34px !important;height:34px !important;min-width:34px !important}
+html:not(#q1):not(#q2) body #nearList .cl-row strong{font-size:15.5px !important;font-weight:600 !important}
+html:not(#q1):not(#q2) body #nearList .cl-row .cl-addr{font-size:13px !important}
+html:not(#q1):not(#q2) body #nearList .cl-row .cl-dist{font-size:13px !important;font-weight:600 !important;color:#7A8279 !important}
+html:not(#q1):not(#q2) body #nearSheet .sort-bar{height:40px !important;min-height:40px !important}
+html:not(#q1):not(#q2) body #nearSheet .sort-bar .dist-btn{height:34px !important;min-height:34px !important;font-size:14.5px !important}
+/* ---------- Round 16e: headers ---------- */
+html:not(#q1):not(#q2) body #appScreen>.topbar{height:62px !important;min-height:62px !important;padding:0 14px !important;gap:12px !important;background:linear-gradient(180deg,#FCF8EF 0%,#F8F2E4 100%) !important;border:0 !important;box-shadow:0 1px 0 rgba(20,40,30,.06),0 8px 22px -14px rgba(20,40,30,.25) !important}
+html:not(#q1):not(#q2) body #appScreen>.topbar .rw-hd-old{display:none !important}
+.rw-hd{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
+.rw-hd-hi{font-size:12.5px;font-weight:600;color:#9A6C10;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-hd-t{font-size:19px;font-weight:700;color:#14432F;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#q1):not(#q2) body #appScreen>.topbar #menuBtnTop{width:42px !important;height:42px !important;min-width:42px !important;border-radius:50% !important;background:#EFE7D4 !important;border:0 !important;box-shadow:none !important;display:flex;align-items:center;justify-content:center;padding:0 !important}
+html:not(#q1):not(#q2) body #appScreen>.topbar #menuBtnTop svg{width:21px;height:21px}
+html:not(#q1):not(#q2) body .ai-top{height:38px !important;border-radius:19px !important;padding:0 14px 0 11px !important;gap:6px !important;box-shadow:inset 0 0 0 1px rgba(184,134,11,.18) !important}
+html.night:not(#q1):not(#q2) body #appScreen>.topbar{background:linear-gradient(180deg,#18201a,#141a15) !important;box-shadow:0 1px 0 rgba(255,255,255,.04),0 8px 22px -14px rgba(0,0,0,.6) !important}
+html.night .rw-hd-hi{color:#E2B957}
+html.night .rw-hd-t{color:#ede8d9}
+html.night:not(#q1):not(#q2) body #appScreen>.topbar #menuBtnTop{background:#223026 !important;color:#ede8d9}
+/* page titles: the same family, size and weight everywhere, with a quiet line under */
+html:not(#q1):not(#q2) body .contacts-head{min-height:62px !important;padding-top:8px !important;padding-bottom:8px !important;background:linear-gradient(180deg,#FCF8EF 0%,#F8F2E4 100%) !important;border-bottom:0 !important;box-shadow:0 1px 0 rgba(20,40,30,.06) !important}
+html.night:not(#q1):not(#q2) body .contacts-head{background:linear-gradient(180deg,#18201a,#141a15) !important;box-shadow:0 1px 0 rgba(255,255,255,.04) !important}
+html:not(#q1):not(#q2) body .rw-chead{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:1px !important}
+html:not(#q1):not(#q2) body .rw-ctitle,html:not(#q1):not(#q2) body .trip-page-title,html:not(#q1):not(#q2) body .contacts-head h2,html:not(#q1):not(#q2) body .contacts-head .page-title{font-family:var(--rw-font) !important;font-size:23px !important;font-weight:700 !important;letter-spacing:-.02em !important;line-height:1.1 !important;color:#14432F !important}
+html:not(#q1):not(#q2) body .trip-page-title svg{display:none !important}
+html:not(#q1):not(#q2) body .rw-ccount{display:none !important}
+.rw-hsub{display:block;font-size:12.5px;font-weight:500;color:#7A8279;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+html.night:not(#q1):not(#q2) body .rw-ctitle,html.night:not(#q1):not(#q2) body .trip-page-title,html.night:not(#q1):not(#q2) body .contacts-head h2{color:#ede8d9 !important}
+html.night .rw-hsub{color:#a7ae9c}
+html:not(#q1):not(#q2) body #tripOverlay .contacts-head>div:first-child{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:1px}
+/* ---------- Round 17: info page on phones – air and rhythm ---------- */
+@media (max-width:759px){
+  .rwa-main{padding:0 22px 48px}
+  .rwa-hero{padding:26px 0 36px;gap:34px}
+  .rwa-hero h1{font-size:clamp(34px,10vw,44px);margin-bottom:16px}
+  .rwa-lead{font-size:16.5px;line-height:1.6;margin-bottom:24px}
+  .rwa-sec{padding:72px 0 8px}
+  .rwa-sec h2,.rwa-final h2{margin-bottom:26px}
+  .rwa-kicker{margin-bottom:10px}
+  /* facts: one light row of four */
+  .rwa-facts{grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 0 0}
+  .rwa-fact{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:14px 4px;font-size:13px;border-radius:18px}
+  .rwa-fact span{width:38px;height:38px}
+  /* steps: big numbers, more room between */
+  .rwa-steps{gap:18px}
+  .rwa-steps li{padding:20px 18px;border-radius:22px}
+  .rwa-steps b{min-width:46px;height:46px;font-size:16px;border-radius:14px}
+  .rwa-steps h3{font-size:18px}
+  /* features: a two-column grid of small tiles */
+  .rwa-sec-tint{padding:72px 22px 64px;margin:56px -22px 0}
+  .rwa-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .rwa-feat{padding:16px 14px;border-radius:20px;min-height:128px;display:flex;flex-direction:column}
+  .rwa-feat h3{font-size:15.5px;margin:0 0 4px}
+  .rwa-feat p{font-size:13.5px;line-height:1.4}
+  .rwa-fic{width:40px;height:40px;margin-bottom:12px}
+  /* demos, video, privacy, questions: more breathing room */
+  .rwa-demos{gap:20px}
+  .rwa-demo{padding:14px;border-radius:24px}
+  .rwa-video{padding-top:64px}
+  .rwa-priv{margin-top:64px;padding:40px 24px 36px}
+  .rwa-faqs{gap:12px}
+  .rwa-faq summary{padding:18px 0}
+  .rwa-final{margin-top:64px;padding:42px 22px}
+  .rwa-marq-in span{font-size:14.5px;padding:9px 15px}
+}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -13559,7 +13727,7 @@ html:not(#r15) #contactViewOverlay .rw-addr-zone>:first-child:not(:only-child){f
   let mapH=0;
   function setMap(v){
     const h=Math.max(150,Math.round(avail-v+2));
-    if(Math.abs(h-mapH)<2) return; mapH=h;
+    const cur=parseFloat(P.style.getPropertyValue('--rw-map-h'))||0; if(Math.abs(h-cur)<2&&Math.abs(h-mapH)<2) return; mapH=h;
     P.style.setProperty('--rw-map-h',h+'px'); requestAnimationFrame(refreshMap);
   }
   function snapTo(name,anim){
@@ -13907,6 +14075,147 @@ html:not(#r15) #contactViewOverlay .rw-addr-zone>:first-child:not(:only-child){f
   const all=a.querySelectorAll('.rwa-rv:not(.seen),.rwa-wipe');
   if(reduce||!('IntersectionObserver' in window)) all.forEach(x=>x.classList.add('seen'));
   else{ const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('seen'); io.unobserve(en.target); } }),{root:a,threshold:0.12,rootMargin:'0px 0px -8% 0px'}); all.forEach(x=>io.observe(x)); }
+})();
+
+/* Round 16a: Settings – every section is a drop-down (closed until you tap it) */
+(function(){
+  const so=document.getElementById('settingsOverlay'); if(!so) return;
+  function fold(sec){
+    if(sec.dataset.fold&&sec.querySelector(':scope>.rw-set-body')) return; const h=sec.querySelector(':scope>h3'); if(!h) return; sec.dataset.fold='1';
+    const body=document.createElement('div'); body.className='rw-set-body';
+    [...sec.childNodes].forEach(n=>{ if(n!==h) body.appendChild(n); }); sec.appendChild(body);
+    sec.classList.add('rw-fold');
+    const id='rwsb'+Math.random().toString(36).slice(2,8); body.id=id;
+    h.setAttribute('role','button'); h.tabIndex=0; h.setAttribute('aria-expanded',sec.classList.contains('open')?'true':'false'); h.setAttribute('aria-controls',id);
+    const tog=()=>{ const o=!sec.classList.contains('open'); sec.classList.toggle('open',o); h.setAttribute('aria-expanded',o?'true':'false'); };
+    h.addEventListener('click',tog); h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } });
+  }
+  const run=()=>so.querySelectorAll('section.rw-set').forEach(fold);
+  run(); new MutationObserver(run).observe(so,{childList:true,subtree:true});
+  /* close them all again each time Settings opens */
+  new MutationObserver(()=>{ if(so.classList.contains('open')) so.querySelectorAll('section.rw-fold.open').forEach(s=>{ s.classList.remove('open'); const h=s.querySelector(':scope>h3'); h&&h.setAttribute('aria-expanded','false'); }); }).observe(so,{attributes:true,attributeFilter:['class']});
+})();
+
+/* Round 16c: trip map distances – a "+0.3 mi" label under every nearby person
+   (also "on route"), spaced so they never pile up, re-placed when you zoom.
+   Full screen fits the route and the people around it. */
+(function(){
+  if(typeof drawTripPreview!=='function') return;
+  const G=()=>(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gTripMap!=='undefined'&&gTripMap&&window.google);
+  let labels=[], lastPts=null, hooked=false;
+  function clear(){ labels.forEach(m=>{ try{ if(m.setMap) m.setMap(null); else if(tripPreviewMap) tripPreviewMap.removeLayer(m); }catch(e){} }); labels=[]; }
+  function near(pts){
+    const inTrip=new Set(pts.map(p=>p.contact&&p.contact.id).filter(Boolean)); const out=[];
+    (contacts||[]).forEach(c=>{
+      if(c.lat==null||c.lng==null||inTrip.has(c.id)) return;
+      let best=null;
+      for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1]; if(a.lat===b.lat&&a.lng===b.lng) continue; const r=distToSegmentMiles({lat:c.lat,lng:c.lng},a,b); if(best==null||r.dist<best) best=r.dist; }
+      if(best==null&&pts.length) best=haversineMiles(pts[0].lat,pts[0].lng,c.lat,c.lng);
+      if(best!=null&&best<=40) out.push({c,d:best});
+    });
+    return out.sort((x,y)=>x.d-y.d);
+  }
+  function zoomOf(){ try{ return G()?gTripMap.getZoom():tripPreviewMap.getZoom(); }catch(e){ return 14; } }
+  function label(pts){
+    clear(); lastPts=pts; if(!pts||pts.length<1) return;
+    let on=true; try{ on=tripDetourOn(); }catch(e){}
+    if(!on) return;
+    const list=near(pts); if(!list.length) return;
+    const lat0=pts[0].lat, mpp=156543.03*Math.cos(lat0*Math.PI/180)/Math.pow(2,zoomOf());
+    const xy=c=>({x:(c.lng-pts[0].lng)*111320*Math.cos(lat0*Math.PI/180)/mpp,y:-(c.lat-pts[0].lat)*111320/mpp});
+    const hit=(a,b)=>a.l<b.r&&b.l<a.r&&a.t<b.b&&b.t<a.b;
+    const pins=list.map(o=>{ const p=xy(o.c); return {c:o.c,l:p.x-16,r:p.x+16,t:p.y-16,b:p.y+16}; }).concat(pts.map(p=>{ const q=xy(p); return {l:q.x-16,r:q.x+16,t:q.y-16,b:q.y+16}; }));
+    const placed=[];
+    list.forEach(o=>{
+      const p=xy(o.c), box={l:p.x-30,r:p.x+30,t:p.y+15,b:p.y+37};
+      if(placed.some(q=>hit(q,box))||pins.some(q=>q.c!==o.c&&hit(q,box))) return; placed.push(box);
+      const html='<span class="rw-tlab'+(o.d<0.06?' on':'')+'">'+(o.d<0.06?'on route':'+'+o.d.toFixed(1)+' mi')+'</span>';
+      try{
+        if(G()){ const GM=defineGMarker(); const m=new GM(new google.maps.LatLng(o.c.lat,o.c.lng),html,null); m.setMap(gTripMap); labels.push(m); }
+        else if(tripPreviewMap&&window.L){ labels.push(L.marker([o.c.lat,o.c.lng],{interactive:false,keyboard:false,zIndexOffset:-200,icon:L.divIcon({className:'rw-tlab-w',html,iconSize:null})}).addTo(tripPreviewMap)); }
+      }catch(e){}
+    });
+  }
+  function hook(){
+    if(hooked) return;
+    try{
+      if(G()){ let t=0; gTripMap.addListener('zoom_changed',()=>{ clearTimeout(t); t=setTimeout(()=>lastPts&&label(lastPts),200); }); hooked=true; }
+      else if(tripPreviewMap){ tripPreviewMap.on('zoomend',()=>lastPts&&label(lastPts)); hooked=true; }
+    }catch(e){}
+  }
+  const orig=drawTripPreview;
+  window.drawTripPreview=function(pts){ const r=orig.apply(this,arguments); try{ hook(); label(pts); }catch(e){} return r; };
+  window.rwTripLabels=()=>labels.length;
+  /* full screen: fit the route and the people near it */
+  const ex=document.getElementById('tripExpandBtn');
+  if(ex) ex.addEventListener('click',()=>setTimeout(()=>{
+    const m=document.getElementById('tripPreviewMap'); if(!m||!m.classList.contains('tp-full')||!lastPts) return;
+    const pts=lastPts.map(p=>[p.lat,p.lng]).concat(near(lastPts).filter(o=>o.d<=1.5).map(o=>[o.c.lat,o.c.lng]));
+    try{
+      if(G()){ const b=new google.maps.LatLngBounds(); pts.forEach(p=>b.extend({lat:p[0],lng:p[1]})); google.maps.event.trigger(gTripMap,'resize'); gTripMap.fitBounds(b,{top:90,bottom:60,left:40,right:40}); }
+      else if(tripPreviewMap){ tripPreviewMap.options.zoomSnap=0.25; tripPreviewMap.invalidateSize(); tripPreviewMap.fitBounds(pts,{paddingTopLeft:[40,90],paddingBottomRight:[40,60],maxZoom:17}); }
+    }catch(e){}
+  },900));
+})();
+
+/* Round 16d: Who's near me – small "within" choices (½ · 1 · 2 · 5 mi · All) */
+(function(){
+  if(typeof renderNearList!=='function') return;
+  const KEY='rw_near_mi', opts=[[0.5,'½ mi'],[1,'1 mi'],[2,'2 mi'],[5,'5 mi'],[9999,'All']];
+  const get=()=>{ try{ const v=parseFloat(localStorage.getItem(KEY)); if(v>0) return v; }catch(e){} try{ return alertMiles||2; }catch(e){ return 2; } };
+  const ns=document.getElementById('nearSheet'), list=document.getElementById('nearList'); if(!ns||!list) return;
+  const row=document.createElement('div'); row.className='rw-near-r'; row.setAttribute('role','group'); row.setAttribute('aria-label','Show people within');
+  row.innerHTML='<span>Within</span>'+opts.map(o=>'<button type="button" data-mi="'+o[0]+'">'+o[1]+'</button>').join('');
+  list.parentNode.insertBefore(row,list);
+  const paint=()=>{ const v=get(); row.querySelectorAll('button').forEach(b=>{ const on=Math.abs(parseFloat(b.dataset.mi)-v)<0.01; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }); };
+  row.addEventListener('click',e=>{ const b=e.target.closest('button[data-mi]'); if(!b) return; try{ localStorage.setItem(KEY,b.dataset.mi); }catch(err){} paint(); renderNearList(); });
+  const orig=renderNearList;
+  window.renderNearList=function(){ let keep; try{ keep=alertMiles; alertMiles=get(); }catch(e){} try{ return orig.apply(this,arguments); } finally{ try{ alertMiles=keep; }catch(e){} paint();
+      const p=list.querySelector('p.muted'); if(p&&/Nobody within 9999/.test(p.textContent)) p.textContent='Nobody on your map yet.'; } };
+  paint();
+})();
+
+/* Round 16e: headers – the map page greets you; every page title has the same calm look,
+   with a short line under it that tells you something useful */
+(function(){
+  const tb=document.querySelector('#appScreen>.topbar'); if(!tb||tb.querySelector('.rw-hd')) return;
+  const old=tb.querySelector(':scope>div'); if(old) old.classList.add('rw-hd-old');
+  const hd=document.createElement('div'); hd.className='rw-hd';
+  hd.innerHTML='<span class="rw-hd-hi"></span><span class="rw-hd-t">The Rebbe’s Waze</span>';
+  if(old) old.after(hd); else tb.insertBefore(hd,tb.querySelector('.ai-top'));
+  const first=()=>{ let n=''; try{ n=((document.getElementById('acctFirstTxt')||{}).textContent||'').trim(); }catch(e){} try{ if(!n&&currentUser&&currentUser.displayName) n=currentUser.displayName.split(/\s+/)[0]; }catch(e){} return n; };
+  function greet(){ const h=new Date().getHours(); const g=h<12?'Good morning':(h<18?'Good afternoon':'Good evening'); const n=first(); hd.querySelector('.rw-hd-hi').textContent=n?g+', '+n:g; }
+  greet(); setInterval(greet,60000); setTimeout(greet,1500); setTimeout(greet,5000);
+  /* a line under each big title */
+  function sub(head,txt){ if(!head) return; let s=head.querySelector('.rw-hsub'); if(!s){ s=document.createElement('span'); s.className='rw-hsub'; const t=head.querySelector('.rw-ctitle,.trip-page-title'); if(t) t.after(s); } if(s.textContent!==txt) s.textContent=txt; }
+  function refresh(){
+    try{
+      const ch=document.querySelector('#contactsOverlay .contacts-head .rw-chead');
+      if(ch){ const cs=Array.isArray(contacts)?contacts:[]; let due=0; try{ due=cs.filter(c=>{ const nv=c.nextVisit||0; const v=(c.visits||[])[0]||0; return nv?nv<=Date.now():(v&&Date.now()-v>30*86400000); }).length; }catch(e){}
+        sub(ch,cs.length+' '+(cs.length===1?'person':'people')+(due?' · '+due+' due a visit':'')); }
+      const th=document.querySelector('#tripOverlay .contacts-head>div');
+      if(th){ const p=document.getElementById('tripPanel'); let t='Pick who to visit';
+        if(p&&p.classList.contains('trip-ready')){ const n=document.querySelectorAll('#tripResult .trip-result-item[data-cid]').length; const b=(document.querySelector('#tripPanel .sx-hero b')||{}).textContent||''; t=n+' '+(n===1?'stop':'stops')+(b?' · '+b:''); }
+        sub(th,t); }
+    }catch(e){}
+  }
+  refresh(); setInterval(refresh,2000);
+})();
+
+/* Round 17: info page – fewer words, more room, more variety */
+(function(){
+  const a=document.getElementById('rwAbout'); if(!a||a.dataset.r17) return; a.dataset.r17='1';
+  const q=s=>a.querySelector(s), qa=s=>[...a.querySelectorAll(s)];
+  const lead=q('.rwa-lead'); if(lead) lead.textContent='Your people on one map. A gentle alert when you pass one. The best order for your visits.';
+  const facts=['Free','No ads','Any phone','Private']; qa('.rwa-fact').forEach((f,i)=>{ const ic=f.querySelector('span'); f.textContent=''; if(ic) f.appendChild(ic); f.appendChild(document.createTextNode(facts[i]||'')); });
+  const steps=[['Add your people','Type an address, or import your contacts.'],['See them on the map','Tap anyone to call, WhatsApp or get directions.'],['Drive and visit','An alert when you’re close. Mark the visit.']];
+  qa('.rwa-steps li').forEach((li,i)=>{ const h=li.querySelector('h3'), p=li.querySelector('p'); if(steps[i]){ h.textContent=steps[i][0]; p.textContent=steps[i][1]; } });
+  const feats=[['Who’s near me','Alerts when you pass someone.'],['Trip planner','Best order, with arrival times.'],['Visits','See who’s due next.'],['Your areas','Just the people you need.'],['Notes','Remember what matters.'],['Ask for help','Answers in plain words.'],['Day & night','Easy on the eyes.'],['Google Maps or Waze','Directions in your app.']];
+  qa('.rwa-grid .rwa-feat').forEach((f,i)=>{ if(!feats[i]) return; f.querySelector('h3').textContent=feats[i][0]; f.querySelector('p').textContent=feats[i][1]; });
+  const priv=q('.rwa-priv p'); if(priv) priv.textContent='Saved to your own account, behind a secure sign-in. No ads, ever.';
+  const h=qa('.rwa-sec h2'); h.forEach(x=>{ if(/Plan in seconds/.test(x.textContent)) x.textContent='Plan in seconds.'; if(/Made for the way/.test(x.textContent)) x.textContent='Everything you need.'; if(/For anyone who goes out/.test(x.textContent)) x.textContent='For everyone who goes out.'; });
+  /* the two demos get their own short lines */
+  const caps=qa('.rwa-demo-cap b'); if(caps[0]) caps[0].textContent='Best order, found for you'; if(caps[1]) caps[1].textContent='Tick off who you visited';
 })();
 </script>
 </body>
