@@ -3501,15 +3501,26 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 </div>
 
 <!-- GUIDED TOUR -->
-<div id="tourHi" style="display:none;position:fixed;z-index:390;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 5px rgba(193,154,75,.30);pointer-events:none"></div>
-<div id="tourCard" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:400;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(20,30,20,.28);padding:18px;max-width:520px;margin:0 auto">
-  <div id="tourStep" style="font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:.05em"></div>
-  <div id="tourTitle" style="font-family:Georgia,serif;font-size:22px;line-height:1.15;margin:4px 0 6px"></div>
-  <p id="tourText" style="margin:0;font-size:16px;line-height:1.45"></p>
-  <div style="display:flex;gap:10px;margin-top:16px">
-    <button type="button" id="tourBack" class="btn" style="background:#fff;color:var(--green);border:1px solid var(--line);flex:1;padding:13px 8px">Back</button>
-    <button type="button" id="tourNext" class="btn btn-green" style="flex:2;padding:13px 8px">Next</button>
-    <button type="button" id="tourEnd" class="btn" style="background:#fff;color:#7c1d1d;border:1px solid var(--line);flex:1;padding:13px 8px">End tour</button>
+<style>
+@keyframes tourPulse{0%,100%{box-shadow:0 0 0 5px rgba(193,154,75,.35),0 0 16px rgba(193,154,75,.5)}50%{box-shadow:0 0 0 10px rgba(193,154,75,.15),0 0 30px rgba(193,154,75,.85)}}
+.tourDim{position:fixed;background:rgba(12,24,17,.55);z-index:380;transition:top .45s ease,left .45s ease,width .45s ease,height .45s ease}
+#tourRing{transition:top .45s ease,left .45s ease,width .45s ease,height .45s ease}
+#tourCard{transition:top .45s ease,left .45s ease}
+</style>
+<div id="tourDimT" class="tourDim" style="display:none"></div>
+<div id="tourDimB" class="tourDim" style="display:none"></div>
+<div id="tourDimL" class="tourDim" style="display:none"></div>
+<div id="tourDimR" class="tourDim" style="display:none"></div>
+<div id="tourRing" style="display:none;position:fixed;z-index:385;border:2px solid var(--gold);border-radius:16px;pointer-events:none;animation:tourPulse 1.6s ease-in-out infinite"></div>
+<div id="tourCard" style="display:none;position:fixed;z-index:400;width:300px;max-width:calc(100vw - 20px);background:#fff;border-radius:16px;box-shadow:0 14px 34px rgba(20,30,20,.32);padding:14px 16px">
+  <div id="tourArrow" style="display:none;position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg)"></div>
+  <div id="tourTitle" style="font-family:Georgia,serif;font-size:19px;line-height:1.15"></div>
+  <p id="tourText" style="margin:5px 0 0;font-size:15px;line-height:1.4"></p>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+    <div id="tourDots" style="display:flex;gap:5px;flex:1;align-items:center"></div>
+    <button type="button" id="tourBack" class="btn" style="background:none;color:var(--green);padding:8px 4px;font-size:15px">Back</button>
+    <button type="button" id="tourEnd" class="btn" style="background:none;color:#7c1d1d;padding:8px 4px;font-size:15px">End</button>
+    <button type="button" id="tourNext" class="btn btn-green" style="border-radius:999px;padding:9px 18px;font-size:15px">Next</button>
   </div>
 </div>
 <div id="tourOffer" style="display:none;position:fixed;inset:0;z-index:410;background:rgba(14,30,22,.45);align-items:center;justify-content:center;padding:20px">
@@ -3533,7 +3544,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 </div>
 <div id="monthlyAsk" style="display:none;position:fixed;inset:0;z-index:420;background:rgba(14,30,22,.45);align-items:center;justify-content:center;padding:20px">
   <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 18px 40px rgba(20,30,20,.3)">
-    <div style="font-family:Georgia,serif;font-size:23px;line-height:1.2">Make it monthly?</div>
+    <div style="font-family:Georgia,serif;font-size:23px;line-height:1.2">Would you consider a recurring donation?</div>
     <p style="margin:10px 0 0;font-size:16px">A small monthly gift keeps the app running.</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
       <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
@@ -5030,12 +5041,12 @@ async function updateAppNow(btn){
 const TOUR_STEPS=[
  {t:'Welcome', x:'A quick look around the app. It takes about a minute.'},
  {t:'Your map', x:'Every person you visit is a pin on the map.', go:'home', hi:'map'},
- {t:'Add people', x:'Add the people you visit, or pick them from your phone contacts.', go:'contacts', hi:'contactsAddBtn'},
  {t:"Who's near me", x:'Tap here to see who is close to where you are now.', go:'home', hi:'openNearBtn'},
- {t:'Plan a trip', x:'Pick people and the app works out the best order to visit them.', go:'trip'},
  {t:'Driving mode', x:'Tap Start driving, and the app alerts you when someone to visit is near.', go:'home', hi:'startDrivingTop'},
- {t:'Ask for help', x:'In the Menu, Ask AI answers questions about the app. Type your question, or speak it.'},
- {t:'Support', x:'If the app helps you, you can support it here.', go:'support'},
+ {t:'Add people', x:'Add the people you visit, or pick them from your phone contacts.', go:'contacts', hi:'contactsAddBtn'},
+ {t:'Plan a trip', x:'Pick people and the app works out the best order to visit them.', go:'trip', hi:'tripStopsSearch'},
+ {t:'The Menu', x:'Ask AI, Settings, Support and more live in the Menu.', go:'home', hi:'menuBtnTop'},
+ {t:'Support', x:'If the app helps you, you can support it here.', go:'support', hi:'giveOnceBtn'},
  {t:'All set', x:'You can take this tour again any time from the Menu.', go:'home'}
 ];
 let tourI=-1;
@@ -5045,29 +5056,60 @@ function tourGo(go){
   else if(go==='support') openSupportPage();
   else if(go==='home') closeSiblingPages('none');
 }
-function tourHi(id){
-  const box=$('tourHi'); if(!box) return;
-  if(!id){ box.style.display='none'; return; }
-  const el=document.getElementById(id); if(!el){ box.style.display='none'; return; }
-  const r=el.getBoundingClientRect();
-  if(!r.width && !r.height){ box.style.display='none'; return; }
-  box.style.display='block';
-  box.style.left=(r.left-6)+'px'; box.style.top=(r.top-6)+'px';
-  box.style.width=(r.width+12)+'px'; box.style.height=(r.height+12)+'px';
+function tourDims(r){
+  const T=$('tourDimT'),B=$('tourDimB'),L=$('tourDimL'),R=$('tourDimR');
+  if(!T) return;
+  const vw=innerWidth, vh=innerHeight;
+  if(!r){
+    T.style.display='block'; T.style.left='0px'; T.style.top='0px'; T.style.width=vw+'px'; T.style.height=vh+'px';
+    B.style.display='none'; L.style.display='none'; R.style.display='none'; return;
+  }
+  const p=6, x1=Math.max(0,r.left-p), y1=Math.max(0,r.top-p), x2=Math.min(vw,r.right+p), y2=Math.min(vh,r.bottom+p);
+  T.style.display='block'; T.style.left='0px'; T.style.top='0px'; T.style.width=vw+'px'; T.style.height=y1+'px';
+  B.style.display='block'; B.style.left='0px'; B.style.top=y2+'px'; B.style.width=vw+'px'; B.style.height=Math.max(0,vh-y2)+'px';
+  L.style.display='block'; L.style.left='0px'; L.style.top=y1+'px'; L.style.width=x1+'px'; L.style.height=(y2-y1)+'px';
+  R.style.display='block'; R.style.left=x2+'px'; R.style.top=y1+'px'; R.style.width=Math.max(0,vw-x2)+'px'; R.style.height=(y2-y1)+'px';
+}
+function tourPlace(){
+  const s=TOUR_STEPS[tourI]; if(!s) return;
+  const card=$('tourCard'), ring=$('tourRing'), arrow=$('tourArrow');
+  const el=s.hi?document.getElementById(s.hi):null;
+  const vw=innerWidth, vh=innerHeight;
+  const cw=card.offsetWidth, ch=card.offsetHeight;
+  if(!el || !el.getBoundingClientRect().width){
+    ring.style.display='none'; tourDims(null);
+    card.style.left=Math.max(10,(vw-cw)/2)+'px'; card.style.top=Math.max(10,(vh-ch)/2)+'px';
+    arrow.style.display='none'; return;
+  }
+  const r=el.getBoundingClientRect(), p=6;
+  ring.style.display='block';
+  ring.style.left=(r.left-p)+'px'; ring.style.top=(r.top-p)+'px';
+  ring.style.width=(r.width+2*p)+'px'; ring.style.height=(r.height+2*p)+'px';
+  tourDims(r);
+  const below=(vh-r.bottom)>(ch+26);
+  let top= below? r.bottom+16 : r.top-ch-16;
+  top=Math.max(10, Math.min(top, vh-ch-10));
+  const left=Math.max(10, Math.min(r.left+r.width/2-cw/2, vw-cw-10));
+  card.style.left=left+'px'; card.style.top=top+'px';
+  arrow.style.display='block';
+  arrow.style.left=Math.max(16, Math.min(r.left+r.width/2-left-8, cw-32))+'px';
+  if(below){ arrow.style.top='-8px'; arrow.style.bottom='auto'; arrow.style.boxShadow='-3px -3px 6px rgba(20,30,20,.08)'; }
+  else{ arrow.style.bottom='-8px'; arrow.style.top='auto'; arrow.style.boxShadow='3px 3px 6px rgba(20,30,20,.12)'; }
 }
 function tourShow(){
   const s=TOUR_STEPS[tourI]; if(!s) return;
   tourGo(s.go);
-  $('tourStep').textContent='Step '+(tourI+1)+' of '+TOUR_STEPS.length;
   $('tourTitle').textContent=s.t;
   $('tourText').textContent=s.x;
   $('tourBack').style.visibility = tourI===0 ? 'hidden' : 'visible';
   $('tourNext').textContent = tourI===TOUR_STEPS.length-1 ? 'Finish' : 'Next';
+  const dots=$('tourDots'); dots.innerHTML='';
+  TOUR_STEPS.forEach((_,i)=>{ const d=document.createElement('span'); d.style.cssText='height:7px;border-radius:99px;transition:all .3s;width:'+(i===tourI?'18px':'7px')+';background:'+(i===tourI?'var(--gold)':'#d8d2c2'); dots.appendChild(d); });
   $('tourCard').style.display='block';
   const hi=s.hi;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(hi){ const el=document.getElementById(hi); if(el){ try{ el.scrollIntoView({block:'nearest'}); }catch(e){} } }
-    tourHi(hi);
+    tourPlace();
   }));
 }
 function startTour(){
@@ -5077,7 +5119,8 @@ function startTour(){
 function endTour(){
   tourI=-1;
   const c=$('tourCard'); if(c) c.style.display='none';
-  const b=$('tourHi'); if(b) b.style.display='none';
+  const b=$('tourRing'); if(b) b.style.display='none';
+  ['tourDimT','tourDimB','tourDimL','tourDimR'].forEach(id=>{ const d=$(id); if(d) d.style.display='none'; });
   closeSiblingPages('none');
 }
 function maybeOfferTour(){
