@@ -12489,8 +12489,8 @@ html:not(#r10) #tripPanel:not(.trip-ready) .rw-tprog{display:none !important}
       let ids=picked(); const sv=startV(), ev=endV();
       let start=null;
       if(sv==='me'){
-        try{ const loc=(typeof getLocationOnce==='function')?await Promise.race([getLocationOnce(),new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),9000))]):null; if(loc) start={lat:loc.lat,lng:loc.lng,label:'Current location'}; }catch(e){}
-        if(!start){ try{ if(myLoc) start={lat:myLoc.lat,lng:myLoc.lng,label:'Current location'}; }catch(e){} }
+        try{ if(myLoc) start={lat:myLoc.lat,lng:myLoc.lng,label:'Current location'}; }catch(e){}
+        if(!start){ try{ const loc=(typeof getLocationOnce==='function')?await Promise.race([getLocationOnce(),new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),7000))]):null; if(loc){ start={lat:loc.lat,lng:loc.lng,label:'Current location'}; try{ if(!myLoc) myLoc=loc; }catch(e){} } }catch(e){} }
         if(!start){ start={lat:c.lat,lng:c.lng,label:c.name||'Contact'}; ids=ids.filter(id=>id!==c.id); toast('Couldn’t get your location – starting from '+first(c.name)+'’s'); }
       } else { start={lat:c.lat,lng:c.lng,label:c.name||'Contact'}; ids=ids.filter(id=>id!==c.id); }
       close(); planWith(ids,start,ev==='back');
@@ -12500,21 +12500,34 @@ html:not(#r10) #tripPanel:not(.trip-ready) .rw-tprog{display:none !important}
     try{ closePersonSheet(); }catch(e){}
     try{ closeContactView(); }catch(e){}
     const t=document.querySelector('.tab-btn[data-tab=trip]'); if(t) t.click();
-    setTimeout(()=>{
+    let tries=0;
+    const attempt=()=>{
+      tries++;
       try{
-        const p=$id('tripPanel'); if(p&&p.classList.contains('trip-ready')){ const ed=$id('tripEditBtn2')||document.querySelector('#tripResult .tripbtn-half:not(#tripPreviewBtn2)'); if(ed) ed.click(); }
+        const p=$id('tripPanel');
+        if(p&&p.classList.contains('trip-ready')){ try{ window.tripSetUiMode&&window.tripSetUiMode('plan'); }catch(e){} p.classList.remove('trip-ready'); }
+        /* people picked by hand are always kept: show everyone, whatever "How far off your route" was saved */
+        try{ tripShowMode='all'; if(typeof saveTripShow==='function') saveTripShow(); document.querySelectorAll('#tripShowBtns .dist-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('data-trip-show')==='all')); }catch(e){}
         tripPlanOrder=null; tripDestId=''; try{ clearTripDestCustom(true); }catch(e){ tripDestCustom=null; }
         const ds=$id('tripDestSearch'); if(ds) ds.value='';
-        const rt=$id('tripReturn'); if(rt){ rt.checked=!!back; rt.dispatchEvent(new Event('change',{bubbles:true})); }
+        const rt=$id('tripReturn'); if(rt) rt.checked=!!back;
         tripStart=start; const sa=$id('tripStartAddr'); if(sa) sa.value=start.label; const sl=$id('tripStartLabel'); if(sl) sl.textContent='';
         tripStopIds=new Set(ids);
         renderTripPlanner();
-        tripStopIds=new Set(ids); /* keep exactly the people picked */
+        tripStopIds=new Set(ids);
         const b=$id('planTripBtn'); if(b) b.click();
-        setTimeout(()=>{ const ov=$id('tripOverlay'); if(ov) ov.scrollTop=0; },300);
-        toast('Trip planned – '+ids.length+(ids.length===1?' stop':' stops')+' in the best order');
-      }catch(e){ toast('Could not plan the trip – try from the Trip tab'); }
-    },350);
+      }catch(e){}
+      setTimeout(()=>{
+        const p=$id('tripPanel'); const ok=p&&p.classList.contains('trip-ready');
+        const n=document.querySelectorAll('#tripResult .trip-result-item[data-cid]').length;
+        if(ok&&n){ const ov=$id('tripOverlay'); if(ov) ov.scrollTop=0; toast('Trip planned – '+n+(n===1?' stop':' stops')+' in the best order'); return; }
+        if(tries<2){ attempt(); return; }
+        toast('Couldn’t plan this trip – the people picked are ticked; tap Plan trip to try again');
+      },900);
+    };
+    /* wait until the Trip page is really open */
+    let waited=0; const ready=()=>{ const ov=$id('tripOverlay'); if((ov&&ov.classList.contains('open'))||waited>3000) attempt(); else { waited+=100; setTimeout(ready,100); } };
+    setTimeout(ready,250);
   }
   window.rwOpenPlanWith=openPlan;
 
