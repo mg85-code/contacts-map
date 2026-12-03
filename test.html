@@ -282,8 +282,8 @@ input,select{ min-height:48px }
 .addr-flex .copy-addr-btn.copy-inline{margin:0;flex-shrink:0}
 .copy-addr-btn.copy-inline svg{width:15px;height:15px}
 /* CONTACTS PAGE */
-#contactsOverlay,#nearOverlay,#tripOverlay,#inboxOverlay,#bonusesOverlay,#settingsOverlay{display:none;position:fixed;inset:0;z-index:190;background:var(--cream);overflow:auto}
-#contactsOverlay.open,#nearOverlay.open,#tripOverlay.open,#inboxOverlay.open,#bonusesOverlay.open,#settingsOverlay.open{display:block}
+#contactsOverlay,#nearOverlay,#tripOverlay,#inboxOverlay,#bonusesOverlay,#supportOverlay,#settingsOverlay{display:none;position:fixed;inset:0;z-index:190;background:var(--cream);overflow:auto}
+#contactsOverlay.open,#nearOverlay.open,#tripOverlay.open,#inboxOverlay.open,#bonusesOverlay.open,#supportOverlay.open,#settingsOverlay.open{display:block}
 /* CONTACT VIEW - one person's full page, opened by tapping their card, a search result or "Open contact" */
 #contactViewOverlay{display:none;position:fixed;inset:0;z-index:193;background:var(--cream);overflow:auto}
 #contactViewOverlay.open{display:block}
@@ -2881,6 +2881,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <button type="button" id="drawerInboxBtn" class="menu-row" style="display:none"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-3"/></svg>Dashboard</span></button>
       <button type="button" id="adminKeysItem" class="menu-row" style="display:none"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/></svg>App keys - admin</span></button>
       <button type="button" id="drawerBonusesBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bonuses</span></button>
+      <button type="button" id="drawerSupportBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Support</span></button>
       <button type="button" id="drawerAccountBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My account</span></button>
     </nav>
     </div>
@@ -3480,6 +3481,21 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
   </div>
 </div>
 
+<!-- SUPPORT PAGE -->
+<div id="supportOverlay" role="dialog" aria-label="Support">
+  <div class="contacts-head">
+    <div><div style="font-family:Georgia,serif;font-size:22px;line-height:1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Support</div></div>
+    <button id="closeSupportBtn" class="btn back-btn" style="background:#fff;color:var(--green);font-size:17px;padding:13px 20px"><span class="back-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span><span class="back-label">Back</span></button>
+  </div>
+  <div style="max-width:520px;margin:0 auto;padding:24px 14px 120px;display:flex;flex-direction:column;gap:12px">
+    <a class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once - any amount</a>
+    <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
+    <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
+    <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03" target="_blank" rel="noopener">$10 a month</a>
+    <p style="text-align:center;margin:8px 0 0;font-size:18px;font-weight:600">Thank you!</p>
+  </div>
+</div>
+
 <!-- TRIP PLANNER PAGE -->
 <div id="tripOverlay" role="dialog" aria-label="Trip planner">
   <div class="contacts-head">
@@ -3664,7 +3680,7 @@ if(firebaseOk && auth){
   auth.onAuthStateChanged(user=>{
     currentUser=user;
     if(user){ $('welcomeScreen').style.display='none'; $('appScreen').style.display='block'; try{ closeSidePanel(); closeSiblingPages('none'); closeContactView(); const _mt=document.querySelector('.tab-btn[data-tab=map]'); if(_mt) _mt.click(); }catch(e){} /* Always open the main page at the TOP after login - the tall welcome screen used to leave the window scrolled to the bottom of the app page. Jump instantly now, and again after the deferred map init settles, so nothing can leave it parked at the bottom. */ const _toTop=()=>{ try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }; _toTop(); requestAnimationFrame(_toTop); setTimeout(_toTop,150); setTimeout(_toTop,450); $('signedInEmail').textContent=user.email||''; subscribeContacts(); renderSentFeedback(); setTimeout(()=>{ loadAppKeys().then(()=>{ ensureGoogleMaps(); initMap(); }); },80); updateNotifUI(); updateDistUI(); updateViewUI(); updateInboxVisibility(); noteAccountSeen(user); startUserLocationWatch(); }
-    else { stopUserLocationWatch(); $('welcomeScreen').style.display='flex'; $('appScreen').style.display='none'; if(unsub){unsub(); unsub=null;} if(typeof fbUnsub!=='undefined'&&fbUnsub){fbUnsub(); fbUnsub=null;} contacts=[]; appKeys={gemini:'',maps:''}; stopDriving(); closeContactView(); closeAddSheet(); closeContactsPage(); closeTripPage(); closeNearPage(); closeInboxPage(); closeBonusesPage(); updateInboxVisibility(); }
+    else { stopUserLocationWatch(); $('welcomeScreen').style.display='flex'; $('appScreen').style.display='none'; if(unsub){unsub(); unsub=null;} if(typeof fbUnsub!=='undefined'&&fbUnsub){fbUnsub(); fbUnsub=null;} contacts=[]; appKeys={gemini:'',maps:''}; stopDriving(); closeContactView(); closeAddSheet(); closeContactsPage(); closeTripPage(); closeNearPage(); closeInboxPage(); closeBonusesPage(); closeSupportPage(); updateInboxVisibility(); }
   });
 } else { $('firebaseError').classList.add('show'); }
 
@@ -4477,6 +4493,7 @@ function closeSiblingPages(except){
   if(except!=='contacts') closeContactsPage();
   if(except!=='inbox') closeInboxPage();
   if(except!=='bonuses') closeBonusesPage();
+  if(except!=='support') closeSupportPage();
   if(except!=='settings') closeSettingsPage();
   if(except!=='keys') closeKeysPage();
 }
@@ -4936,6 +4953,13 @@ function closeKeysPage(){ const o=$('keysOverlay'); if(!o) return; o.classList.r
 (function initBonuses(){
   const bb=$('drawerBonusesBtn'); if(bb) bb.addEventListener('click', ()=>{ closeSidePanel(); openBonusesPage(); });
   const cb=$('closeBonusesBtn'); if(cb) cb.addEventListener('click', closeBonusesPage);
+})();
+/* SUPPORT - one page with the Stripe support links (give once, or monthly) */
+function openSupportPage(){ const o=$('supportOverlay'); if(!o) return; closeSiblingPages('support'); o.classList.add('open'); document.body.style.overflow='hidden'; o.scrollTop=0; }
+function closeSupportPage(){ const o=$('supportOverlay'); if(!o) return; o.classList.remove('open'); if(!$('drivingOverlay').classList.contains('open') && !$('contactsOverlay').classList.contains('open')) document.body.style.overflow=''; }
+(function initSupport(){
+  const sb=$('drawerSupportBtn'); if(sb) sb.addEventListener('click', ()=>{ closeSidePanel(); openSupportPage(); });
+  const cb=$('closeSupportBtn'); if(cb) cb.addEventListener('click', closeSupportPage);
 })();
 $('cancelEdit').addEventListener('click', ()=>{ resetForm(); returnToContactsAfterForm(); });
 function resetForm(){ $('contactForm').reset(); $('editId').value=''; $('photoData').value=''; renderPhotoPreview(); $('profilePhotoData').value=''; setProfileMode('same'); $('exactLat').value=''; $('exactLng').value=''; $('exactStatus').value=''; $('formTitle').textContent='Add by hand'; $('cancelEdit').style.display='none'; setManualOpen(false); }
@@ -7388,7 +7412,7 @@ async function startHelpVoiceRecord(){
      Back-first detour. (While driving, the tabs still wait for Stop.) */
   function closeEverything(){
     closeContactView(); closeAddSheet(); closeEditSheet();
-    closeContactsPage(); closeTripPage(); closeInboxPage(); closeBonusesPage(); closeSettingsPage(); closeKeysPage(); closeAccountPage();
+    closeContactsPage(); closeTripPage(); closeInboxPage(); closeBonusesPage(); closeSupportPage(); closeSettingsPage(); closeKeysPage(); closeAccountPage();
     closeNotes(); setChatOpen(false); setHelpOpen(false);
     const im=$('installModal'); if(im) im.classList.remove('open');
     closeSidePanel();
@@ -10054,6 +10078,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     help:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
     feedback:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     bonus:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 8 8 12 8zM12 8s2-5 4.5-4S16 8 12 8z"/>',
+    heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     account:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
     dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
@@ -10095,7 +10120,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     const cur=currentPage();
     lists.innerHTML='';
     lists.appendChild(card([['contacts','Contacts','drawerOpenContacts','contacts'],['trip','Trip planner','drawerTripBtn','trip'],['settings','Settings','drawerSettingsBtn','settings']],cur));
-    const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus']];
+    const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus'],['support','Support','drawerSupportBtn','heart']];
     if(shown(document.getElementById('downloadBtnSide'))) second.push(['download','Get the app','downloadBtnSide','download']);
     second.push(['account','My account','drawerAccountBtn','account']);
     lists.appendChild(card(second,cur));
