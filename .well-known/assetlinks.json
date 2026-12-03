@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.therebbeswaze.twa",
+      "sha256_cert_fingerprints": ["CD:D0:26:0E:BE:60:AE:DD:8A:8B:BD:74:E3:DC:C8:35:8F:03:07:40:C1:33:78:08:74:8A:4C:83:4A:4B:83:28"]
+    }
+  }
+]
