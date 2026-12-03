@@ -11997,6 +11997,60 @@ html.night:not(#r7) #contactList .contact-card.rw-card-due .actions a[href^="tel
 html.night:not(#r7) #drivingOverlay #driveList .near-item a,html.night:not(#r7) #drivingOverlay #driveList .near-item button{background:#253027 !important;color:#ede8d9 !important;border-color:#2b362d !important}
 html.night:not(#r7) #drivingOverlay #driveList .near-item strong,html.night:not(#r7) #drivingOverlay #driveList .near-item b{color:#ede8d9 !important}
 html.night:not(#r7) #appScreen .rw-sheet-grab{background:transparent !important}
+
+/* ==========================================================
+   Round 8 styles
+   ========================================================== */
+/* Settings sections */
+html:not(#r8) #settingsOverlay .rw-set h3,html:not(#r8) #settingsOverlay .rw-set-appear h3{font-size:16px !important;font-weight:600 !important;color:var(--r7-ink) !important;margin:0 0 10px !important}
+.rw-set-appear .rw-seg{max-width:none}
+.rw-set-note{margin:8px 2px 0 !important;font-size:13px !important}
+.rw-set-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 14px;margin:0 0 12px;border:1px solid var(--r7-line);border-radius:14px;background:var(--r7-card);color:var(--r7-ink);font-family:var(--rw-font);text-align:left;cursor:pointer}
+.rw-set-btn span{font-size:15.5px;font-weight:500}
+.rw-set-btn small{font-size:12.5px;color:var(--r7-muted)}
+.rw-set-btn::after{content:"›";position:absolute;right:16px;color:#C9C3B6;font-size:20px}
+.rw-set-btn{position:relative}
+html:not(#r8) .rw-set-app>p{margin:0 0 6px !important}
+/* Page headers: Back, title on the left, Ask on the right - the same on every page */
+html:not(#r8) #settingsOverlay .contacts-head,html:not(#r8) #accountOverlay .contacts-head,html:not(#r8) #bonusesOverlay .contacts-head,html:not(#r8) #supportOverlay .contacts-head{
+  display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:10px !important;background:var(--rw-head-bg,#FBFAF6) !important;background-image:none !important;border-bottom:1px solid var(--rw-head-line,#ECE8DE) !important;padding:8px 12px !important;min-height:56px !important;box-shadow:none !important}
+html:not(#r8) #settingsOverlay .contacts-head .back-btn,html:not(#r8) #accountOverlay .contacts-head .back-btn,html:not(#r8) #bonusesOverlay .contacts-head .back-btn,html:not(#r8) #supportOverlay .contacts-head .back-btn{order:-1;position:static !important;transform:none !important;margin:0 !important;height:36px !important;min-height:36px !important;padding:0 12px 0 10px !important;font-size:14.5px !important}
+html:not(#r8) #settingsOverlay .contacts-head>div:first-of-type,html:not(#r8) #accountOverlay .contacts-head>div:first-of-type,html:not(#r8) #bonusesOverlay .contacts-head>div:first-of-type,html:not(#r8) #supportOverlay .contacts-head>div:first-of-type{flex:1;min-width:0;text-align:left !important;position:static !important;transform:none !important}
+html:not(#r8) #settingsOverlay .contacts-head>div>div,html:not(#r8) #accountOverlay .contacts-head>div>div,html:not(#r8) #bonusesOverlay .contacts-head>div>div,html:not(#r8) #supportOverlay .contacts-head>div>div{font-family:var(--rw-font) !important;font-size:20px !important;font-weight:600 !important;color:var(--r7-deep) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.night:not(#r8) .contacts-head>div>div{color:#ede8d9 !important}
+html:not(#r8) #settingsOverlay .contacts-head>div>div svg,html:not(#r8) #accountOverlay .contacts-head>div>div svg,html:not(#r8) #bonusesOverlay .contacts-head>div>div svg,html:not(#r8) #supportOverlay .contacts-head>div>div svg{display:none !important}
+html:not(#r8) #settingsOverlay .contacts-head::after,html:not(#r8) #accountOverlay .contacts-head::after,html:not(#r8) #bonusesOverlay .contacts-head::after,html:not(#r8) #supportOverlay .contacts-head::after,html:not(#r8) #supportOverlay .contacts-head::before{display:none !important}
+html:not(#r8) #supportOverlay .contacts-head .back-btn{background:var(--rw-soft,#F3F1EC) !important;color:var(--r7-deep) !important;border:0 !important}
+html:not(#r8) #supportOverlay .contacts-head .ai-top{background:#FBF1D9 !important;color:#6B4E0E !important}
+html.night:not(#r8) #supportOverlay .contacts-head .back-btn{background:#23402e !important;color:#ede8d9 !important}
+/* a friendly start for new users */
+.rw-start,.rw-empty{margin-top:12px;padding:16px;border-radius:18px;background:var(--r7-card);border:1px solid var(--r7-line);text-align:center;font-family:var(--rw-font)}
+#emptyState.rw-empty{border-style:solid !important;background:var(--r7-card) !important}
+.rw-start-ic{font-size:28px;line-height:1}
+.rw-start-t{margin-top:6px;font-size:17px;font-weight:600;color:var(--r7-deep)}
+html.night .rw-start-t{color:#ede8d9}
+.rw-start p,.rw-empty p{margin:6px auto 12px;max-width:340px;font-size:14px;color:var(--r7-muted);line-height:1.45}
+.rw-start-btns{display:flex;flex-direction:column;gap:8px}
+.rw-start-btns button{height:46px;border-radius:14px;font-size:15px;font-weight:500}
+#contactsOverlay.rw-zero .rw-gchips,#contactsOverlay.rw-zero .sort-bar{display:none !important}
+/* "Due a visit" on the main page */
+.rw-duecard{margin-top:12px;padding:10px 12px 4px;border-radius:18px;background:var(--r7-card);border:1px solid var(--r7-line);font-family:var(--rw-font)}
+.rw-due-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.rw-due-h span{font-size:14px;font-weight:600;color:#9A6C10}
+html.night .rw-due-h span{color:#E2B957}
+.rw-due-all{border:0;background:transparent;color:#1F6B4A;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;padding:4px 2px}
+html.night .rw-due-all{color:#8fc9a6}
+.rw-due-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;border:0;border-top:1px solid var(--r7-line);background:transparent;text-align:left;cursor:pointer;font-family:var(--rw-font)}
+.rw-due-h+.rw-due-row{border-top:0}
+.rw-due-av{width:34px;height:34px;border-radius:17px;flex:none;background:#1F6B4A;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #D9A93F}
+.rw-due-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.rw-due-main b{font-size:15px;font-weight:500;color:var(--r7-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-due-main small{font-size:12.5px;color:#9A6C10}
+html.night .rw-due-main small{color:#E2B957}
+html:not(#r8) #settingsOverlay .contacts-head>div>div::after,html:not(#r8) #settingsOverlay .contacts-head>div>div::before,html:not(#r8) #accountOverlay .contacts-head>div>div::after,html:not(#r8) #accountOverlay .contacts-head>div>div::before,html:not(#r8) #bonusesOverlay .contacts-head>div>div::after,html:not(#r8) #bonusesOverlay .contacts-head>div>div::before,html:not(#r8) #supportOverlay .contacts-head>div>div::after,html:not(#r8) #supportOverlay .contacts-head>div>div::before,html:not(#r8) #supportOverlay .contacts-head>div::after,html:not(#r8) #settingsOverlay .contacts-head>div::after{display:none !important}
+.rw-start{margin:0 0 12px}
+html.night:not(#r8) .footer,html.night:not(#r8) .footer *{color:#a7ae9c !important}
+html.night:not(#r8) .footer strong,html.night:not(#r8) .footer b{color:#ede8d9 !important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12269,6 +12323,85 @@ html.night:not(#r7) #appScreen .rw-sheet-grab{background:transparent !important}
     box.querySelector('a').addEventListener('click',()=>{ try{ localStorage.setItem('rg_classic','1'); }catch(e){} });
     const host=slot.parentNode; host.appendChild(box);
   })();
+})();
+
+/* ==========================================================
+   Round 8: Settings Appearance as a real toggle, an App section,
+   matching page headers, a friendly start for new users, and a
+   "Due a visit" card on the main page.
+   ========================================================== */
+(function(){
+  const $id=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const all=()=>{ try{ return Array.isArray(contacts)?contacts:[]; }catch(e){ return []; } };
+  const DAY=86400000, sod=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }, ds=t=>Math.round((sod(Date.now())-sod(t))/DAY);
+  const vis=c=>Array.isArray(c&&c.visits)?c.visits.filter(n=>typeof n==='number'&&n>0).sort((a,b)=>b-a):[];
+  const isDue=c=>{ const nv=(typeof c.nextVisit==='number'&&c.nextVisit>0)?c.nextVisit:0; if(nv) return ds(nv)>=0; const v=vis(c); return !!(v.length&&ds(v[0])>30); };
+
+  /* ---- Settings: Appearance + App ---- */
+  (function settings(){
+    const opt=document.querySelector('.th-opt'), up=$id('updateAppBtn'), slot=$id('settingsSlot'); if(!slot) return;
+    const host=slot.parentNode, oldBox=opt?opt.parentElement.parentElement:null, wrap=oldBox?oldBox.parentElement:null;
+    const mode=()=>{ try{ return localStorage.getItem('rg_theme')||'auto'; }catch(e){ return 'auto'; } };
+    const ap=document.createElement('section'); ap.className='rw-set rw-set-appear';
+    ap.innerHTML='<h3>Appearance</h3><div class="rw-seg" role="group" aria-label="Appearance"><button type="button" data-th="day">☀︎ Light</button><button type="button" data-th="night">☾ Dark</button><button type="button" data-th="auto">Auto</button></div><p class="rw-muted rw-set-note">Auto follows your phone’s setting.</p>';
+    const paint=()=>document.querySelectorAll('.rw-seg button[data-th]').forEach(b=>{ const on=b.dataset.th===mode(); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    ap.addEventListener('click',e=>{ const b=e.target.closest('button[data-th]'); if(!b) return; try{ localStorage.setItem('rg_theme',b.dataset.th); }catch(err){} try{ window.__applyTheme&&window.__applyTheme(); }catch(err){} paint(); });
+    const classic=host.querySelector('.rw-classic');
+    host.insertBefore(ap,classic||null);
+    if(oldBox) oldBox.style.display='none';
+    const app=classic||document.createElement('section');
+    if(!classic){ app.className='rw-set'; host.appendChild(app); }
+    app.classList.add('rw-set-app');
+    const h=app.querySelector('h3'); if(h) h.textContent='App';
+    if(up){ up.className='rw-set-btn'; up.innerHTML='<span>Update the app</span><small>Get the newest version right away</small>'; app.insertBefore(up,app.querySelector('p')||null); }
+    if(wrap&&!wrap.querySelector('button:not(.th-opt)')&&!wrap.textContent.replace(/Appearance|Day|Auto|Night/g,'').trim()) wrap.style.display='none';
+    paint();
+  })();
+
+  /* ---- New users: a friendly start instead of empty screens ---- */
+  (function start(){
+    const near=$id('openNearBtn'); if(!near) return;
+    const panel=near.parentElement;
+    const card=document.createElement('section'); card.className='rw-start'; card.hidden=true;
+    card.innerHTML='<div class="rw-start-ic" aria-hidden="true">👋</div><div class="rw-start-t">Welcome to The Rebbe’s Waze</div>'+
+      '<p>Add the people you visit. They show up on your map, and the app tells you when you drive near one of them.</p>'+
+      '<div class="rw-start-btns"><button type="button" class="rw-primary rw-start-add">＋ Add your first contact</button><button type="button" class="rw-secondary rw-start-tour">Take the 1-minute tour</button></div>';
+    panel.insertBefore(card,near);
+    card.querySelector('.rw-start-add').addEventListener('click',()=>{ const t=document.querySelector('.tab-btn[data-tab=contacts]'); if(t) t.click(); setTimeout(()=>{ const a=$id('contactsAddBtn'); if(a) a.click(); },300); });
+    card.querySelector('.rw-start-tour').addEventListener('click',()=>{ const b=$id('drawerTourBtn'); if(b) b.click(); });
+    const es=$id('emptyState');
+    if(es){ es.classList.add('rw-empty'); es.innerHTML='<div class="rw-start-ic" aria-hidden="true">📍</div><div class="rw-start-t">No contacts yet</div><p>Add the people you visit, one by one, or bring them in from your phone’s contacts.</p><div class="rw-start-btns"><button type="button" class="rw-primary rw-empty-add">＋ Add a contact</button></div>';
+      es.querySelector('.rw-empty-add').addEventListener('click',()=>{ const a=$id('contactsAddBtn'); if(a) a.click(); }); }
+    let ready=false; setTimeout(()=>{ ready=true; sync(); },2500);
+    function sync(){ const zero=all().length===0; card.hidden=!(ready&&zero); const co=$id('contactsOverlay'); if(co) co.classList.toggle('rw-zero',zero); }
+    window.__rwStartSync=sync;
+  })();
+
+  /* ---- Main page: who is due a visit, closest first ---- */
+  (function dueCard(){
+    const near=$id('openNearBtn'); if(!near) return;
+    const panel=near.parentElement;
+    const card=document.createElement('section'); card.className='rw-duecard'; card.hidden=true;
+    panel.appendChild(card);
+    function draw(){
+      const list=all().filter(c=>c.lat!=null&&isDue(c));
+      if(!list.length){ card.hidden=true; return; }
+      let me=null; try{ me=myLoc; }catch(e){}
+      const rows=list.map(c=>({c,d:(me&&typeof haversineMiles==='function')?haversineMiles(me.lat,me.lng,c.lat,c.lng):null})).sort((a,b)=>(a.d==null?1e9:a.d)-(b.d==null?1e9:b.d)).slice(0,3);
+      card.innerHTML='<div class="rw-due-h"><span>Due a visit</span><button type="button" class="rw-due-all">See all '+list.length+' ›</button></div>'+
+        rows.map(o=>{ const t=(window.rwNextText&&window.rwNextText(o.c))||(window.rwLastVisitText&&window.rwLastVisitText(o.c))||''; return '<button type="button" class="rw-due-row" data-id="'+esc(o.c.id)+'"><span class="rw-due-av">'+esc((o.c.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span><span class="rw-due-main"><b>'+esc(o.c.name||'')+'</b><small>'+esc(t)+'</small></span>'+(o.d!=null?'<span class="rw-dpill">'+(o.d<0.1?'<0.1':o.d.toFixed(1))+' mi</span>':'')+'</button>'; }).join('');
+      card.hidden=false;
+    }
+    card.addEventListener('click',e=>{
+      const r=e.target.closest('.rw-due-row'); if(r){ try{ openPersonSheet(r.dataset.id); }catch(err){} return; }
+      if(e.target.closest('.rw-due-all')){ const t=document.querySelector('.tab-btn[data-tab=contacts]'); if(t) t.click(); setTimeout(()=>{ const d=document.querySelector('.rw-due-sort'); if(d) d.click(); },250); }
+    });
+    window.__rwDueDraw=draw;
+  })();
+  if(typeof window.renderAll==='function'){ const o=window.renderAll; window.renderAll=function(){ const r=o.apply(this,arguments); try{ window.__rwStartSync&&window.__rwStartSync(); window.__rwDueDraw&&window.__rwDueDraw(); }catch(e){} return r; }; }
+  setTimeout(()=>{ try{ window.__rwStartSync&&window.__rwStartSync(); window.__rwDueDraw&&window.__rwDueDraw(); }catch(e){} },2600);
+  setInterval(()=>{ try{ window.__rwDueDraw&&window.__rwDueDraw(); }catch(e){} },60000);
 })();
 </script>
 </body>
