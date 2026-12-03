@@ -12228,6 +12228,30 @@ html.night .rw-mp-list{background:#1c241e;border-color:#2b362d}
 html.night .rw-mp-row{border-color:#2b362d;color:#ede8d9}
 html.night .rw-mp-ic{background:#23402e;color:#8fd1a8}
 .rw-mailpick .rw-sheet,.rw-dirpick .rw-sheet{height:auto !important;min-height:0 !important;max-height:85vh !important;top:auto !important}
+/* short phones: the trip map scrolls away instead of staying pinned, so the stops get the room */
+@media (max-height:720px){ html:not(#r12) #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)){position:relative !important;top:auto !important} }
+/* Due a visit stands out in the contact list – in every sort, not only "Due a visit" */
+html:not(#r12) #contactList .contact-card:has(.rw-lastv-due)>.rw-fg{background:linear-gradient(90deg,#FFF1CF 0,#FFF8E6 45%,#FFFDF8 100%) !important;box-shadow:inset 5px 0 0 #D9A93F !important}
+html:not(#r12) #contactList .contact-card:has(.rw-lastv-due) .avatar{box-shadow:0 0 0 2.5px #D9A93F !important}
+html:not(#r12) #contactList .rw-lastline.rw-lastv-due{display:inline-flex !important;align-items:center;gap:5px;margin-top:3px;padding:2px 9px 2px 7px;border-radius:10px;background:#F8E2A8;color:#7A4E00 !important;font-weight:600 !important;font-size:12.5px !important;width:auto !important;max-width:100%}
+html:not(#r12) #contactList .rw-lastline.rw-lastv-due::before{content:"";width:7px;height:7px;border-radius:50%;background:#C27C0E;flex:none}
+html.night:not(#r12) #contactList .contact-card:has(.rw-lastv-due)>.rw-fg{background:linear-gradient(90deg,#3a3016 0,#2a2616 50%,#1c241e 100%) !important}
+html.night:not(#r12) #contactList .rw-lastline.rw-lastv-due{background:#4a3a14;color:#F3D488 !important}
+html.night:not(#r12) #contactList .rw-lastline.rw-lastv-due::before{background:#E2B957}
+/* dark mode: pages that were missed */
+html.night .back-btn,html.night .btn.back-btn{background:transparent !important;color:#cfe6d6 !important;border-color:#334036 !important}
+html.night .back-btn .back-label,html.night .back-btn svg{color:#cfe6d6 !important;stroke:#cfe6d6}
+html.night #acctEditBtn{background:#23402e !important;color:#ede8d9 !important;border-color:#2f5a40 !important}
+html.night #accountOverlay .btn:not(.back-btn):not(#acctEditBtn){background:#2a1d1a !important;color:#f0a493 !important;border-color:#5a2f27 !important}
+html.night #bonusesOverlay a,html.night #bonusesOverlay button:not(.back-btn){background:#1c241e !important;border-color:#2b362d !important;color:#ede8d9 !important}
+html.night #bonusesOverlay b{color:#E2B957 !important}
+html.night #tripStep4Hint,html.night #tripStep4Hint div{color:#ede8d9 !important}
+html.night #tripStep4Hint p{color:#a7ae9c !important}
+html.night .tos-v{color:#E2B957 !important}
+html.night .rw-lastv{color:#a7ae9c !important}
+html.night .ai-top{background:#2b2a1f !important;color:#E2B957 !important}
+html.night:not(#r12):not(#r12b) body #tripOverlay #tripStep4Hint>div{color:#ede8d9 !important}
+html.night:not(#r12c):not(#r12d) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStep4Hint>div:first-child{color:#ede8d9 !important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12863,7 +12887,7 @@ html.night .rw-mp-ic{background:#23402e;color:#8fd1a8}
     if(!stops().length){ toast('Plan a trip first'); return; }
     tripMode=true;
     const sd=$id('startDrivingTop'); if(sd) sd.click();
-    setTimeout(()=>{ drawCard(); try{ toast('Trip started – pick Waze or Google Maps for directions'); }catch(e){} },500);
+    setTimeout(()=>{ drawCard(); try{ toast('Trip started'); }catch(e){} },500);
   }
   function next(){ return stops().find(s=>!done(s.c))||null; }
   function navBtns(c){
