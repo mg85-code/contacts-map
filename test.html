@@ -12483,6 +12483,107 @@ html.night:not(#r13):not(#r13b) body .ai-top,html.night:not(#r13):not(#r13b) bod
 html:has(#drivingOverlay.open) #toast{top:calc(12px + env(safe-area-inset-top,0px)) !important;bottom:auto !important}
 html.night .rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A) !important;border:0}
 @media (min-width:760px){ .rwa-feat.big{grid-column:auto} }
+
+/* ---------- Round 14: movement on the info page ---------- */
+.rwa-video-el{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.rwa-vid.playing{cursor:default;background:#000}
+.rwa-hero{position:relative}
+.rwa-blobs{position:absolute;inset:-40px -20px auto;height:520px;z-index:-1;pointer-events:none;overflow:visible}
+#rwAbout .rwa-main{position:relative;z-index:0}
+.rwa-blobs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:rwaBlob 16s ease-in-out infinite}
+.rwa-blobs i:nth-child(1){width:260px;height:260px;background:#F3D488;left:-60px;top:10px}
+.rwa-blobs i:nth-child(2){width:220px;height:220px;background:#BFE0C9;right:-50px;top:160px;animation-delay:-5s;animation-duration:19s}
+.rwa-blobs i:nth-child(3){width:180px;height:180px;background:#F6E6C2;left:30%;top:320px;animation-delay:-9s;animation-duration:22s}
+html.night .rwa-blobs i{opacity:.16}
+@keyframes rwaBlob{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.12)}66%{transform:translate(-30px,25px) scale(.92)}}
+.rwa-w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);animation:rwaWord .7s var(--w) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rwaWord{to{opacity:1;transform:none}}
+.rwa-phone-wrap{position:relative;justify-self:center;will-change:transform}
+.rwa-float{position:absolute;z-index:2;display:flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;color:#14211A;font-size:13px;font-weight:600;border-radius:14px;padding:8px 12px;box-shadow:0 10px 26px rgba(20,40,30,.18);opacity:0;animation:rwaPop .6s cubic-bezier(.3,1.5,.5,1) forwards, rwaBob 5s ease-in-out infinite}
+.rwa-float b{font-weight:400}
+.rwa-float.f1{left:-28px;top:22%;animation-delay:1.1s,1.7s}
+.rwa-float.f2{right:-26px;top:47%;animation-delay:1.6s,2.2s;color:#1F6B4A}
+.rwa-float.f3{left:-18px;bottom:16%;animation-delay:2.1s,2.7s}
+html.night .rwa-float{background:#1c241e;color:#ede8d9}
+@keyframes rwaPop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rwaBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media (max-width:420px){ .rwa-float{font-size:12px;padding:7px 10px} .rwa-float.f1{left:-10px} .rwa-float.f2{right:-8px} .rwa-float.f3{left:-6px} }
+.rwa-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#D9A93F,#1F6B4A);transform:scaleX(0);transform-origin:left;pointer-events:none}
+/* steps: a line grows down between them */
+.rwa-steps{position:relative}
+.rwa-steps::before{content:"";position:absolute;left:39px;top:30px;bottom:30px;width:2px;background:linear-gradient(#E2B957,#1F6B4A);transform:scaleY(0);transform-origin:top;transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s;z-index:0}
+.rwa-steps.live::before{transform:scaleY(1)}
+.rwa-steps li{position:relative;z-index:1}
+.rwa-steps li b{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rwa-steps.live li b{animation:rwaNum 2.4s ease-in-out infinite}
+.rwa-steps.live li:nth-child(2) b{animation-delay:.4s}.rwa-steps.live li:nth-child(3) b{animation-delay:.8s}
+@keyframes rwaNum{0%,70%,100%{transform:none}80%{transform:scale(1.12) rotate(-4deg)}}
+@media (min-width:760px){ .rwa-steps::before{display:none} }
+/* feature icons move */
+.rwa-feat{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.rwa-feat:active{transform:scale(.98)}
+@media (hover:hover){ .rwa-feat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,40,30,.12)} }
+.rwa-feat.live .rwa-fic svg{animation:rwaIcon 3s ease-in-out infinite;transform-origin:50% 20%}
+.rwa-feat:nth-child(1).live .rwa-fic svg{animation-name:rwaRingBell}
+.rwa-feat:nth-child(4).live .rwa-fic svg{animation-name:rwaBounce}
+.rwa-feat:nth-child(6).live .rwa-fic svg{animation-name:rwaTwinkle}
+.rwa-feat:nth-child(7).live .rwa-fic svg{animation-name:rwaSpin}
+@keyframes rwaIcon{0%,80%,100%{transform:none}88%{transform:translateY(-3px)}}
+@keyframes rwaRingBell{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(16deg)}72%{transform:rotate(-14deg)}79%{transform:rotate(9deg)}86%{transform:rotate(-5deg)}}
+@keyframes rwaBounce{0%,60%,100%{transform:none}70%{transform:translateY(-6px)}80%{transform:none}86%{transform:translateY(-2px)}}
+@keyframes rwaTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(45deg)}}
+@keyframes rwaSpin{0%,70%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.rwa-fact.live span{animation:rwaBounce 3.2s ease-in-out infinite}
+.rwa-fact:nth-child(2).live span{animation-delay:.3s}.rwa-fact:nth-child(3).live span{animation-delay:.6s}.rwa-fact:nth-child(4).live span{animation-delay:.9s}
+/* second "who" row goes the other way */
+.rwa-marq2{margin-top:10px}
+.rwa-marq2 .rwa-marq-in{animation-direction:reverse;animation-duration:44s}
+.rwa-marq2 .rwa-marq-in span{background:#14432F;color:#F3D488;border-color:#14432F}
+/* "See it in action" demos */
+.rwa-demos{display:grid;gap:14px}
+.rwa-demo{background:#FFFDF8;border:1px solid #EDE4D0;border-radius:22px;padding:12px;overflow:hidden}
+.rwa-demo svg{width:100%;height:auto;display:block;border-radius:14px}
+.rwa-demo-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 2px}
+.rwa-demo-cap b{font-size:16px;color:#14211A}
+.rwa-pill{font-size:13px;font-weight:700;color:#14432F;background:#FBF1D9;border-radius:12px;padding:5px 10px;white-space:nowrap;opacity:0}
+.rwa-stop{opacity:0;transform-box:fill-box;transform-origin:center}
+.rwa-demo-trip.live .rwa-route{animation:rwaDraw 6s ease-in-out infinite}
+.rwa-demo-trip.live .rwa-stop{animation:rwaStop 6s ease-in-out infinite;animation-delay:calc(var(--n)*.55s)}
+.rwa-demo-trip.live .rwa-pill{animation:rwaPill 6s ease-in-out infinite}
+@keyframes rwaDraw{0%{stroke-dashoffset:520}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rwaStop{0%{opacity:0;transform:scale(.3)}10%{opacity:1;transform:scale(1.2)}16%,80%{opacity:1;transform:none}92%,100%{opacity:0}}
+@keyframes rwaPill{0%,50%{opacity:0;transform:translateY(6px)}60%,88%{opacity:1;transform:none}100%{opacity:0}}
+.rwa-vrows{display:grid;gap:8px;padding:4px}
+.rwa-vrow{display:flex;align-items:center;gap:10px;background:#F7F2E6;border-radius:14px;padding:10px 12px;position:relative}
+.rwa-vav{width:34px;height:34px;border-radius:50%;background:#1F6B4A;box-shadow:0 0 0 2.5px #E2B957;flex:none;position:relative}
+.rwa-vrow.due .rwa-vav::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#C8553D;border:2px solid #F7F2E6}
+.rwa-vrow div{flex:1;min-width:0}
+.rwa-vrow b{display:block;font-size:14.5px;color:#14211A}
+.rwa-vrow em{display:grid;font-style:normal;font-size:13px;font-weight:600}
+.rwa-vrow em i{grid-area:1/1;font-style:normal;transition:opacity .4s,transform .4s}
+.rwa-vrow em .a{color:#6b7a70}.rwa-vrow.due em .a{color:#B4432F}
+.rwa-vrow em .b{color:#1F6B4A;opacity:0;transform:translateY(6px)}
+.rwa-vtick{width:30px;height:30px;border-radius:50%;border:2px solid #CFC5AE;color:transparent;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.rwa-demo-visit.live .rwa-vrow.due .rwa-vtick{animation:rwaTick 7s ease-in-out infinite;animation-delay:calc(var(--k)*1.2s)}
+.rwa-demo-visit.live .rwa-vrow.due em .a{animation:rwaOut 7s ease-in-out infinite;animation-delay:calc(var(--k)*1.2s)}
+.rwa-demo-visit.live .rwa-vrow.due em .b{animation:rwaIn 7s ease-in-out infinite;animation-delay:calc(var(--k)*1.2s)}
+.rwa-demo-visit.live .rwa-vrow.due .rwa-vav::after{animation:rwaOut 7s ease-in-out infinite;animation-delay:calc(var(--k)*1.2s)}
+@keyframes rwaTick{0%,20%{background:transparent;color:transparent;border-color:#CFC5AE;transform:none}26%{transform:scale(1.25)}30%,85%{background:#1F6B4A;color:#fff;border-color:#1F6B4A;transform:none}95%,100%{background:transparent;color:transparent;border-color:#CFC5AE}}
+@keyframes rwaOut{0%,24%{opacity:1;transform:none}30%,85%{opacity:0;transform:translateY(-6px)}95%,100%{opacity:1;transform:none}}
+@keyframes rwaIn{0%,24%{opacity:0;transform:translateY(6px)}30%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+@media (min-width:760px){ .rwa-demos{grid-template-columns:1fr 1fr} }
+html.night .rwa-demo{background:#18201a;border-color:#2b362d}
+html.night .rwa-demo-cap b,html.night .rwa-vrow b{color:#ede8d9}
+html.night .rwa-vrow{background:#141a15}
+html.night .rwa-pill{background:#2b2a1f;color:#E2B957}
+@media (prefers-reduced-motion:reduce){ .rwa-w{opacity:1;transform:none} .rwa-float{opacity:1} .rwa-stop{opacity:1} .rwa-route{stroke-dashoffset:0} .rwa-pill{opacity:1} .rwa-steps::before{transform:none} }
+.rwa-hero h1 .rwa-w{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#14432F}
+.rwa-hero h1 span:not(.rwa-w){background:none}
+.rwa-hero h1 span:not(.rwa-w) .rwa-w{background:linear-gradient(90deg,#B8860B,#D9A93F);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.night .rwa-hero h1 .rwa-w{color:#ede8d9}
+html.night .rwa-hero h1 span:not(.rwa-w) .rwa-w{color:transparent}
+.rwa-vid.playing{aspect-ratio:auto;max-width:440px;margin:0 auto}
+.rwa-vid.playing .rwa-video-el{height:auto;max-height:78vh}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -13613,6 +13714,16 @@ html.night .rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A) !imp
      '<li class="rwa-rv"><b>02</b><div><h3>See them on the map</h3><p>Sort them into areas you choose. Tap anyone to call, send a WhatsApp or get directions.</p></div></li>'+
      '<li class="rwa-rv"><b>03</b><div><h3>Drive and visit</h3><p>Get a gentle alert when you pass near someone, mark the visit, and see who’s due next.</p></div></li>'+
    '</ol></section>'+
+   '<section class="rwa-sec"><div class="rwa-kicker rwa-rv">See it in action</div><h2 class="rwa-rv">Plan in seconds. Visit with joy.</h2><div class="rwa-demos">'+
+     '<div class="rwa-demo rwa-rv rwa-demo-trip"><svg viewBox="0 0 320 210" aria-hidden="true"><rect width="320" height="210" rx="18" fill="#EFE8D6"/><g stroke="#FFFDF8" stroke-width="9" stroke-linecap="round"><path d="M-5 60H325M-5 140H325M80 -5V215M200 -5V215M280 -5V215"/></g>'+
+       '<path class="rwa-route" d="M40 175 C 60 140, 80 120, 100 100 S 150 60, 200 60 S 260 90, 270 140 S 230 190, 160 170" fill="none" stroke="#14432F" stroke-width="5" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/>'+
+       '<circle cx="40" cy="175" r="9" fill="#2563EB" stroke="#fff" stroke-width="3"/>'+
+       [[100,100,1],[200,60,2],[270,140,3],[160,170,4]].map(p=>'<g class="rwa-stop" style="--n:'+p[2]+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="#E2B957" stroke="#14432F" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]+4.5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#14211A">'+p[2]+'</text></g>').join('')+
+       '</svg><div class="rwa-demo-cap"><b>Best order, found for you</b><span class="rwa-pill">4 stops · 47 min</span></div></div>'+
+     '<div class="rwa-demo rwa-rv rwa-demo-visit"><div class="rwa-vrows">'+
+       [['Mendy Cohen','Visit overdue 1 day',1],['Shloime Katz','Visited 6 weeks ago',2],['Dani Waren','Next visit Sunday',0]].map(r=>'<div class="rwa-vrow'+(r[2]?' due':'')+'" style="--k:'+r[2]+'"><span class="rwa-vav"></span><div><b>'+r[0]+'</b><em><i class="a">'+r[1]+'</i><i class="b">✓ Visited today</i></em></div><span class="rwa-vtick">✓</span></div>').join('')+
+     '</div><div class="rwa-demo-cap"><b>See who’s due – and tick them off</b></div></div>'+
+   '</div></section>'+
    '<section class="rwa-sec rwa-sec-tint"><div class="rwa-kicker rwa-rv">Everything in one place</div><h2 class="rwa-rv">Made for the way you go out.</h2><div class="rwa-grid">'+
      feat('bell','Who’s near me','While you drive, the app lets you know who lives close by – with a distance, a Call button and directions.','big')+
      feat('route','Trip planner','Pick the people, and it puts them in the best order with arrival times. Start the trip and go stop by stop.')+
@@ -13625,6 +13736,7 @@ html.night .rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A) !imp
    '</div></section>'+
    '<section class="rwa-sec"><div class="rwa-kicker rwa-rv">Who uses it</div><h2 class="rwa-rv">For anyone who goes out to people.</h2>'+
      '<div class="rwa-marq" aria-label="'+who.join(', ')+'"><div class="rwa-marq-in">'+who.concat(who).map(w=>'<span>'+w+'</span>').join('')+'</div></div>'+
+     '<div class="rwa-marq rwa-marq2" aria-hidden="true"><div class="rwa-marq-in">'+who.slice(5).concat(who.slice(0,5)).concat(who.slice(5),who.slice(0,5)).map(w=>'<span>'+w+'</span>').join('')+'</div></div>'+
    '</section>'+
    '<section class="rwa-sec rwa-video rwa-rv"><button type="button" class="rwa-vid" data-go="promo"><img src="promo-poster.jpg" alt="" loading="lazy"><span class="rwa-play">'+ic.play+'</span><span class="rwa-vcap">Watch the 1-minute promo</span></button></section>'+
    '<section class="rwa-sec rwa-priv rwa-rv"><span class="rwa-privic">'+ic.lock+'</span><h2>Your list is yours.</h2><p>The people you add are saved to your own account, protected by secure sign-in with Google or your email. No ads, ever.</p></section>'+
@@ -13670,7 +13782,12 @@ html.night .rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A) !imp
         if(go==='google') setTimeout(()=>tap('.rw-gsi-btn'),320);
       },280);
     }
-    else if(go==='promo') tap('#promoOpenBtn');
+    else if(go==='promo'){
+      if(b.querySelector('video')) return;
+      const v=document.createElement('video'); v.src='promo.mp4'; v.poster='promo-poster.jpg'; v.controls=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='auto'; v.className='rwa-video-el';
+      b.innerHTML=''; b.appendChild(v); b.classList.add('playing');
+      const p=v.play(); if(p&&p.catch) p.catch(()=>{});
+    }
     else if(go==='mail'){ if(window.rwContactUs) window.rwContactUs(); else location.href='mailto:Info@therebbeswaze.app'; }
     else if(go==='download'){ close(); setTimeout(()=>tap('#downloadBtnWelcome'),280); }
   });
@@ -13697,6 +13814,37 @@ html.night .rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A) !imp
     });
   }
   ['contactViewOverlay','personSheet'].forEach(id=>{ const r=document.getElementById(id); if(!r) return; let q=0; new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; run(r); }); }).observe(r,{childList:true,subtree:true,characterData:true}); });
+})();
+
+/* Round 14: more life on the info page – moving background, floating badges,
+   words that rise in, the phone drifting as you scroll, icons that move when
+   they come into view, a reading bar at the top. Calm if the phone asks for less motion. */
+(function(){
+  const a=document.getElementById('rwAbout'); if(!a||a.dataset.r14) return; a.dataset.r14='1';
+  const hero=a.querySelector('.rwa-hero'), phone=a.querySelector('.rwa-phone');
+  /* soft moving colour behind the hero */
+  if(hero){ const bl=document.createElement('div'); bl.className='rwa-blobs'; bl.setAttribute('aria-hidden','true'); bl.innerHTML='<i></i><i></i><i></i>'; hero.prepend(bl); }
+  /* the headline rises in word by word */
+  const h1=a.querySelector('.rwa-hero h1');
+  if(h1){ let k=0; const wrap=node=>{ [...node.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)){ f.appendChild(document.createTextNode(w)); return; } const s=document.createElement('span'); s.className='rwa-w'; s.style.setProperty('--w',(k++)*0.07+'s'); s.textContent=w; f.appendChild(s); }); n.replaceWith(f); } else if(n.nodeType===1) wrap(n); }); }; wrap(h1); h1.style.animation='none'; }
+  /* floating badges around the phone, and a wrapper so the phone can drift as you scroll */
+  if(phone){
+    const w=document.createElement('div'); w.className='rwa-phone-wrap'; phone.parentNode.insertBefore(w,phone); w.appendChild(phone);
+    w.insertAdjacentHTML('beforeend','<span class="rwa-float f1" aria-hidden="true"><b>📍</b> 5 people within a mile</span><span class="rwa-float f2" aria-hidden="true"><b>✓</b> Visit saved</span><span class="rwa-float f3" aria-hidden="true"><b>🧭</b> 4 stops · best order</span>');
+  }
+  /* a thin reading bar under the top bar */
+  const bar=document.createElement('div'); bar.className='rwa-prog'; bar.setAttribute('aria-hidden','true'); a.querySelector('.rwa-top').appendChild(bar);
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking=false;
+  a.addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ ticking=false;
+    const max=a.scrollHeight-a.clientHeight; bar.style.transform='scaleX('+(max>0?a.scrollTop/max:0)+')';
+    if(!reduce){ const w=a.querySelector('.rwa-phone-wrap'); if(w){ const y=Math.min(a.scrollTop,700); w.style.transform='translate3d(0,'+(y*-0.12)+'px,0) rotate('+(y*-0.008)+'deg)'; }
+      const bl=a.querySelector('.rwa-blobs'); if(bl) bl.style.transform='translate3d(0,'+(Math.min(a.scrollTop,800)*0.25)+'px,0)'; }
+  }); },{passive:true});
+  /* demos and icons play only while they are on the screen */
+  const els=a.querySelectorAll('.rwa-demo,.rwa-feat,.rwa-steps,.rwa-fact');
+  if(reduce||!('IntersectionObserver' in window)) els.forEach(e=>e.classList.add('live'));
+  else{ const io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('live',en.isIntersecting)),{root:a,threshold:0.25}); els.forEach(e=>io.observe(e)); }
 })();
 </script>
 </body>
