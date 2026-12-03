@@ -3526,7 +3526,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
     <div style="background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 14px rgba(31,41,31,.05);padding:20px 18px">
       <div style="font-family:Georgia,serif;font-size:21px">Give once</div>
       <p style="margin:5px 0 14px;font-size:15px;color:#6e6e62">Any amount, one time.</p>
-      <a id="giveOnceBtn" class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once</a>
+      <a id="giveOnceBtn" class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#35a06d,#1e7a50);border:1px solid #17603e;box-shadow:0 8px 20px rgba(27,105,74,.38),inset 0 1px 0 rgba(255,255,255,.28)" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once</a>
     </div>
     <div style="background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 14px rgba(31,41,31,.05);padding:20px 18px">
       <div style="font-family:Georgia,serif;font-size:21px">Give monthly</div>
@@ -3536,7 +3536,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
         <button type="button" class="sp-tier sel" data-url="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02"><span class="sp-radio"></span>$5 a month</button>
         <button type="button" class="sp-tier" data-url="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03"><span class="sp-radio"></span>$10 a month</button>
       </div>
-      <button type="button" id="spStartMonthly" class="btn btn-gold btn-large" style="width:100%;margin-top:14px">Start monthly</button>
+      <button type="button" id="spStartMonthly" class="btn btn-gold btn-large" style="width:100%;margin-top:14px;background:linear-gradient(180deg,#dec078,#c2953f);border:1px solid #a87f2f;box-shadow:0 8px 20px rgba(150,116,40,.38),inset 0 1px 0 rgba(255,255,255,.5)">Start monthly</button>
     </div>
     <p style="text-align:center;margin:8px 0 0;font-size:18px;font-weight:600">Thank you!</p>
   </div>
@@ -3589,9 +3589,9 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
     <div style="font-family:Georgia,serif;font-size:23px;line-height:1.2">Would you consider a recurring donation?</div>
     <p style="margin:10px 0 0;font-size:16px">A small monthly gift keeps the app running.</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
-      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none;background:#dfc084" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
-      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none;background:#cfa653" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
-      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none;background:#bb8c3e" href="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03" target="_blank" rel="noopener">$10 a month</a>
+      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none;background:#eed49e" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
+      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none;background:#dfba74" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
+      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none;background:#cfa653" href="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03" target="_blank" rel="noopener">$10 a month</a>
       <a class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once instead</a>
       <button type="button" id="monthlyAskClose" class="btn" style="background:#fff;color:var(--green);border:1px solid var(--line);width:100%;padding:13px">Not now</button>
     </div>
@@ -7706,8 +7706,9 @@ async function startHelpVoiceRecord(){
    away to reveal the map. It stands down while driving, while the tour, a
    popup, the menu panel, a chat window or any other page is up, on trip
    stop rows (they have their own swipe), in text fields, and on the map
-   itself, where a drag pans the map - from the map, a swipe starts on the
-   bottom tab bar or at the right edge of the screen. The left-edge strip
+   itself, where a drag pans the map - from the map page, a swipe starts
+   anywhere off the map (top bar, bottom panel, tab bar) or at the right
+   edge of the screen. The left-edge strip
    stays with the menu gesture. */
 (function initPageSwipe(){
   const PAGES=[{tab:'map',el:null},{tab:'contacts',el:'contactsOverlay'},{tab:'trip',el:'tripOverlay'}];
@@ -7743,7 +7744,11 @@ async function startHelpVoiceRecord(){
     const idx=curIdx();
     let zone=false;
     if(e.target.closest && e.target.closest('#tabBar')) zone=true;
-    else if(idx===0){ if(t.clientX>=window.innerWidth-28) zone=true; }
+    else if(idx===0){
+      const inMap=e.target.closest && e.target.closest('#map');
+      if(!inMap) zone=true;
+      else if(t.clientX>=window.innerWidth-44) zone=true;
+    }
     else if(t.clientX>24) zone=true;
     if(!zone) return;
     st={x0:t.clientX, y0:t.clientY, idx:idx, engaged:false, dir:0, toIdx:-1, layer:null, lastDx:0};
