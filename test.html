@@ -12089,6 +12089,60 @@ html:not(#r10) #tripPanel:not(.trip-ready) .rw-tprog{display:none !important}
 .rw-distlab{display:none !important}
 .rw-mapdpill{transform:translate(0,0);pointer-events:none}
 .rw-distlab2 .rw-mapdpill{transform:translate(-50%,-50%)}
+
+/* ---------- Round 11: Start trip, Next stop, calmer alert, easier handle, warm cream ---------- */
+.rw-starttrip{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin:10px 0 4px;border-radius:16px;font-size:16.5px;font-weight:500;box-shadow:0 6px 16px rgba(20,67,47,.22)}
+.rw-starttrip span{font-size:13px}
+.rw-nextstop{flex:none;margin:0 0 10px;padding:12px 14px;border-radius:18px;background:var(--r7-card);border:1.5px solid #E2B957;box-shadow:0 4px 14px rgba(90,70,20,.10);font-family:var(--rw-font)}
+.rw-ns-top{display:flex;justify-content:space-between;align-items:center}
+.rw-ns-k{font-size:12.5px;font-weight:600;color:#9A6C10;letter-spacing:.02em}
+html.night .rw-ns-k{color:#E2B957}
+.rw-ns-eta{font-size:12.5px;font-weight:600;color:#1F6B4A}
+html.night .rw-ns-eta{color:#8fd1a8}
+.rw-ns-name{margin-top:4px;font-size:19px;font-weight:600;color:var(--r7-ink);display:flex;align-items:center;gap:8px}
+.rw-ns-addr{font-size:13.5px;color:var(--r7-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-ns-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:10px}
+.rw-ns-btns>*{height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;text-decoration:none}
+.rw-ns-done{font-size:17px;font-weight:600;color:var(--r7-ink);text-align:center;padding:4px 0 10px}
+.rw-ns-end{width:100%;height:44px;border-radius:14px}
+#drivingOverlay ~ .rw-vsaved,.rw-vsaved{z-index:100001 !important}
+/* calmer alert */
+html:not(#r11) #alertBanner .alert-head-row b{display:none !important}
+html:not(#r11) #alertBanner #alertText{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html:not(#r11) #alertBanner #alertName{font-size:20px !important;font-weight:600 !important}
+html:not(#r11) .rw-alertpill{background:#2563EB !important;border-color:#BFD3FF !important}
+html:not(#r11) #alertBanner #alertAddrLine{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px !important}
+html:not(#r11) #alertBanner #alertAddrInline{overflow:hidden;text-overflow:ellipsis}
+html:not(#r11) #alertBanner .alert-btns{display:grid !important;grid-template-columns:1fr 1fr;gap:8px !important}
+html:not(#r11) #alertBanner #dismissAlert,html:not(#r11) #alertBanner #dismissAllAlerts{height:34px !important;min-height:34px !important;background:transparent !important;border:0 !important;box-shadow:none !important;font-size:14px !important;font-weight:500 !important;color:#4F5A54 !important;padding:0 !important}
+html:not(#r11) #alertBanner #dismissAlert{color:#1D4ED8 !important}
+html.night:not(#r11) #alertBanner #dismissAlert{color:#9DB8FF !important}
+html.night:not(#r11) #alertBanner #dismissAllAlerts{color:#a7ae9c !important}
+html:not(#r11) #alertBanner{padding-bottom:6px !important}
+/* main map: a bigger, easier pull handle */
+html:not(#r11) #appScreen .rw-sheet-grab{height:30px !important;width:100% !important;display:flex !important;align-items:center;justify-content:center;touch-action:none;cursor:grab;background:transparent !important;border:0 !important}
+html:not(#r11) #appScreen .rw-sheet-grab::before{content:"";width:44px;height:5px;border-radius:3px;background:#D6CDB8}
+/* warm cream, like the promo video (light mode) */
+html:not(.night):not(#r11){--r7-bg:#F7F2E6;--rw-head-bg:#FCF8EF;--rw-head-line:#EDE4D0}
+html:not(.night):not(#r11) body,html:not(.night):not(#r11) #appScreen{background:#F7F2E6 !important}
+html:not(.night):not(#r11) #settingsOverlay,html:not(.night):not(#r11) #accountOverlay,html:not(.night):not(#r11) #bonusesOverlay,html:not(.night):not(#r11) #supportOverlay,html:not(.night):not(#r11) #contactViewOverlay,html:not(.night):not(#r11) #tripOverlay:has(#tripPanel.trip-ready){background:#F7F2E6 !important}
+html:not(.night):not(#r11) #contactsOverlay,html:not(.night):not(#r11) #contactList .contact-card>.rw-fg,html:not(.night):not(#r11) #contactList .contact-card{background:#FFFDF8 !important}
+html:not(.night):not(#r11) #appScreen>.wrap>.workspace>div>.panel:first-child{background:#FFFDF8 !important}
+html:not(.night):not(#r11) .tab-bar{background:rgba(252,248,239,.9) !important}
+html:not(.night):not(#r11) #appScreen>.topbar,html:not(.night):not(#r11) .contacts-head,html:not(.night):not(#r11) #contactViewOverlay .plain-topbar{background:#FCF8EF !important}
+html:not(.night):not(#r11) #sidePanel.rw-menu{background:#FFFDF8 !important}
+/* Round 11b: trip planner bottom – line up with the rest, hide the old result while editing */
+html:not(#r11) #tripPanel .trip-step:has(#planTripBtn){padding-left:14px !important;padding-right:14px !important}
+html:not(#r11) #tripPanel.trip-ready .trip-step:has(#planTripBtn){padding-left:12px !important;padding-right:12px !important}
+html:not(#r11) #tripPanel:not(.trip-ready) #tripResult:has(.trip-result-item){display:none !important}
+html:not(#r11) #tripPanel:not(.trip-ready) .rw-starttrip{display:none !important}
+html:not(#r11) #planTripBtn{width:100% !important;margin-left:0 !important;margin-right:0 !important}
+html:not(#r11):not(#r11b) body #tripPanel #tripShowBtns.dist-btns.has-select{display:flex !important;flex-wrap:wrap !important;overflow:visible !important;gap:8px !important}
+html:not(#r11):not(#r11b) body #tripPanel #tripShowBtns .dist-btn{height:36px !important;padding:0 13px !important;font-size:14.5px !important;flex:none !important}
+html.night #drivingOverlay{background:#141a15 !important}
+html.night #alertBanner #alertDir{background:#24324a !important;color:#cfe0ff !important}
+html.night #alertBanner #alertDir svg{stroke:#cfe0ff !important}
+html.night .leaflet-control-attribution a{color:#8fb4ff !important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12462,12 +12516,12 @@ html:not(#r10) #tripPanel:not(.trip-ready) .rw-tprog{display:none !important}
     const near=nearOf(c);
     const old=document.querySelector('.rw-sheet-wrap'); if(old) old.remove();
     const sh=document.createElement('div'); sh.className='rw-sheet-wrap rw-plan'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label','Plan a trip');
-    const row=(x,d,main)=>'<label class="rw-pl-row"><input type="checkbox" data-id="'+esc(x.id)+'" checked><span class="rw-pl-av'+(main?' main':'')+'">'+esc(ini(x.name))+'</span><span class="rw-pl-main"><b>'+esc(x.name||'')+'</b><small>'+esc(main?'This contact':status(x))+'</small></span>'+(main?'':'<span class="rw-dpill">'+(d<0.1?'<0.1':d.toFixed(1))+' mi</span>')+'</label>';
+    const row=(x,d,main)=>'<label class="rw-pl-row"><input type="checkbox" data-id="'+esc(x.id)+'"'+(main?' checked':'')+'><span class="rw-pl-av'+(main?' main':'')+'">'+esc(ini(x.name))+'</span><span class="rw-pl-main"><b>'+esc(x.name||'')+'</b><small>'+esc(main?'This contact':status(x))+'</small></span>'+(main?'':'<span class="rw-dpill">'+(d<0.1?'<0.1':d.toFixed(1))+' mi</span>')+'</label>';
     sh.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
       '<div class="rw-sheet-top"><button type="button" class="rw-link rw-pl-cancel">Cancel</button><strong>Plan a trip</strong><span class="rw-spacer"></span></div>'+
-      '<p class="rw-muted rw-pl-sub">Visit '+esc(first(c.name))+' and the people near '+(near.length?'him':'by')+'. Untick anyone you want to skip.</p>'+
+      '<p class="rw-muted rw-pl-sub">Visit '+esc(first(c.name))+' and the people near '+(near.length?'him':'by')+'. Tick who you want to add.</p>'+
       '<div class="rw-pl-list">'+row(c,0,true)+near.map(o=>row(o.x,o.d,false)).join('')+'</div>'+
-      (near.length>1?'<button type="button" class="rw-link rw-pl-toggle">Untick all nearby</button>':'')+
+      (near.length>1?'<button type="button" class="rw-link rw-pl-toggle">Tick all nearby</button>':'')+
       '<div class="rw-lbl">Start</div><div class="rw-seg rw-pl-start"><button type="button" data-v="me" class="on">📍 My location</button><button type="button" data-v="him">🏠 From '+esc(first(c.name))+'’s</button></div>'+
       '<div class="rw-lbl">Finish</div><div class="rw-seg rw-pl-end"><button type="button" data-v="last" class="on">At the last visit</button><button type="button" data-v="back">Back to start</button></div>'+
       '<div class="rw-sheet-foot"><button type="button" class="rw-primary rw-pl-go">Plan trip</button></div></div>';
@@ -12662,6 +12716,115 @@ html:not(#r10) #tripPanel:not(.trip-ready) .rw-tprog{display:none !important}
     setTimeout(draw,1600);
   })();
 })();
+
+/* ==========================================================
+   Round 11: Start trip (Driving mode guides you stop by stop),
+   Directions with Waze or Google Maps, a calmer driving alert.
+   ========================================================== */
+(function(){
+  const $id=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const all=()=>{ try{ return Array.isArray(contacts)?contacts:[]; }catch(e){ return []; } };
+  /* ---- Directions with: Waze or Google Maps (a setting) ---- */
+  const NAV='rw_nav';
+  const navApp=()=>{ try{ return localStorage.getItem(NAV)||'waze'; }catch(e){ return 'waze'; } };
+  function navUrl(c){
+    if(!c||c.lat==null) return '#';
+    if(navApp()==='waze') return (typeof wazeUrl==='function')?wazeUrl(c.lat,c.lng):'https://waze.com/ul?ll='+c.lat+'%2C'+c.lng+'&navigate=yes';
+    return (typeof directionsUrl==='function')?directionsUrl(c):'https://www.google.com/maps/dir/?api=1&destination='+c.lat+'%2C'+c.lng;
+  }
+  window.rwNavUrl=navUrl;
+  (function setting(){
+    const box=document.querySelector('#settingsOverlay .rw-set-appear'); if(!box) return;
+    const s=document.createElement('section'); s.className='rw-set rw-set-nav';
+    s.innerHTML='<h3>Directions with</h3><div class="rw-seg" role="group" aria-label="Directions with"><button type="button" data-v="waze">Waze</button><button type="button" data-v="google">Google Maps</button></div><p class="rw-muted rw-set-note">Used by Start trip and the Next stop button.</p>';
+    box.parentNode.insertBefore(s,box);
+    const paint=()=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===navApp()));
+    s.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; try{ localStorage.setItem(NAV,b.dataset.v); }catch(err){} paint(); });
+    paint();
+  })();
+
+  /* ---- Start trip ---- */
+  let tripMode=false;
+  const panel=$id('tripPanel');
+  function stops(){
+    return [...document.querySelectorAll('#tripResult .trip-result-item[data-cid]')].map(r=>{
+      const c=all().find(x=>x.id===r.getAttribute('data-cid')); if(!c) return null;
+      const eta=(r.querySelector('.rw-eta')||{}).textContent||''; return {c,eta:eta.replace(/^Arrive\s*/i,'').trim(),row:r};
+    }).filter(Boolean);
+  }
+  const done=c=>!!(window.rwVisitedToday&&window.rwVisitedToday(c));
+  function addStartBtn(){
+    if(!panel||!panel.classList.contains('trip-ready')) return;
+    if(panel.querySelector('.rw-starttrip')) return;
+    const anchor=panel.querySelector('.rw-tprog')||panel.querySelector('.sx'); if(!anchor) return;
+    const b=document.createElement('button'); b.type='button'; b.className='rw-primary rw-starttrip';
+    b.innerHTML='<span aria-hidden="true">▶</span> Start trip';
+    anchor.after(b);
+    b.addEventListener('click',startTrip);
+  }
+  if(panel) new MutationObserver(()=>setTimeout(addStartBtn,60)).observe(panel,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  function startTrip(){
+    if(!stops().length){ toast('Plan a trip first'); return; }
+    tripMode=true;
+    const sd=$id('startDrivingTop'); if(sd) sd.click();
+    setTimeout(()=>{ drawCard(); const n=next(); if(n){ window.open(navUrl(n.c),'_blank','noopener'); } },500);
+  }
+  function next(){ return stops().find(s=>!done(s.c))||null; }
+  function drawCard(){
+    const dp=document.querySelector('#drivingOverlay .rw-dpanel'); if(!dp) return;
+    let card=dp.querySelector('.rw-nextstop');
+    const ov=$id('drivingOverlay');
+    if(!tripMode||!ov||!ov.classList.contains('open')){ if(card) card.remove(); return; }
+    if(!card){ card=document.createElement('section'); card.className='rw-nextstop'; const bar=dp.querySelector('.rw-dbar'); (bar?bar:dp.firstChild).after(card); }
+    const list=stops(), n=next(), k=list.filter(s=>done(s.c)).length;
+    if(!n){ card.innerHTML='<div class="rw-ns-done">🎉 All '+list.length+' visits done</div><button type="button" class="rw-secondary rw-ns-end">End trip mode</button>';
+      card.querySelector('.rw-ns-end').onclick=()=>{ tripMode=false; drawCard(); }; return; }
+    let dist=''; try{ if(myLoc) dist=haversineMiles(myLoc.lat,myLoc.lng,n.c.lat,n.c.lng).toFixed(1)+' mi'; }catch(e){}
+    card.innerHTML='<div class="rw-ns-top"><span class="rw-ns-k">Next stop · '+(k+1)+' of '+list.length+'</span>'+(n.eta?'<span class="rw-ns-eta">arrive '+esc(n.eta.replace(/\s?(AM|PM)$/i,''))+'</span>':'')+'</div>'+
+      '<div class="rw-ns-name">'+esc(n.c.name||'')+(dist?' <span class="rw-dpill">'+dist+'</span>':'')+'</div>'+
+      '<div class="rw-ns-addr">'+esc([n.c.street,n.c.city].filter(Boolean).join(', '))+'</div>'+
+      '<div class="rw-ns-btns"><a class="rw-primary rw-ns-go" target="_blank" rel="noopener" href="'+esc(navUrl(n.c))+'">Navigate · '+(navApp()==='waze'?'Waze':'Google Maps')+'</a><button type="button" class="rw-secondary rw-ns-visit">✓ Visited</button></div>';
+    card.querySelector('.rw-ns-visit').onclick=()=>{ const b=n.row.querySelector('.rw-tvisit'); if(b) b.click(); setTimeout(drawCard,900); };
+    const t=dp.querySelector('.rw-dbar-txt'); if(t) t.textContent='Trip · '+k+' of '+list.length+' visited';
+  }
+  const dov=$id('drivingOverlay');
+  if(dov) new MutationObserver(()=>{ if(!dov.classList.contains('open')) tripMode=false; setTimeout(drawCard,80); }).observe(dov,{attributes:true,attributeFilter:['class']});
+  setInterval(()=>{ if(tripMode) drawCard(); },5000);
+  /* the "Visit saved" screen: Next uses the chosen app, and returns to the trip card */
+  new MutationObserver(()=>{ const v=document.querySelector('.rw-vsaved:not([data-r11])'); if(!v) return; v.dataset.r11='1';
+    const a=v.querySelector('.rw-vs-next'); const n=next();
+    if(a&&n){ a.href=navUrl(n.c); a.addEventListener('click',()=>{ setTimeout(()=>{ try{ v.remove(); }catch(e){} drawCard(); },300); }); }
+    v.querySelectorAll('.rw-vs-close,.rw-vs-done').forEach(b=>b.addEventListener('click',()=>setTimeout(drawCard,200)));
+  }).observe(document.body,{childList:true});
+
+  /* ---- a calmer driving alert ---- */
+  (function alert(){
+    const dist=$id('alertDist'), dn=$id('dismissAlert'), da=$id('dismissAllAlerts'); if(!dist) return;
+    const fix=()=>{
+      const m=(dist.textContent||'').match(/([\d.]+)\s*mile/i); if(m&&!dist.dataset.r11v||m&&dist.dataset.r11v!==m[1]){ dist.dataset.r11v=m[1]; dist.innerHTML='<span class="rw-dpill rw-alertpill">'+m[1]+' mi</span>'; }
+      if(dn){ const k=(dn.textContent||'').match(/\((\d+) more\)/); const want=k?'Next · '+k[1]+' more':'Next'; if(/Dismiss/.test(dn.textContent)) dn.textContent=want; }
+      if(da&&/\(\d+\)/.test(da.textContent)) da.textContent='Dismiss all';
+    };
+    new MutationObserver(fix).observe($id('alertBanner'),{childList:true,subtree:true,characterData:true});
+    fix();
+  })();
+})();
+
+/* Round 11b: editing a trip that ends "at the last visit" (no To) must still show the stops */
+(function(){
+  if(typeof updateTripStep4!=='function') return;
+  const orig=updateTripStep4;
+  window.updateTripStep4=function(){
+    let dp=null; try{ dp=tripDestPoint(); }catch(e){}
+    const has=!!(tripStart&&!dp&&tripStopIds&&tripStopIds.size);
+    orig.apply(this,arguments);
+    if(has){ const s4=document.querySelector('.trip-step.ts-4'); const h=document.getElementById('tripStep4Hint'); if(s4) s4.style.display=''; if(h) h.style.display='none'; }
+    const h=document.getElementById('tripStep4Hint'); const p=h&&h.querySelector('p');
+    if(p&&!p.dataset.r11){ p.dataset.r11='1'; p.textContent='Set where you start and where you finish – then tick who to visit.'; }
+  };
+})();
+(function(){ const f=()=>{ const d=document.getElementById('tripDestAddr'); if(d&&d.placeholder!=='Finish (optional)') d.placeholder='Finish (optional)'; }; f(); setInterval(f,1500); })();
 </script>
 </body>
 </html>
