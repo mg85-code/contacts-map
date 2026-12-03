@@ -7800,6 +7800,8 @@ async function startHelpVoiceRecord(){
     if(t.closest('input,textarea,select,[contenteditable="true"]')) return true;
     if(t.closest('.trip-stop')) return true;
     if(t.closest('#sidePanel')) return true;
+    for(let p=t;p&&p!==document.body;p=p.parentElement){ const ox=getComputedStyle(p).overflowX; if((ox==='auto'||ox==='scroll')&&p.scrollWidth>p.clientWidth+2) return true; }
+    if(t.closest('#areaChips,.rw-chips,.chips,.dist-btns')) return true;
     return false;
   }
   let st=null;
@@ -10694,7 +10696,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
   function open(m){
     lastFocus=document.activeElement; setMode(m); sheet.hidden=false;
     requestAnimationFrame(()=>sheet.classList.add('in'));
-    setTimeout(()=>{ const f=document.getElementById(m==='signup'?'firstNameInput':'emailInput'); if(f) f.focus({preventScroll:true}); },260);
+    setTimeout(()=>{ const f=document.getElementById(m==='signup'?'firstNameInput':'emailInput'); if(f&&!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)) f.focus({preventScroll:true}); },260);
   }
   function close(){ sheet.classList.remove('in'); setTimeout(()=>{ sheet.hidden=true; },220); if(lastFocus&&lastFocus.focus) try{ lastFocus.focus(); }catch(e){} }
   goLogin.addEventListener('click',()=>open('login'));
@@ -12252,6 +12254,237 @@ html.night .rw-lastv{color:#a7ae9c !important}
 html.night .ai-top{background:#2b2a1f !important;color:#E2B957 !important}
 html.night:not(#r12):not(#r12b) body #tripOverlay #tripStep4Hint>div{color:#ede8d9 !important}
 html.night:not(#r12c):not(#r12d) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) #tripStep4Hint>div:first-child{color:#ede8d9 !important}
+/* ---------- Round 13: the sliding sheet on the main map ---------- */
+html.rw-bs-lock,html.rw-bs-lock body{overflow:hidden !important;height:100% !important;overscroll-behavior:none}
+html.rw-bs-on #appScreen>.wrap>.workspace>div>.panel:first-child{padding-bottom:0 !important}
+html.rw-bs-on #appScreen #map{transition:none !important}
+.rw-bs{position:fixed;left:0;right:0;z-index:470;display:flex;flex-direction:column;background:#FFFDF8;border-radius:22px 22px 0 0;box-shadow:0 -6px 22px rgba(20,40,30,.14);will-change:transform;touch-action:pan-y;contain:layout paint}
+.rw-bs>.rw-sheet-grab{flex:none;width:100% !important;margin:0 !important;height:28px !important;min-height:28px !important;background:transparent !important;box-shadow:none !important;border-radius:22px 22px 0 0 !important;touch-action:none}
+.rw-bs-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px;box-sizing:border-box}
+.rw-bs-in>#openNearBtn{margin-top:0 !important}
+html.night .rw-bs{background:#141a15;box-shadow:0 -6px 22px rgba(0,0,0,.45)}
+@media (min-width:760px){ .rw-bs{left:50%;right:auto;width:min(560px,100%);transform-origin:center;margin-left:-280px} }
+/* Continue with Google */
+.rw-gsi{margin:2px 0 14px}
+.rw-gsi-btn{width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;border:1.5px solid #DADCE0;background:#fff;color:#1f1f1f;font:600 16px var(--rw-font);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.rw-gsi-btn:active{transform:scale(.98)}
+.rw-gsi-btn:disabled{opacity:.6}
+.rw-gsi-or{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:#8A8F86;font-size:13px}
+.rw-gsi-or::before,.rw-gsi-or::after{content:"";flex:1;height:1px;background:#E5E0D4}
+html.night .rw-gsi-btn{background:#1f1f1f;color:#e3e3e3;border-color:#5f6368}
+html.night .rw-gsi-or::before,html.night .rw-gsi-or::after{background:#2b362d}
+.rw-wsheet .login-box>div.rw-gsi{display:block !important}
+/* menu header: one calm line – "Good morning, Mendel" */
+#sidePanel .rw-prof-hi,#sidePanel .rw-prof-mail{display:none !important}
+#sidePanel .rw-prof-name{font-size:19px !important;font-weight:600 !important;line-height:1.25 !important;white-space:normal !important;letter-spacing:-.01em}
+#sidePanel .rw-prof-txt{display:flex;align-items:center;min-height:48px}
+/* ---------- Round 13c: calmer, consistent page tops ---------- */
+#sidePanel .rw-prof-name{font-size:17.5px !important}
+/* round back button, no "Back" word – more room for the title */
+html:not(#r13) .back-btn{width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;background:#F1ECE0 !important;border:0 !important;box-shadow:none !important;flex:none}
+html:not(#r13) .back-btn .back-label{display:none !important}
+html:not(#r13) .back-btn svg{width:20px !important;height:20px !important;margin:0 !important}
+html.night:not(#r13) .back-btn{background:#223026 !important}
+/* contact page: the same round back button */
+html:not(#r13) #closeContactViewBtn{width:40px;height:40px;padding:0 !important;border-radius:50%;background:#F1ECE0 !important;display:inline-flex !important;align-items:center;justify-content:center;font-size:0 !important;gap:0 !important;margin:8px 0 8px 12px}
+html:not(#r13) #closeContactViewBtn .back-arrow{display:inline-flex;margin:0 !important}
+html:not(#r13) #closeContactViewBtn .back-arrow svg{width:20px;height:20px}
+html.night:not(#r13) #closeContactViewBtn{background:#223026 !important;color:#cfe6d6 !important}
+/* every Ask button looks the same (Contacts had a grey one) */
+html:not(#r13) .ai-top{background:#FBF1D9 !important}
+html.night:not(#r13) .ai-top{background:#2b2a1f !important}
+/* titles: one size and weight everywhere */
+html:not(#r13) .page-title,html:not(#r13) .trip-page-title,html:not(#r13) .contacts-head h2,html:not(#r13) .contacts-head .ch-title{letter-spacing:-.01em}
+html:not(#r13):not(#r13b) body .ai-top{background:#FBF1D9 !important}
+html.night:not(#r13):not(#r13b) body .ai-top{background:#2b2a1f !important}
+/* contact page: the back button floats on the photo area, in line with Edit */
+html:not(#r13) #contactViewOverlay .plain-topbar{position:absolute !important;top:0;left:0;right:auto;z-index:5;background:transparent !important;border:0 !important;box-shadow:none !important;min-height:0 !important;height:auto !important;padding:env(safe-area-inset-top,0px) 0 0 0 !important}
+html:not(#r13) #closeContactViewBtn{background:rgba(255,253,248,.92) !important;box-shadow:0 1px 4px rgba(20,40,30,.12) !important}
+html.night:not(#r13) #closeContactViewBtn{background:rgba(34,48,38,.92) !important}
+html:not(#r13) #contactViewOverlay .rw-hero{margin-top:0 !important;padding-top:6px !important} html:not(#r13) #contactViewOverlay .cv-corner-row{top:10px !important}
+html:not(#r13):not(#r13b) body #contactViewOverlay .plain-topbar{background:transparent !important;background-color:transparent !important}
+html:not(#r13):not(#r13b) body #contactViewOverlay .cv-corner-row{top:0 !important}
+html:not(.night):not(#r13):not(#r13b) body #contactViewOverlay{background:#F4EEDF !important}
+html:not(.night):not(#r13) #contactViewOverlay .rw-hero{background:#F4EEDF !important}
+/* ---------- Due a visit: calmer design (no yellow) ---------- */
+html.night .cv-edit-btn svg{stroke:#cfe6d6 !important}
+html:not(#r13):not(#r13b) body #contactList .contact-card:has(.rw-lastv-due)>.rw-fg{background:inherit !important;box-shadow:none !important}
+html:not(.night):not(#r13):not(#r13b) body #contactList .contact-card:has(.rw-lastv-due)>.rw-fg{background:#FFFDF8 !important}
+html.night:not(#r13):not(#r13b) body #contactList .contact-card:has(.rw-lastv-due)>.rw-fg{background:#141a15 !important}
+html:not(#r13):not(#r13b) body #contactList .contact-card:has(.rw-lastv-due) .avatar{box-shadow:0 0 0 2.5px #E2B957 !important;position:relative;overflow:visible !important}
+html:not(#r13) #contactList .contact-card:has(.rw-lastv-due) .avatar::after{content:"";position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:#C8553D;border:2.5px solid #FFFDF8;box-sizing:border-box}
+html.night:not(#r13) #contactList .contact-card:has(.rw-lastv-due) .avatar::after{border-color:#141a15;background:#F08A73}
+html:not(#r13):not(#r13b) body #contactList .rw-lastline.rw-lastv-due{display:flex !important;align-items:center;gap:5px;background:none !important;padding:0 !important;margin-top:2px;border-radius:0;color:#B4432F !important;font-weight:600 !important;font-size:13.5px !important}
+html:not(#r13):not(#r13b) body #contactList .rw-lastline.rw-lastv-due::before{content:"";width:14px;height:14px;flex:none;border-radius:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+html.night:not(#r13):not(#r13b) body #contactList .rw-lastline.rw-lastv-due{color:#F08A73 !important}
+/* the "Due a visit" sort keeps its own soft look the same way */
+html:not(#r13):not(#r13b) body #contactList .contact-card.rw-card-due>.rw-fg{background:inherit !important;box-shadow:none !important}
+
+/* ---------- Round 13d: the info page ---------- */
+.rwa-open{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,253,248,.92);color:#14432F;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(20,40,30,.14);cursor:pointer}
+.rwa-open svg{width:22px;height:22px}
+.rwa-open:active{transform:scale(.94)}
+html.rwa-on,html.rwa-on body{overflow:hidden !important}
+#rwAbout{position:fixed;inset:0;z-index:100050;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#F7F2E6;color:#1d2a22;font-family:var(--rw-font);opacity:0;transform:translateY(14px);transition:opacity .26s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+#rwAbout.in{opacity:1;transform:none}
+#rwAbout[hidden]{display:none}
+.rwa-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(247,242,230,.88);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .2s}
+#rwAbout.scrolled .rwa-top{box-shadow:0 1px 0 rgba(20,40,30,.08),0 6px 18px rgba(20,40,30,.06)}
+.rwa-brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16.5px;color:#14432F}
+.rwa-brand img{border-radius:10px}
+.rwa-topr{display:flex;align-items:center;gap:8px}
+.rwa-login{height:38px;padding:0 16px;border-radius:19px;border:1.5px solid #D9CFB8;background:transparent;color:#14432F;font:600 15px var(--rw-font);cursor:pointer}
+.rwa-x{width:40px;height:40px;border-radius:50%;border:0;background:#EDE5D2;color:#14432F;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rwa-x svg{width:18px;height:18px}
+.rwa-main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+/* hero */
+.rwa-hero{display:grid;gap:28px;padding:22px 0 30px;align-items:center}
+.rwa-eyebrow{display:inline-block;font-size:16px;color:#9A6C10;background:#FBF1D9;border-radius:14px;padding:4px 12px;margin-bottom:12px;animation:rwaUp .6s .05s both}
+.rwa-hero h1{font-size:clamp(32px,8.6vw,54px);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;color:#14432F;font-weight:700;animation:rwaUp .6s .12s both}
+.rwa-hero h1 span{background:linear-gradient(90deg,#B8860B,#D9A93F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rwa-lead{font-size:17px;line-height:1.55;color:#4b5a51;margin:0 0 20px;max-width:34em;animation:rwaUp .6s .2s both}
+.rwa-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:rwaUp .6s .28s both}
+.rwa-btn{height:52px;border-radius:16px;font:600 16px var(--rw-font);cursor:pointer;border:0;padding:0 14px}
+.rwa-btn-main{background:#14432F;color:#fff;box-shadow:0 8px 20px rgba(20,67,47,.24)}
+.rwa-btn-line{background:#fff;color:#14432F;border:1.5px solid #DDD3BC}
+.rwa-btn:active,.rwa-google:active{transform:scale(.98)}
+.rwa-google{margin-top:10px;width:100%;height:46px;border-radius:14px;border:1.5px solid #DADCE0;background:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font:600 15px var(--rw-font);color:#1f1f1f;cursor:pointer;animation:rwaUp .6s .34s both}
+/* phone */
+.rwa-phone{justify-self:center;width:min(280px,76vw);aspect-ratio:9/18.6;border-radius:42px;background:#14211A;padding:10px;box-shadow:0 30px 60px rgba(20,40,30,.28),0 0 0 1.5px #2c3a31 inset;animation:rwaFloat 7s ease-in-out infinite, rwaUp .8s .2s both;position:relative}
+.rwa-screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#EFE8D6}
+.rwa-map{position:absolute;inset:0;width:100%;height:100%}
+.rwa-pin{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:rwaPin .55s var(--d) cubic-bezier(.3,1.6,.5,1) forwards}
+.rwa-ring{transform-box:fill-box;transform-origin:center;animation:rwaRing 4s ease-in-out infinite}
+.rwa-ptop{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:8px;padding:14px 12px 0;background:linear-gradient(#FCF8EF 70%,rgba(252,248,239,0));font-size:11.5px;color:#14432F}
+.rwa-pmenu{width:16px;height:10px;border-top:2px solid #14432F;border-bottom:2px solid #14432F;position:relative}
+.rwa-pmenu::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid #14432F}
+.rwa-ptop b{flex:1;font-weight:700}
+.rwa-pask{font-size:10px;background:#FBF1D9;color:#7A5A12;border-radius:10px;padding:3px 7px}
+.rwa-chips{position:absolute;top:52px;left:10px;display:flex;gap:5px}
+.rwa-chips span{font-size:9.5px;font-weight:600;background:#fff;border-radius:10px;padding:4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.12);color:#1d2a22}
+.rwa-chips .on{background:#14432F;color:#fff}
+.rwa-alert{position:absolute;left:8px;right:8px;bottom:10px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 10px 26px rgba(20,40,30,.22);border-top:3px solid #2563EB;animation:rwaAlert 9s 1.6s ease-in-out infinite;transform:translateY(130%)}
+.rwa-al-top{display:flex;gap:8px;align-items:center}
+.rwa-al-av{width:30px;height:30px;border-radius:50%;background:#1F6B4A;box-shadow:0 0 0 2px #E2B957;flex:none}
+.rwa-al-top small{display:inline-block;font-size:8.5px;font-weight:700;color:#1D4ED8;background:#E8EFFF;border-radius:8px;padding:1px 6px}
+.rwa-al-top b{display:block;font-size:12.5px;color:#14211A;margin-top:2px}
+.rwa-al-top i{font-style:normal;font-size:9px;background:#2563EB;color:#fff;border-radius:7px;padding:1px 5px;margin-left:3px;vertical-align:1px}
+.rwa-al-top em{display:block;font-style:normal;font-size:9.5px;color:#6b7a70}
+.rwa-al-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.rwa-al-btns span{height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600}
+.rwa-al-btns .c{background:#2563EB;color:#fff}.rwa-al-btns .r{background:#EEF3FF;color:#1D4ED8}
+/* facts */
+.rwa-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 0 10px}
+.rwa-fact{display:flex;align-items:center;gap:10px;background:#FFFDF8;border:1px solid #EDE4D0;border-radius:16px;padding:12px;font-size:14.5px;font-weight:600;color:#14432F;transition-delay:calc(var(--i)*70ms)}
+.rwa-fact span{width:34px;height:34px;border-radius:50%;background:#EEF4F0;display:flex;align-items:center;justify-content:center;flex:none;color:#1F6B4A}
+.rwa-fact svg{width:18px;height:18px}
+/* sections */
+.rwa-sec{padding:44px 0 6px}
+.rwa-sec-tint{margin:40px -20px 0;padding:44px 20px 46px;background:#FFFDF8;border-top:1px solid #EDE4D0;border-bottom:1px solid #EDE4D0}
+.rwa-kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B8860B;margin-bottom:8px}
+.rwa-sec h2,.rwa-final h2{font-size:clamp(26px,6.6vw,38px);line-height:1.12;letter-spacing:-.02em;color:#14432F;margin:0 0 22px;font-weight:700}
+.rwa-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rwa-steps li{display:flex;gap:14px;align-items:flex-start;background:#FFFDF8;border:1px solid #EDE4D0;border-radius:20px;padding:18px}
+.rwa-steps b{font-size:15px;color:#fff;background:#14432F;border-radius:12px;min-width:42px;height:42px;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.rwa-steps h3,.rwa-feat h3{margin:2px 0 4px;font-size:17.5px;color:#14211A}
+.rwa-steps p,.rwa-feat p{margin:0;font-size:15px;line-height:1.5;color:#55635a}
+.rwa-grid{display:grid;gap:12px}
+.rwa-feat{background:#F7F2E6;border-radius:20px;padding:18px;border:1px solid #EDE4D0}
+.rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A);border:0}
+.rwa-feat.big h3{color:#fff}.rwa-feat.big p{color:#cfe6d6}
+.rwa-feat.big .rwa-fic{background:rgba(255,255,255,.12);color:#F3D488}
+.rwa-fic{width:42px;height:42px;border-radius:13px;background:#fff;color:#1F6B4A;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 1px 3px rgba(20,40,30,.08)}
+.rwa-fic svg{width:22px;height:22px}
+/* who – a slow sliding row */
+.rwa-marq{overflow:hidden;margin:0 -20px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rwa-marq-in{display:flex;gap:10px;width:max-content;animation:rwaMarq 38s linear infinite;padding:4px 0}
+.rwa-marq-in span{white-space:nowrap;font-size:15.5px;font-weight:600;color:#14432F;background:#FFFDF8;border:1px solid #E5DCC7;border-radius:22px;padding:10px 16px}
+/* video */
+.rwa-vid{position:relative;display:block;width:100%;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;background:#14432F;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(20,40,30,.18)}
+.rwa-vid img{width:100%;height:100%;object-fit:cover;opacity:.88;display:block}
+.rwa-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,253,248,.95);color:#14432F;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:rwaPulse 2.6s ease-in-out infinite}
+.rwa-play svg{width:28px;height:28px;margin-left:4px}
+.rwa-vcap{position:absolute;left:14px;bottom:12px;font-size:14px;font-weight:600;color:#fff;background:rgba(20,33,26,.55);border-radius:12px;padding:5px 10px}
+/* privacy */
+.rwa-priv{text-align:center;margin-top:30px;background:#14432F;border-radius:28px;padding:34px 22px 30px;color:#cfe6d6}
+.rwa-priv h2{color:#fff;margin-bottom:10px}
+.rwa-priv p{margin:0 auto;max-width:30em;font-size:16px;line-height:1.55}
+.rwa-privic{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.1);color:#F3D488;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+.rwa-privic svg{width:26px;height:26px}
+/* faq */
+.rwa-faqs{display:grid;gap:10px}
+.rwa-faq{background:#FFFDF8;border:1px solid #EDE4D0;border-radius:18px;padding:0 16px}
+.rwa-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:16.5px;font-weight:600;color:#14211A}
+.rwa-faq summary::-webkit-details-marker{display:none}
+.rwa-faq summary span{font-size:22px;color:#B8860B;transition:transform .2s;line-height:1}
+.rwa-faq[open] summary span{transform:rotate(45deg)}
+.rwa-faq p{margin:0 0 16px;font-size:15px;line-height:1.55;color:#55635a}
+/* final */
+.rwa-final{text-align:center;margin-top:44px;padding:36px 20px;border-radius:28px;background:radial-gradient(120% 140% at 50% 0%,#1F6B4A 0%,#14432F 60%);color:#cfe6d6}
+.rwa-final h2{color:#fff;margin-bottom:6px}
+.rwa-final p{margin:0 0 18px}
+.rwa-btn-gold{background:#E2B957;color:#14211A}
+.rwa-btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.rwa-mail{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#F3D488;font:600 15px var(--rw-font);cursor:pointer}
+.rwa-mail svg{width:18px;height:18px}
+.rwa-foot{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:36px 0 10px;color:#6b7a70;font-size:13.5px}
+.rwa-foot img{border-radius:11px}
+.rwa-foot b{color:#14432F;font-size:16px}
+.rwa-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:8px 0}
+.rwa-foot nav a,.rwa-foot nav button{color:#1F6B4A;font:600 14px var(--rw-font);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:none}
+/* reveal */
+.rwa-rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rwa-rv.seen{opacity:1;transform:none}
+.rwa-grid .rwa-feat:nth-child(2){transition-delay:.06s}.rwa-grid .rwa-feat:nth-child(3){transition-delay:.12s}.rwa-grid .rwa-feat:nth-child(4){transition-delay:.06s}
+@keyframes rwaUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rwaFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes rwaPin{0%{opacity:0;transform:translateY(-18px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes rwaRing{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes rwaAlert{0%,12%{transform:translateY(130%)}20%,70%{transform:translateY(0)}78%,100%{transform:translateY(130%)}}
+@keyframes rwaMarq{to{transform:translateX(-50%)}}
+@keyframes rwaPulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 0 rgba(255,253,248,.5)}50%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 14px rgba(255,253,248,0)}}
+@media (prefers-reduced-motion:reduce){ #rwAbout *,.rwa-phone{animation:none !important;transition:none !important} .rwa-alert{transform:none} .rwa-pin{opacity:1} }
+/* wider screens: side by side */
+@media (min-width:760px){
+  .rwa-main{padding:0 32px 50px}
+  .rwa-hero{grid-template-columns:1.1fr .9fr;padding:40px 0 40px}
+  .rwa-cta{max-width:440px}.rwa-google{max-width:440px}
+  .rwa-facts{grid-template-columns:repeat(4,1fr)}
+  .rwa-steps{grid-template-columns:repeat(3,1fr)}
+  .rwa-grid{grid-template-columns:repeat(4,1fr)}
+  .rwa-feat.big{grid-column:span 2;grid-row:span 1}
+  .rwa-sec-tint{margin:40px -32px 0;padding:56px 32px}
+  .rwa-faqs{grid-template-columns:1fr 1fr}
+  .rwa-final .rwa-cta{margin:0 auto}
+}
+/* dark */
+html.night #rwAbout{background:#101511;color:#ede8d9}
+html.night .rwa-top{background:rgba(16,21,17,.86)}
+html.night .rwa-brand,html.night .rwa-hero h1,html.night .rwa-sec h2,html.night .rwa-fact,html.night .rwa-foot b{color:#ede8d9}
+html.night .rwa-lead,html.night .rwa-steps p,html.night .rwa-feat p,html.night .rwa-faq p{color:#a7ae9c}
+html.night .rwa-steps h3,html.night .rwa-feat h3,html.night .rwa-faq summary{color:#ede8d9}
+html.night .rwa-fact,html.night .rwa-steps li,html.night .rwa-faq,html.night .rwa-marq-in span{background:#18201a;border-color:#2b362d;color:#ede8d9}
+html.night .rwa-feat{background:#18201a;border-color:#2b362d}
+html.night .rwa-sec-tint{background:#141a15;border-color:#2b362d}
+html.night .rwa-fic,html.night .rwa-fact span{background:#23402e;color:#8fd1a8}
+html.night .rwa-btn-line,html.night .rwa-login{background:transparent;color:#ede8d9;border-color:#3a4a3f}
+html.night .rwa-x{background:#223026;color:#ede8d9}
+html.night .rwa-google{background:#1f1f1f;color:#e3e3e3;border-color:#5f6368}
+html.night .rwa-eyebrow{background:#2b2a1f;color:#E2B957}
+html.night .rwa-open{background:rgba(28,36,30,.92);color:#ede8d9}
+.rwa-cta{grid-template-columns:1.35fr 1fr}
+.rwa-btn{white-space:nowrap;font-size:15.5px}
+@media (max-width:340px){ .rwa-cta{grid-template-columns:1fr} }
+/* three tabs: Map, Contacts, Trip – the menu lives in ☰ at the top (and a swipe from the left edge) */
+html:not(#r13) #tabBar .tab-btn[data-tab="more"]{display:none !important}
+/* the map ends where the sheet starts, so Google's logo and map credits stay visible */
+html.rw-bs-on #appScreen>.wrap>.workspace>div>.panel:first-child{background:#EFEAE0 !important}
+html.night.rw-bs-on #appScreen>.wrap>.workspace>div>.panel:first-child{background:#1a201b !important}
+html.night:not(#r13):not(#r13b) body .ai-top,html.night:not(#r13):not(#r13b) body .ai-top span{color:#E2B957 !important}
+/* while driving, messages show at the top so they never cover the driving buttons */
+html:has(#drivingOverlay.open) #toast{top:calc(12px + env(safe-area-inset-top,0px)) !important;bottom:auto !important}
+html.night .rwa-feat.big{background:linear-gradient(135deg,#14432F,#1F6B4A) !important;border:0}
+@media (min-width:760px){ .rwa-feat.big{grid-column:auto} }
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12366,8 +12599,10 @@ html.night:not(#r12c):not(#r12d) #tripOverlay.rw-plana #tripPanel:not(.trip-read
       const ini=name.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'•';
       const h=new Date().getHours();
       prof.querySelector('.rw-prof-hi').textContent=h<12?'Good morning':(h<18?'Good afternoon':'Good evening');
-      prof.querySelector('.rw-prof-name').textContent=name;
-      prof.querySelector('.rw-prof-mail').textContent=mail;
+      const greet=h<12?'Good morning':(h<18?'Good afternoon':'Good evening');
+      const first=(name&&name!=='Welcome')?name.split(/\s+/)[0]:'';
+      prof.querySelector('.rw-prof-name').textContent=first?greet+', '+first:greet;
+      prof.querySelector('.rw-prof-mail').textContent='';
       prof.querySelector('.rw-prof-av').textContent=ini;
       const cs=allContacts();
       prof.querySelector('.rw-n-all').textContent=cs.length;
@@ -13129,6 +13364,341 @@ html.night:not(#r12c):not(#r12d) #tripOverlay.rw-plana #tripPanel:not(.trip-read
     if(!/therebbeswaze\.app/i.test(a.getAttribute('href'))) return;
     e.preventDefault(); e.stopPropagation(); sheet();
   },true);
+})();
+
+/* ==========================================================
+   Round 13: the main map's bottom panel is a real sliding sheet.
+   It slides over the map with the finger (no page scrolling, no map
+   resizing while you drag), snaps with a flick, and the list inside
+   scrolls on its own. Snaps: small, normal (closed list), half, full.
+   ========================================================== */
+(function(){
+  const P=document.querySelector('#appScreen>.wrap>.workspace>div>.panel:first-child');
+  const chips=document.getElementById('areaChips'), mapEl=document.getElementById('map');
+  const oldGrab=P&&P.querySelector(':scope>.rw-sheet-grab');
+  if(!P||!chips||!mapEl||!oldGrab) return;
+  const html=document.documentElement;
+  /* the sheet: everything under the map moves into it */
+  const sheet=document.createElement('div'); sheet.className='rw-bs';
+  const inner=document.createElement('div'); inner.className='rw-bs-in';
+  const grab=oldGrab.cloneNode(true); /* a fresh handle without the old resize code */
+  oldGrab.remove();
+  sheet.appendChild(grab); sheet.appendChild(inner);
+  let n=chips.nextSibling; const move=[];
+  while(n){ move.push(n); n=n.nextSibling; }
+  move.forEach(x=>inner.appendChild(x));
+  P.appendChild(sheet);
+  /* the brand footer (logo, Download the app) sits at the end of the sheet instead of hiding behind it */
+  const foot=document.querySelector('#appScreen>.wrap>.footer'); if(foot) inner.appendChild(foot);
+  /* anything the old code adds to the panel later goes into the sheet too */
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(x=>{ if(x!==sheet&&x.nodeType===1&&!x.classList.contains('map-wrap')&&x.id!=='areaChips'&&!(x===P.firstElementChild)) inner.appendChild(x); }))).observe(P,{childList:true});
+  html.classList.add('rw-bs-on');
+
+  const near=()=>{ const s=document.getElementById('nearSheet'); return !!(s&&s.style.display!=='none'); };
+  let T=54,B=57,avail=600,full=520,state='peek',vis=0;
+  function measure(){
+    const tb=document.querySelector('#appScreen>.topbar'); T=tb?tb.getBoundingClientRect().bottom:54;
+    const bar=document.getElementById('tabBar'); B=bar&&getComputedStyle(bar).display!=='none'?bar.getBoundingClientRect().height:0;
+    avail=window.innerHeight-T-B; full=Math.max(260,avail-72);
+    sheet.style.height=full+'px'; sheet.style.bottom=B+'px';
+  }
+  function contentH(){ return grab.offsetHeight+inner.scrollHeight-(parseFloat(inner.style.paddingBottom)||0); }
+  function snaps(){
+    const nearBtn=document.getElementById('openNearBtn');
+    const mini=Math.min(full,grab.offsetHeight+(nearBtn&&nearBtn.offsetHeight?nearBtn.offsetTop+nearBtn.offsetHeight+6:70));
+    /* normal size: down to the last button (Start driving, or a welcome / due card) */
+    let lastB=0; ['rw-start','openNearBtn','startDrivingTop','rw-duecard','tripMapActions'].forEach(k=>{ const e=document.getElementById(k)||inner.querySelector(':scope>.'+k); if(e&&e.offsetHeight) lastB=Math.max(lastB,e.offsetTop+e.offsetHeight); });
+    const natural=Math.min(full,Math.max(mini+40,grab.offsetHeight+lastB+14));
+    return {mini, peek:Math.min(natural,Math.round(avail*0.62)), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
+  }
+  function place(v,anim){
+    vis=v;
+    sheet.style.transition=anim?'transform .34s cubic-bezier(.2,.85,.25,1)':'none';
+    sheet.style.transform='translate3d(0,'+Math.round(full-v)+'px,0)';
+  }
+  function refreshMap(){
+    try{ if(typeof map!=='undefined'&&map&&map.invalidateSize) map.invalidateSize({pan:false}); }catch(e){}
+    try{ if(typeof gMap!=='undefined'&&gMap&&window.google&&google.maps) google.maps.event.trigger(gMap,'resize'); }catch(e){}
+  }
+  let mapH=0;
+  function setMap(v){
+    const h=Math.max(150,Math.round(avail-v+2));
+    if(Math.abs(h-mapH)<2) return; mapH=h;
+    P.style.setProperty('--rw-map-h',h+'px'); requestAnimationFrame(refreshMap);
+  }
+  function snapTo(name,anim){
+    measure(); const s=snaps(); state=name; const v=s[name];
+    /* make the map bigger before the sheet slides down, smaller after it slides up – never a gap */
+    if(v<vis||!anim) setMap(v);
+    place(v,anim!==false);
+    inner.style.paddingBottom=Math.max(0,full-v)+'px';
+    inner.classList.toggle('rw-bs-scroll',true);
+    clearTimeout(snapTo._t); snapTo._t=setTimeout(()=>{ setMap(v); },anim===false?0:360);
+  }
+  window.rwSheetSnap=snapTo; window.rwSheetInfo=()=>({state,vis,full,avail,snaps:snaps()});
+
+  /* ---- finger dragging ---- */
+  let y0=0,t0=0,v0=0,mode=null,fromGrab=false,lastY=0,lastT=0,vel=0,raf=0,want=0;
+  const maxV=()=>full, minV=()=>snaps().mini;
+  sheet.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){ mode='none'; return; }
+    const t=e.target; if(t.closest&&t.closest('input,textarea,select')){ mode='none'; return; }
+    y0=lastY=e.touches[0].clientY; t0=lastT=performance.now(); v0=vis; mode=null; vel=0;
+    fromGrab=!!(t.closest&&t.closest('.rw-sheet-grab'));
+  },{passive:true});
+  sheet.addEventListener('touchmove',e=>{
+    if(mode==='none') return;
+    const y=e.touches[0].clientY, dy=y-y0;
+    if(mode===null){
+      if(Math.abs(dy)<7) return;
+      const dx=Math.abs(e.touches[0].clientX-(e.touches[0]._x0||e.touches[0].clientX));
+      const atTop=inner.scrollTop<=0;
+      if(fromGrab||(dy>0&&atTop)||(dy<0&&(state==='mini'||(state==='half'&&near())))) mode='sheet'; else { mode='none'; return; }
+      y0=y; v0=vis;
+    }
+    e.preventDefault();
+    const now=performance.now(); vel=(y-lastY)/Math.max(1,now-lastT); lastY=y; lastT=now;
+    let v=v0-(y-y0); const lo=minV(), hi=maxV();
+    if(v>hi) v=hi+(v-hi)*0.25; if(v<lo) v=lo-(lo-v)*0.25;   /* soft edges */
+    want=v; if(!raf) raf=requestAnimationFrame(()=>{ raf=0; place(want,false); });
+  },{passive:false});
+  function end(){
+    if(mode!=='sheet'){ mode=null; return; } mode=null;
+    const s=snaps(); const proj=vis-vel*180;   /* a flick carries on */
+    let names=['mini','peek','half','full'];
+    let pick=names.reduce((a,b)=>Math.abs(s[b]-proj)<Math.abs(s[a]-proj)?b:a);
+    if(Math.abs(vel)>0.5){ /* a quick flick always moves at least one step */
+      const order=names.slice().sort((a,b)=>s[a]-s[b]); const i=order.indexOf(state);
+      if(pick===state) pick=vel<0?order[Math.min(order.length-1,i+1)]:order[Math.max(0,i-1)];
+    }
+    const wantsList=(pick==='half'||pick==='full');
+    if(wantsList&&!near()){ try{ openNearPage(); }catch(e){} }
+    if(!wantsList&&near()){ try{ closeNearPage(); }catch(e){} }
+    requestAnimationFrame(()=>snapTo(pick));
+  }
+  sheet.addEventListener('touchend',end,{passive:true});
+  sheet.addEventListener('touchcancel',end,{passive:true});
+  /* mouse: drag the handle */
+  grab.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; mode='sheet'; y0=lastY=e.clientY; v0=vis; lastT=performance.now(); vel=0; grab.setPointerCapture(e.pointerId);
+    const mv=ev=>{ const now=performance.now(); vel=(ev.clientY-lastY)/Math.max(1,now-lastT); lastY=ev.clientY; lastT=now; place(Math.max(minV(),Math.min(maxV(),v0-(ev.clientY-y0))),false); };
+    const up=()=>{ grab.removeEventListener('pointermove',mv); grab.removeEventListener('pointerup',up); grab._moved=Math.abs(lastY-y0)>5; end(); };
+    grab.addEventListener('pointermove',mv); grab.addEventListener('pointerup',up); });
+  /* a tap on the handle: list open → half/full, list closed → small/normal */
+  grab.addEventListener('click',()=>{ if(grab._moved){ grab._moved=false; return; } if(near()) snapTo(state==='full'?'half':'full'); else snapTo(state==='mini'?'peek':'mini'); });
+
+  /* opening / closing Who's near me with the buttons */
+  const ns=document.getElementById('nearSheet');
+  if(ns) new MutationObserver(()=>{ const o=near(); if(o&&state!=='half'&&state!=='full'){ inner.scrollTop=0; snapTo('half'); } if(!o&&(state==='half'||state==='full')) snapTo('peek'); }).observe(ns,{attributes:true,attributeFilter:['style']});
+  /* content changes (welcome card, due card, the list filling in) */
+  let rt=0; new MutationObserver(()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(mode) return; if(state==='peek'||state==='mini') snapTo(state); },120); }).observe(inner,{childList:true,subtree:true});
+  window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>snapTo(state,false),80); });
+  /* lock the page itself while the map screen shows – only the sheet scrolls */
+  const as=document.getElementById('appScreen');
+  const lock=()=>html.classList.toggle('rw-bs-lock',!!(as&&as.style.display!=='none'&&getComputedStyle(as).display!=='none'));
+  if(as) new MutationObserver(lock).observe(as,{attributes:true,attributeFilter:['style','class']});
+  lock();
+  setTimeout(()=>snapTo('peek',false),50); setTimeout(()=>snapTo(state,false),900);
+})();
+
+/* Round 13b: Continue with Google – on the Log in and Create account screens.
+   Google accounts are already confirmed, so no email check is needed.
+   New people get their first and last name from Google. */
+(function(){
+  const box=document.querySelector('#welcomeScreen .login-box'); if(!box||box.querySelector('.rw-gsi')) return;
+  const G='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const wrap=document.createElement('div'); wrap.className='rw-gsi';
+  wrap.innerHTML='<button type="button" class="rw-gsi-btn">'+G+'<span>Continue with Google</span></button><div class="rw-gsi-or"><span>or use your email</span></div>';
+  const head=box.firstElementChild; if(head&&head.tagName==='DIV') head.after(wrap); else box.insertBefore(wrap,box.firstChild);
+  const btn=wrap.querySelector('button'), status=document.getElementById('authStatus');
+  const say=t=>{ if(status) status.textContent=t||''; };
+  const err=t=>{ try{ showAuthError(t); }catch(e){ say(t); } };
+  async function saveName(res){
+    try{
+      const u=res&&res.user; if(!u||typeof db==='undefined'||!db) return;
+      const parts=String(u.displayName||'').trim().split(/\s+/); const first=parts.shift()||'', last=parts.join(' ');
+      if(!first) return;
+      const ref=db.collection('accounts').doc(u.uid); const snap=await ref.get();
+      const d=snap.exists?snap.data():{};
+      if(!d||!d.firstName) await ref.set({firstName:first,lastName:last,name:(first+' '+last).trim(),email:u.email||'',signIn:'google'},{merge:true});
+    }catch(e){ /* rules may block this – signing in still works */ }
+  }
+  btn.addEventListener('click',async()=>{
+    err(''); if(typeof auth==='undefined'||!auth){ err('Sign in is not available right now. Try again in a moment.'); return; }
+    let provider; try{ provider=new firebase.auth.GoogleAuthProvider(); provider.setCustomParameters({prompt:'select_account'}); }catch(e){ err('Google sign in is not available right now.'); return; }
+    btn.disabled=true; say('Opening Google…');
+    try{
+      const res=await auth.signInWithPopup(provider); say(''); saveName(res);
+    }catch(e){
+      const c=(e&&e.code)||'';
+      if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){
+        try{ sessionStorage.setItem('rw_gsi','1'); await auth.signInWithRedirect(provider); return; }catch(e2){ err('Couldn’t open Google. Try again, or use your email.'); }
+      } else if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){ say(''); }
+      else if(c==='auth/account-exists-with-different-credential'){ err('This email already has an account. Log in with your email and password.'); }
+      else if(c==='auth/unauthorized-domain'||c==='auth/operation-not-allowed'){ err('Google sign in isn’t switched on yet. Use your email for now.'); }
+      else err('Couldn’t sign in with Google. Try again, or use your email.');
+      say('');
+    }
+    btn.disabled=false;
+  });
+  /* coming back from the Google page (redirect fallback) */
+  try{ if(sessionStorage.getItem('rw_gsi')&&typeof auth!=='undefined'&&auth&&auth.getRedirectResult){ sessionStorage.removeItem('rw_gsi'); auth.getRedirectResult().then(saveName).catch(()=>{}); } }catch(e){}
+})();
+
+/* Round 13c: page tops – a round back button with a clear name for screen readers */
+(function(){
+  document.querySelectorAll('.back-btn,#closeContactViewBtn').forEach(b=>{ if(!b.getAttribute('aria-label')) b.setAttribute('aria-label',b.id==='closeContactViewBtn'?'Back to contacts':'Back'); });
+})();
+
+/* ==========================================================
+   Round 13d: the info page – opened from the ☰ on the front page.
+   Tells new visitors what The Rebbe's Waze is, with gentle scroll
+   animations, and leads to Create account / Log in / Google.
+   Also opens from therebbeswaze.app/#about
+   ========================================================== */
+(function(){
+  const W=document.getElementById('welcomeScreen'); if(!W||document.getElementById('rwAbout')) return;
+  const ic={
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>',
+    bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
+    route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg>',
+    group:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.7c2.6.1 4.4 1.9 5 4.6"/></svg>',
+    note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14.5 3.5V8H19M9 13h6M9 16.5h4"/></svg>',
+    spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5z"/></svg>',
+    moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+    gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5zM12 8.5s1.5-4.5 4-4 1 4-4 4z"/></svg>',
+    play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+  };
+  /* the animated phone in the hero – a drawn map, people appearing, an alert sliding up */
+  const phone='<div class="rwa-phone" aria-hidden="true"><div class="rwa-screen">'+
+    '<svg class="rwa-map" viewBox="0 0 260 470" preserveAspectRatio="xMidYMid slice">'+
+      '<rect width="260" height="470" fill="#EFE8D6"/>'+
+      '<path d="M178 40 h70 v92 h-70z" fill="#DCE8D2" rx="8"/><path d="M20 330 h66 v64 h-66z" fill="#DCE8D2"/>'+
+      '<g stroke="#FFFDF8" stroke-width="11" fill="none" stroke-linecap="round"><path d="M-10 92 H270"/><path d="M-10 196 H270"/><path d="M-10 300 H270"/><path d="M-10 404 H270"/><path d="M58 -10 V480"/><path d="M150 -10 V480"/><path d="M232 -10 V480"/></g>'+
+      '<g stroke="#FFFDF8" stroke-width="5" fill="none" opacity=".9"><path d="M-10 144 H270"/><path d="M-10 248 H270"/><path d="M-10 352 H270"/><path d="M104 -10 V480"/><path d="M196 -10 V480"/></g>'+
+      '<path d="M-10 452 C 60 420, 110 330, 150 300 S 230 170, 280 120" stroke="#F3D488" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>'+
+      '<circle class="rwa-ring" cx="150" cy="248" r="92" fill="#E2B957" fill-opacity=".08" stroke="#D9A93F" stroke-width="2" stroke-dasharray="6 6"/>'+
+      '<g class="rwa-pins">'+
+        [[104,196,1],[196,144,2],[232,300,3],[58,300,4],[150,352,5],[104,404,6],[196,248,7]].map(p=>'<g class="rwa-pin" style="--d:'+(p[2]*0.18)+'s"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="#1F6B4A" stroke="#E2B957" stroke-width="3"/><circle cx="'+p[0]+'" cy="'+(p[1]-3)+'" r="3.6" fill="#F4EEDF"/><path d="M'+(p[0]-6)+' '+(p[1]+6)+'a6 4.6 0 0 1 12 0z" fill="#F4EEDF"/></g>').join('')+
+      '</g>'+
+      '<g class="rwa-me"><circle r="16" fill="#2563EB" opacity=".18"><animate attributeName="r" values="10;20;10" dur="2.4s" repeatCount="indefinite"/></circle><circle r="7.5" fill="#2563EB" stroke="#fff" stroke-width="3"/>'+
+        '<animateMotion dur="14s" repeatCount="indefinite" path="M-10 452 C 60 420, 110 330, 150 300 S 230 170, 280 120"/></g>'+
+    '</svg>'+
+    '<div class="rwa-ptop"><span class="rwa-pmenu"></span><b>The Rebbe’s Waze</b><span class="rwa-pask">✦ Ask</span></div>'+
+    '<div class="rwa-chips"><span class="on">All</span><span>Crown Heights</span><span>Flatbush</span></div>'+
+    '<div class="rwa-alert"><div class="rwa-al-top"><span class="rwa-al-av"></span><div><small>1 of 3 near you</small><b>Yossi Friedman <i>0.2 mi</i></b><em>1414 President St</em></div></div><div class="rwa-al-btns"><span class="c">Call</span><span class="r">Route</span></div></div>'+
+  '</div></div>';
+  const feat=(i,t,d,cls)=>'<article class="rwa-feat rwa-rv '+(cls||'')+'"><span class="rwa-fic">'+ic[i]+'</span><h3>'+t+'</h3><p>'+d+'</p></article>';
+  const faq=(q,a)=>'<details class="rwa-faq rwa-rv"><summary>'+q+'<span aria-hidden="true">+</span></summary><p>'+a+'</p></details>';
+  const who=['Shluchim','Mivtzoim routes','Tefillin on Fridays','Bikur Cholim','Rabbonim & Mashpiim','Shiurim & classes','Chesed organizations','Merkos Shlichus','Neshei Chabad','Shabbos & Yom Tov visits'];
+  const a=document.createElement('div'); a.id='rwAbout'; a.setAttribute('role','dialog'); a.setAttribute('aria-modal','true'); a.setAttribute('aria-label','About The Rebbe’s Waze'); a.hidden=true;
+  a.innerHTML=
+   '<header class="rwa-top"><div class="rwa-brand"><img src="icon-192.png" alt="" width="34" height="34"><span>The Rebbe’s Waze</span></div><div class="rwa-topr"><button type="button" class="rwa-login" data-go="login">Log in</button><button type="button" class="rwa-x" aria-label="Close">'+ic.x+'</button></div></header>'+
+   '<main class="rwa-main">'+
+   '<section class="rwa-hero"><div class="rwa-hero-txt">'+
+     '<div class="rwa-eyebrow" dir="rtl" lang="he">נלכה באורחותיו</div>'+
+     '<h1>Every Yid on your route, <span>on one map.</span></h1>'+
+     '<p class="rwa-lead">The Rebbe’s Waze puts the people you visit on a map, gives you a gentle alert when you drive near one of them, and plans the best order for your visits – so no one is forgotten.</p>'+
+     '<div class="rwa-cta"><button type="button" class="rwa-btn rwa-btn-main" data-go="signup">Create a free account</button><button type="button" class="rwa-btn rwa-btn-line" data-go="login">Log in</button></div>'+
+     '<button type="button" class="rwa-google" data-go="google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>'+
+   '</div>'+phone+'</section>'+
+   '<section class="rwa-facts">'+
+     [['gift','Free to use'],['x','No ads'],['phone','iPhone, Android & computer'],['lock','Your list stays private']].map((f,i)=>'<div class="rwa-fact rwa-rv" style="--i:'+i+'"><span>'+ic[f[0]]+'</span>'+f[1]+'</div>').join('')+
+   '</section>'+
+   '<section class="rwa-sec"><div class="rwa-kicker rwa-rv">How it works</div><h2 class="rwa-rv">Three steps. Then just drive.</h2><ol class="rwa-steps">'+
+     '<li class="rwa-rv"><b>01</b><div><h3>Add your people</h3><p>Type an address, or bring them in from your phone’s contacts or a spreadsheet.</p></div></li>'+
+     '<li class="rwa-rv"><b>02</b><div><h3>See them on the map</h3><p>Sort them into areas you choose. Tap anyone to call, send a WhatsApp or get directions.</p></div></li>'+
+     '<li class="rwa-rv"><b>03</b><div><h3>Drive and visit</h3><p>Get a gentle alert when you pass near someone, mark the visit, and see who’s due next.</p></div></li>'+
+   '</ol></section>'+
+   '<section class="rwa-sec rwa-sec-tint"><div class="rwa-kicker rwa-rv">Everything in one place</div><h2 class="rwa-rv">Made for the way you go out.</h2><div class="rwa-grid">'+
+     feat('bell','Who’s near me','While you drive, the app lets you know who lives close by – with a distance, a Call button and directions.','big')+
+     feat('route','Trip planner','Pick the people, and it puts them in the best order with arrival times. Start the trip and go stop by stop.')+
+     feat('check','Visits & reminders','See when you last visited, set the next visit, and get a list of who’s due.')+
+     feat('pin','Your areas','Crown Heights, Flatbush, your own groups – show just the people you need on the map.')+
+     feat('note','Notes on every person','Remember what matters: family, simchas, a yahrzeit, what you spoke about.')+
+     feat('spark','Ask for help','A built-in helper answers any question about the app, in plain words.')+
+     feat('moon','Day & night','A calm look in the day and a dark one at night – or let your phone decide.')+
+     feat('route','Google Maps or Waze','Directions open in the app you already use. Choose one, or keep both.')+
+   '</div></section>'+
+   '<section class="rwa-sec"><div class="rwa-kicker rwa-rv">Who uses it</div><h2 class="rwa-rv">For anyone who goes out to people.</h2>'+
+     '<div class="rwa-marq" aria-label="'+who.join(', ')+'"><div class="rwa-marq-in">'+who.concat(who).map(w=>'<span>'+w+'</span>').join('')+'</div></div>'+
+   '</section>'+
+   '<section class="rwa-sec rwa-video rwa-rv"><button type="button" class="rwa-vid" data-go="promo"><img src="promo-poster.jpg" alt="" loading="lazy"><span class="rwa-play">'+ic.play+'</span><span class="rwa-vcap">Watch the 1-minute promo</span></button></section>'+
+   '<section class="rwa-sec rwa-priv rwa-rv"><span class="rwa-privic">'+ic.lock+'</span><h2>Your list is yours.</h2><p>The people you add are saved to your own account, protected by secure sign-in with Google or your email. No ads, ever.</p></section>'+
+   '<section class="rwa-sec"><div class="rwa-kicker rwa-rv">Questions</div><h2 class="rwa-rv">Good to know</h2><div class="rwa-faqs">'+
+     faq('Is it free?','Yes. The Rebbe’s Waze is free to use. If it helps you, you can support it from the menu inside the app.')+
+     faq('Does it work on iPhone?','Yes. Open therebbeswaze.app in Safari and add it to your Home Screen – it opens like an app. There is also an app for Android.')+
+     faq('Do I need Waze?','No. Directions open in Google Maps or Waze – whichever you use. You can pick one in Settings.')+
+     faq('Can I bring in the contacts I already have?','Yes – from your phone’s contacts, a contact card (vCard) or a spreadsheet (CSV).')+
+     faq('Who can see my list?','Your people are saved to your own account and protected by secure sign-in.')+
+   '</div></section>'+
+   '<section class="rwa-final rwa-rv"><h2>Ready when you are.</h2><p>It takes a minute to start.</p><div class="rwa-cta"><button type="button" class="rwa-btn rwa-btn-gold" data-go="signup">Create a free account</button><button type="button" class="rwa-btn rwa-btn-ghost" data-go="login">Log in</button></div><button type="button" class="rwa-mail" data-go="mail">'+ic.mail+'Info@therebbeswaze.app</button></section>'+
+   '<footer class="rwa-foot"><img src="icon-192.png" alt="" width="40" height="40"><b>The Rebbe’s Waze</b><span>נלכה באורחותיו · Find every Yid on your route.</span><nav><a href="/privacy/">Privacy policy</a><button type="button" data-go="mail">Contact us</button><button type="button" data-go="download">Download the app</button></nav><small>© '+new Date().getFullYear()+' The Rebbe’s Waze</small></footer>'+
+   '</main>';
+  document.body.appendChild(a);
+  /* the ☰ button on the front page */
+  const mb=document.createElement('button'); mb.type='button'; mb.className='rwa-open'; mb.setAttribute('aria-label','About The Rebbe’s Waze'); mb.innerHTML=ic.menu;
+  W.appendChild(mb);
+  let lastFocus=null;
+  function open(push){
+    lastFocus=document.activeElement; a.hidden=false; document.documentElement.classList.add('rwa-on');
+    requestAnimationFrame(()=>a.classList.add('in')); a.scrollTop=0;
+    try{ if(push!==false&&location.hash!=='#about') history.pushState({rwa:1},'','#about'); }catch(e){}
+    setTimeout(()=>{ const x=a.querySelector('.rwa-x'); x&&x.focus({preventScroll:true}); },50);
+  }
+  function close(fromPop){
+    a.classList.remove('in'); document.documentElement.classList.remove('rwa-on');
+    setTimeout(()=>{ a.hidden=true; },260);
+    try{ if(!fromPop&&location.hash==='#about') history.back(); }catch(e){}
+    try{ lastFocus&&lastFocus.focus({preventScroll:true}); }catch(e){}
+  }
+  window.rwOpenAbout=open;
+  mb.addEventListener('click',()=>open());
+  window.addEventListener('popstate',()=>{ if(!a.hidden&&location.hash!=='#about') close(true); else if(a.hidden&&location.hash==='#about'&&W.style.display!=='none') open(false); });
+  a.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  const tap=sel=>{ const el=typeof sel==='string'?document.querySelector(sel):sel; if(el) el.click(); };
+  const findBtn=re=>[...W.querySelectorAll('button,a')].find(b=>re.test((b.textContent||'').trim()));
+  a.addEventListener('click',e=>{
+    const b=e.target.closest('[data-go]'); if(!b){ if(e.target.closest('.rwa-x')) close(); return; }
+    const go=b.dataset.go;
+    if(go==='login'||go==='signup'||go==='google'){
+      close(); setTimeout(()=>{
+        const t=findBtn(go==='signup'?/^Create a free account$/:/^Log in$/); if(t) t.click();
+        if(go==='google') setTimeout(()=>tap('.rw-gsi-btn'),320);
+      },280);
+    }
+    else if(go==='promo') tap('#promoOpenBtn');
+    else if(go==='mail'){ if(window.rwContactUs) window.rwContactUs(); else location.href='mailto:Info@therebbeswaze.app'; }
+    else if(go==='download'){ close(); setTimeout(()=>tap('#downloadBtnWelcome'),280); }
+  });
+  /* gentle reveal as you scroll */
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items=a.querySelectorAll('.rwa-rv');
+  if(reduce||!('IntersectionObserver' in window)) items.forEach(x=>x.classList.add('seen'));
+  else{ const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('seen'); io.unobserve(en.target); } }),{root:a,threshold:0.12,rootMargin:'0px 0px -6% 0px'}); items.forEach(x=>io.observe(x)); }
+  /* a soft shadow under the top bar once you scroll */
+  a.addEventListener('scroll',()=>a.classList.toggle('scrolled',a.scrollTop>8),{passive:true});
+  /* therebbeswaze.app/#about opens it straight away */
+  if(location.hash==='#about') setTimeout(()=>{ if(W.style.display!=='none'&&getComputedStyle(W).display!=='none') open(false); },600);
+})();
+
+/* Round 13e: phone numbers read nicely – 7185550101 shows as (718) 555-0101 */
+(function(){
+  const fmt=t=>{ const d=String(t).replace(/\D/g,''); const n=d.length===11&&d[0]==='1'?d.slice(1):d; return n.length===10?'('+n.slice(0,3)+') '+n.slice(3,6)+'-'+n.slice(6):null; };
+  function run(root){
+    if(!root) return;
+    root.querySelectorAll('*').forEach(el=>{
+      if(el.childElementCount||el.closest('input,textarea,a[href^="tel"] svg')) return;
+      const t=(el.textContent||'').trim(); if(!/^\+?[\d\s().-]{10,16}$/.test(t)) return;
+      const f=fmt(t); if(f&&f!==t) el.textContent=f;
+    });
+  }
+  ['contactViewOverlay','personSheet'].forEach(id=>{ const r=document.getElementById(id); if(!r) return; let q=0; new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; run(r); }); }).observe(r,{childList:true,subtree:true,characterData:true}); });
 })();
 </script>
 </body>
