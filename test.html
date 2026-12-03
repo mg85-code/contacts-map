@@ -3377,6 +3377,9 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
   <div style="max-width:760px;margin:0 auto;padding:14px">
     <div id="settingsSlot"></div>
   </div>
+  <div style="max-width:480px;margin:0 auto;padding:0 14px 120px">
+    <button type="button" id="updateAppBtn" class="btn btn-green btn-large">Update the app</button>
+  </div>
 </div>
 
 <!-- APP KEYS PAGE - admin only. The AI key and Maps key live on their own
@@ -4960,6 +4963,20 @@ function closeSupportPage(){ const o=$('supportOverlay'); if(!o) return; o.class
 (function initSupport(){
   const sb=$('drawerSupportBtn'); if(sb) sb.addEventListener('click', ()=>{ closeSidePanel(); openSupportPage(); });
   const cb=$('closeSupportBtn'); if(cb) cb.addEventListener('click', closeSupportPage);
+})();
+/* UPDATE THE APP - Settings button: pull the newest copy of the app and
+   reload into it. Only caches are cleared - sign-in, settings and contacts
+   are never touched. */
+async function updateAppNow(btn){
+  if(btn){ btn.disabled=true; btn.textContent='Updating...'; }
+  try{ if('serviceWorker' in navigator){ const rs=await navigator.serviceWorker.getRegistrations(); for(const r of rs){ try{ await r.update(); }catch(e){} } } }catch(e){}
+  try{ if(window.caches){ const ks=await caches.keys(); for(const k of ks){ try{ await caches.delete(k); }catch(e){} } } }catch(e){}
+  try{ await fetch(location.pathname,{cache:'reload'}); }catch(e){}
+  const u=new URL(location.href); u.searchParams.set('v',Date.now()); location.replace(u.toString());
+}
+(function initUpdateBtn(){
+  const ub=$('updateAppBtn'); if(ub) ub.addEventListener('click', ()=>updateAppNow(ub));
+  try{ const u=new URL(location.href); if(u.searchParams.has('v')){ u.searchParams.delete('v'); history.replaceState(null,'',u.toString()); } }catch(e){}
 })();
 $('cancelEdit').addEventListener('click', ()=>{ resetForm(); returnToContactsAfterForm(); });
 function resetForm(){ $('contactForm').reset(); $('editId').value=''; $('photoData').value=''; renderPhotoPreview(); $('profilePhotoData').value=''; setProfileMode('same'); $('exactLat').value=''; $('exactLng').value=''; $('exactStatus').value=''; $('formTitle').textContent='Add by hand'; $('cancelEdit').style.display='none'; setManualOpen(false); }
