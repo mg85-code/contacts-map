@@ -12051,6 +12051,46 @@ html:not(#r8) #settingsOverlay .contacts-head>div>div::after,html:not(#r8) #sett
 .rw-start{margin:0 0 12px}
 html.night:not(#r8) .footer,html.night:not(#r8) .footer *{color:#a7ae9c !important}
 html.night:not(#r8) .footer strong,html.night:not(#r8) .footer b{color:#ede8d9 !important}
+
+/* ---------- Round 9: plan sheet and map focus ---------- */
+.rw-plan .rw-sheet{max-height:88vh;max-height:88dvh;overflow-y:auto}
+.rw-pl-sub{margin:4px 0 8px !important;font-size:14px !important}
+.rw-pl-list{border:1px solid var(--r7-line);border-radius:14px;overflow:hidden;background:var(--r7-card)}
+.rw-pl-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--r7-line);cursor:pointer;font-family:var(--rw-font)}
+.rw-pl-row:first-child{border-top:0}
+.rw-pl-row input{width:20px;height:20px;accent-color:#14432F;flex:none;margin:0}
+.rw-pl-av{width:34px;height:34px;border-radius:17px;flex:none;background:#1F6B4A;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #E2B957}
+.rw-pl-av.main{background:#14432F}
+.rw-pl-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.rw-pl-main b{font-size:15px;font-weight:500;color:var(--r7-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-pl-main small{font-size:12.5px;color:var(--r7-muted)}
+.rw-pl-toggle{margin:6px 0 0 !important;font-size:14px !important}
+.rw-plan .rw-lbl{display:block;margin:14px 2px 6px;font-size:13px;font-weight:600;color:var(--r7-muted)}
+.rw-plan .rw-seg button{height:38px;font-size:14px}
+.rw-plan .rw-sheet-foot{margin-top:16px}
+.rw-plan .rw-pl-go{width:100%;height:50px;font-size:16px;font-weight:500}
+.rw-plan .rw-pl-go:disabled{opacity:.55}
+.rw-focus{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;max-width:560px;margin:0 auto;
+  border-radius:18px;background:var(--r7-card);box-shadow:0 10px 28px rgba(20,40,30,.22);font-family:var(--rw-font);animation:rwUp .25s ease both}
+.rw-focus-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.rw-focus-t b{font-size:15px;font-weight:600;color:var(--r7-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-focus-t small{font-size:12.5px;color:var(--r7-muted)}
+.rw-focus-plan{height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;flex:none;white-space:nowrap}
+.rw-focus-x{width:34px;height:34px;border-radius:17px;border:0;background:var(--r7-soft);color:var(--r7-muted);font-size:19px;line-height:1;flex:none;cursor:pointer}
+
+/* ---------- Round 10 ---------- */
+/* full screen on a planned trip: the map sits above the page header */
+html:not(#r10) #tripOverlay:has(#tripPreviewMap.tp-full) #tripPanel{position:relative !important;z-index:300 !important}
+html:not(#r10) #tripPanel.trip-ready #tripPreviewWrap:has(#tripPreviewMap.tp-full){z-index:300 !important;position:static !important}
+html:not(#r10) #tripPreviewWrap:has(#tripPreviewMap.tp-full) .recenter-btn{position:fixed !important;right:12px !important;bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important;z-index:100000 !important}
+html:not(#r10) #tripPreviewWrap:has(#tripPreviewMap.tp-full) .detour-toggle{z-index:100000 !important}
+/* the planner-only hint never shows on a planned trip */
+html:not(#r10) #tripPanel.trip-ready #tripStep4Hint{display:none !important}
+html:not(#r10) #tripPanel:not(.trip-ready) .rw-tprog{display:none !important}
+/* the old plain labels are replaced by pills */
+.rw-distlab{display:none !important}
+.rw-mapdpill{transform:translate(0,0);pointer-events:none}
+.rw-distlab2 .rw-mapdpill{transform:translate(-50%,-50%)}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12402,6 +12442,214 @@ html.night:not(#r8) .footer strong,html.night:not(#r8) .footer b{color:#ede8d9 !
   if(typeof window.renderAll==='function'){ const o=window.renderAll; window.renderAll=function(){ const r=o.apply(this,arguments); try{ window.__rwStartSync&&window.__rwStartSync(); window.__rwDueDraw&&window.__rwDueDraw(); }catch(e){} return r; }; }
   setTimeout(()=>{ try{ window.__rwStartSync&&window.__rwStartSync(); window.__rwDueDraw&&window.__rwDueDraw(); }catch(e){} },2600);
   setInterval(()=>{ try{ window.__rwDueDraw&&window.__rwDueDraw(); }catch(e){} },60000);
+})();
+
+/* ==========================================================
+   Round 9: "Plan a trip with them" and "See on map" from a
+   contact's Nearby card lead somewhere: a short planning sheet
+   that ends on a finished trip, and a map focus with a next step.
+   ========================================================== */
+(function(){
+  const $id=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const all=()=>{ try{ return Array.isArray(contacts)?contacts:[]; }catch(e){ return []; } };
+  const first=n=>(n||'').split(/\s+/)[0]||n||'them';
+  const ini=n=>(n||'?').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  function nearOf(c){ return all().filter(x=>x.id!==c.id&&x.lat!=null&&x.lng!=null).map(x=>({x,d:haversineMiles(c.lat,c.lng,x.lat,x.lng)})).filter(o=>o.d<=1).sort((a,b)=>a.d-b.d).slice(0,8); }
+  const status=x=>(window.rwNextText&&window.rwNextText(x))||(window.rwLastVisitText?window.rwLastVisitText(x):'');
+
+  /* ---------- the planning sheet ---------- */
+  function openPlan(c){
+    if(!c||c.lat==null) return;
+    const near=nearOf(c);
+    const old=document.querySelector('.rw-sheet-wrap'); if(old) old.remove();
+    const sh=document.createElement('div'); sh.className='rw-sheet-wrap rw-plan'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label','Plan a trip');
+    const row=(x,d,main)=>'<label class="rw-pl-row"><input type="checkbox" data-id="'+esc(x.id)+'" checked><span class="rw-pl-av'+(main?' main':'')+'">'+esc(ini(x.name))+'</span><span class="rw-pl-main"><b>'+esc(x.name||'')+'</b><small>'+esc(main?'This contact':status(x))+'</small></span>'+(main?'':'<span class="rw-dpill">'+(d<0.1?'<0.1':d.toFixed(1))+' mi</span>')+'</label>';
+    sh.innerHTML='<div class="rw-sheet-dim"></div><div class="rw-sheet"><div class="rw-sheet-grab" aria-hidden="true"></div>'+
+      '<div class="rw-sheet-top"><button type="button" class="rw-link rw-pl-cancel">Cancel</button><strong>Plan a trip</strong><span class="rw-spacer"></span></div>'+
+      '<p class="rw-muted rw-pl-sub">Visit '+esc(first(c.name))+' and the people near '+(near.length?'him':'by')+'. Untick anyone you want to skip.</p>'+
+      '<div class="rw-pl-list">'+row(c,0,true)+near.map(o=>row(o.x,o.d,false)).join('')+'</div>'+
+      (near.length>1?'<button type="button" class="rw-link rw-pl-toggle">Untick all nearby</button>':'')+
+      '<div class="rw-lbl">Start</div><div class="rw-seg rw-pl-start"><button type="button" data-v="me" class="on">📍 My location</button><button type="button" data-v="him">🏠 From '+esc(first(c.name))+'’s</button></div>'+
+      '<div class="rw-lbl">Finish</div><div class="rw-seg rw-pl-end"><button type="button" data-v="last" class="on">At the last visit</button><button type="button" data-v="back">Back to start</button></div>'+
+      '<div class="rw-sheet-foot"><button type="button" class="rw-primary rw-pl-go">Plan trip</button></div></div>';
+    document.body.appendChild(sh);
+    const close=()=>sh.remove();
+    sh.querySelector('.rw-sheet-dim').addEventListener('click',close); sh.querySelector('.rw-pl-cancel').addEventListener('click',close);
+    const seg=sel=>{ const g=sh.querySelector(sel); g.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); count(); }); return ()=>g.querySelector('.on').dataset.v; };
+    const startV=seg('.rw-pl-start'), endV=seg('.rw-pl-end');
+    const picked=()=>[...sh.querySelectorAll('.rw-pl-list input:checked')].map(i=>i.dataset.id);
+    function count(){ let ids=picked(); if(startV()==='him') ids=ids.filter(id=>id!==c.id); const n=ids.length; const go=sh.querySelector('.rw-pl-go'); go.disabled=!n; go.textContent=n?'Plan trip · '+n+(n===1?' stop':' stops'):'Pick at least one person'; }
+    sh.querySelector('.rw-pl-list').addEventListener('change',count);
+    const tg=sh.querySelector('.rw-pl-toggle');
+    if(tg) tg.addEventListener('click',()=>{ const boxes=[...sh.querySelectorAll('.rw-pl-list input')].slice(1); const anyOn=boxes.some(b=>b.checked); boxes.forEach(b=>b.checked=!anyOn); tg.textContent=anyOn?'Tick all nearby':'Untick all nearby'; count(); });
+    count();
+    sh.querySelector('.rw-pl-go').addEventListener('click',async()=>{
+      const go=sh.querySelector('.rw-pl-go'); go.disabled=true; go.textContent='Planning…';
+      let ids=picked(); const sv=startV(), ev=endV();
+      let start=null;
+      if(sv==='me'){
+        try{ const loc=(typeof getLocationOnce==='function')?await Promise.race([getLocationOnce(),new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),9000))]):null; if(loc) start={lat:loc.lat,lng:loc.lng,label:'Current location'}; }catch(e){}
+        if(!start){ try{ if(myLoc) start={lat:myLoc.lat,lng:myLoc.lng,label:'Current location'}; }catch(e){} }
+        if(!start){ start={lat:c.lat,lng:c.lng,label:c.name||'Contact'}; ids=ids.filter(id=>id!==c.id); toast('Couldn’t get your location – starting from '+first(c.name)+'’s'); }
+      } else { start={lat:c.lat,lng:c.lng,label:c.name||'Contact'}; ids=ids.filter(id=>id!==c.id); }
+      close(); planWith(ids,start,ev==='back');
+    });
+  }
+  function planWith(ids,start,back){
+    try{ closePersonSheet(); }catch(e){}
+    try{ closeContactView(); }catch(e){}
+    const t=document.querySelector('.tab-btn[data-tab=trip]'); if(t) t.click();
+    setTimeout(()=>{
+      try{
+        const p=$id('tripPanel'); if(p&&p.classList.contains('trip-ready')){ const ed=$id('tripEditBtn2')||document.querySelector('#tripResult .tripbtn-half:not(#tripPreviewBtn2)'); if(ed) ed.click(); }
+        tripPlanOrder=null; tripDestId=''; try{ clearTripDestCustom(true); }catch(e){ tripDestCustom=null; }
+        const ds=$id('tripDestSearch'); if(ds) ds.value='';
+        const rt=$id('tripReturn'); if(rt){ rt.checked=!!back; rt.dispatchEvent(new Event('change',{bubbles:true})); }
+        tripStart=start; const sa=$id('tripStartAddr'); if(sa) sa.value=start.label; const sl=$id('tripStartLabel'); if(sl) sl.textContent='';
+        tripStopIds=new Set(ids);
+        renderTripPlanner();
+        tripStopIds=new Set(ids); /* keep exactly the people picked */
+        const b=$id('planTripBtn'); if(b) b.click();
+        setTimeout(()=>{ const ov=$id('tripOverlay'); if(ov) ov.scrollTop=0; },300);
+        toast('Trip planned – '+ids.length+(ids.length===1?' stop':' stops')+' in the best order');
+      }catch(e){ toast('Could not plan the trip – try from the Trip tab'); }
+    },350);
+  }
+  window.rwOpenPlanWith=openPlan;
+
+  /* ---------- the map focus ---------- */
+  let focus=null;
+  function clearFocus(){
+    if(!focus) return;
+    try{ focus.circle&&(focus.circle.remove?focus.circle.remove():focus.circle.setMap(null)); }catch(e){}
+    try{ focus.bar.remove(); }catch(e){}
+    focus=null;
+  }
+  function showOnMap(c){
+    if(!c||c.lat==null) return;
+    clearFocus();
+    try{ closePersonSheet(); }catch(e){}
+    try{ closeContactView(); }catch(e){}
+    try{ closeSiblingPages&&closeSiblingPages('none'); }catch(e){}
+    const t=document.querySelector('.tab-btn[data-tab=map]'); if(t) t.click();
+    const near=nearOf(c);
+    setTimeout(()=>{
+      let circle=null;
+      try{
+        if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google){
+          circle=new google.maps.Circle({map:gMap,center:{lat:c.lat,lng:c.lng},radius:1609,strokeColor:'#D9A93F',strokeOpacity:0.9,strokeWeight:2,fillColor:'#E2B957',fillOpacity:0.08,clickable:false});
+          gMap.fitBounds(circle.getBounds(),40);
+        } else if(typeof map!=='undefined'&&map&&window.L){
+          circle=L.circle([c.lat,c.lng],{radius:1609,color:'#D9A93F',weight:2,dashArray:'6 6',fillColor:'#E2B957',fillOpacity:0.08,interactive:false}).addTo(map);
+          map.fitBounds(circle.getBounds(),{padding:[30,30],animate:true});
+        }
+      }catch(e){}
+      const bar=document.createElement('div'); bar.className='rw-focus';
+      bar.innerHTML='<div class="rw-focus-t"><b>Near '+esc(c.name||'')+'</b><small>'+(near.length?near.length+(near.length===1?' person':' people')+' within a mile':'No one else within a mile')+' · tap a pin to see them</small></div>'+
+        '<button type="button" class="rw-primary rw-focus-plan">Plan a trip</button><button type="button" class="rw-focus-x" aria-label="Close">×</button>';
+      document.body.appendChild(bar);
+      bar.querySelector('.rw-focus-x').addEventListener('click',clearFocus);
+      bar.querySelector('.rw-focus-plan').addEventListener('click',()=>openPlan(c));
+      focus={circle,bar};
+    },380);
+  }
+  window.rwShowNearOnMap=showOnMap;
+  /* leaving the map (another tab or page) ends the focus */
+  document.addEventListener('click',e=>{ if(!focus) return; const tb=e.target.closest&&e.target.closest('.tab-btn[data-tab]'); if(tb&&tb.dataset.tab!=='map') clearFocus(); },true);
+  ['contactsOverlay','tripOverlay','settingsOverlay','contactViewOverlay','drivingOverlay'].forEach(id=>{ const el=$id(id); if(el) new MutationObserver(()=>{ if(el.classList.contains('open')) clearFocus(); }).observe(el,{attributes:true,attributeFilter:['class']}); });
+
+  /* ---------- wire the Nearby card's two buttons ---------- */
+  window.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('.rw-nb-trip,.rw-nb-map'); if(!b) return;
+    let c=null; try{ c=all().find(x=>x.id===contactViewId); }catch(err){}
+    if(!c) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(b.classList.contains('rw-nb-trip')) openPlan(c); else showOnMap(c);
+  },true);
+})();
+
+/* ==========================================================
+   Round 10: End trip goes back to a fresh planner; tidy planned
+   trip without a destination; main-map distances with pills and
+   a soft circle (Google and the free map alike).
+   ========================================================== */
+(function(){
+  const $id=id=>document.getElementById(id);
+  /* ---- End this trip: back to a clean planner ---- */
+  (function endTrip(){
+    const tr=$id('tripResult'), panel=$id('tripPanel'); if(!tr||!panel) return;
+    function back(){
+      if(!panel.classList.contains('trip-ready')||tr.innerHTML.trim()) return;
+      try{ window.tripSetUiMode&&window.tripSetUiMode('plan'); }catch(e){}
+      panel.classList.remove('trip-ready');
+      panel.querySelectorAll('.rw-tprog').forEach(x=>x.remove());
+      const pw=$id('tripPreviewWrap'); if(pw){ pw.style.display='none'; delete pw.dataset.rwOn; }
+      try{ renderTripPlanner(); }catch(e){}
+      try{ window.rwTripSheet&&window.rwTripSheet('mid'); }catch(e){}
+      const ov=$id('tripOverlay'); if(ov) ov.scrollTop=0;
+    }
+    new MutationObserver(()=>setTimeout(back,60)).observe(tr,{childList:true});
+  })();
+  /* ---- planned trip without a destination: say where it ends ---- */
+  (function endsAt(){
+    const panel=$id('tripPanel'); if(!panel) return;
+    function fix(){
+      if(!panel.classList.contains('trip-ready')) return;
+      let has=false; try{ has=!!tripDestPoint(); }catch(e){}
+      if(has) return;
+      const rt=$id('tripReturn'); const label=(rt&&rt.checked)?'Back to start':'Last visit';
+      const line=panel.querySelector('.trip-collapsed-line'); if(!line) return;
+      const walk=document.createTreeWalker(line,NodeFilter.SHOW_TEXT);
+      let n; while((n=walk.nextNode())){ if(n.nodeValue.trim()==='Destination') n.nodeValue=n.nodeValue.replace('Destination',label); }
+    }
+    new MutationObserver(()=>setTimeout(fix,30)).observe(panel,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  })();
+  /* ---- main map: distance pills and the "show around me" circle ---- */
+  (function distances(){
+    const btn=document.querySelector('#appScreen .rw-distbtn'); if(!btn) return;
+    const KEY='rw_my_dist'; let items=[];
+    const on=()=>{ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } };
+    const clear=()=>{ items.forEach(x=>{ try{ x.remove?x.remove():x.setMap(null); }catch(e){} }); items=[]; };
+    function draw(){
+      clear(); if(!on()) return;
+      let me=null; try{ me=myLoc; }catch(e){} if(!me) return;
+      let miles=1; try{ miles=(typeof viewMiles!=='undefined'&&viewMiles)?Number(viewMiles):1; }catch(e){}
+      const list=(typeof filteredContacts==='function'?filteredContacts():[]).filter(c=>c.onMap!==false&&c.lat!=null)
+        .map(c=>({c,d:haversineMiles(me.lat,me.lng,c.lat,c.lng)})).filter(o=>o.d<=10).sort((a,b)=>a.d-b.d).slice(0,15);
+      if(list.length){ const far=list[list.length-1].d*1.15; miles=[0.25,0.5,1,2,3,5,10].find(x=>x>=far)||10; }
+      const pill=d=>'<span class="rw-dpill rw-mapdpill">'+(d<0.1?'<0.1':d.toFixed(1))+' mi</span>';
+      if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google){
+        items.push(new google.maps.Circle({map:gMap,center:{lat:me.lat,lng:me.lng},radius:miles*1609,strokeColor:'#D9A93F',strokeOpacity:0.85,strokeWeight:2,fillColor:'#E2B957',fillOpacity:0.07,clickable:false}));
+        const GM=(typeof defineGMarker==='function')?defineGMarker():null;
+        list.forEach(({c,d})=>{
+          items.push(new google.maps.Polyline({map:gMap,path:[{lat:me.lat,lng:me.lng},{lat:c.lat,lng:c.lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:0.85,strokeColor:'#C19A4B',scale:2},offset:'0',repeat:'9px'}],clickable:false}));
+          if(GM){ const m=new GM(new google.maps.LatLng((me.lat+c.lat)/2,(me.lng+c.lng)/2),pill(d),null); m.setMap(gMap); items.push(m); }
+        });
+        return;
+      }
+      if(typeof map!=='undefined'&&map&&window.L){
+        items.push(L.circle([me.lat,me.lng],{radius:miles*1609,color:'#D9A93F',weight:2,dashArray:'6 6',fillColor:'#E2B957',fillOpacity:0.07,interactive:false}).addTo(map));
+        list.forEach(({c,d})=>{
+          items.push(L.polyline([[me.lat,me.lng],[c.lat,c.lng]],{color:'#C19A4B',weight:2,opacity:0.9,dashArray:'4 6',interactive:false}).addTo(map));
+          items.push(L.marker([(me.lat+c.lat)/2,(me.lng+c.lng)/2],{interactive:false,icon:L.divIcon({className:'rw-distlab2',html:pill(d),iconSize:null})}).addTo(map));
+        });
+      }
+    }
+    /* take over from the first version (which drew plain labels on Google maps) */
+    const fresh=btn.cloneNode(true); btn.parentNode.replaceChild(fresh,btn);
+    document.querySelectorAll('.rw-distlab').forEach(x=>x.closest('.leaflet-marker-icon')&&x.closest('.leaflet-marker-icon').remove());
+    fresh.addEventListener('click',e=>{ e.stopPropagation(); const v=!on(); try{ localStorage.setItem(KEY,v?'1':'0'); }catch(err){} fresh.classList.toggle('on',v); fresh.setAttribute('aria-pressed',v?'true':'false'); if(v){ let me=null; try{ me=myLoc; }catch(err){} if(!me) toast('Waiting for your location…'); } draw();
+      if(v){ try{ let me=null; try{ me=myLoc; }catch(e2){} if(me){
+          const pts=[[me.lat,me.lng]].concat((typeof filteredContacts==='function'?filteredContacts():[]).filter(c=>c.onMap!==false&&c.lat!=null&&haversineMiles(me.lat,me.lng,c.lat,c.lng)<=10).map(c=>[c.lat,c.lng]).slice(0,16));
+          if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gMap!=='undefined'&&gMap&&window.google){ const b=new google.maps.LatLngBounds(); pts.forEach(p=>b.extend({lat:p[0],lng:p[1]})); gMap.fitBounds(b,60); }
+          else if(typeof map!=='undefined'&&map&&window.L&&pts.length>1){ map.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:17}); } } }catch(err){} } });
+    fresh.classList.toggle('on',on());
+    if(typeof window.renderMarkers==='function'){ const o=window.renderMarkers; window.renderMarkers=function(){ const r=o.apply(this,arguments); try{ draw(); }catch(e){} return r; }; }
+    window.rwDrawDistances=draw;
+    let last=''; setInterval(()=>{ let m=''; try{ m=myLoc?myLoc.lat.toFixed(4)+','+myLoc.lng.toFixed(4):''; }catch(e){} if(m!==last){ last=m; if(on()) draw(); } },4000);
+    setTimeout(draw,1600);
+  })();
 })();
 </script>
 </body>
