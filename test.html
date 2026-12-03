@@ -2882,6 +2882,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <button type="button" id="adminKeysItem" class="menu-row" style="display:none"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/></svg>App keys - admin</span></button>
       <button type="button" id="drawerBonusesBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bonuses</span></button>
       <button type="button" id="drawerSupportBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Support</span></button>
+      <button type="button" id="drawerTourBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Tour</span></button>
       <button type="button" id="drawerAccountBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My account</span></button>
     </nav>
     </div>
@@ -3491,11 +3492,56 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
     <button id="closeSupportBtn" class="btn back-btn" style="background:#fff;color:var(--green);font-size:17px;padding:13px 20px"><span class="back-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span><span class="back-label">Back</span></button>
   </div>
   <div style="max-width:520px;margin:0 auto;padding:24px 14px 120px;display:flex;flex-direction:column;gap:12px">
-    <a class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once - any amount</a>
+    <a id="giveOnceBtn" class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once - any amount</a>
     <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
     <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
     <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03" target="_blank" rel="noopener">$10 a month</a>
     <p style="text-align:center;margin:8px 0 0;font-size:18px;font-weight:600">Thank you!</p>
+  </div>
+</div>
+
+<!-- GUIDED TOUR -->
+<div id="tourHi" style="display:none;position:fixed;z-index:390;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 5px rgba(193,154,75,.30);pointer-events:none"></div>
+<div id="tourCard" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:400;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(20,30,20,.28);padding:18px;max-width:520px;margin:0 auto">
+  <div id="tourStep" style="font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:.05em"></div>
+  <div id="tourTitle" style="font-family:Georgia,serif;font-size:22px;line-height:1.15;margin:4px 0 6px"></div>
+  <p id="tourText" style="margin:0;font-size:16px;line-height:1.45"></p>
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <button type="button" id="tourBack" class="btn" style="background:#fff;color:var(--green);border:1px solid var(--line);flex:1;padding:13px 8px">Back</button>
+    <button type="button" id="tourNext" class="btn btn-green" style="flex:2;padding:13px 8px">Next</button>
+    <button type="button" id="tourEnd" class="btn" style="background:#fff;color:#7c1d1d;border:1px solid var(--line);flex:1;padding:13px 8px">End tour</button>
+  </div>
+</div>
+<div id="tourOffer" style="display:none;position:fixed;inset:0;z-index:410;background:rgba(14,30,22,.45);align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 18px 40px rgba(20,30,20,.3)">
+    <div style="font-family:Georgia,serif;font-size:23px;line-height:1.2">Welcome to The Rebbe's Waze</div>
+    <p style="margin:10px 0 0;font-size:16px">Take a one-minute tour to see how it works?</p>
+    <button type="button" id="tourOfferYes" class="btn btn-green btn-large" style="margin-top:18px">Take the tour</button>
+    <button type="button" id="tourOfferNo" class="btn" style="margin-top:10px;background:#fff;color:var(--green);border:1px solid var(--line);width:100%;padding:13px">Not now</button>
+  </div>
+</div>
+
+<!-- DONATION POP-UPS -->
+<div id="donateAsk" style="display:none;position:fixed;inset:0;z-index:405;background:rgba(14,30,22,.45);align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 18px 40px rgba(20,30,20,.3)">
+    <div style="font-family:Georgia,serif;font-size:23px;line-height:1.2">Enjoying the app?</div>
+    <p style="margin:10px 0 0;font-size:16px">Would you consider supporting The Rebbe's Waze with a small gift?</p>
+    <button type="button" id="donateAskYes" class="btn btn-green btn-large" style="margin-top:18px">Support the app</button>
+    <button type="button" id="donateAskNo" class="btn" style="margin-top:10px;background:#fff;color:var(--green);border:1px solid var(--line);width:100%;padding:13px">Not now</button>
+    <button type="button" id="donateAskNever" class="btn" style="margin-top:4px;background:none;color:#8a8a8a;width:100%;padding:9px;font-size:14px">Don't ask again</button>
+  </div>
+</div>
+<div id="monthlyAsk" style="display:none;position:fixed;inset:0;z-index:420;background:rgba(14,30,22,.45);align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 18px 40px rgba(20,30,20,.3)">
+    <div style="font-family:Georgia,serif;font-size:23px;line-height:1.2">Make it monthly?</div>
+    <p style="margin:10px 0 0;font-size:16px">A small monthly gift keeps the app running.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
+      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
+      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
+      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03" target="_blank" rel="noopener">$10 a month</a>
+      <a class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once instead</a>
+      <button type="button" id="monthlyAskClose" class="btn" style="background:#fff;color:var(--green);border:1px solid var(--line);width:100%;padding:13px">Not now</button>
+    </div>
   </div>
 </div>
 
@@ -3682,7 +3728,7 @@ const firebaseOk=initFirebase();
 if(firebaseOk && auth){
   auth.onAuthStateChanged(user=>{
     currentUser=user;
-    if(user){ $('welcomeScreen').style.display='none'; $('appScreen').style.display='block'; try{ closeSidePanel(); closeSiblingPages('none'); closeContactView(); const _mt=document.querySelector('.tab-btn[data-tab=map]'); if(_mt) _mt.click(); }catch(e){} /* Always open the main page at the TOP after login - the tall welcome screen used to leave the window scrolled to the bottom of the app page. Jump instantly now, and again after the deferred map init settles, so nothing can leave it parked at the bottom. */ const _toTop=()=>{ try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }; _toTop(); requestAnimationFrame(_toTop); setTimeout(_toTop,150); setTimeout(_toTop,450); $('signedInEmail').textContent=user.email||''; subscribeContacts(); renderSentFeedback(); setTimeout(()=>{ loadAppKeys().then(()=>{ ensureGoogleMaps(); initMap(); }); },80); updateNotifUI(); updateDistUI(); updateViewUI(); updateInboxVisibility(); noteAccountSeen(user); startUserLocationWatch(); }
+    if(user){ $('welcomeScreen').style.display='none'; $('appScreen').style.display='block'; try{ closeSidePanel(); closeSiblingPages('none'); closeContactView(); const _mt=document.querySelector('.tab-btn[data-tab=map]'); if(_mt) _mt.click(); }catch(e){} /* Always open the main page at the TOP after login - the tall welcome screen used to leave the window scrolled to the bottom of the app page. Jump instantly now, and again after the deferred map init settles, so nothing can leave it parked at the bottom. */ const _toTop=()=>{ try{ window.scrollTo(0,0); }catch(e){} if(document.documentElement) document.documentElement.scrollTop=0; if(document.body) document.body.scrollTop=0; }; _toTop(); requestAnimationFrame(_toTop); setTimeout(_toTop,150); setTimeout(_toTop,450); $('signedInEmail').textContent=user.email||''; subscribeContacts(); renderSentFeedback(); setTimeout(()=>{ loadAppKeys().then(()=>{ ensureGoogleMaps(); initMap(); }); },80); updateNotifUI(); updateDistUI(); updateViewUI(); updateInboxVisibility(); noteAccountSeen(user); startUserLocationWatch(); setTimeout(()=>{ try{ maybeOfferTour(); }catch(e){} },900); setTimeout(()=>{ try{ maybeDonateAsk(); }catch(e){} },1700); }
     else { stopUserLocationWatch(); $('welcomeScreen').style.display='flex'; $('appScreen').style.display='none'; if(unsub){unsub(); unsub=null;} if(typeof fbUnsub!=='undefined'&&fbUnsub){fbUnsub(); fbUnsub=null;} contacts=[]; appKeys={gemini:'',maps:''}; stopDriving(); closeContactView(); closeAddSheet(); closeContactsPage(); closeTripPage(); closeNearPage(); closeInboxPage(); closeBonusesPage(); closeSupportPage(); updateInboxVisibility(); }
   });
 } else { $('firebaseError').classList.add('show'); }
@@ -4977,6 +5023,106 @@ async function updateAppNow(btn){
 (function initUpdateBtn(){
   const ub=$('updateAppBtn'); if(ub) ub.addEventListener('click', ()=>updateAppNow(ub));
   try{ const u=new URL(location.href); if(u.searchParams.has('v')){ u.searchParams.delete('v'); history.replaceState(null,'',u.toString()); } }catch(e){}
+})();
+/* GUIDED TOUR - walks a new user through the app page by page, ringing the
+   button each step talks about. Offered once on first sign-in; always
+   available from Menu -> Tour. */
+const TOUR_STEPS=[
+ {t:'Welcome', x:'A quick look around the app. It takes about a minute.'},
+ {t:'Your map', x:'Every person you visit is a pin on the map.', go:'home', hi:'map'},
+ {t:'Add people', x:'Add the people you visit, or pick them from your phone contacts.', go:'contacts', hi:'contactsAddBtn'},
+ {t:"Who's near me", x:'Tap here to see who is close to where you are now.', go:'home', hi:'openNearBtn'},
+ {t:'Plan a trip', x:'Pick people and the app works out the best order to visit them.', go:'trip'},
+ {t:'Driving mode', x:'Tap Start driving, and the app alerts you when someone to visit is near.', go:'home', hi:'startDrivingTop'},
+ {t:'Ask for help', x:'In the Menu, Ask AI answers questions about the app. Type your question, or speak it.'},
+ {t:'Support', x:'If the app helps you, you can support it here.', go:'support'},
+ {t:'All set', x:'You can take this tour again any time from the Menu.', go:'home'}
+];
+let tourI=-1;
+function tourGo(go){
+  if(go==='contacts') openContactsPage();
+  else if(go==='trip') openTripPage();
+  else if(go==='support') openSupportPage();
+  else if(go==='home') closeSiblingPages('none');
+}
+function tourHi(id){
+  const box=$('tourHi'); if(!box) return;
+  if(!id){ box.style.display='none'; return; }
+  const el=document.getElementById(id); if(!el){ box.style.display='none'; return; }
+  const r=el.getBoundingClientRect();
+  if(!r.width && !r.height){ box.style.display='none'; return; }
+  box.style.display='block';
+  box.style.left=(r.left-6)+'px'; box.style.top=(r.top-6)+'px';
+  box.style.width=(r.width+12)+'px'; box.style.height=(r.height+12)+'px';
+}
+function tourShow(){
+  const s=TOUR_STEPS[tourI]; if(!s) return;
+  tourGo(s.go);
+  $('tourStep').textContent='Step '+(tourI+1)+' of '+TOUR_STEPS.length;
+  $('tourTitle').textContent=s.t;
+  $('tourText').textContent=s.x;
+  $('tourBack').style.visibility = tourI===0 ? 'hidden' : 'visible';
+  $('tourNext').textContent = tourI===TOUR_STEPS.length-1 ? 'Finish' : 'Next';
+  $('tourCard').style.display='block';
+  const hi=s.hi;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(hi){ const el=document.getElementById(hi); if(el){ try{ el.scrollIntoView({block:'nearest'}); }catch(e){} } }
+    tourHi(hi);
+  }));
+}
+function startTour(){
+  try{ localStorage.setItem('rg_tour_seen','1'); }catch(e){}
+  closeSidePanel(); tourI=0; tourShow();
+}
+function endTour(){
+  tourI=-1;
+  const c=$('tourCard'); if(c) c.style.display='none';
+  const b=$('tourHi'); if(b) b.style.display='none';
+  closeSiblingPages('none');
+}
+function maybeOfferTour(){
+  let seen=null; try{ seen=localStorage.getItem('rg_tour_seen'); }catch(e){}
+  if(seen) return;
+  try{ localStorage.setItem('rg_tour_seen','1'); }catch(e){}
+  const o=$('tourOffer'); if(o) o.style.display='flex';
+}
+(function initTour(){
+  const tb=$('drawerTourBtn'); if(tb) tb.addEventListener('click', ()=>{ closeSidePanel(); startTour(); });
+  const nx=$('tourNext'); if(nx) nx.addEventListener('click', ()=>{ if(tourI>=TOUR_STEPS.length-1){ endTour(); return; } tourI++; tourShow(); });
+  const bk=$('tourBack'); if(bk) bk.addEventListener('click', ()=>{ if(tourI>0){ tourI--; tourShow(); } });
+  const en=$('tourEnd'); if(en) en.addEventListener('click', endTour);
+  const oy=$('tourOfferYes'); if(oy) oy.addEventListener('click', ()=>{ const o=$('tourOffer'); if(o) o.style.display='none'; startTour(); });
+  const on=$('tourOfferNo'); if(on) on.addEventListener('click', ()=>{ const o=$('tourOffer'); if(o) o.style.display='none'; });
+})();
+/* DONATION REMINDER - gentle and timed: the first ask comes after 14 days of
+   use, then at most once every 30 days. 'Don't ask again' is kept forever.
+   Never shown in the same session as the tour offer, or while the tour runs. */
+function donateAskDue(){
+  try{
+    if(localStorage.getItem('rg_donate_never')) return false;
+    const now=Date.now();
+    let first=parseInt(localStorage.getItem('rg_first_seen')||'0',10);
+    if(!first){ localStorage.setItem('rg_first_seen', String(now)); return false; }
+    if(now-first < 14*24*3600*1000) return false;
+    const last=parseInt(localStorage.getItem('rg_donate_last')||'0',10);
+    if(last && now-last < 30*24*3600*1000) return false;
+    return true;
+  }catch(e){ return false; }
+}
+function maybeDonateAsk(){
+  if(!donateAskDue()) return;
+  const to=$('tourOffer'); if(to && to.style.display==='flex') return;
+  if(typeof tourI!=='undefined' && tourI>=0) return;
+  try{ localStorage.setItem('rg_donate_last', String(Date.now())); }catch(e){}
+  const o=$('donateAsk'); if(o) o.style.display='flex';
+}
+(function initDonate(){
+  const dy=$('donateAskYes'); if(dy) dy.addEventListener('click', ()=>{ const o=$('donateAsk'); if(o) o.style.display='none'; openSupportPage(); });
+  const dn=$('donateAskNo'); if(dn) dn.addEventListener('click', ()=>{ const o=$('donateAsk'); if(o) o.style.display='none'; });
+  const dv=$('donateAskNever'); if(dv) dv.addEventListener('click', ()=>{ try{ localStorage.setItem('rg_donate_never','1'); }catch(e){} const o=$('donateAsk'); if(o) o.style.display='none'; });
+  const g=$('giveOnceBtn'); if(g) g.addEventListener('click', e=>{ e.preventDefault(); const m=$('monthlyAsk'); if(m) m.style.display='flex'; });
+  const mc=$('monthlyAskClose'); if(mc) mc.addEventListener('click', ()=>{ const m=$('monthlyAsk'); if(m) m.style.display='none'; });
+  const ma=$('monthlyAsk'); if(ma) ma.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{ ma.style.display='none'; }));
 })();
 $('cancelEdit').addEventListener('click', ()=>{ resetForm(); returnToContactsAfterForm(); });
 function resetForm(){ $('contactForm').reset(); $('editId').value=''; $('photoData').value=''; renderPhotoPreview(); $('profilePhotoData').value=''; setProfileMode('same'); $('exactLat').value=''; $('exactLng').value=''; $('exactStatus').value=''; $('formTitle').textContent='Add by hand'; $('cancelEdit').style.display='none'; setManualOpen(false); }
@@ -10096,6 +10242,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     feedback:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     bonus:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 8 8 12 8zM12 8s2-5 4.5-4S16 8 12 8z"/>',
     heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    play:'<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
     download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     account:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
     dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
@@ -10137,7 +10284,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     const cur=currentPage();
     lists.innerHTML='';
     lists.appendChild(card([['contacts','Contacts','drawerOpenContacts','contacts'],['trip','Trip planner','drawerTripBtn','trip'],['settings','Settings','drawerSettingsBtn','settings']],cur));
-    const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus'],['support','Support','drawerSupportBtn','heart']];
+    const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus'],['support','Support','drawerSupportBtn','heart'],['tour','Tour','drawerTourBtn','play']];
     if(shown(document.getElementById('downloadBtnSide'))) second.push(['download','Get the app','downloadBtnSide','download']);
     second.push(['account','My account','drawerAccountBtn','account']);
     lists.appendChild(card(second,cur));
