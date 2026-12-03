@@ -3487,22 +3487,13 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
     <div><div style="font-family:Georgia,serif;font-size:22px;line-height:1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Support</div></div>
     <button id="closeSupportBtn" class="btn back-btn" style="background:#fff;color:var(--green);font-size:17px;padding:13px 20px"><span class="back-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span><span class="back-label">Back</span></button>
   </div>
-  <div style="max-width:520px;margin:0 auto;padding:24px 14px 120px">
-    <div id="supportStripe" style="display:flex;flex-direction:column;gap:14px;align-items:center">
-      <stripe-buy-button buy-button-id="buy_btn_1UiQdTI0unVPj7KMNi7HCGig" publishable-key="pk_live_51Ui2Y0I0unVPj7KM5ppVuFZrdQcNaGWThWDGdWbDPZC3T7jsoIAC6uOr8xqh40lCCx6HwUZ6h40dT6RXQJdNBo1S00oS2YveLz"></stripe-buy-button>
-      <stripe-buy-button buy-button-id="buy_btn_1UiQf0I0unVPj7KM7AUSEBfZ" publishable-key="pk_live_51Ui2Y0I0unVPj7KM5ppVuFZrdQcNaGWThWDGdWbDPZC3T7jsoIAC6uOr8xqh40lCCx6HwUZ6h40dT6RXQJdNBo1S00oS2YveLz"></stripe-buy-button>
-      <stripe-buy-button buy-button-id="buy_btn_1UiQfRI0unVPj7KMkMiaiGMe" publishable-key="pk_live_51Ui2Y0I0unVPj7KM5ppVuFZrdQcNaGWThWDGdWbDPZC3T7jsoIAC6uOr8xqh40lCCx6HwUZ6h40dT6RXQJdNBo1S00oS2YveLz"></stripe-buy-button>
-      <stripe-buy-button buy-button-id="buy_btn_1UiQg1I0unVPj7KMHlKDK8xN" publishable-key="pk_live_51Ui2Y0I0unVPj7KM5ppVuFZrdQcNaGWThWDGdWbDPZC3T7jsoIAC6uOr8xqh40lCCx6HwUZ6h40dT6RXQJdNBo1S00oS2YveLz"></stripe-buy-button>
-    </div>
-    <div id="supportFallback" style="display:none;flex-direction:column;gap:12px">
-      <a class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once - any amount</a>
-      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
-      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
-      <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03" target="_blank" rel="noopener">$10 a month</a>
-    </div>
-    <p style="text-align:center;margin:16px 0 0;font-size:18px;font-weight:600">Thank you!</p>
+  <div style="max-width:520px;margin:0 auto;padding:24px 14px 120px;display:flex;flex-direction:column;gap:12px">
+    <a class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once - any amount</a>
+    <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
+    <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
+    <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w6oH22wemjdl38dhbbG03" target="_blank" rel="noopener">$10 a month</a>
+    <p style="text-align:center;margin:8px 0 0;font-size:18px;font-weight:600">Thank you!</p>
   </div>
-  <script async src="https://js.stripe.com/v3/buy-button.js"></script>
 </div>
 
 <!-- TRIP PLANNER PAGE -->
@@ -4969,7 +4960,6 @@ function closeSupportPage(){ const o=$('supportOverlay'); if(!o) return; o.class
 (function initSupport(){
   const sb=$('drawerSupportBtn'); if(sb) sb.addEventListener('click', ()=>{ closeSidePanel(); openSupportPage(); });
   const cb=$('closeSupportBtn'); if(cb) cb.addEventListener('click', closeSupportPage);
-  setTimeout(()=>{ try{ if(!window.customElements || !customElements.get('stripe-buy-button')){ const s=$('supportStripe'), f=$('supportFallback'); if(s) s.style.display='none'; if(f) f.style.display='flex'; } }catch(e){} },4000);
 })();
 $('cancelEdit').addEventListener('click', ()=>{ resetForm(); returnToContactsAfterForm(); });
 function resetForm(){ $('contactForm').reset(); $('editId').value=''; $('photoData').value=''; renderPhotoPreview(); $('profilePhotoData').value=''; setProfileMode('same'); $('exactLat').value=''; $('exactLng').value=''; $('exactStatus').value=''; $('formTitle').textContent='Add by hand'; $('cancelEdit').style.display='none'; setManualOpen(false); }
