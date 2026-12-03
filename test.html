@@ -2883,6 +2883,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
       <button type="button" id="drawerBonusesBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Bonuses</span></button>
       <button type="button" id="drawerSupportBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Support</span></button>
       <button type="button" id="drawerTourBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Tour</span></button>
+      <button type="button" id="drawerShareBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>Share the app</span></button>
       <button type="button" id="drawerAccountBtn" class="menu-row"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My account</span></button>
     </nav>
     </div>
@@ -3492,6 +3493,15 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
     <button id="closeSupportBtn" class="btn back-btn" style="background:#fff;color:var(--green);font-size:17px;padding:13px 20px"><span class="back-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span><span class="back-label">Back</span></button>
   </div>
   <div style="max-width:520px;margin:0 auto;padding:24px 14px 120px;display:flex;flex-direction:column;gap:12px">
+    <div style="background:linear-gradient(180deg,#fffdf7,#fdf6e0);border:1px solid #e7dcbb;border-radius:20px;padding:24px 18px 20px;text-align:center;box-shadow:0 6px 18px rgba(120,95,30,.09)">
+      <div style="width:76px;height:76px;margin:0 auto;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px #fffdf7,inset 0 0 0 6px rgba(193,154,75,.45)">
+        <svg viewBox="0 0 24 24" style="width:37px;height:37px;fill:var(--gold)" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+      <div style="font-family:Georgia,serif;font-size:23px;line-height:1.2;margin-top:13px">Support The Rebbe's Waze</div>
+      <div dir="rtl" style="color:var(--gold2);font-size:17px;margin-top:3px">נלכה באורחותיו</div>
+      <div style="width:44px;height:2px;background:var(--gold);opacity:.55;margin:13px auto 11px;border-radius:2px"></div>
+      <p style="margin:0;font-size:16px;color:#5c5c50">Every gift keeps the rounds going.</p>
+    </div>
     <a id="giveOnceBtn" class="btn btn-green btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/aFaaEX22wba7cgZdxBbbG00" target="_blank" rel="noopener">Give once - any amount</a>
     <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/00w8wP5eI3HF3Kt3X1bbG01" target="_blank" rel="noopener">$2 a month</a>
     <a class="btn btn-gold btn-large" style="display:block;text-align:center;text-decoration:none" href="https://buy.stripe.com/eVq5kD36A0vt5SBalpbbG02" target="_blank" rel="noopener">$5 a month</a>
@@ -5136,6 +5146,18 @@ function maybeOfferTour(){
   const en=$('tourEnd'); if(en) en.addEventListener('click', endTour);
   const oy=$('tourOfferYes'); if(oy) oy.addEventListener('click', ()=>{ const o=$('tourOffer'); if(o) o.style.display='none'; startTour(); });
   const on=$('tourOfferNo'); if(on) on.addEventListener('click', ()=>{ const o=$('tourOffer'); if(o) o.style.display='none'; });
+})();
+/* SHARE THE APP - the phone's own share sheet; if that is not available,
+   copy the link and say so. */
+(function initShare(){
+  const b=$('drawerShareBtn'); if(!b) return;
+  b.addEventListener('click', async ()=>{
+    closeSidePanel();
+    const data={title:"The Rebbe's Waze", text:"The Rebbe's Waze - the app for Mivtzoim rounds", url:'https://therebbeswaze.app/test.html'};
+    if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==='AbortError') return; } }
+    try{ await navigator.clipboard.writeText(data.url); toast('Link copied'); }
+    catch(e){ try{ window.prompt('Copy this link:', data.url); }catch(_){ } }
+  });
 })();
 /* DONATION REMINDER - gentle and timed: the first ask comes after 14 days of
    use, then at most once every 30 days. 'Don't ask again' is kept forever.
@@ -10286,6 +10308,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     bonus:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 8 8 12 8zM12 8s2-5 4.5-4S16 8 12 8z"/>',
     heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     play:'<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
+    share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
     download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     account:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
     dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
@@ -10327,7 +10350,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     const cur=currentPage();
     lists.innerHTML='';
     lists.appendChild(card([['settings','Settings','drawerSettingsBtn','settings']],cur));
-    const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus'],['support','Support','drawerSupportBtn','heart'],['tour','Tour','drawerTourBtn','play']];
+    const second=[['help','Ask for help','drawerHelpBtn','help'],['feedback','Feedback','drawerFeedbackBtn','feedback'],['bonus','Bonuses','drawerBonusesBtn','bonus'],['support','Support','drawerSupportBtn','heart'],['tour','Tour','drawerTourBtn','play'],['share','Share the app','drawerShareBtn','share']];
     if(shown(document.getElementById('downloadBtnSide'))) second.push(['download','Get the app','downloadBtnSide','download']);
     second.push(['account','My account','drawerAccountBtn','account']);
     lists.appendChild(card(second,cur));
