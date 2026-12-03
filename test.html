@@ -3516,11 +3516,11 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
   <div id="tourArrow" style="display:none;position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg)"></div>
   <div id="tourTitle" style="font-family:Georgia,serif;font-size:19px;line-height:1.15"></div>
   <p id="tourText" style="margin:5px 0 0;font-size:15px;line-height:1.4"></p>
-  <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
-    <div id="tourDots" style="display:flex;gap:5px;flex:1;align-items:center"></div>
-    <button type="button" id="tourBack" class="btn" style="background:none;color:var(--green);padding:8px 4px;font-size:15px">Back</button>
-    <button type="button" id="tourEnd" class="btn" style="background:none;color:#7c1d1d;padding:8px 4px;font-size:15px">End</button>
-    <button type="button" id="tourNext" class="btn btn-green" style="border-radius:999px;padding:9px 18px;font-size:15px">Next</button>
+  <div style="display:flex;align-items:center;gap:6px;margin-top:12px">
+    <div id="tourDots" style="display:flex;gap:5px;flex:1;align-items:center;min-width:0"></div>
+    <button type="button" id="tourBack" style="flex:none;background:none;border:none;color:var(--green);padding:9px 7px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer">Back</button>
+    <button type="button" id="tourEnd" style="flex:none;background:none;border:none;color:#7c1d1d;padding:9px 7px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer">End</button>
+    <button type="button" id="tourNext" style="flex:none;background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(20,60,40,.25)">Next</button>
   </div>
 </div>
 <div id="tourOffer" style="display:none;position:fixed;inset:0;z-index:410;background:rgba(14,30,22,.45);align-items:center;justify-content:center;padding:20px">
