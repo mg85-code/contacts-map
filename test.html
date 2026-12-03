@@ -6,6 +6,11 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>TEST · The Rebbe's Waze - נלכה באורחותיו</title>
+<script>
+try{window.__gmDark=[{elementType:'geometry',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.stroke',stylers:[{color:'#242f3e'}]},{elementType:'labels.text.fill',stylers:[{color:'#746855'}]},{featureType:'administrative.locality',elementType:'labels.text.fill',stylers:[{color:'#d59563'}]},{featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#d59563'}]},{featureType:'poi.park',elementType:'geometry',stylers:[{color:'#263c3f'}]},{featureType:'poi.park',elementType:'labels.text.fill',stylers:[{color:'#6b9a76'}]},{featureType:'road',elementType:'geometry',stylers:[{color:'#38414e'}]},{featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#212a37'}]},{featureType:'road',elementType:'labels.text.fill',stylers:[{color:'#9ca5b3'}]},{featureType:'road.highway',elementType:'geometry',stylers:[{color:'#746855'}]},{featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#1f2835'}]},{featureType:'road.highway',elementType:'labels.text.fill',stylers:[{color:'#f3d19c'}]},{featureType:'transit',elementType:'geometry',stylers:[{color:'#2f3948'}]},{featureType:'transit.station',elementType:'labels.text.fill',stylers:[{color:'#d59563'}]},{featureType:'water',elementType:'geometry',stylers:[{color:'#17263c'}]},{featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#515c6d'}]},{featureType:'water',elementType:'labels.text.stroke',stylers:[{color:'#17263c'}]}];
+var _tm=localStorage.getItem('rg_theme')||'auto';window.__rwNight=(_tm==='night')||(_tm==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(window.__rwNight)document.documentElement.classList.add('night');
+window.__tileUrl=function(){return window.__rwNight?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';};}catch(e){}
+</script>
 <meta name="description" content="Find every Yid on your route. Plan a trip, see your contacts along the way, and get alerts as you drive.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Rebbe's Waze">
@@ -40,6 +45,40 @@
   --ink:#1c2420; --muted:#5c6656; --line:#d9cba6; --card:#ffffff;
   --red:#8b1e1e;
 }
+
+/* NIGHT THEME (Day / Night / Auto in Settings) */
+html.night{color-scheme:dark;
+  --green:#2a8a64; --green2:#3aa873; --green-light:#1d2b21;
+  --gold:#cfa653; --gold2:#dcb877; --gold-light:#38321f;
+  --sand:#121812; --sand-soft:#182018; --sand-field:#1d261e;
+  --cream:#121812; --cream2:#171f18; --paper:#1a211b;
+  --ink:#ede8d9; --muted:#a7ae9c; --line:#3d4436; --card:#1c241e;
+  --rw-ink:#ede8d9; --rw-muted:#a7ae9c; --rw-deep:#0d2c1c; --rw-deeper:#081c11;
+  --rw-green:#2a8a64; --rw-gold-text:#dcb877; --rw-line:#2e362c;
+  --rw-soft:#1a211b; --rw-mint:#1e2b21; --rw-head-bg:#10241a; --rw-head-line:#2e362c; --rw-sel-bg:#23402e; --rw-sel-fg:#bfe3cf;
+}
+html.night .panel{background:var(--card)}
+html.night .tab-bar{background:#0e2f21}
+html.night #welcomeScreen{background:radial-gradient(800px 400px at 50% -80px,#2a2410 0,transparent 60%),var(--cream)}
+html.night input,html.night select,html.night textarea{background:#202a21;color:var(--ink)}
+html.night .leaflet-container{background:#121812}
+html.night .sp-tier.sel{background:#38321f}
+html.night #tourCard{background:#1e2620!important;color:var(--ink)}
+html.night #supportOverlay div[style*="background:#fff"],html.night #supportOverlay div[style*="background:#fffdf6"],
+html.night #donateAsk div[style*="background:#fff"],html.night #monthlyAsk div[style*="background:#fff"],
+html.night #tourOffer div[style*="background:#fff"]{background:#1c241e!important}
+
+/* NIGHT THEME round 2: rw-layer surfaces */
+html.night #appScreen,html.night #contactsOverlay{background:#121812!important}
+html.night #settingsOverlay,html.night #tripOverlay,html.night #sidePanel,html.night #contactViewOverlay,html.night #nearOverlay,html.night #inboxOverlay,html.night #bonusesOverlay,html.night #accountOverlay,html.night #keysOverlay{background:#121812!important}
+html.night #addSheetBody,html.night #editSheetBody{background:#1c241e!important}
+html.night .panel{background:var(--card)!important}
+html.night #tabBar,html.night .tab-bar{background:#0e2f21!important}
+html.night .tab-btn{color:#b9c4b4!important}
+html.night .topbar,html.night .plain-topbar{background:#0d2c1c!important;color:#ede8d9!important}
+html.night .topbar .topbar-title,html.night .plain-topbar .topbar-title{color:#ede8d9!important}
+
+
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -3380,6 +3419,14 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
     <div id="settingsSlot"></div>
   </div>
   <div style="max-width:480px;margin:0 auto;padding:0 14px 120px">
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px">
+      <div style="font-weight:800;font-size:16px;margin-bottom:10px">Appearance</div>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="th-opt" data-th="day" style="flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;min-height:44px">Day</button>
+        <button type="button" class="th-opt" data-th="auto" style="flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;min-height:44px">Auto</button>
+        <button type="button" class="th-opt" data-th="night" style="flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;min-height:44px">Night</button>
+      </div>
+    </div>
     <button type="button" id="updateAppBtn" class="btn btn-green btn-large">Update the app</button>
   </div>
 </div>
@@ -3493,7 +3540,7 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
     <button id="closeSupportBtn" class="btn back-btn" style="background:#fff;color:var(--green);font-size:17px;padding:13px 20px"><span class="back-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span><span class="back-label">Back</span></button>
   </div>
   <div style="max-width:520px;margin:0 auto;padding:24px 14px 120px;display:flex;flex-direction:column;gap:12px">
-    <div style="background:linear-gradient(180deg,#fffdf7,#fdf6e0);border:1px solid #e7dcbb;border-radius:20px;padding:13px 18px 11px;text-align:center;box-shadow:0 6px 18px rgba(120,95,30,.09)">
+    <div class="sp-hero" style="background:linear-gradient(180deg,#fffdf7,#fdf6e0);border:1px solid #e7dcbb;border-radius:20px;padding:13px 18px 11px;text-align:center;box-shadow:0 6px 18px rgba(120,95,30,.09)">
       <div style="width:57px;height:57px;margin:0 auto;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px #fffdf7,inset 0 0 0 6px rgba(193,154,75,.45)">
         <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:var(--gold)" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
       </div>
@@ -3890,7 +3937,7 @@ function initLeafletMap(){
   if(typeof L==='undefined') return;
   map=L.map('map').setView([40.68,-73.95],11);
   if(map.zoomControl) map.zoomControl.setPosition('topright');
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
+  L.tileLayer(window.__tileUrl(),{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
   attachRecenterLeaflet(map,'main'); updateUserDots();
   renderMarkers();
 }
@@ -4120,7 +4167,7 @@ function gOpenPopup(info, gmap, c, pos){
 }
 function initGoogleMap(){
   if(gMap||typeof google==='undefined'||!google.maps||!google.maps.Map) return;
-  gMap=new google.maps.Map($('map'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
+  gMap=new google.maps.Map($('map'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP},styles:(window.__rwNight?window.__gmDark:null)});
   gInfo=gmNewInfo();
   gInfo.addListener('closeclick',()=>{ gOpenCid=null; });
   attachRecenterGoogle(gMap,'main'); updateUserDots();
@@ -5710,7 +5757,7 @@ function initDriveMap(){
   if(mapEngine==='google'){
     if(gDriveMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gDriveMap,'resize'); }catch(e){} },100); return; }
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
-    gDriveMap=new google.maps.Map($('driveMap'),{center:{lat:40.68,lng:-73.95},zoom:15,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
+    gDriveMap=new google.maps.Map($('driveMap'),{center:{lat:40.68,lng:-73.95},zoom:15,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP},styles:(window.__rwNight?window.__gmDark:null)});
     gDriveInfo=gmNewInfo();
     gDriveInfo.addListener('closeclick',()=>{ gDriveOpenCid=null; });
     attachRecenterGoogle(gDriveMap,'drive'); updateUserDots();
@@ -5719,7 +5766,7 @@ function initDriveMap(){
   if(driveMap){ setTimeout(()=>driveMap.invalidateSize(),100); return; }
   if(typeof L==='undefined') return;
   driveMap=L.map('driveMap').setView([40.68,-73.95],15);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(driveMap);
+  L.tileLayer(window.__tileUrl(),{attribution:'© OpenStreetMap',maxZoom:19}).addTo(driveMap);
   attachRecenterLeaflet(driveMap,'drive'); updateUserDots();
 }
 function updateDriveMap(){
@@ -6279,7 +6326,7 @@ function initTripPreviewMap(){
   if(mapEngine==='google'){
     if(gTripMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gTripMap,'resize'); }catch(e){} },80); return; }
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
-    gTripMap=new google.maps.Map($('tripPreviewMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
+    gTripMap=new google.maps.Map($('tripPreviewMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP},styles:(window.__rwNight?window.__gmDark:null)});
     gTripInfo=gmNewInfo();
     attachRecenterGoogle(gTripMap,'trip'); updateUserDots();
     return;
@@ -6287,7 +6334,7 @@ function initTripPreviewMap(){
   if(tripPreviewMap){ setTimeout(()=>{ try{tripPreviewMap.invalidateSize();}catch(e){} },80); return; }
   if(typeof L==='undefined') return;
   tripPreviewMap=L.map('tripPreviewMap').setView([40.68,-73.95],11);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(tripPreviewMap);
+  L.tileLayer(window.__tileUrl(),{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(tripPreviewMap);
   attachRecenterLeaflet(tripPreviewMap,'trip'); updateUserDots();
 }
 /* v5.4.11: labelled start / destination / you pins for the trip preview (both engines) */
@@ -6485,7 +6532,7 @@ function initTripRouteMap(){
   if(mapEngine==='google'){
     if(gRouteMap){ setTimeout(()=>{ try{ google.maps.event.trigger(gRouteMap,'resize'); }catch(e){} },80); return; }
     if(typeof google==='undefined'||!google.maps||!google.maps.Map) return;
-    gRouteMap=new google.maps.Map($('tripRouteMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP}});
+    gRouteMap=new google.maps.Map($('tripRouteMap'),{center:{lat:40.68,lng:-73.95},zoom:11,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:true,zoomControlOptions:{position:google.maps.ControlPosition.RIGHT_TOP},styles:(window.__rwNight?window.__gmDark:null)});
     gRouteInfo=gmNewInfo();
     attachRecenterGoogle(gRouteMap,'route'); updateUserDots();
     gRouteMap.addListener('idle',()=>routeViewRedraw());
@@ -6494,7 +6541,7 @@ function initTripRouteMap(){
   if(tripRouteMap){ setTimeout(()=>{ try{tripRouteMap.invalidateSize();}catch(e){} },80); return; }
   if(typeof L==='undefined') return;
   tripRouteMap=L.map('tripRouteMap').setView([40.68,-73.95],11);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(tripRouteMap);
+  L.tileLayer(window.__tileUrl(),{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(tripRouteMap);
   attachRecenterLeaflet(tripRouteMap,'route'); updateUserDots();
   tripRouteMap.on('zoomend moveend',()=>routeViewRedraw());
 }
@@ -9890,7 +9937,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
           }
           try{
             const m=L.map(md,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,attributionControl:true}).setView([c.lat,c.lng],15);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+            L.tileLayer(window.__tileUrl(),{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
             near.forEach(x=>L.circleMarker([x.lat,x.lng],{radius:6,color:'#fff',weight:2,fillColor:'#1F6B4A',fillOpacity:0.75,interactive:false}).addTo(m));
             L.marker([c.lat,c.lng],{icon:L.divIcon({className:'rw-minipin',html:'<span></span>',iconSize:[26,26],iconAnchor:[13,13]}),interactive:false}).addTo(m);
             window.__rwMini=m; setTimeout(()=>{ try{ m.invalidateSize(); }catch(e){} },250);
@@ -11515,6 +11562,104 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
   let t=null; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(arrange,20); }).observe(tr,{childList:true,subtree:true}); arrange();
 })();
 
+</script>
+
+<style id="nightCss">
+html.night #appScreen,html.night #contactsOverlay{background:#121812!important}
+html.night #settingsOverlay,html.night #tripOverlay,html.night #sidePanel,html.night #contactViewOverlay,html.night #nearOverlay,html.night #inboxOverlay,html.night #bonusesOverlay,html.night #accountOverlay,html.night #keysOverlay{background:#121812!important}
+html.night #addSheetBody,html.night #editSheetBody{background:#1c241e!important}
+html.night .panel{background:var(--card)!important}
+html.night #settingsOverlay .panel,html.night #settingsSlot #alertsPanel,html.night #addOverlay .panel,html.night #editOverlay .panel{background:var(--card)!important}
+html.night #tabBar,html.night .tab-bar{background:#0e2f21!important}
+html.night .tab-btn{color:#b9c4b4!important}
+html.night .topbar,html.night .plain-topbar,html.night #contactViewOverlay .plain-topbar{background:#0d2c1c!important;color:#ede8d9!important}
+html.night .rw-sheet{background:#1c241e!important}
+html.night .cl-card,html.night #nearSheet .cl-card{background:#1c241e!important}
+html.night #contactViewBody .rw-act,html.night #contactViewBody .rw-mapcard,html.night #contactViewBody .rw-mapcard .rw-addr-zone{background:#1c241e!important}
+html.night .plain-back,html.night .back-btn{background:#23402e!important;color:#ede8d9!important}
+html.night .sp-tier.sel{background:#38321f!important}
+html.night #tourCard{background:#1e2620!important;color:var(--ink)!important}
+html.night .rw-mcard,html.night .rw-mrow,html.night .menu-row{background:#1c241e!important}
+html.night .rw-mrow,html.night .menu-row{color:#ede8d9!important}
+html.night .rw-set{background:#1c241e!important}
+html.night .rw-set h3{color:#ede8d9!important}
+html.night .rw-dpanel{background:#1c241e!important}
+html.night .topbar-title,html.night .plain-topbar h1,html.night .plain-topbar h2,html.night #sidePanel h1,html.night #sidePanel h2{color:#ede8d9!important}
+html.night .plain-back .back-label,html.night .plain-back .back-arrow{color:#ede8d9!important}
+html.night #supportOverlay [style*="background:#fff"],html.night #supportOverlay [style*="background:#fffdf6"]{background:#1c241e!important}
+html.night #supportOverlay [style*="linear-gradient(180deg,#fffdf6"]{background:linear-gradient(180deg,#262f24,#1a211b)!important}
+html.night #donateAsk [style*="background:#fff"],html.night #monthlyAsk [style*="background:#fff"],html.night #tourOffer [style*="background:#fff"]{background:#1c241e!important}
+html.night #appScreen .panel,html.night #contactsOverlay .panel,html.night #tripOverlay .panel,html.night #nearOverlay .panel,html.night #inboxOverlay .panel,html.night #bonusesOverlay .panel,html.night #accountOverlay .panel,html.night #keysOverlay .panel,html.night #drivingOverlay .panel{background:var(--card)!important}
+html:not(#rwp).night #appScreen > .topbar .topbar-title{color:#ede8d9!important}
+html:not(#rwp).night #sidePanel .topbar-title{color:#ede8d9!important}
+html.night .contacts-head{color:#ede8d9!important}
+html.night .back-btn{color:#ede8d9!important}
+html.night .sp-tier{background:#1c241e!important}
+html.night select{background:#202a21!important;color:var(--ink)!important}
+html.night .sp-hero{background:linear-gradient(180deg,#262f24,#1a211b)!important;border-color:#3d4436!important}
+html.night .sp-hero p{color:#a7ae9c!important}
+html:not(#rwp).night #appScreen .panel,html:not(#rwp).night #contactsOverlay .panel,html:not(#rwp).night #tripOverlay .panel,html:not(#rwp).night #nearOverlay .panel,html:not(#rwp).night #inboxOverlay .panel,html:not(#rwp).night #bonusesOverlay .panel,html:not(#rwp).night #accountOverlay .panel,html:not(#rwp).night #keysOverlay .panel,html:not(#rwp).night #drivingOverlay .panel{background:var(--card)!important}
+html:not(#rwp).night .contacts-head,html:not(#rwp).night .contacts-head > div{color:#ede8d9!important}
+html.night #closeSettingsBtn,html.night #closeSupportBtn,html.night #closeContactsBtn,html.night #closeTripBtn{color:#ede8d9!important}
+html.night .rw-gempty{background:#1c241e!important;color:#a7ae9c!important}
+html:not(#rwp).night .contacts-head > div > div,html:not(#rwp).night .drive-head > div > div{color:#ede8d9!important}
+html.night #openNearBtn{background:#1c241e!important;color:#ede8d9!important}
+html.night #appScreen .rw-sheet-grab,html.night .rw-sheet-grab{background:#1c241e!important}
+</style>
+<script>
+/* THEME: Day / Night / Auto (Settings > Appearance). Auto follows the phone. */
+(function initTheme(){
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function mode(){ try{ return localStorage.getItem('rg_theme')||'auto'; }catch(e){ return 'auto'; } }
+  function isNight(){ var m=mode(); return m==='night' || (m==='auto' && mq && mq.matches); }
+  function gmap(name){
+    try{
+      if(name==='gMap') return (typeof gMap!=='undefined')?gMap:null;
+      if(name==='gDriveMap') return (typeof gDriveMap!=='undefined')?gDriveMap:null;
+      if(name==='gTripMap') return (typeof gTripMap!=='undefined')?gTripMap:null;
+      if(name==='gRouteMap') return (typeof gRouteMap!=='undefined')?gRouteMap:null;
+      if(name==='map') return (typeof map!=='undefined')?map:null;
+      if(name==='driveMap') return (typeof driveMap!=='undefined')?driveMap:null;
+      if(name==='tripPreviewMap') return (typeof tripPreviewMap!=='undefined')?tripPreviewMap:null;
+      if(name==='tripRouteMap') return (typeof tripRouteMap!=='undefined')?tripRouteMap:null;
+    }catch(e){}
+    return null;
+  }
+  window.__applyTheme = function(){
+    var n = isNight();
+    window.__rwNight = n;
+    document.documentElement.classList.toggle('night', n);
+    document.querySelectorAll('.th-opt').forEach(function(b){
+      var sel = b.getAttribute('data-th')===mode();
+      b.style.background = sel ? 'var(--green)' : 'transparent';
+      b.style.color = sel ? '#fff' : 'var(--ink)';
+      b.style.borderColor = sel ? 'var(--green)' : 'var(--line)';
+    });
+    try{
+      var st = n ? window.__gmDark : null;
+      ['gMap','gDriveMap','gTripMap','gRouteMap'].forEach(function(k){
+        var m = gmap(k);
+        if(m && m.setOptions) m.setOptions({styles: st});
+      });
+    }catch(e){}
+    try{
+      var url = window.__tileUrl();
+      ['map','driveMap','tripPreviewMap','tripRouteMap'].forEach(function(k){
+        var m = gmap(k);
+        if(m && m.eachLayer) m.eachLayer(function(l){ if(l && l.setUrl && l._url) l.setUrl(url); });
+      });
+    }catch(e){}
+  };
+  document.querySelectorAll('.th-opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      try{ localStorage.setItem('rg_theme', b.getAttribute('data-th')); }catch(e){}
+      window.__applyTheme();
+    });
+  });
+  if(mq && mq.addEventListener) mq.addEventListener('change', function(){ if(mode()==='auto') window.__applyTheme(); });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.__applyTheme);
+  else window.__applyTheme();
+})();
 </script>
 </body>
 </html>
