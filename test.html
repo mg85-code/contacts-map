@@ -7699,6 +7699,123 @@ async function startHelpVoiceRecord(){
   const dt=$('drawerTripBtn'); if(dt) dt.addEventListener('click',()=>setActive('trip'));
 })();
 
+/* PAGE SWIPE - sliding between the three bottom-tab pages with the finger:
+   Map, Contacts and Trip Planner follow the finger sideways and settle into
+   place, the way the pages slide in the Learning Tracker. One layer moves -
+   the incoming page slides over the current one, or the current page slides
+   away to reveal the map. It stands down while driving, while the tour, a
+   popup, the menu panel, a chat window or any other page is up, on trip
+   stop rows (they have their own swipe), in text fields, and on the map
+   itself, where a drag pans the map - from the map, a swipe starts on the
+   bottom tab bar or at the right edge of the screen. The left-edge strip
+   stays with the menu gesture. */
+(function initPageSwipe(){
+  const PAGES=[{tab:'map',el:null},{tab:'contacts',el:'contactsOverlay'},{tab:'trip',el:'tripOverlay'}];
+  const $id=id=>document.getElementById(id);
+  function curIdx(){
+    const t=$id('tripOverlay'), c=$id('contactsOverlay');
+    if(t && t.classList.contains('open')) return 2;
+    if(c && c.classList.contains('open')) return 1;
+    return 0;
+  }
+  function blocked(t){
+    const as=$id('appScreen'); if(!as || as.style.display==='none') return true;
+    const dr=$id('drivingOverlay'); if(dr && dr.classList.contains('open')) return true;
+    const tc=$id('tourCard'); if(tc && tc.style.display!=='none') return true;
+    if(document.querySelector('#donateAsk.show,#monthlyAsk.show,#tourOffer.show')) return true;
+    const sp=$id('sidePanel'); if(sp && sp.classList.contains('open')) return true;
+    const cw=$id('chatWindow'), hw=$id('helpWindow');
+    if((cw && cw.classList.contains('open')) || (hw && hw.classList.contains('open'))) return true;
+    const others=['nearOverlay','inboxOverlay','bonusesOverlay','supportOverlay','settingsOverlay','accountOverlay','keysOverlay','contactViewOverlay','addOverlay','editOverlay'];
+    for(let i=0;i<others.length;i++){ const o=$id(others[i]); if(o && o.classList.contains('open')) return true; }
+    if(!t || !t.closest) return false;
+    if(t.closest('input,textarea,select,[contenteditable="true"]')) return true;
+    if(t.closest('.trip-stop')) return true;
+    if(t.closest('#sidePanel')) return true;
+    return false;
+  }
+  let st=null;
+  document.addEventListener('touchstart', e=>{
+    st=null;
+    if(!e.touches || e.touches.length!==1) return;
+    if(blocked(e.target)) return;
+    const t=e.touches[0];
+    const idx=curIdx();
+    let zone=false;
+    if(e.target.closest && e.target.closest('#tabBar')) zone=true;
+    else if(idx===0){ if(t.clientX>=window.innerWidth-28) zone=true; }
+    else if(t.clientX>24) zone=true;
+    if(!zone) return;
+    st={x0:t.clientX, y0:t.clientY, idx:idx, engaged:false, dir:0, toIdx:-1, layer:null, lastDx:0};
+  }, {passive:true});
+  document.addEventListener('touchmove', e=>{
+    if(!st || !e.touches || e.touches.length!==1) return;
+    const t=e.touches[0];
+    const dx=t.clientX-st.x0, dy=t.clientY-st.y0;
+    const W=window.innerWidth;
+    if(!st.engaged){
+      if(Math.abs(dy)>12 && Math.abs(dy)>=Math.abs(dx)){ st=null; return; }
+      if(Math.abs(dx)<16 || Math.abs(dx)<Math.abs(dy)*1.3) return;
+      const dir=dx<0?1:-1;
+      const to=st.idx+dir;
+      if(to<0 || to>2){ st=null; return; }
+      let layer=null;
+      if(PAGES[to].el){
+        layer=$id(PAGES[to].el);
+        if(!layer){ st=null; return; }
+        layer.classList.add('open');
+        layer.scrollTop=0;
+        layer.style.transition='none';
+        layer.style.transform='translateX('+(dir>0?W:-W)+'px)';
+        layer.style.zIndex='195';
+        layer.style.boxShadow='-12px 0 32px rgba(20,30,20,.18)';
+      } else {
+        layer=$id(PAGES[st.idx].el);
+        if(!layer){ st=null; return; }
+        layer.style.transition='none';
+        layer.style.zIndex='195';
+      }
+      st.engaged=true; st.dir=dir; st.toIdx=to; st.layer=layer;
+    }
+    e.preventDefault();
+    st.lastDx=dx;
+    let x;
+    if(PAGES[st.toIdx].el){
+      x=(st.dir>0?W:-W)+dx;
+      x=st.dir>0?Math.min(W,Math.max(0,x)):Math.max(-W,Math.min(0,x));
+    } else {
+      x=Math.max(0,Math.min(W,dx));
+    }
+    st.layer.style.transform='translateX('+x+'px)';
+  }, {passive:false});
+  function finish(commit){
+    if(!st || !st.engaged || !st.layer){ st=null; return; }
+    const layer=st.layer, to=st.toIdx, dir=st.dir, fromIdx=st.idx, lastDx=st.lastDx;
+    const W=window.innerWidth;
+    layer.style.transition='transform .26s cubic-bezier(.22,.8,.3,1)';
+    if(PAGES[to].el) layer.style.transform='translateX('+(commit?0:(dir>0?W:-W))+'px)';
+    else layer.style.transform='translateX('+(commit?(lastDx>=0?W:-W):0)+'px)';
+    setTimeout(()=>{
+      layer.style.transition=''; layer.style.transform=''; layer.style.zIndex=''; layer.style.boxShadow='';
+      if(commit){
+        const btn=document.querySelector('.tab-btn[data-tab="'+PAGES[to].tab+'"]');
+        if(btn) btn.click();
+      } else if(PAGES[to].el && to!==fromIdx){
+        layer.classList.remove('open');
+      }
+    }, 275);
+    st=null;
+  }
+  document.addEventListener('touchend', e=>{
+    if(!st) return;
+    if(!st.engaged){ st=null; return; }
+    const t=e.changedTouches && e.changedTouches[0];
+    const dx=t?t.clientX-st.x0:st.lastDx;
+    finish(Math.abs(dx)>window.innerWidth*0.25);
+  });
+  document.addEventListener('touchcancel', ()=>{ finish(false); });
+})();
+
 /* EDGE SWIPE - the standard drawer gesture: a finger starting at the very
    LEFT EDGE of the screen and swiping right pulls the side Menu in, on the
    Map page, Contacts, Trip Planner and everywhere else in the app. It
