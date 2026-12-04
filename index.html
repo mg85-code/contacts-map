@@ -12791,6 +12791,32 @@ html:not(#q1):not(#q2) body #tripOverlay .contacts-head>div:first-child{display:
   .rwa-final{margin-top:64px;padding:42px 22px}
   .rwa-marq-in span{font-size:14.5px;padding:9px 15px}
 }
+/* opening animation: stays until tapped (when not signed in) */
+#rwSplash{animation:none !important}
+#rwSplash.rw-gone{animation:rwSplashOut .35s ease forwards !important}
+#rwSplash.rw-wait{cursor:pointer}
+#rwSplash .rw-sp-tap{position:absolute;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--rw-font);font-size:15px;font-weight:600;letter-spacing:.06em;color:#8A6514;animation:rwUp .5s ease both, rwTap 2.2s ease-in-out .5s infinite}
+html.night #rwSplash .rw-sp-tap,#rwSplash.rw-dark .rw-sp-tap{color:#E2B957}
+@keyframes rwTap{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){ #rwSplash .rw-sp-tap{animation:none} }
+/* info page: the soft colours fade out smoothly (no straight edges), and a lighter top bar */
+@supports (overflow:clip){ #rwAbout .rwa-main,#rwAbout .rwa-sec,#rwAbout .rwa-hero{overflow-x:visible !important} }
+#rwAbout{overflow-x:hidden !important}
+#rwAbout .rwa-blobs{inset:auto;left:-22px;right:-22px;top:-120px;height:760px;-webkit-mask-image:radial-gradient(120% 85% at 50% 35%,#000 35%,transparent 78%);mask-image:radial-gradient(120% 85% at 50% 35%,#000 35%,transparent 78%)}
+#rwAbout .rwa-blobs i{filter:blur(56px)}
+/* top bar: blends into the page until you scroll */
+#rwAbout .rwa-top{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;transition:background .25s,box-shadow .25s,backdrop-filter .25s}
+#rwAbout.scrolled .rwa-top{background:rgba(247,242,230,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+html.night #rwAbout .rwa-top{background:transparent}
+html.night #rwAbout.scrolled .rwa-top{background:rgba(16,21,17,.86)}
+#rwAbout .rwa-brand{font-size:16px;gap:8px}
+#rwAbout .rwa-brand img{width:30px;height:30px;border-radius:9px}
+#rwAbout .rwa-login{border:0;background:rgba(255,253,248,.7);height:36px;padding:0 14px;font-size:14.5px}
+#rwAbout .rwa-x{width:36px;height:36px;background:rgba(237,229,210,.8)}
+html.night #rwAbout .rwa-login{background:rgba(34,48,38,.7)}
+#rwAbout .rwa-blobs{overflow:hidden}
+#rwAbout .rwa-sec-tint{overflow:hidden}
+#rwAbout .rwa-steps{overflow:hidden;padding:4px;margin:-4px}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12813,8 +12839,24 @@ html:not(#q1):not(#q2) body #tripOverlay .contacts-head>div:first-child{display:
   (function splash(){
     const sp=$id('rwSplash'); if(!sp) return;
     const go=()=>{ if(sp.dataset.gone) return; sp.dataset.gone='1'; sp.classList.add('rw-gone'); setTimeout(()=>{ try{ sp.remove(); }catch(e){} },380); };
-    sp.addEventListener('click',go);
-    setTimeout(go,1900);
+    sp.addEventListener('click',()=>{ if(sp.classList.contains('rw-wait')||sp.dataset.skip) go(); else sp.dataset.skip='1'; });
+    /* signed in → leaves by itself after a moment; not signed in → waits for a tap */
+    const vis=id=>{ const e=$id(id); return !!(e&&e.style.display!=='none'&&getComputedStyle(e).display!=='none'); };
+    function wait(){
+      sp.classList.add('rw-wait'); sp.removeAttribute('aria-hidden'); sp.setAttribute('role','button'); sp.setAttribute('aria-label','The Rebbe’s Waze – tap to start'); sp.tabIndex=0;
+      const t=document.createElement('div'); t.className='rw-sp-tap'; t.textContent='Tap to start'; sp.appendChild(t);
+      sp.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+      try{ sp.focus({preventScroll:true}); }catch(e){}
+    }
+    let tries=0;
+    function decide(){
+      if(sp.dataset.gone) return;
+      if(vis('appScreen')) return go();
+      if(vis('welcomeScreen')) return wait();
+      if(++tries>34) return go();   /* still loading after ~5 s: just open */
+      setTimeout(decide,150);
+    }
+    setTimeout(()=>{ if(sp.dataset.skip&&vis('appScreen')) return go(); decide(); },1900);
   })();
 
   /* ---------- a small snackbar with Undo ---------- */
