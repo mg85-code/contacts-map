@@ -13222,6 +13222,41 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-acti
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-addr-zone{padding-left:38px !important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .cv-notes-card.rw-empty .note-box-label{text-align:left !important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-addr-zone>div{display:flex !important;align-items:center !important;min-height:30px}
+/* the my-location button sits neatly inside the From field */
+html:not(#r7):not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto #tripGpsBtn{right:44px !important;left:auto !important;top:9px !important;bottom:auto !important;transform:none !important;width:40px !important;height:40px !important;min-width:40px;padding:0 !important;border-radius:50% !important;background:transparent !important;border:0 !important;box-shadow:none !important;display:flex;align-items:center;justify-content:center}
+html:not(#r7):not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto #tripGpsBtn:active{background:rgba(193,154,75,.15) !important}
+html:not(#r7):not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto #tripStartAddr{padding-right:44px !important}
+/* ---------- contact page: Visits as a small timeline (no box) ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits{background:transparent !important;box-shadow:none !important;border:0 !important;padding:6px 6px 2px !important;margin-top:4px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits .rw-visits-h{display:flex !important;justify-content:space-between;align-items:baseline;margin:0 0 8px !important;font:700 12px var(--rw-font) !important;letter-spacing:.07em !important;text-transform:uppercase !important;color:#9A8B66 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits .rw-tl-every{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#7b867f}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl ul{list-style:none !important;margin:0 !important;padding:0 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li{position:relative !important;display:flex !important;align-items:center !important;gap:6px !important;min-height:30px !important;padding:0 0 0 22px !important;margin:0 !important;border:0 !important;background:none !important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li::before{content:"";position:absolute;left:5px;top:19px;bottom:-11px;width:2px;background:#C9B27A;opacity:.75}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li:last-child::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl.rw-tl-cut li:nth-child(3)::before{display:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li::after{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:#F4EEDF;border:2.5px solid #C9A447;box-sizing:border-box}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li.rw-tl-first::after{background:#1F6B4A;border-color:#1F6B4A}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li>span:first-child{font-weight:600 !important;font-size:15px !important;color:#14211A !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li .rw-visits-ago{flex:1;font-size:14px !important;color:#7b867f !important;margin:0 !important;text-align:left !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl.rw-tl-cut li:nth-child(n+4){display:none !important}
+/* Remove only shows on the visit you tap */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li .rw-visit-x{display:none !important;width:auto !important;height:26px !important;padding:0 11px !important;border-radius:13px !important;border:0 !important;background:#FDF0EE !important;color:#A3271C !important;font:600 13px var(--rw-font) !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li.rw-sel .rw-visit-x{display:inline-flex !important;align-items:center;animation:rwFadeIn .18s ease}
+@keyframes rwFadeIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl .rw-visits-more{display:block !important;margin:2px 0 0 22px !important;padding:4px 0 !important;background:none !important;border:0 !important;color:#1F6B4A !important;font:600 14.5px var(--rw-font) !important;text-align:left !important;width:auto !important;height:auto !important}
+/* empty: the same quiet style, one line */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-empty{background:transparent !important;padding:6px 6px 2px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-empty .rw-visits-h{margin:0 !important;font:700 12px var(--rw-font) !important;letter-spacing:.07em !important;text-transform:uppercase !important;color:#9A8B66 !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li>span:first-child{color:#ede8d9 !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li::after{background:#141a15}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li::before{background:#3a4232}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li.rw-tl-first::after{background:#2f8a60;border-color:#2f8a60}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl .rw-visits-more{color:#7fc79f !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-empty .rw-visits-h{color:#b3a77f !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li .rw-visit-x{background:#3a2220 !important;color:#F2A69C !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li>span:first-child{flex:none !important;width:108px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li .rw-visits-ago{flex:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li .rw-visit-x{margin-left:auto !important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -15353,8 +15388,26 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     body.querySelectorAll('.rw-actions .rw-act').forEach(a=>{ if(a.dataset.rwi) return; a.dataset.rwi='1'; const t=(a.textContent||'').trim(); if(t&&!a.getAttribute('aria-label')) a.setAttribute('aria-label',t); a.title=t; });
     const v=body.querySelector('.rw-visits'); if(v){ const p=v.querySelector(':scope>p'); const empty=!!p&&!v.querySelector('li,.rw-visit-item,.rw-vrow,table')&&(p.dataset.rw==='1'||/no visits yet/i.test(p.textContent));
       v.classList.toggle('rw-empty',empty); if(empty&&!p.dataset.rw){ p.dataset.rw='1'; p.textContent='None yet'; } }
+    if(v&&!v.classList.contains('rw-empty')) timeline(v);
     const n=body.querySelector('.cv-notes-card'); if(n) n.classList.toggle('rw-empty',!!n.querySelector('.cvn-empty'));
     body.querySelectorAll('.rw-next').forEach(b=>{ const over=/overdue/i.test(b.textContent||''); if(b.classList.contains('rw-next-over')!==over) b.classList.toggle('rw-next-over',over); });
+  }
+  /* Visits as a small timeline: no box, newest on top, a few words only.
+     Tap a visit to show Remove. */
+  function timeline(v){
+    if(v.dataset.rwtl) return; v.dataset.rwtl='1'; v.classList.add('rw-tl');
+    const h=v.querySelector('.rw-visits-h'), items=[...v.querySelectorAll('li')];
+    let ts=items.map(li=>Number((li.querySelector('.rw-visit-x')||{}).dataset?.t||0)).filter(Boolean).sort((a,b)=>b-a);
+    /* use every visit of this person, not only the ones on screen */
+    try{ const nm=(body.querySelector('.rw-hero')||{}).textContent||''; const c=(contacts||[]).find(x=>x&&x.name&&nm.includes(x.name)&&Array.isArray(x.visits)); if(c){ const all=c.visits.filter(n=>typeof n==='number'&&n>0).sort((a,b)=>b-a); if(all.length>=ts.length) ts=all; } }catch(e){}
+    const m=(h&&h.textContent.match(/\((\d+)\)/)); const total=m?m[1]:items.length;
+    let every='';
+    if(ts.length>=2){ const gaps=[]; for(let i=0;i<ts.length-1;i++) gaps.push((ts[i]-ts[i+1])/864e5); gaps.sort((a,b)=>a-b); const d=gaps[Math.floor(gaps.length/2)];
+      every=d<10?'every ~'+Math.max(1,Math.round(d))+' days':d<60?'every ~'+Math.round(d/7)+' wks':'every ~'+Math.round(d/30)+' mo'; }
+    if(h) h.innerHTML='<span>Visits · '+total+'</span>'+(every?'<span class="rw-tl-every">'+every+'</span>':'');
+    items.forEach((li,i)=>{ li.classList.toggle('rw-tl-first',i===0); const x=li.querySelector('.rw-visit-x'); if(x){ x.textContent='Remove'; }
+      li.addEventListener('click',e=>{ if(e.target.closest('.rw-visit-x')) return; const on=!li.classList.contains('rw-sel'); v.querySelectorAll('li.rw-sel').forEach(o=>o.classList.remove('rw-sel')); li.classList.toggle('rw-sel',on); }); });
+    const more=v.querySelector('.rw-visits-more'); if(more){ v.classList.add('rw-tl-cut'); more.textContent='Show all '+total+' ›'; }
   }
   let q=0; new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; tidy(); }); }).observe(body,{childList:true,subtree:true,characterData:true});
   tidy();
