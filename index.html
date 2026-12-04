@@ -7018,8 +7018,8 @@ function attachTripRowGestures(row){
       const siblings=Array.prototype.slice.call(moveEl.parentNode.querySelectorAll('.trip-row-wrap')).filter(w=>w.querySelector('.trip-result-item[data-cid]'));
       const idx=siblings.indexOf(moveEl); if(idx<0) return;
       const rect=moveEl.getBoundingClientRect(); const centre=rect.top+rect.height/2;
-      if(dy<0&&idx>0){ const prev=siblings[idx-1]; const pr=prev.getBoundingClientRect(); if(centre<pr.top+pr.height/2){ moveEl.parentNode.insertBefore(moveEl,prev); sy-=(pr.height+10); moveEl.style.transform='translateY('+(e.clientY-sy)+'px)'; } }
-      else if(dy>0&&idx<siblings.length-1){ const nxt=siblings[idx+1]; const nr=nxt.getBoundingClientRect(); if(centre>nr.top+nr.height/2){ moveEl.parentNode.insertBefore(nxt,moveEl); sy+=(nr.height+10); moveEl.style.transform='translateY('+(e.clientY-sy)+'px)'; } }
+      if(dy<0&&idx>0){ const prev=siblings[idx-1]; const pr=prev.getBoundingClientRect(); if(centre<pr.top+pr.height/2){ window.__rwSwap(moveEl.parentNode,moveEl,prev,true,e,v=>{sy=v;}); } }
+      else if(dy>0&&idx<siblings.length-1){ const nxt=siblings[idx+1]; const nr=nxt.getBoundingClientRect(); if(centre>nr.top+nr.height/2){ window.__rwSwap(moveEl.parentNode,moveEl,nxt,false,e,v=>{sy=v;}); } }
     } else if(mode==='swipe'||(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy))){
       if(mode!=='swipe'){ mode='swipe'; if(holdTimer){ clearTimeout(holdTimer); holdTimer=null; } try{ row.setPointerCapture(e.pointerId); }catch(err){} }
       row.style.transform='translateX('+dx+'px)';
@@ -10999,8 +10999,8 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
       const sib=[...list.querySelectorAll('.trip-row-wrap')].filter(w=>w.querySelector('.trip-result-item[data-cid]'));
       const i=sib.indexOf(wrap); if(i<0) return;
       const r=wrap.getBoundingClientRect(), mid=r.top+r.height/2;
-      if(dy<0&&i>0){ const p=sib[i-1], pr=p.getBoundingClientRect(); if(mid<pr.top+pr.height/2){ list.insertBefore(wrap,p); sy-=(pr.height+10); wrap.style.transform='translateY('+(ev.clientY-sy)+'px)'; } }
-      else if(dy>0&&i<sib.length-1){ const n=sib[i+1], nr=n.getBoundingClientRect(); if(mid>nr.top+nr.height/2){ list.insertBefore(n,wrap); sy+=(nr.height+10); wrap.style.transform='translateY('+(ev.clientY-sy)+'px)'; } }
+      if(dy<0&&i>0){ const p=sib[i-1], pr=p.getBoundingClientRect(); if(mid<pr.top+pr.height/2){ window.__rwSwap(list,wrap,p,true,ev,v=>{sy=v;}); } }
+      else if(dy>0&&i<sib.length-1){ const n=sib[i+1], nr=n.getBoundingClientRect(); if(mid>nr.top+nr.height/2){ window.__rwSwap(list,wrap,n,false,ev,v=>{sy=v;}); } }
     };
     const end=(save)=>{
       grip.removeEventListener('pointermove',move); grip.removeEventListener('pointerup',up); grip.removeEventListener('pointercancel',cancel);
@@ -12817,6 +12817,66 @@ html.night #rwAbout .rwa-login{background:rgba(34,48,38,.7)}
 #rwAbout .rwa-blobs{overflow:hidden}
 #rwAbout .rwa-sec-tint{overflow:hidden}
 #rwAbout .rwa-steps{overflow:hidden;padding:4px;margin:-4px}
+/* trip stop: Call and Directions as two matching round buttons, inside the card */
+html:not(#q1):not(#q2) body #tripResult .trip-result-item .call-trip,html:not(#q1):not(#q2) body #tripResult .trip-result-item .trip-waze-btn{width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;padding:0 !important;border-radius:50% !important;transform:none !important;display:inline-flex !important;align-items:center;justify-content:center;flex:none;margin:0 !important}
+html:not(#q1):not(#q2) body #tripResult .trip-result-item .trip-waze-btn svg,html:not(#q1):not(#q2) body #tripResult .trip-result-item .call-trip svg{width:18px !important;height:18px !important;transform:none !important}
+html:not(#q1):not(#q2) body #tripResult .trip-result-item .trip-waze-btn:not(.rw-stopdir) svg,html:not(#q1):not(#q2) body #tripResult .trip-result-item .trip-waze-btn img{width:36px !important;height:36px !important;border-radius:50%}
+html:not(#q1):not(#q2) body #tripResult .rw-tvisit{height:34px !important;padding:0 12px !important;font-size:14px !important}
+html:not(#q1):not(#q2) body #tripResult .rw-vtime{height:34px !important}
+/* the frozen map in a planned trip fills the full width */
+html:not(#q1):not(#q2) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)){width:100vw !important;max-width:100vw !important;margin-left:calc(50% - 50vw) !important;margin-right:0 !important;border-radius:0 !important}
+html:not(#q1):not(#q2) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)) #tripPreviewMap{border-radius:0 !important;border-left:0 !important;border-right:0 !important}
+html:not(#q1):not(#q2) body #tripResult .rw-rowfoot{gap:5px !important;flex-wrap:nowrap !important}
+html:not(#q1):not(#q2) body #tripResult .rw-tvisit{font-size:13px !important;padding:0 9px !important;flex:0 1 auto;min-width:0;white-space:nowrap}
+html:not(#q1):not(#q2) body #tripResult .trip-vt{flex:0 1 auto;min-width:0}
+html:not(#q1):not(#q2) body #tripResult .trip-vt .vt-b{width:24px !important;min-width:24px !important}
+html:not(#q1):not(#q2) body #tripResult .trip-vt span,html:not(#q1):not(#q2) body #tripResult .trip-vt b{font-size:13px !important;padding:0 4px !important}
+html:not(#q1):not(#q2) body #tripResult .rw-footbtns{margin-left:auto !important;gap:5px !important;flex:none}
+html:not(#q1):not(#q2) body #tripResult .trip-result-item .call-trip,html:not(#q1):not(#q2) body #tripResult .trip-result-item .trip-waze-btn{width:34px !important;height:34px !important;min-width:34px !important;min-height:34px !important}
+/* contacts: group pills a little shorter */
+html:not(#q1):not(#q2) body #contactsOverlay .rw-gchip{height:32px !important;min-height:32px !important;padding:0 13px !important;font-size:14px !important}
+html:not(#q1):not(#q2) body #contactsOverlay .rw-gchips{gap:6px !important}
+/* ---------- Round 18b: headers, calmer and more proper ---------- */
+/* map page: menu · centred name with the pin mark · Ask – one clean line */
+html:not(#q1):not(#q2):not(#q3) body #appScreen>.topbar{position:relative;height:58px !important;min-height:58px !important;padding:0 12px !important;background:#FCF8EF !important;box-shadow:0 1px 0 rgba(20,40,30,.08) !important}
+html:not(#q1):not(#q2):not(#q3) body #appScreen>.topbar .rw-hd{position:absolute;left:64px;right:64px;top:0;bottom:0;align-items:center;justify-content:center;pointer-events:none}
+.rw-hd .rw-hd-hi{display:none}
+.rw-hd-brand{display:flex;align-items:center;gap:8px;max-width:100%}
+.rw-hd-mark{width:26px;height:26px;border-radius:8px;background:#14432F;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 1px 3px rgba(20,67,47,.3)}
+.rw-hd .rw-hd-t{font-size:17.5px !important;font-weight:700;letter-spacing:-.01em}
+html:not(#q1):not(#q2):not(#q3) body #appScreen>.topbar #menuBtnTop{width:40px !important;height:40px !important;min-width:40px !important;background:transparent !important}
+html:not(#q1):not(#q2):not(#q3) body #appScreen>.topbar #menuBtnTop:active{background:#EFE7D4 !important}
+html:not(#q1):not(#q2):not(#q3) body #appScreen>.topbar .ai-top{margin-left:auto}
+/* Ask: a smaller, quieter pill everywhere */
+html:not(#q1):not(#q2):not(#q3) body .ai-top{height:34px !important;padding:0 12px 0 10px !important;border-radius:17px !important;background:#fff !important;box-shadow:inset 0 0 0 1px #E8DFC9 !important;font-size:14px !important;gap:5px !important}
+html:not(#q1):not(#q2):not(#q3) body .ai-top svg{width:15px !important;height:15px !important}
+html.night:not(#q1):not(#q2):not(#q3) body .ai-top{background:#1c241e !important;box-shadow:inset 0 0 0 1px #334036 !important}
+/* page headers: one solid colour, a fine line, a clear title */
+html:not(#q1):not(#q2):not(#q3) body .contacts-head{min-height:58px !important;padding:8px 14px 8px 18px !important;background:#FCF8EF !important;box-shadow:0 1px 0 rgba(20,40,30,.08) !important;align-items:center !important}
+html:not(#q1):not(#q2):not(#q3) body .rw-ctitle,html:not(#q1):not(#q2):not(#q3) body .trip-page-title,html:not(#q1):not(#q2):not(#q3) body .contacts-head h2,html:not(#q1):not(#q2):not(#q3) body .contacts-head .page-title{font-size:22px !important;font-weight:700 !important;letter-spacing:-.02em !important}
+.rw-hsub:empty{display:none}
+html.night:not(#q1):not(#q2):not(#q3) body #appScreen>.topbar,html.night:not(#q1):not(#q2):not(#q3) body .contacts-head{background:#141a15 !important;box-shadow:0 1px 0 rgba(255,255,255,.05) !important}
+html.night .rw-hd-mark{background:#E2B957}
+html.night .rw-hd-mark path,html.night .rw-hd-mark circle{stroke:#14211A}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #appScreen>.topbar .ai-top{background:#fff !important;box-shadow:inset 0 0 0 1px #E8DFC9 !important;height:34px !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #appScreen>.topbar .ai-top{background:#1c241e !important;box-shadow:inset 0 0 0 1px #334036 !important}
+/* smooth page changes */
+#tabBar{view-transition-name:rw-tabbar}
+::view-transition-group(rw-tabbar){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1);mix-blend-mode:normal}
+html.rw-vt-fwd::view-transition-old(root){animation-name:rwVtOutL}
+html.rw-vt-fwd::view-transition-new(root){animation-name:rwVtInR}
+html.rw-vt-back::view-transition-old(root){animation-name:rwVtOutR}
+html.rw-vt-back::view-transition-new(root){animation-name:rwVtInL}
+@keyframes rwVtOutL{to{transform:translateX(-14%);opacity:0}}
+@keyframes rwVtInR{from{transform:translateX(14%);opacity:0}}
+@keyframes rwVtOutR{to{transform:translateX(14%);opacity:0}}
+@keyframes rwVtInL{from{transform:translateX(-14%);opacity:0}}
+.rw-in-f{animation:rwVtInR .32s cubic-bezier(.2,.8,.2,1)}
+.rw-in-b{animation:rwVtInL .32s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){ ::view-transition-old(root),::view-transition-new(root){animation:none} }
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripShowBtns .dist-btn{height:32px !important;min-height:32px !important;font-size:14px !important;padding:0 12px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel #planTripBtn{height:48px !important;min-height:48px !important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -14225,7 +14285,7 @@ html.night #rwAbout .rwa-login{background:rgba(34,48,38,.7)}
   const tb=document.querySelector('#appScreen>.topbar'); if(!tb||tb.querySelector('.rw-hd')) return;
   const old=tb.querySelector(':scope>div'); if(old) old.classList.add('rw-hd-old');
   const hd=document.createElement('div'); hd.className='rw-hd';
-  hd.innerHTML='<span class="rw-hd-hi"></span><span class="rw-hd-t">The Rebbe’s Waze</span>';
+  hd.innerHTML='<span class="rw-hd-hi"></span><span class="rw-hd-brand"><span class="rw-hd-mark" aria-hidden="true"><svg viewBox="0 0 64 80" width="13" height="16"><path d="M32 3C17.6 3 6 14.4 6 28.6 6 47 32 77 32 77s26-30 26-48.4C58 14.4 46.4 3 32 3Z" fill="none" stroke="#E2B957" stroke-width="7"/><circle cx="32" cy="28" r="9" fill="none" stroke="#E2B957" stroke-width="7"/></svg></span><span class="rw-hd-t">The Rebbe’s Waze</span></span>';
   if(old) old.after(hd); else tb.insertBefore(hd,tb.querySelector('.ai-top'));
   const first=()=>{ let n=''; try{ n=((document.getElementById('acctFirstTxt')||{}).textContent||'').trim(); }catch(e){} try{ if(!n&&currentUser&&currentUser.displayName) n=currentUser.displayName.split(/\s+/)[0]; }catch(e){} return n; };
   function greet(){ const h=new Date().getHours(); const g=h<12?'Good morning':(h<18?'Good afternoon':'Good evening'); const n=first(); hd.querySelector('.rw-hd-hi').textContent=n?g+', '+n:g; }
@@ -14238,7 +14298,7 @@ html.night #rwAbout .rwa-login{background:rgba(34,48,38,.7)}
       if(ch){ const cs=Array.isArray(contacts)?contacts:[]; let due=0; try{ due=cs.filter(c=>{ const nv=c.nextVisit||0; const v=(c.visits||[])[0]||0; return nv?nv<=Date.now():(v&&Date.now()-v>30*86400000); }).length; }catch(e){}
         sub(ch,cs.length+' '+(cs.length===1?'person':'people')+(due?' · '+due+' due a visit':'')); }
       const th=document.querySelector('#tripOverlay .contacts-head>div');
-      if(th){ const p=document.getElementById('tripPanel'); let t='Pick who to visit';
+      if(th){ const p=document.getElementById('tripPanel'); let t='';
         if(p&&p.classList.contains('trip-ready')){ const n=document.querySelectorAll('#tripResult .trip-result-item[data-cid]').length; const b=(document.querySelector('#tripPanel .sx-hero b')||{}).textContent||''; t=n+' '+(n===1?'stop':'stops')+(b?' · '+b:''); }
         sub(th,t); }
     }catch(e){}
@@ -14260,6 +14320,66 @@ html.night #rwAbout .rwa-login{background:rgba(34,48,38,.7)}
   const h=qa('.rwa-sec h2'); h.forEach(x=>{ if(/Plan in seconds/.test(x.textContent)) x.textContent='Plan in seconds.'; if(/Made for the way/.test(x.textContent)) x.textContent='Everything you need.'; if(/For anyone who goes out/.test(x.textContent)) x.textContent='For everyone who goes out.'; });
   /* the two demos get their own short lines */
   const caps=qa('.rwa-demo-cap b'); if(caps[0]) caps[0].textContent='Best order, found for you'; if(caps[1]) caps[1].textContent='Tick off who you visited';
+})();
+
+/* Round 18a: dragging trip stops – the row stays under your finger and the
+   neighbour glides into place; after a new order the map shows the whole trip */
+window.__rwSwap=function(list,el,other,up,ev,setSy){
+  const keep=el.getBoundingClientRect().top, oTop=other.getBoundingClientRect().top;
+  if(up) list.insertBefore(el,other); else list.insertBefore(other,el);
+  el.style.transform=''; const nt=el.getBoundingClientRect().top; const off=keep-nt;
+  setSy(ev.clientY-off); el.style.transform='translateY('+off+'px)';
+  const d=oTop-other.getBoundingClientRect().top;
+  other.style.transition='none'; other.style.transform='translateY('+d+'px)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ other.style.transition='transform .2s cubic-bezier(.2,.8,.2,1)'; other.style.transform=''; }));
+  setTimeout(()=>{ other.style.transition=''; },260);
+};
+(function(){
+  if(typeof renderTripResult!=='function') return;
+  let last=null;
+  const orig=renderTripResult;
+  window.renderTripResult=function(){
+    const was=last; const r=orig.apply(this,arguments);
+    try{
+      const now=JSON.stringify(tripPlanOrder||null);
+      if(was!==null&&now!==was&&tripPlanOrder){ setTimeout(()=>{
+        const pts=(lastTripPts||[]).map(p=>[p.lat,p.lng]); if(pts.length<2) return;
+        if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gTripMap!=='undefined'&&gTripMap&&window.google){ const b=new google.maps.LatLngBounds(); pts.forEach(p=>b.extend({lat:p[0],lng:p[1]})); gTripMap.fitBounds(b,40); }
+        else if(typeof tripPreviewMap!=='undefined'&&tripPreviewMap){ tripPreviewMap.options.zoomSnap=0.25; tripPreviewMap.flyToBounds(pts,{padding:[30,30],duration:.6}); }
+      },120); }
+      last=now;
+    }catch(e){}
+    return r;
+  };
+})();
+
+/* Round 18c: smooth page changes – tapping Map, Trip or Contacts slides the
+   new page in from the side it lives on (Map · Trip · Contacts), with a soft fade */
+(function(){
+  const ORDER=['map','trip','contacts'];
+  const cur=()=>{ const t=document.getElementById('tripOverlay'), c=document.getElementById('contactsOverlay');
+    if(t&&t.classList.contains('open')) return 'trip'; if(c&&c.classList.contains('open')) return 'contacts'; return 'map'; };
+  const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy=false;
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('#tabBar .tab-btn[data-tab]'); if(!b||busy||!e.isTrusted) return;
+    const to=b.dataset.tab, from=cur(); if(to===from||ORDER.indexOf(to)<0) return;
+    const fwd=ORDER.indexOf(to)>ORDER.indexOf(from);
+    e.preventDefault(); e.stopImmediatePropagation();
+    const run=()=>{ busy=true; try{ b.click(); }finally{ busy=false; } };
+    const html=document.documentElement;
+    if(document.startViewTransition&&!reduce()){
+      html.classList.toggle('rw-vt-fwd',fwd); html.classList.toggle('rw-vt-back',!fwd);
+      const vt=document.startViewTransition(run);
+      vt.finished.finally(()=>{ html.classList.remove('rw-vt-fwd','rw-vt-back'); });
+    } else {
+      run();
+      if(reduce()) return;
+      const el=to==='trip'?document.getElementById('tripOverlay'):to==='contacts'?document.getElementById('contactsOverlay'):document.querySelector('#appScreen>.wrap');
+      if(!el) return; el.classList.remove('rw-in-f','rw-in-b'); void el.offsetWidth; el.classList.add(fwd?'rw-in-f':'rw-in-b');
+      setTimeout(()=>el.classList.remove('rw-in-f','rw-in-b'),400);
+    }
+  },true);
 })();
 </script>
 </body>
