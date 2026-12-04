@@ -5256,7 +5256,7 @@ function maybeOfferTour(){
   const b=$('drawerShareBtn'); if(!b) return;
   b.addEventListener('click', async ()=>{
     closeSidePanel();
-    const data={title:"The Rebbe's Waze", text:"The Rebbe's Waze - the app for Mivtzoim rounds", url:'https://therebbeswaze.app/test.html'};
+    const data={title:"The Rebbe's Waze", text:"The Rebbe's Waze - the app for Mivtzoim rounds", url:'https://therebbeswaze.app/'};
     if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==='AbortError') return; } }
     try{ await navigator.clipboard.writeText(data.url); toast('Link copied'); }
     catch(e){ try{ window.prompt('Copy this link:', data.url); }catch(_){ } }
@@ -12877,6 +12877,162 @@ html.rw-vt-back::view-transition-new(root){animation-name:rwVtInL}
 @media (prefers-reduced-motion:reduce){ ::view-transition-old(root),::view-transition-new(root){animation:none} }
 html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripShowBtns .dist-btn{height:32px !important;min-height:32px !important;font-size:14px !important;padding:0 12px !important}
 html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel #planTripBtn{height:48px !important;min-height:48px !important}
+/* on the route: green */
+html:not(#q1):not(#q2) body #tripPanel .trip-stop.rw-onroute{background:linear-gradient(90deg,#E9F3EC,#F6FAF7 60%,transparent) !important;border-radius:14px;box-shadow:inset 3px 0 0 #1F6B4A}
+html:not(#q1):not(#q2) body #tripPanel .trip-stop .stop-detour.rw-onroute-b{background:#1F6B4A !important;color:#fff !important;display:inline-flex;align-items:center;gap:4px}
+html:not(#q1):not(#q2) body #tripPanel .trip-stop .stop-detour.rw-onroute-b::before{content:"✓";font-size:11px}
+html:not(#q1):not(#q2) body #tripPanel .trip-stop.rw-onroute .avatar{box-shadow:0 0 0 2.5px #1F6B4A !important}
+html.night:not(#q1):not(#q2) body #tripPanel .trip-stop.rw-onroute{background:linear-gradient(90deg,#1d3324,transparent 70%) !important;box-shadow:inset 3px 0 0 #8fd1a8}
+html.night:not(#q1):not(#q2) body #tripPanel .trip-stop .stop-detour.rw-onroute-b{background:#2f6b47 !important}
+/* on the map: off-route labels light, on-route labels green */
+.rw-tlab{background:#FFFDF8 !important;color:#8A6514 !important;border-color:#E2B957 !important}
+.rw-tlab.on{background:#1F6B4A !important;color:#fff !important;border-color:#1F6B4A !important}
+.rw-tlab.on::before{content:"✓ "}
+
+/* ---------- Round 19b: Trip planner, map first (option 3) ---------- */
+/* planned trip: the map fills the screen behind; the trip slides up over it */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)){position:fixed !important;top:58px !important;left:0 !important;right:0 !important;bottom:0 !important;width:auto !important;max-width:none !important;margin:0 !important;z-index:0 !important;border-radius:0 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)) #tripPreviewMap{height:100% !important;max-height:none !important;border-radius:0 !important;border:0 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready .trip-collapsed-line{position:fixed !important;top:68px !important;left:12px !important;right:12px !important;z-index:3 !important;margin:0 !important;border-radius:16px !important;background:#FFFDF8 !important;box-shadow:0 6px 18px rgba(20,40,30,.14) !important;min-height:52px !important;padding-top:6px !important;padding-bottom:6px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid{position:relative !important;z-index:1 !important;margin-top:calc(46vh - 58px) !important;background:#F7F2E6 !important;border-radius:24px 24px 0 0 !important;box-shadow:0 -8px 24px rgba(20,40,30,.16) !important;padding:26px 14px calc(90px + env(safe-area-inset-bottom,0px)) !important;margin-left:-14px !important;margin-right:-14px !important;min-height:60vh}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid::before{content:"";position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:#D6CDB8}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid{background:#101511 !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready .trip-collapsed-line{background:#1c241e !important}
+/* the overlay itself lets the map show through */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay:has(#tripPanel.trip-ready) #tripOverlayBody,html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay:has(#tripPanel.trip-ready) #tripPanel{background:transparent !important;box-shadow:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay:has(#tripPanel.trip-ready) .footer{position:relative;z-index:1;background:#F7F2E6}
+/* map buttons sit below the floating From → To card */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)) .leaflet-top{top:72px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)) #tripExpandBtn{top:80px !important;bottom:auto !important;left:12px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)) .recenter-btn,html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)) .detour-toggle{top:auto !important;bottom:calc(54vh + 10px) !important}
+/* planning: the sheet follows your finger */
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet{transition:top .32s cubic-bezier(.2,.85,.25,1)}
+/* ---------- Round 20 ---------- */
+/* map-first planned trip (map moved out of the list) */
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst{position:fixed !important;top:58px !important;left:0 !important;right:0 !important;bottom:0 !important;width:auto !important;max-width:none !important;margin:0 !important;z-index:0 !important;border-radius:0 !important}
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst #tripPreviewMap:not(.tp-full){height:100% !important;max-height:none !important;border-radius:0 !important;border:0 !important}
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst:has(#tripPreviewMap.tp-full){z-index:600 !important}
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst .leaflet-top{top:72px !important}
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst:not(:has(.tp-full)) #tripExpandBtn{top:132px !important;bottom:auto !important;left:12px !important;right:auto !important}
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst:not(:has(.tp-full)) .recenter-btn{top:auto !important;bottom:calc(56vh + 8px) !important}
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst:not(:has(.tp-full)) .detour-toggle{top:132px !important;bottom:auto !important;right:12px !important;left:auto !important}
+html:not(#q1):not(#q2) body #tripOverlay:has(#tripPanel.trip-ready){background:transparent !important}
+html:not(#q1):not(#q2) body #tripOverlay:has(#tripPanel.trip-ready) #tripOverlayBody,html:not(#q1):not(#q2) body #tripOverlay:has(#tripPanel.trip-ready) #tripPanel{position:relative;background:transparent !important}
+html:not(#q1):not(#q2) body #tripOverlay:has(#tripPanel.trip-ready) .contacts-head{z-index:5 !important}
+/* trip tab: how many are waiting */
+.rw-tripbadge{position:absolute;top:4px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#C8553D;color:#fff;font:700 11px/18px var(--rw-font);text-align:center;box-shadow:0 0 0 2px #FCF8EF;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.rw-tripbadge.on{opacity:1;transform:none}
+html.night .rw-tripbadge{box-shadow:0 0 0 2px #141a15}
+.rw-snack button{white-space:nowrap}
+.rw-duecard .rw-intrip{opacity:.6}
+.rw-duecard .rw-intrip::after{content:"✓ In trip";margin-left:auto;font-size:12px;font-weight:700;color:#1F6B4A;background:#E7F0EA;border-radius:9px;padding:2px 8px}
+/* Who's near me: sort + a small "Within" chip on one line */
+.rw-near-line{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
+.rw-near-line .sort-bar{flex:1;margin:0 !important}
+.rw-near-sel{flex:none;height:34px;border-radius:17px;border:1px solid #E5DCC7;background:#FFFDF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A8279' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center/12px no-repeat;padding:0 28px 0 12px;font:600 13.5px var(--rw-font);color:#14432F;-webkit-appearance:none;appearance:none;cursor:pointer}
+html.night .rw-near-sel{background-color:#1c241e;border-color:#334036;color:#ede8d9}
+/* titles stand alone, centred in the bar */
+.rw-hsub{display:none !important}
+html:not(#q1):not(#q2):not(#q3) body .contacts-head{align-items:center !important;padding-top:0 !important;padding-bottom:0 !important;height:58px !important}
+html:not(#q1):not(#q2):not(#q3) body .rw-chead,html:not(#q1):not(#q2):not(#q3) body #tripOverlay .contacts-head>div:first-child{justify-content:center !important;height:100%}
+/* round "+" buttons: the plus sits exactly in the middle */
+html:not(#q1):not(#q2) body .rw-gchip.rw-gadd,html:not(#q1):not(#q2) body .rw-gchips .rw-gchip:last-child:not(.on),html:not(#q1):not(#q2) body #areaChips .rw-aplus{display:inline-flex !important;align-items:center !important;justify-content:center !important;padding:0 !important;line-height:1 !important;text-align:center}
+/* front page: Learn more */
+.rw-learn{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 auto 14px;background:none;border:0;color:#8A6514;font:600 15px var(--rw-font);cursor:pointer;padding:6px 16px}
+.rw-learn svg{animation:rwLearn 1.6s ease-in-out infinite}
+@keyframes rwLearn{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+html.night .rw-learn{color:#E2B957}
+@media (prefers-reduced-motion:reduce){ .rw-learn svg{animation:none} }
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst{padding:0 !important}
+html:not(#q1):not(#q2) body #tripOverlayBody>#tripPreviewWrap.rw-mapfirst>.map-rel{height:100% !important;position:relative}
+.rw-snack{max-width:calc(100vw - 24px) !important;width:max-content;min-width:min(340px,calc(100vw - 24px))}
+.rw-snack span{flex:1}
+/* map first, done with layers: map at the back, the trip sheet over it */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full)){z-index:-2 !important;padding:0 !important;pointer-events:auto}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(#tripPreviewMap.tp-full))>.map-rel{height:100% !important;position:relative}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid{z-index:auto !important;background:transparent !important;box-shadow:none !important;pointer-events:auto}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid::after{content:"";position:absolute;inset:0;z-index:-1;background:#F7F2E6;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px rgba(20,40,30,.16);pointer-events:none}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid::after{background:#101511}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid::before{z-index:1}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay:has(#tripPanel.trip-ready) #tripOverlayBody,html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay:has(#tripPanel.trip-ready) #tripPanel{pointer-events:none;position:static !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready .trip-collapsed-line{pointer-events:auto}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(.tp-full)) .leaflet-top{top:72px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(.tp-full)) #tripExpandBtn{top:132px !important;bottom:auto !important;left:12px !important;right:auto !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(.tp-full)) .recenter-btn{top:auto !important;bottom:calc(56vh + 8px) !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(.tp-full)) .detour-toggle{top:132px !important;bottom:auto !important;right:12px !important;left:auto !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready>.settings-grid{width:100vw !important;max-width:100vw !important;margin-left:calc(50% - 50vw) !important;margin-right:0 !important;box-sizing:border-box;padding-left:max(14px,calc(50vw - 396px)) !important;padding-right:max(14px,calc(50vw - 396px)) !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(.tp-full)) .detour-toggle{top:192px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel.trip-ready .trip-collapsed-line{transition:opacity .2s,transform .25s}
+html.rw-tsc #tripPanel.trip-ready .trip-collapsed-line{opacity:0 !important;transform:translateY(-10px) !important;pointer-events:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #tripPanel.trip-ready #tripPreviewWrap:not(:has(.tp-full)) .detour-toggle{top:auto !important;bottom:calc(56vh + 60px) !important}
+/* page changes: a longer, springier slide with a little depth */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.46s !important;animation-timing-function:cubic-bezier(.22,1,.36,1) !important}
+@keyframes rwVtOutL{to{transform:translateX(-22%) scale(.96);opacity:0;filter:brightness(.97)}}
+@keyframes rwVtInR{from{transform:translateX(26%) scale(1.01);opacity:0}}
+@keyframes rwVtOutR{to{transform:translateX(22%) scale(.96);opacity:0;filter:brightness(.97)}}
+@keyframes rwVtInL{from{transform:translateX(-26%) scale(1.01);opacity:0}}
+/* the green highlight glides between tabs */
+#tabBar{position:fixed}
+#tabBar .rw-tabglide{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:14px;background:#E7F0EA;transition:transform .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none}
+html.night #tabBar .rw-tabglide{background:#223026}
+#tabBar.rw-glide-on .tab-btn{background:transparent !important;position:relative;z-index:1}
+/* ---------- Round 21: the new tour ---------- */
+.rwt{position:fixed;inset:0;z-index:100060;display:none;opacity:0;transition:opacity .3s ease;font-family:var(--rw-font)}
+.rwt.on{opacity:1}
+.rwt-block{position:fixed;background:transparent}
+.rwt-hole{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(12,22,16,.62);transition:left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),border-radius .3s;pointer-events:none}
+.rwt-hole.none{border-radius:50%}
+.rwt-pulse{position:absolute;inset:-4px;border-radius:22px;border:2px solid #E2B957;animation:rwtPulse 1.8s ease-out infinite}
+.rwt-hole.none .rwt-pulse{display:none}
+@keyframes rwtPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+.rwt-card{position:fixed;left:14px;right:14px;max-width:420px;margin:0 auto;background:#FFFDF8;color:#14211A;border-radius:24px;padding:16px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.28);transition:top .45s cubic-bezier(.22,1,.36,1),bottom .45s cubic-bezier(.22,1,.36,1);outline:none}
+.rwt-card.mid{top:50% !important;transform:translateY(-50%)}
+.rwt-card.in-f>*{animation:rwtIn .42s cubic-bezier(.22,1,.36,1) both}
+.rwt-card.in-b>*{animation:rwtInB .42s cubic-bezier(.22,1,.36,1) both}
+.rwt-card>*:nth-child(2){animation-delay:.04s !important}.rwt-card>*:nth-child(3){animation-delay:.08s !important}.rwt-card>*:nth-child(4){animation-delay:.1s !important}
+@keyframes rwtIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes rwtInB{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.rwt-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rwt-ic{width:36px;height:36px;border-radius:12px;background:#14432F;color:#F3D488;display:flex;align-items:center;justify-content:center;flex:none}
+.rwt-ic svg{width:19px;height:19px}
+.rwt-count{flex:1;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9A8B66}
+.rwt-x{width:32px;height:32px;border-radius:50%;border:0;background:#F1ECE0;color:#55635a;font-size:14px;cursor:pointer}
+.rwt-card h3{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:#14432F}
+.rwt-card p{margin:0;font-size:15px;line-height:1.5;color:#4b5a51}
+.rwt-try{color:#8A6514;font-weight:600}
+.rwt-bar{height:4px;border-radius:2px;background:#EDE5D2;margin:14px 0 12px;overflow:hidden}
+.rwt-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#D9A93F,#1F6B4A);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.rwt-btns{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rwt-btns.col{flex-direction:column;align-items:stretch;margin-top:18px}
+.rwt-btns .main{height:46px;padding:0 26px;border-radius:23px;border:0;background:#14432F;color:#fff;font:600 15.5px var(--rw-font);cursor:pointer}
+.rwt-btns .link{height:40px;padding:0 10px;border:0;background:none;color:#55635a;font:600 15px var(--rw-font);cursor:pointer}
+.rwt-btns .main:active{transform:scale(.97)}
+.rwt-intro{text-align:center;padding:6px 4px 2px}
+.rwt-intro h2{margin:14px 0 6px;font-size:22px;letter-spacing:-.02em;color:#14432F}
+.rwt-art{position:relative;width:120px;height:120px;margin:4px auto 0}
+.rwt-art-pin{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:16px;background:#14432F;box-shadow:0 10px 24px rgba(20,67,47,.3)}
+.rwt-art-pin::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-9px 0 0 -7px;border:3px solid #E2B957;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.rwt-art-r{position:absolute;inset:0;border-radius:50%;border:2px solid #E2B957;animation:rwtRing 2.4s ease-out infinite}
+.rwt-art-r.r2{animation-delay:1.2s}
+@keyframes rwtRing{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.05);opacity:0}}
+.rwt-art-d{position:absolute;width:14px;height:14px;border-radius:50%;background:#1F6B4A;border:2.5px solid #E2B957;animation:rwtDot 2.4s ease-in-out infinite}
+.rwt-art-d.d1{left:6px;top:20px}.rwt-art-d.d2{right:4px;top:38px;animation-delay:.4s}.rwt-art-d.d3{left:30px;bottom:4px;animation-delay:.8s}
+@keyframes rwtDot{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.rwt-check svg{width:64px;height:64px;margin:6px auto 0;display:block}
+.rwt-check circle{stroke-dasharray:151;stroke-dashoffset:151;animation:rwtDraw .7s ease forwards}
+.rwt-check path{stroke-dasharray:40;stroke-dashoffset:40;animation:rwtDraw .45s .55s ease forwards}
+@keyframes rwtDraw{to{stroke-dashoffset:0}}
+html.night .rwt-card{background:#1a221c;color:#ede8d9}
+html.night .rwt-card h3,html.night .rwt-intro h2{color:#ede8d9}
+html.night .rwt-card p{color:#a7ae9c}
+html.night .rwt-x{background:#223026;color:#cfe6d6}
+html.night .rwt-bar{background:#2b362d}
+html.night .rwt-btns .link{color:#a7ae9c}
+@media (prefers-reduced-motion:reduce){ .rwt-hole,.rwt-card{transition:none} .rwt-card>*{animation:none !important} .rwt-pulse,.rwt-art-r,.rwt-art-d{animation:none} }
+.rwt-card:focus,.rwt-card:focus-visible{outline:none !important;box-shadow:0 24px 60px rgba(0,0,0,.28) !important}
+html.night .rw-tlab:not(.on){background:#FFFDF8 !important;color:#7A5A12 !important;border-color:#E2B957 !important}
+html.night #tripPreviewMap .pin-cap,html.night #tripResultMap .pin-cap{color:#F3D488 !important}
+.rw-learn{position:relative;z-index:3}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -12939,7 +13095,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel #planTripB
   function tripToggle(id){
     const c=allContacts().find(x=>x.id===id); const nm=(c&&c.name)||'them';
     if(inTrip(id)){ takeOut(id); replan(); snack('Took '+nm+' out of your trip',()=>{ addTo(id); replan(); refreshCard(); }); }
-    else { addTo(id); replan(); snack('Added '+nm+' to your trip'); }
+    else { addTo(id); replan(); }
     try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){}
   }
   window.rwTripToggle=tripToggle;
@@ -12960,7 +13116,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel #planTripB
         const sh=$id('personSheet'), row=sh&&sh.querySelector('.ps-actions'); if(!row) return r;
         let b=row.querySelector('.rw-ps-addb');
         if(!b){ b=document.createElement('button'); b.type='button'; b.className='ps-btn rw-ps-addb'; row.appendChild(b); }
-        paintAdd(b,id); b.onclick=()=>{ tripToggle(cardId); paintAdd(b,cardId); };
+        paintAdd(b,id); b.onclick=()=>{ (window.rwTripToggle||tripToggle)(cardId); paintAdd(b,cardId); };
         const a=sh.querySelector('.ps-addr'); if(a) a.title='Tap to copy the address';
       }catch(e){}
       return r;
@@ -12969,7 +13125,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel #planTripB
   window.addEventListener('click',e=>{
     const b=e.target.closest&&e.target.closest('[data-add-trip]'); if(!b) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    const id=b.getAttribute('data-add-trip'); tripToggle(id);
+    const id=b.getAttribute('data-add-trip'); (window.rwTripToggle||tripToggle)(id);
     b.textContent=inTrip(id)?'✓ In your trip':'＋ Add to trip'; b.classList.toggle('in',inTrip(id));
   },true);
 
@@ -14303,7 +14459,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripOverlay #tripPanel #planTripB
         sub(th,t); }
     }catch(e){}
   }
-  refresh(); setInterval(refresh,2000);
+  /* (the line under titles is switched off – titles stand on their own) */
 })();
 
 /* Round 17: info page – fewer words, more room, more variety */
@@ -14337,18 +14493,19 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
 (function(){
   if(typeof renderTripResult!=='function') return;
   let last=null;
+  /* changing the order keeps the map exactly where you have it */
   const orig=renderTripResult;
   window.renderTripResult=function(){
-    const was=last; const r=orig.apply(this,arguments);
-    try{
-      const now=JSON.stringify(tripPlanOrder||null);
-      if(was!==null&&now!==was&&tripPlanOrder){ setTimeout(()=>{
-        const pts=(lastTripPts||[]).map(p=>[p.lat,p.lng]); if(pts.length<2) return;
-        if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gTripMap!=='undefined'&&gTripMap&&window.google){ const b=new google.maps.LatLngBounds(); pts.forEach(p=>b.extend({lat:p[0],lng:p[1]})); gTripMap.fitBounds(b,40); }
-        else if(typeof tripPreviewMap!=='undefined'&&tripPreviewMap){ tripPreviewMap.options.zoomSnap=0.25; tripPreviewMap.flyToBounds(pts,{padding:[30,30],duration:.6}); }
-      },120); }
-      last=now;
-    }catch(e){}
+    const was=last; let view=null;
+    try{ const now=JSON.stringify(tripPlanOrder||null);
+      if(was!==null&&now!==was&&tripPlanOrder){
+        if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gTripMap!=='undefined'&&gTripMap) view={g:1,c:gTripMap.getCenter(),z:gTripMap.getZoom()};
+        else if(typeof tripPreviewMap!=='undefined'&&tripPreviewMap) view={c:tripPreviewMap.getCenter(),z:tripPreviewMap.getZoom()};
+      }
+      last=now; }catch(e){}
+    const r=orig.apply(this,arguments);
+    if(view){ const put=()=>{ try{ if(view.g){ gTripMap.setCenter(view.c); gTripMap.setZoom(view.z); } else tripPreviewMap.setView(view.c,view.z,{animate:false}); }catch(e){} };
+      put(); setTimeout(put,60); setTimeout(put,400); }
     return r;
   };
 })();
@@ -14380,6 +14537,250 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
       setTimeout(()=>el.classList.remove('rw-in-f','rw-in-b'),400);
     }
   },true);
+})();
+
+/* Round 19: people right on the route stand out in green, in the list and on the map */
+(function(){
+  const panel=document.getElementById('tripPanel'); if(!panel) return;
+  const mark=()=>panel.querySelectorAll('.trip-stop').forEach(r=>{ const b=r.querySelector('.stop-detour'); const on=!!(b&&/^on route$/i.test(b.textContent.trim()));
+    if(r.classList.contains('rw-onroute')!==on) r.classList.toggle('rw-onroute',on); if(b&&b.classList.contains('rw-onroute-b')!==on) b.classList.toggle('rw-onroute-b',on); });
+  let q=0; new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; mark(); }); }).observe(panel,{childList:true,subtree:true});
+  mark();
+})();
+
+/* Round 19c: trip planner sheet – follows the finger while you drag the handle */
+(function(){
+  const g=document.querySelector('#tripPanel .rw-tgrab'), sh=document.querySelector('#tripPanel .rw-tsheet'); if(!g||!sh) return;
+  let y0=0,on=false;
+  g.addEventListener('pointerdown',e=>{ on=true; y0=e.clientY; sh.style.transition='none'; },true);
+  g.addEventListener('pointermove',e=>{ if(!on) return; const dy=e.clientY-y0; sh.style.transform='translateY('+Math.max(-260,Math.min(260,dy))+'px)'; });
+  const end=()=>{ if(!on) return; on=false; sh.style.transition=''; sh.style.transform=''; };
+  g.addEventListener('pointerup',end); g.addEventListener('pointercancel',end);
+})();
+
+/* Round 20a: planned trip, map first – when the trip is planned, fit the whole route
+   into the part of the map you can see above the list */
+(function(){
+  const panel=document.getElementById('tripPanel'); if(!panel) return;
+  let was=false;
+  function fitAll(){ try{ const pts=(lastTripPts||[]).map(p=>[p.lat,p.lng]); if(pts.length<2) return; const bottom=Math.round(window.innerHeight*0.56);
+    if(typeof mapEngine!=='undefined'&&mapEngine==='google'&&typeof gTripMap!=='undefined'&&gTripMap&&window.google){ google.maps.event.trigger(gTripMap,'resize'); const b=new google.maps.LatLngBounds(); pts.forEach(p=>b.extend({lat:p[0],lng:p[1]})); gTripMap.fitBounds(b,{top:80,left:30,right:30,bottom}); }
+    else if(typeof tripPreviewMap!=='undefined'&&tripPreviewMap){ tripPreviewMap.invalidateSize({pan:false}); tripPreviewMap.options.zoomSnap=0.25; tripPreviewMap.fitBounds(pts,{paddingTopLeft:[30,80],paddingBottomRight:[30,bottom]}); } }catch(e){} }
+  new MutationObserver(()=>{ const r=panel.classList.contains('trip-ready'); if(r&&!was) setTimeout(fitAll,450); was=r; }).observe(panel,{attributes:true,attributeFilter:['class']});
+})();
+
+/* Round 20b: "Add to trip" from anywhere – a clear next step.
+   - a message says who was added and offers "Open trip"
+   - the Trip tab shows how many people are waiting to be planned
+   - a planned trip fits the new person in where it adds the least driving
+   - opening the planner with people waiting starts from where you are */
+(function(){
+  const $=id=>document.getElementById(id);
+  const panel=$('tripPanel'), tab=document.querySelector('#tabBar .tab-btn[data-tab="trip"]');
+  const ready=()=>!!(panel&&panel.classList.contains('trip-ready'));
+  /* a small count on the Trip tab */
+  let badge=null;
+  if(tab){ badge=document.createElement('span'); badge.className='rw-tripbadge'; badge.setAttribute('aria-hidden','true'); tab.style.position='relative'; tab.appendChild(badge); }
+  function paint(){ if(!badge) return; let n=0; try{ n=tripStopIds.size; }catch(e){}
+    const show=n>0&&!ready(); badge.textContent=n; badge.classList.toggle('on',show);
+    if(tab) tab.setAttribute('aria-label','Trip'+(show?', '+n+' '+(n===1?'person':'people')+' waiting to be planned':'')); }
+  setInterval(paint,800); paint();
+  /* fit a new person in at the cheapest spot of a planned trip */
+  function bestSpot(order,id){
+    try{ const c=contacts.find(x=>x.id===id); if(!c||!tripStart) return order.length;
+      const pt=x=>{ const k=contacts.find(y=>y.id===x); return k?{lat:k.lat,lng:k.lng}:null; };
+      const seq=[{lat:tripStart.lat,lng:tripStart.lng}].concat(order.map(pt).filter(Boolean));
+      let best=seq.length-1, cost=Infinity;
+      for(let i=0;i<seq.length;i++){ const a=seq[i], b=seq[i+1];
+        const add=b?haversineMiles(a.lat,a.lng,c.lat,c.lng)+haversineMiles(c.lat,c.lng,b.lat,b.lng)-haversineMiles(a.lat,a.lng,b.lat,b.lng):haversineMiles(a.lat,a.lng,c.lat,c.lng);
+        if(add<cost){ cost=add; best=i; } }
+      return best; }catch(e){ return order.length; }
+  }
+  const openTrip=()=>{ try{ closePersonSheet(); }catch(e){} const t=document.querySelector('#tabBar .tab-btn[data-tab="trip"]'); if(t) t.click(); };
+  /* take over the toggle used by every Add to trip button */
+  const prev=window.rwTripToggle;
+  if(typeof prev==='function'){
+    window.rwTripToggle=function(id){
+      let had=false; try{ had=tripStopIds.has(id); }catch(e){}
+      if(!had&&ready()&&Array.isArray(tripPlanOrder)){
+        /* add it at the best spot instead of the end */
+        try{ tripStopIds.add(id); const o=tripPlanOrder.filter(x=>x!==id); o.splice(bestSpot(o,id),0,id); tripPlanOrder=o; renderTripResult(); }catch(e){}
+      } else prev(id);
+      let has=false; try{ has=tripStopIds.has(id); }catch(e){}
+      const c=(contacts||[]).find(x=>x.id===id), nm=(c&&c.name)||'them';
+      if(has&&!had){
+        let n=0; try{ n=tripStopIds.size; }catch(e){}
+        let msg;
+        if(ready()){ const i=(tripPlanOrder||[]).indexOf(id); msg='Added '+nm+' – stop '+(i+1)+' of '+n; }
+        else msg='Added '+nm+' · '+n+' '+(n===1?'person':'people')+' to plan';
+        showSnack(msg,'Open trip',openTrip);
+      }
+      paint(); return has;
+    };
+  }
+  function showSnack(text,label,fn){
+    let el=document.querySelector('.rw-snack');
+    if(!el){ el=document.createElement('div'); el.className='rw-snack'; el.setAttribute('role','status'); document.body.appendChild(el); }
+    el.innerHTML='<span></span><button type="button"></button>'; el.querySelector('span').textContent=text; const b=el.querySelector('button'); b.textContent=label;
+    b.onclick=()=>{ el.classList.remove('in'); fn(); };
+    requestAnimationFrame(()=>el.classList.add('in'));
+    clearTimeout(showSnack.t); showSnack.t=setTimeout(()=>el.classList.remove('in'),5000);
+  }
+  /* opening the planner with people waiting: start from where you are, and say so */
+  const ov=$('tripOverlay');
+  if(ov) new MutationObserver(()=>{
+    if(!ov.classList.contains('open')||ready()) return;
+    let n=0; try{ n=tripStopIds.size; }catch(e){} if(!n) return;
+    try{ if(!tripStart&&typeof myLoc!=='undefined'&&myLoc){ tripStart={lat:myLoc.lat,lng:myLoc.lng,label:'Current location'}; const a=$('tripStartAddr'); if(a&&!a.value) a.value='Current location'; renderTripPlanner(); } }catch(e){}
+  }).observe(ov,{attributes:true,attributeFilter:['class']});
+  /* the due list on the map page shows who is already in the trip */
+  setInterval(()=>{ document.querySelectorAll('.rw-duecard [data-cid], .rw-duecard [data-id]').forEach(r=>{ const id=r.getAttribute('data-cid')||r.getAttribute('data-id'); let on=false; try{ on=tripStopIds.has(id); }catch(e){} r.classList.toggle('rw-intrip',on); }); },900);
+})();
+
+/* Round 20c: Who's near me – the distance choice is one small chip ("Within 2 mi ▾") */
+(function(){
+  const row=document.querySelector('.rw-near-r'); if(!row) return;
+  const opts=[...row.querySelectorAll('button[data-mi]')];
+  const sel=document.createElement('select'); sel.className='rw-near-sel'; sel.setAttribute('aria-label','Show people within');
+  opts.forEach(b=>{ const o=document.createElement('option'); o.value=b.dataset.mi; o.textContent=b.dataset.mi==='9999'?'Everyone':'Within '+b.textContent; sel.appendChild(o); });
+  const sync=()=>{ const on=row.querySelector('button.on'); if(on) sel.value=on.dataset.mi; };
+  sel.addEventListener('change',()=>{ const b=row.querySelector('button[data-mi="'+sel.value+'"]'); if(b) b.click(); sync(); });
+  const bar=document.querySelector('#nearSheet .sort-bar');
+  const holder=document.createElement('div'); holder.className='rw-near-line'; holder.appendChild(sel);
+  if(bar){ bar.parentNode.insertBefore(holder,bar); holder.insertBefore(bar,sel); } else row.parentNode.insertBefore(holder,row);
+  row.style.display='none'; new MutationObserver(sync).observe(row,{attributes:true,subtree:true,attributeFilter:['class']}); sync();
+})();
+
+/* Round 20d: front page – "Learn more" with a gently moving arrow opens the info page */
+(function(){
+  const W=document.getElementById('welcomeScreen'); if(!W||W.querySelector('.rw-learn')) return;
+  const b=document.createElement('button'); b.type='button'; b.className='rw-learn';
+  b.innerHTML='<span>Learn more</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const login=[...W.querySelectorAll('button')].find(x=>/^Log in$/.test(x.textContent.trim()));
+  const box=login&&login.parentNode; if(box) box.parentNode.insertBefore(b,box); else W.appendChild(b);
+  b.addEventListener('click',()=>{ if(window.rwOpenAbout) window.rwOpenAbout(); });
+  const old=W.querySelector('.rwa-open'); if(old) old.style.display='none';
+})();
+/* the floating From → To card steps aside once the trip sheet is pulled up over it */
+(function(){ const ov=document.getElementById('tripOverlay'); if(!ov) return; ov.addEventListener('scroll',()=>document.documentElement.classList.toggle('rw-tsc',ov.scrollTop>window.innerHeight*0.3),{passive:true}); })();
+
+/* Round 20e: the tab highlight glides to the tab you pick */
+(function(){
+  const bar=document.getElementById('tabBar'); if(!bar) return;
+  const g=document.createElement('span'); g.className='rw-tabglide'; g.setAttribute('aria-hidden','true'); bar.insertBefore(g,bar.firstChild);
+  bar.classList.add('rw-glide-on');
+  function move(){ const a=bar.querySelector('.tab-btn.active'); if(!a||!a.offsetWidth){ g.style.opacity='0'; return; } g.style.opacity='1';
+    const br=bar.getBoundingClientRect(), r=a.getBoundingClientRect(); const w=Math.min(r.width-12,120); g.style.width=w+'px'; g.style.transform='translateX('+Math.round(r.left-br.left+(r.width-w)/2)+'px)'; }
+  new MutationObserver(move).observe(bar,{attributes:true,subtree:true,attributeFilter:['class']});
+  window.addEventListener('resize',move); setTimeout(move,300); move();
+})();
+
+/* ==========================================================
+   Round 21: a new tour – a soft spotlight glides from one part of the
+   app to the next, with a clean card, a progress line, swipe or tap to
+   move on, and "try it" steps you can tap for real.
+   ========================================================== */
+(function(){
+  const steps=[
+    {intro:true},
+    {hi:'#map', t:'Your people, on a map', x:'Everyone you visit is a pin. Tap a pin to call, send a WhatsApp or get directions.', ic:'pin'},
+    {hi:'#areaChips', t:'Just one area', x:'Show only Crown Heights, Flatbush or your own groups. Hold an area to change it.', ic:'layers'},
+    {hi:'#openNearBtn', t:'Who’s near me', x:'See who is close to where you are right now.', ic:'near', tryit:true},
+    {hi:'#startDrivingTop', t:'Driving mode', x:'Start driving and the app quietly tells you when you pass someone to visit.', ic:'car'},
+    {hi:'#tabBar .tab-btn[data-tab="trip"]', t:'Plan a trip', x:'Pick who to visit – it finds the best order, with arrival times.', ic:'route'},
+    {hi:'#tabBar .tab-btn[data-tab="contacts"]', t:'All your contacts', x:'Add people one by one, or bring them in from your phone.', ic:'people'},
+    {hi:'#aiTopBtn', t:'Ask for help', x:'Any question about the app – ask in plain words.', ic:'spark'},
+    {hi:'#menuBtnTop', t:'The menu', x:'Settings, your account and more. You can also swipe in from the left edge.', ic:'menu'},
+    {done:true}
+  ];
+  const I={
+    pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+    layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+    near:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',
+    car:'<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/>',
+    route:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/>',
+    people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.7c2.6.1 4.4 1.9 5 4.6"/>',
+    spark:'<path d="M12 3c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5C9.1 10 11.5 7.6 12 3z"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'
+  };
+  const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
+  let root=null, i=0, tryHandler=null;
+  function build(){
+    root=document.createElement('div'); root.className='rwt'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','App tour');
+    root.innerHTML='<div class="rwt-block t"></div><div class="rwt-block b"></div><div class="rwt-block l"></div><div class="rwt-block r"></div><div class="rwt-hole"><span class="rwt-pulse"></span></div><div class="rwt-card" tabindex="-1"></div>';
+    document.body.appendChild(root);
+    root.querySelectorAll('.rwt-block').forEach(b=>b.addEventListener('click',()=>{ root.querySelector('.rwt-card').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260}); }));
+    /* swipe the card to move on */
+    const card=root.querySelector('.rwt-card'); let x0=null;
+    card.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
+    card.addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(dx<-50) next(); else if(dx>50) back(); },{passive:true});
+    root.addEventListener('keydown',e=>{ if(e.key==='Escape') end(); if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') back(); });
+    window.addEventListener('resize',()=>{ if(root&&root.classList.contains('on')) place(); });
+  }
+  function target(){ const s=steps[i]; if(!s||!s.hi) return null; const el=document.querySelector(s.hi); if(!el) return null; const r=el.getBoundingClientRect(); return r.width&&r.height?{el,r}:null; }
+  function place(){
+    const s=steps[i], hole=root.querySelector('.rwt-hole'), card=root.querySelector('.rwt-card');
+    const vw=innerWidth, vh=innerHeight, t=target();
+    const B={t:root.querySelector('.rwt-block.t'),b:root.querySelector('.rwt-block.b'),l:root.querySelector('.rwt-block.l'),r:root.querySelector('.rwt-block.r')};
+    if(!t){ hole.classList.add('none'); Object.assign(hole.style,{left:vw/2+'px',top:vh/2+'px',width:'0px',height:'0px'});
+      Object.assign(B.t.style,{left:0,top:0,width:vw+'px',height:vh+'px'}); ['b','l','r'].forEach(k=>B[k].style.display='none'); B.t.style.display='block';
+      card.classList.add('mid'); card.style.top=''; card.style.bottom=''; return; }
+    hole.classList.remove('none'); card.classList.remove('mid');
+    const p=8, r=t.r, x1=Math.max(4,r.left-p), y1=Math.max(4,r.top-p), x2=Math.min(vw-4,r.right+p), y2=Math.min(vh-4,r.bottom+p);
+    Object.assign(hole.style,{left:x1+'px',top:y1+'px',width:(x2-x1)+'px',height:(y2-y1)+'px'});
+    ['t','b','l','r'].forEach(k=>B[k].style.display='block');
+    Object.assign(B.t.style,{left:0,top:0,width:vw+'px',height:y1+'px'});
+    Object.assign(B.b.style,{left:0,top:y2+'px',width:vw+'px',height:Math.max(0,vh-y2)+'px'});
+    Object.assign(B.l.style,{left:0,top:y1+'px',width:x1+'px',height:(y2-y1)+'px'});
+    Object.assign(B.r.style,{left:x2+'px',top:y1+'px',width:Math.max(0,vw-x2)+'px',height:(y2-y1)+'px'});
+    /* card goes where there is more room */
+    const ch=card.offsetHeight||200, below=vh-y2, above=y1;
+    if(below>=ch+24||below>=above){ card.style.top=Math.min(vh-ch-12,y2+14)+'px'; card.style.bottom='auto'; }
+    else { card.style.top=Math.max(12,y1-ch-14)+'px'; card.style.bottom='auto'; }
+    /* the map is huge – keep the card at the bottom for it */
+    if(s.hi==='#map'){ card.style.top='auto'; card.style.bottom='calc(16px + env(safe-area-inset-bottom,0px))'; }
+  }
+  function render(dir){
+    const s=steps[i], card=root.querySelector('.rwt-card');
+    if(tryHandler){ tryHandler.el.removeEventListener('click',tryHandler.fn,true); tryHandler=null; }
+    const total=steps.length-2, n=i;
+    let html='';
+    if(s.intro){
+      html='<div class="rwt-intro"><div class="rwt-art" aria-hidden="true"><span class="rwt-art-pin"></span><span class="rwt-art-r r1"></span><span class="rwt-art-r r2"></span><span class="rwt-art-d d1"></span><span class="rwt-art-d d2"></span><span class="rwt-art-d d3"></span></div>'+
+        '<h2>Welcome to The Rebbe’s Waze</h2><p>A one-minute look around. Tap Next, or swipe the card.</p>'+
+        '<div class="rwt-btns col"><button type="button" class="rwt-next main">Start the tour</button><button type="button" class="rwt-end link">Not now</button></div></div>';
+    } else if(s.done){
+      html='<div class="rwt-intro"><div class="rwt-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#1F6B4A" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="#1F6B4A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
+        '<h2>You’re all set</h2><p>Take this tour again any time from the menu.</p>'+
+        '<div class="rwt-btns col"><button type="button" class="rwt-end main">Start using the app</button></div></div>';
+    } else {
+      html='<div class="rwt-top"><span class="rwt-ic">'+svg(s.ic)+'</span><span class="rwt-count">'+n+' of '+total+'</span><button type="button" class="rwt-x rwt-end" aria-label="End the tour">✕</button></div>'+
+        '<h3>'+s.t+'</h3><p>'+s.x+(s.tryit?'<span class="rwt-try"> Try it – tap the highlighted button.</span>':'')+'</p>'+
+        '<div class="rwt-bar"><i style="width:'+Math.round(n/total*100)+'%"></i></div>'+
+        '<div class="rwt-btns"><button type="button" class="rwt-back link">Back</button><button type="button" class="rwt-next main">'+(n===total?'Finish':'Next')+'</button></div>';
+    }
+    card.classList.remove('in-f','in-b'); card.innerHTML=html; void card.offsetWidth; card.classList.add(dir<0?'in-b':'in-f');
+    card.querySelectorAll('.rwt-next').forEach(b=>b.onclick=next); card.querySelectorAll('.rwt-back').forEach(b=>b.onclick=back); card.querySelectorAll('.rwt-end').forEach(b=>b.onclick=end);
+    const t=target(); if(t){ try{ t.el.scrollIntoView({block:'nearest'}); }catch(e){} }
+    requestAnimationFrame(()=>{ place(); requestAnimationFrame(place); });
+    /* "try it": tapping the real button moves the tour on */
+    if(s.tryit&&t){ const fn=()=>{ setTimeout(()=>{ try{ if(typeof closeNearPage==='function') closeNearPage(); }catch(e){} next(); },900); }; t.el.addEventListener('click',fn,true); tryHandler={el:t.el,fn}; }
+    if(!matchMedia('(hover:none)').matches) setTimeout(()=>{ const f=card.querySelector('.main')||card; try{ f.focus({preventScroll:true}); }catch(e){} },80);
+  }
+  function next(){ if(i<steps.length-1){ i++; render(1); } else end(); }
+  function back(){ if(i>0){ i--; render(-1); } }
+  function end(){ if(!root) return; if(tryHandler){ tryHandler.el.removeEventListener('click',tryHandler.fn,true); tryHandler=null; } root.classList.remove('on'); setTimeout(()=>{ if(root) root.style.display='none'; },300); try{ localStorage.setItem('rg_tour_seen','1'); }catch(e){} }
+  function start(){
+    try{ closeSidePanel(); }catch(e){} try{ closeSiblingPages('none'); }catch(e){} try{ if(typeof closeNearPage==='function') closeNearPage(); }catch(e){}
+    try{ localStorage.setItem('rg_tour_seen','1'); }catch(e){}
+    if(!root) build(); root.style.display='block'; i=0; requestAnimationFrame(()=>root.classList.add('on')); render(1);
+  }
+  window.startTour=start; window.rwStartTour=start;
+  /* the old menu button and first-time offer use the new tour */
+  const tb=document.getElementById('drawerTourBtn'); if(tb){ const c=tb.cloneNode(true); tb.parentNode.replaceChild(c,tb); c.addEventListener('click',start); }
+  const oy=document.getElementById('tourOfferYes'); if(oy){ const c=oy.cloneNode(true); oy.parentNode.replaceChild(c,oy); c.addEventListener('click',()=>{ const o=document.getElementById('tourOffer'); if(o) o.style.display='none'; start(); }); }
+  /* menu rows built from the old button still reach the new tour */
+  document.addEventListener('click',e=>{ const r=e.target.closest&&e.target.closest('.rw-mrow'); if(r&&/^Tour\b|Take the tour|App tour/i.test((r.textContent||'').trim())){ e.preventDefault(); e.stopImmediatePropagation(); start(); } },true);
 })();
 </script>
 </body>
