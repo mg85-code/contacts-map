@@ -11003,13 +11003,14 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     const end=(save)=>{
       grip.removeEventListener('pointermove',move); grip.removeEventListener('pointerup',up); grip.removeEventListener('pointercancel',cancel);
       document.removeEventListener('touchmove',block);
-      wrap.style.transform=''; wrap.style.zIndex=''; row.classList.remove('dragging');
+      wrap.style.transition='transform .2s cubic-bezier(.2,.85,.25,1)'; wrap.style.transform=''; row.classList.remove('dragging');
+      setTimeout(()=>{ wrap.style.transition=''; wrap.style.zIndex=''; },220);
       if(!save) return;
       const order=[...list.querySelectorAll('.trip-result-item[data-cid]')].map(r=>r.getAttribute('data-cid'));
       if(order.join(',')===before) return;
       tripPlanOrder=order;
-      try{ renderTripRouteCard(); }catch(err){}
-      try{ renderTripResult(); }catch(err){}
+      setTimeout(()=>{ try{ renderTripRouteCard(); }catch(err){}
+      try{ renderTripResult(); }catch(err){} },210);
       toast('Order saved - the route and times follow your order');
     };
     const up=()=>end(true), cancel=()=>end(false);
@@ -11481,7 +11482,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
   /* ---------------- Planned trip: clear Waze / Google Maps buttons ---------------- */
   (function navButtons(){
     const tr=document.getElementById('tripResult'); if(!tr) return;
-    const fix=()=>{ tr.querySelectorAll('.navtile').forEach(a=>{ if(a.dataset.rw) return; a.dataset.rw='1'; const sp=a.querySelector('span'); if(sp){ sp.textContent=a.classList.contains('nt-wz')?'Open in Waze':'Open in Google Maps'; } }); };
+    const fix=()=>{ tr.querySelectorAll('.navtile').forEach(a=>{ if(a.dataset.rw) return; a.dataset.rw='1'; const sp=a.querySelector('span'); if(sp){ sp.textContent=a.classList.contains('nt-wz')?'Waze':'Google Maps'; } }); };
     new MutationObserver(fix).observe(tr,{childList:true,subtree:true}); fix();
   })();
 })();
@@ -13115,10 +13116,11 @@ html.night .rw-dpop-own{background:#223026;color:#ede8d9}
 html.night .rw-dpop-own input{background:#141a15 !important;border-color:#334036 !important;color:#ede8d9 !important}
 html.night .rw-dpop-done{background:#2f8a60}
 /* ---------- From / To: no empty column on the left ---------- */
-html:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto{padding:8px !important}
-html:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn{left:13px !important;right:auto !important;top:50% !important;bottom:auto !important;transform:translateY(-50%) !important;width:28px !important;height:28px !important;min-width:28px;padding:0 !important;border-radius:50% !important;background:#FFFDF8 !important;border:1.5px solid #E3D9C2 !important;box-shadow:0 2px 8px rgba(20,40,30,.14) !important;color:#1F6B4A !important;z-index:3;display:flex !important;align-items:center;justify-content:center}
-html:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn svg{width:14px !important;height:14px !important}
-html.night:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn{background:#1c241e !important;border-color:#334036 !important;color:#E2B957 !important}
+html:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto{padding:8px 38px 8px 8px !important}
+html:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn:active{background:rgba(31,107,74,.1) !important}
+html:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn{left:auto !important;right:4px !important;top:50% !important;bottom:auto !important;transform:translateY(-50%) !important;width:32px !important;height:44px !important;min-width:32px;padding:0 !important;border-radius:10px !important;background:transparent !important;border:0 !important;box-shadow:none !important;color:#1F6B4A !important;z-index:3;display:flex !important;align-items:center;justify-content:center}
+html:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn svg{width:20px !important;height:20px !important;stroke-width:2.2}
+html.night:not(#r7):not(#q1):not(#q2):not(#q3) body #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-fromto>#tripSwapBtn{background:transparent !important;color:#E2B957 !important}
 html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel .trip-stop.rw-onroute{padding-left:9px !important;padding-right:6px !important;border-radius:14px !important;margin-left:0 !important;margin-right:0 !important}
 html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel .trip-stop.rw-onroute .avatar{box-shadow:0 0 0 2px #1F6B4A !important;flex:none}
 /* map app choice: four options as a neat 2 × 2 grid */
@@ -13150,6 +13152,76 @@ html.night .rw-tip-x{color:#a7ae9c}
 html.night .rw-tip-more,html.night .rw-tip-x2{background:#243028;color:#cfe6d6}
 html.night .rw-tip-ok{background:#2f8a60}
 @media (prefers-reduced-motion:reduce){ .rw-tip,.rw-tip-ic{transition:none;animation:none !important} }
+/* round 27: bigger, easier handles on the trip sheets */
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tgrab{height:34px !important;touch-action:none !important}
+html.rw-tsh .rw-tgrab2{height:36px !important;bottom:calc(var(--rw-tsh-b,64px) + var(--rw-tsh-h,70vh) - 36px) !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #tripPanel.trip-ready>.settings-grid{padding-top:32px !important}
+/* round 27: a solid strip behind the planned-trip handle */
+html.rw-tsh .rw-tgrab2{background:#F7F2E6;border-radius:24px 24px 0 0}
+html.night.rw-tsh .rw-tgrab2{background:#101511}
+/* stop cards a little shorter, same neat layout */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .rw-rowfoot{gap:6px 8px !important;margin-top:6px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .rw-rowfoot>.rw-tvisit{height:36px !important;min-height:36px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .rw-rowfoot>.trip-vt{height:32px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .rw-rowfoot>.trip-btns>*{width:32px !important;height:32px !important;min-width:32px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #tripResult .trip-stop.rw-stopcard,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #tripResult .stop-card{padding-top:10px !important;padding-bottom:10px !important}
+/* driving bar: the green dot's glow is no longer cut off; bigger handle */
+html:not(#q1):not(#q2) body #drivingOverlay .rw-dbar-t{overflow:visible !important;padding-left:5px;min-width:0}
+html:not(#q1):not(#q2) body #drivingOverlay .rw-dbar-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+html:not(#q1):not(#q2) body #drivingOverlay .rw-dgrab{height:32px !important;cursor:grab}
+html:not(#q1):not(#q2) body #drivingOverlay .rw-dbar{cursor:grab}
+.rw-snack.rw-snack-solo{justify-content:center;text-align:center}
+/* round 27: one Ask button, the same on every page, with an even outline all round */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #aiTopBtn,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .ai-top{background:#FBF1D9 !important;border:1px solid #EAD7A4 !important;box-shadow:none !important;background-image:none !important;box-sizing:border-box}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #aiTopBtn,html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .ai-top{background:#2a2a1e !important;border-color:#4a4430 !important}
+/* ---------- Round 27: contact page, calmer ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-hero{padding-bottom:14px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-lastv{font-size:13.5px !important;margin-top:2px !important}
+/* group: a small soft pill */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-gbtn{height:28px !important;min-height:28px !important;padding:0 11px !important;margin-top:8px !important;border-radius:14px !important;font:600 13px var(--rw-font) !important;gap:5px !important;background:#EEF4EF !important;border:1px solid #D3E4D8 !important;color:#1F5B3F !important;box-shadow:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-gbtn svg{width:13px !important;height:13px !important}
+/* address: smaller text, a slimmer box */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-mapcard{margin-top:4px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-addr-zone{min-height:0 !important;padding:7px 8px 7px 12px !important;font-size:14px !important;border-radius:14px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-addr-zone svg{width:16px !important;height:16px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-addr-zone>div>div{font-size:14px !important;line-height:1.3 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-addr-zone .copy-addr-btn{width:28px !important;height:28px !important;min-width:28px}
+/* nearby: a little shorter */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-nearby-btn{min-height:0 !important;padding:6px 12px 6px 8px !important;border-radius:14px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-nb-ic{width:28px !important;height:28px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-nb-t{font-size:15px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-nb-n{font-size:13px !important}
+/* Call · WhatsApp · Directions: icons only, centred, Notes lives in its card below */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-actions{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-actions .rw-act-notes{display:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-actions .rw-act{height:46px !important;min-height:46px !important;padding:0 !important;display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:center !important;gap:0 !important;border-radius:15px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-actions .rw-act>span:not(.rw-ic){position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-actions .rw-act .rw-ic{display:flex !important;align-items:center !important;justify-content:center !important;margin:0 !important;width:24px !important;height:24px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-actions .rw-act .rw-ic svg{display:block;width:23px !important;height:23px !important}
+/* Mark as visited and Plan the next visit: a touch slimmer */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-visit-btn{height:42px !important;min-height:42px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-next{padding:9px 14px !important}
+/* overdue: soft red, clear but kind */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-next.rw-next-over{background:#FDF0EE !important;border-color:#F3C9C2 !important;color:#A3271C !important;font-weight:600}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-next.rw-next-over .rw-next-go{color:#D59A91 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-next.rw-next-over .rw-next-ic{filter:none}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-next.rw-next-over{background:#3a2220 !important;border-color:#5c312c !important;color:#F2A69C !important}
+.rw-lastline.rw-over{color:#B03A2E !important;font-weight:600}
+html.night .rw-lastline.rw-over{color:#F2A69C !important}
+/* empty Notes and Visits: one short line each */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .cv-notes-card.rw-empty{display:flex !important;flex-direction:row !important;align-items:center !important;gap:8px;min-height:0 !important;padding:11px 14px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .cv-notes-card.rw-empty .note-box-label{flex:1;margin:0 !important;font-size:15px !important;color:#14211A !important;text-transform:none !important;letter-spacing:0 !important;font-weight:600 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .cv-notes-card.rw-empty .cvn-empty{display:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .cv-notes-card.rw-empty .cvn-open{margin:0 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-visits.rw-empty{display:flex !important;align-items:center !important;justify-content:space-between;padding:11px 14px !important;min-height:0 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-visits.rw-empty .rw-visits-h{margin:0 !important;font-size:15px !important;color:#14211A !important;text-transform:none !important;letter-spacing:0 !important;font-weight:600 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-visits.rw-empty>p{margin:0 !important;font-size:14px !important;color:#8a958d !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .cv-notes-card.rw-empty .note-box-label,html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-visits.rw-empty .rw-visits-h{color:#ede8d9 !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4) body #contactViewBody .rw-gbtn{background:#1f2c23 !important;border-color:#2f4335 !important;color:#9fd2b4 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-actions .rw-act.rw-act-notes{display:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-addr-zone{padding-left:38px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .cv-notes-card.rw-empty .note-box-label{text-align:left !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-addr-zone>div{display:flex !important;align-items:center !important;min-height:30px}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -14100,7 +14172,8 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
     /* normal size: down to the last button (Start driving, or a welcome / due card) */
     let lastB=0; ['rw-start','openNearBtn','startDrivingTop','rw-duecard','tripMapActions'].forEach(k=>{ const e=document.getElementById(k)||inner.querySelector(':scope>.'+k); if(e&&e.offsetHeight) lastB=Math.max(lastB,e.offsetTop+e.offsetHeight); });
     const natural=Math.min(full,Math.max(mini+40,grab.offsetHeight+lastB+14));
-    return {mini, peek:Math.min(natural,Math.round(avail*0.62)), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
+    const sd=document.getElementById('startDrivingTop'); const must=sd&&sd.offsetHeight?grab.offsetHeight+sd.offsetTop+sd.offsetHeight+18:0;
+    return {mini, peek:Math.min(full,Math.max(must,Math.min(natural,Math.round(avail*0.62)))), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
   }
   function place(v,anim){
     vis=v;
@@ -14189,6 +14262,9 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
   if(as) new MutationObserver(lock).observe(as,{attributes:true,attributeFilter:['style','class']});
   lock();
   setTimeout(()=>snapTo('peek',false),50); setTimeout(()=>snapTo(state,false),900);
+  /* once fonts and contacts have settled, make sure both buttons are fully in view */
+  const settle=()=>{ if(!mode&&state==='peek') snapTo('peek'); };
+  [1800,3500,6000].forEach(t=>setTimeout(settle,t)); try{ document.fonts&&document.fonts.ready.then(()=>setTimeout(settle,50)); }catch(e){}
 })();
 
 /* Round 13b: Continue with Google – on the Log in and Create account screens.
@@ -14630,9 +14706,12 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
         else if(typeof tripPreviewMap!=='undefined'&&tripPreviewMap) view={c:tripPreviewMap.getCenter(),z:tripPreviewMap.getZoom()};
       }
       last=now; }catch(e){}
+    /* a new order: the map does not move at all – no zoom out, no blink,
+       also when the road route arrives a moment later */
+    if(view){ window.__noFit=true; clearTimeout(window.__rwNoFitT); window.__rwNoFitT=setTimeout(()=>{ window.__noFit=false; },6000); }
     const r=orig.apply(this,arguments);
-    if(view){ const put=()=>{ try{ if(view.g){ gTripMap.setCenter(view.c); gTripMap.setZoom(view.z); } else tripPreviewMap.setView(view.c,view.z,{animate:false}); }catch(e){} };
-      put(); setTimeout(put,60); setTimeout(put,400); }
+    if(view){ const put=()=>{ try{ if(view.g){ const c=gTripMap.getCenter(); if(gTripMap.getZoom()!==view.z||Math.abs(c.lat()-view.c.lat())>1e-6) { gTripMap.setCenter(view.c); gTripMap.setZoom(view.z); } } else { const c=tripPreviewMap.getCenter(); if(tripPreviewMap.getZoom()!==view.z||c.distanceTo(view.c)>1) tripPreviewMap.setView(view.c,view.z,{animate:false}); } }catch(e){} };
+      put(); setTimeout(put,400); }
     return r;
   };
 })();
@@ -14675,14 +14754,43 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   mark();
 })();
 
-/* Round 19c: trip planner sheet – follows the finger while you drag the handle */
+/* Round 19c (redone in round 27): trip planner sheet.
+   Drag the handle and the top edge follows your finger – the bottom stays put,
+   so the map never peeks out underneath. Let go and it stays right there.
+   Scrolling the list inside never moves the sheet. */
 (function(){
-  const g=document.querySelector('#tripPanel .rw-tgrab'), sh=document.querySelector('#tripPanel .rw-tsheet'); if(!g||!sh) return;
-  let y0=0,on=false;
-  g.addEventListener('pointerdown',e=>{ on=true; y0=e.clientY; sh.style.transition='none'; },true);
-  g.addEventListener('pointermove',e=>{ if(!on) return; const dy=e.clientY-y0; sh.style.transform='translateY('+Math.max(-260,Math.min(260,dy))+'px)'; });
-  const end=()=>{ if(!on) return; on=false; sh.style.transition=''; sh.style.transform=''; };
-  g.addEventListener('pointerup',end); g.addEventListener('pointercancel',end);
+  const ov=document.getElementById('tripOverlay'), panel=document.getElementById('tripPanel');
+  const g=document.querySelector('#tripPanel .rw-tgrab'), sh=document.querySelector('#tripPanel .rw-tsheet'); if(!g||!sh||!ov) return;
+  let top=null;                        /* where you left it (px from the top) */
+  const live=()=>ov.classList.contains('rw-plana')&&!panel.classList.contains('trip-ready');
+  function limits(){
+    const ft=ov.querySelector('.rw-fromto'); const hi=ft&&ft.offsetHeight?ft.getBoundingClientRect().bottom+10:140;
+    const bar=document.getElementById('tabBar'); const tb=bar?bar.getBoundingClientRect().height:72;
+    const lo=innerHeight-tb-130;       /* small: the handle and the first lines */
+    return {hi:Math.round(hi),lo:Math.round(Math.max(hi+60,lo))};
+  }
+  function setTop(v,anim){
+    const L=limits(); v=Math.max(L.hi,Math.min(L.lo,v)); top=v;
+    sh.style.setProperty('transition',anim?'top .3s cubic-bezier(.2,.85,.25,1)':'none','important');
+    sh.style.setProperty('top',v+'px','important');
+  }
+  function clear(){ top=null; sh.style.removeProperty('top'); sh.style.removeProperty('transition'); }
+  window.rwPlanSheetTop=()=>sh.getBoundingClientRect().top;
+  window.rwPlanSheetSet=v=>setTop(v,true);
+  let y0=0, t0=0, drag=false, moved=false;
+  g.addEventListener('pointerdown',e=>{ if(!live()) return; e.stopImmediatePropagation(); drag=true; moved=false; y0=e.clientY; t0=sh.getBoundingClientRect().top; try{ g.setPointerCapture(e.pointerId); }catch(_){} },true);
+  g.addEventListener('pointermove',e=>{ if(!drag) return; e.stopImmediatePropagation(); const dy=e.clientY-y0; if(!moved&&Math.abs(dy)<4) return; moved=true; setTop(t0+dy,false); },true);
+  const end=e=>{ if(!drag) return; e.stopImmediatePropagation(); drag=false;
+    if(!moved){ const L=limits(), cur=sh.getBoundingClientRect().top, mid=Math.round((L.hi+L.lo)/2);
+      /* a tap: small or middle → tall, tall → middle */
+      setTop(cur-L.hi<20?mid:L.hi,true); }
+    else sh.style.setProperty('transition','none','important'); };
+  g.addEventListener('pointerup',end,true); g.addEventListener('pointercancel',end,true);
+  g.addEventListener('click',e=>e.stopImmediatePropagation(),true);
+  /* fresh each time the planner opens */
+  new MutationObserver(()=>{ if(!ov.classList.contains('open')) clear(); }).observe(ov,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{ if(panel.classList.contains('trip-ready')) clear(); }).observe(panel,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',()=>{ if(top!=null&&live()) setTop(top,false); });
 })();
 
 /* Round 20a: planned trip, map first – when the trip is planned, fit the whole route
@@ -14740,7 +14848,9 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
         let msg;
         if(ready()){ const i=(tripPlanOrder||[]).indexOf(id); msg='Added '+nm+' – stop '+(i+1)+' of '+n; }
         else msg='Added '+nm+' · '+n+' '+(n===1?'person':'people')+' to plan';
-        showSnack(msg,'Open trip',openTrip);
+        /* already in the trip planner: no need for an Open trip button */
+        const inTrip=!!document.querySelector('#tripOverlay.open');
+        showSnack(msg,inTrip?null:'Open trip',openTrip);
       }
       paint(); return has;
     };
@@ -14748,10 +14858,10 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   function showSnack(text,label,fn){
     let el=document.querySelector('.rw-snack');
     if(!el){ el=document.createElement('div'); el.className='rw-snack'; el.setAttribute('role','status'); document.body.appendChild(el); }
-    el.innerHTML='<span></span><button type="button"></button>'; el.querySelector('span').textContent=text; const b=el.querySelector('button'); b.textContent=label;
-    b.onclick=()=>{ el.classList.remove('in'); fn(); };
+    el.innerHTML='<span></span>'+(label?'<button type="button"></button>':''); el.querySelector('span').textContent=text; el.classList.toggle('rw-snack-solo',!label);
+    const b=el.querySelector('button'); if(b){ b.textContent=label; b.onclick=()=>{ el.classList.remove('in'); fn(); }; }
     requestAnimationFrame(()=>el.classList.add('in'));
-    clearTimeout(showSnack.t); showSnack.t=setTimeout(()=>el.classList.remove('in'),5000);
+    clearTimeout(showSnack.t); showSnack.t=setTimeout(()=>el.classList.remove('in'),label?5000:2600);
   }
   /* opening the planner with people waiting: start from where you are, and say so */
   const ov=$('tripOverlay');
@@ -14967,9 +15077,9 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     html.style.setProperty('--rw-tsh-vis',Math.round(v)+'px'); window.__rwTSheetVis=v;
   }
   function snapTo(name,anim){
-    if(!on) return; measure(); const s=snaps(); state=name; const v=s[name];
+    if(!on) return; measure(); const s=snaps(); if(name==='free'){ freeAt(Math.max(s.mini,Math.min(s.full,vis))); return; } state=name; const v=s[name];
     place(v,anim!==false);
-    const g=grid(); if(g){ g.style.paddingBottom='calc('+Math.max(24,H-v+24)+'px + env(safe-area-inset-bottom,0px))'; if(name!=='full'&&anim!==false) g.scrollTo({top:0,behavior:'smooth'}); }
+    const g=grid(); if(g){ g.style.setProperty('padding-bottom','calc('+Math.max(24,H-v+24)+'px + env(safe-area-inset-bottom,0px))','important'); if(name!=='full'&&anim!==false) g.scrollTo({top:0,behavior:'smooth'}); }
     html.classList.toggle('rw-tsc',name==='full');
   }
   window.rwTripSheet=snapTo; window.rwTripSheetInfo=()=>({on,state,vis,H,snaps:snaps()});
@@ -14992,7 +15102,7 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     if(on) liftMap(); else dropMap();
     const g=grid();
     if(on){ ov.scrollTop=0; [0,120,450,900].forEach(t=>setTimeout(()=>{ const gg=grid(); if(gg&&on&&state!=='full') gg.scrollTop=0; },t)); measure(); state='half'; place(snaps().half,false); requestAnimationFrame(()=>snapTo('half',false)); setTimeout(()=>snapTo(state,false),400); }
-    else { if(g){ g.style.transform=''; g.style.transition=''; g.style.paddingBottom=''; } grab.style.transform=''; html.classList.remove('rw-tsc'); window.__rwTSheetVis=0; }
+    else { if(g){ g.style.transform=''; g.style.transition=''; g.style.removeProperty('padding-bottom'); } grab.style.transform=''; html.classList.remove('rw-tsc'); window.__rwTSheetVis=0; }
     /* a cleared trip leaves nothing behind on the planner map */
     if(!on) [120,600].forEach(t=>setTimeout(()=>{ try{ if(typeof tripStart!=='undefined'&&!tripStart&&typeof drawTripRouteMap==='function') drawTripRouteMap(); }catch(e){} },t));
   }
@@ -15024,23 +15134,25 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   }
   function end(){
     if(mode!=='sheet'){ mode=null; return; } mode=null;
-    const s=snaps(), proj=vis-vel*180, names=['mini','half','full'];
-    let pick=names.reduce((a,b)=>Math.abs(s[b]-proj)<Math.abs(s[a]-proj)?b:a);
-    if(Math.abs(vel)>0.5&&pick===state){ const i=names.indexOf(state); pick=vel<0?names[Math.min(2,i+1)]:names[Math.max(0,i-1)]; }
-    snapTo(pick);
+    /* it stays exactly where you let go */
+    const s=snaps(); let v=Math.max(s.mini,Math.min(s.full,vis)); freeAt(v);
+  }
+  function freeAt(v){
+    const s=snaps(); state=v>=s.full-4?'full':v<=s.mini+4?'mini':'free';
+    place(v,Math.abs(v-vis)>2);
+    const g=grid(); if(g) g.style.setProperty('padding-bottom','calc('+Math.max(24,H-v+24)+'px + env(safe-area-inset-bottom,0px))','important');
+    html.classList.toggle('rw-tsc',state==='full');
   }
   grab.addEventListener('touchstart',e=>start(e,true),{passive:true});
   grab.addEventListener('touchmove',move,{passive:false});
   grab.addEventListener('touchend',end,{passive:true}); grab.addEventListener('touchcancel',end,{passive:true});
-  document.addEventListener('touchstart',e=>{ const g=grid(); if(on&&g&&g.contains(e.target)) start(e,false); },{passive:true,capture:true});
-  document.addEventListener('touchmove',e=>{ const g=grid(); if(on&&g&&g.contains(e.target)) move(e); },{passive:false,capture:true});
-  document.addEventListener('touchend',e=>{ const g=grid(); if(on&&g&&g.contains(e.target)) end(); },{passive:true,capture:true});
+  /* (round 27) swiping inside the sheet only scrolls it – only the handle moves the sheet */
   /* a tap on the handle: small → half → full → half */
-  grab.addEventListener('click',()=>{ if(!on) return; snapTo(state==='mini'?'half':state==='half'?'full':'half'); });
+  grab.addEventListener('click',()=>{ if(!on) return; snapTo(state==='full'?'half':'full'); });
   /* mouse: drag the handle */
   grab.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||!on) return; const sy=e.clientY, sv=vis; let moved=false; grab.setPointerCapture(e.pointerId);
     const mv=ev=>{ if(Math.abs(ev.clientY-sy)>4) moved=true; const s=snaps(); place(Math.max(s.mini,Math.min(s.full,sv-(ev.clientY-sy))),false); };
-    const up=()=>{ grab.removeEventListener('pointermove',mv); grab.removeEventListener('pointerup',up); if(moved){ const s=snaps(); const names=['mini','half','full']; snapTo(names.reduce((a,b)=>Math.abs(s[b]-vis)<Math.abs(s[a]-vis)?b:a)); grab.addEventListener('click',ev=>ev.stopImmediatePropagation(),{once:true,capture:true}); } };
+    const up=()=>{ grab.removeEventListener('pointermove',mv); grab.removeEventListener('pointerup',up); if(moved){ freeAt(vis); grab.addEventListener('click',ev=>ev.stopImmediatePropagation(),{once:true,capture:true}); } };
     grab.addEventListener('pointermove',mv); grab.addEventListener('pointerup',up); });
 })();
 
@@ -15189,6 +15301,66 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   setInterval(()=>{ if(el&&el.classList.contains('on')&&busy()) hide(); },700);
   setTimeout(arm,4000);
   window.rwShowTip=i=>show(typeof i==='number'?i:pick());
+})();
+
+/* Round 27: Settings – opening one item closes the one that was open, everywhere */
+(function(){
+  const so=document.getElementById('settingsOverlay'); if(!so) return;
+  const SEL='.sub-item, section.rw-fold';
+  let busy=false;
+  const head=el=>el.matches('.sub-item')?el.querySelector(':scope>.sub-row'):el.querySelector(':scope>h3');
+  new MutationObserver(ms=>{
+    if(busy) return;
+    ms.forEach(m=>{ const el=m.target; if(!el.matches||!el.matches(SEL)||!el.classList.contains('open')) return;
+      if(m.oldValue&&/\bopen\b/.test(m.oldValue)) return;
+      busy=true;
+      so.querySelectorAll(SEL).forEach(o=>{ if(o===el||!o.classList.contains('open')||o.contains(el)||el.contains(o)) return;
+        const h=head(o); if(h) h.click(); if(o.classList.contains('open')) o.classList.remove('open'); });
+      busy=false;
+      /* keep what you just opened in view */
+      setTimeout(()=>{ try{ const r=el.getBoundingClientRect(); if(r.top<70||r.top>innerHeight*0.6) el.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },260);
+    });
+  }).observe(so,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+})();
+
+/* Round 27: driving – the lower panel follows your finger and stays where you
+   leave it. Grab it by the handle or by the "Driving" bar. */
+(function(){
+  const ov=document.getElementById('drivingOverlay'); if(!ov) return;
+  const panel=ov.querySelector('.rw-dpanel'), g=ov.querySelector('.rw-dgrab'), bar=ov.querySelector('.rw-dbar'); if(!panel||!g) return;
+  const lim=()=>({lo:150,hi:Math.round(innerHeight*0.72)});
+  const setH=(h,anim)=>{ const L=lim(); h=Math.max(L.lo,Math.min(L.hi,h));
+    panel.style.setProperty('transition',anim?'height .28s cubic-bezier(.2,.85,.25,1)':'none','important'); panel.style.setProperty('height',h+'px','important'); };
+  let y0=0,h0=0,drag=false,moved=false,src=null;
+  const down=e=>{ if(e.target.closest('.rw-dstop')) return; e.stopImmediatePropagation(); drag=true; moved=false; src=e.currentTarget; y0=e.clientY; h0=panel.getBoundingClientRect().height; try{ src.setPointerCapture(e.pointerId); }catch(_){} };
+  const move=e=>{ if(!drag) return; e.stopImmediatePropagation(); const dy=e.clientY-y0; if(!moved&&Math.abs(dy)<4) return; moved=true; setH(h0-dy,false); };
+  const up=e=>{ if(!drag) return; e.stopImmediatePropagation(); drag=false;
+    if(!moved&&src===g){ const L=lim(), cur=panel.getBoundingClientRect().height; setH(cur>L.hi-30?Math.round(innerHeight*0.4):L.hi,true); }
+    setTimeout(()=>window.dispatchEvent(new Event('resize')),300); };
+  [g,bar].forEach(t=>{ if(!t) return; t.style.touchAction='none'; t.addEventListener('pointerdown',down,true); t.addEventListener('pointermove',move,true); t.addEventListener('pointerup',up,true); t.addEventListener('pointercancel',up,true); });
+  g.addEventListener('click',e=>e.stopImmediatePropagation(),true);
+  /* fresh height each time you start driving */
+  new MutationObserver(()=>{ if(!ov.classList.contains('open')){ panel.style.removeProperty('height'); panel.style.removeProperty('transition'); } }).observe(ov,{attributes:true,attributeFilter:['class']});
+})();
+
+/* Round 27: contact page – calmer and tidier, same features.
+   - Call, WhatsApp and Directions as clean icon buttons (Notes has its own card below)
+   - an empty Notes or Visits card is one short line
+   - an overdue visit shows in a soft red */
+(function(){
+  const body=document.getElementById('contactViewBody'); if(!body) return;
+  function tidy(){
+    body.querySelectorAll('.rw-actions .rw-act').forEach(a=>{ if(a.dataset.rwi) return; a.dataset.rwi='1'; const t=(a.textContent||'').trim(); if(t&&!a.getAttribute('aria-label')) a.setAttribute('aria-label',t); a.title=t; });
+    const v=body.querySelector('.rw-visits'); if(v){ const p=v.querySelector(':scope>p'); const empty=!!p&&!v.querySelector('li,.rw-visit-item,.rw-vrow,table')&&(p.dataset.rw==='1'||/no visits yet/i.test(p.textContent));
+      v.classList.toggle('rw-empty',empty); if(empty&&!p.dataset.rw){ p.dataset.rw='1'; p.textContent='None yet'; } }
+    const n=body.querySelector('.cv-notes-card'); if(n) n.classList.toggle('rw-empty',!!n.querySelector('.cvn-empty'));
+    body.querySelectorAll('.rw-next').forEach(b=>{ const over=/overdue/i.test(b.textContent||''); if(b.classList.contains('rw-next-over')!==over) b.classList.toggle('rw-next-over',over); });
+  }
+  let q=0; new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; tidy(); }); }).observe(body,{childList:true,subtree:true,characterData:true});
+  tidy();
+  /* lists: an overdue line reads in the same soft red */
+  const lists=()=>document.querySelectorAll('.rw-lastline').forEach(l=>{ const over=/overdue/i.test(l.textContent||''); if(l.classList.contains('rw-over')!==over) l.classList.toggle('rw-over',over); });
+  setInterval(lists,1500); lists();
 })();
 </script>
 </body>
