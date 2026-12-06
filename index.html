@@ -2850,6 +2850,15 @@ html.night #rwSplash .rw-sp-name,#rwSplash.rw-dark .rw-sp-name{color:#ede8d9}
 #rwSplash.rw-gone{animation:rwSplashOut .3s ease forwards}
 @media (prefers-reduced-motion:reduce){#rwSplash{animation:rwSplashOut .2s ease .3s forwards}#rwSplash *{animation:none !important}}
 
+/* v5.6.3 QA pass: chat windows centered, settings rows even, add-contact page cream, support buttons on the one green */
+.chat-window,#chatWindow,#helpWindow{left:0 !important;right:0 !important;margin-left:auto !important;margin-right:auto !important;width:min(396px,calc(100vw - 24px)) !important}
+.rw-set.rw-fold>h3{font-size:17px !important;font-weight:700 !important;padding:15px 16px !important}
+html:not(.night) #addOverlay.open{background:#f7f2e6 !important}
+#giveOnceBtn{background:#1b694a !important;border:1px solid #1b694a !important;box-shadow:0 4px 12px rgba(27,105,74,.25) !important}
+#spStartMonthly{background:#e7cf94 !important;border:1px solid #d3b36a !important;color:#4a3606 !important;box-shadow:none !important}
+.rw-next-ic svg{width:20px;height:20px;display:block}
+#tripResult .trip-result-item>div{min-width:0;flex:1 1 0}
+#tripResult .trip-result-item strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script>/*pv*/(function(){function f(){try{var s='waze',h=location.hash.indexOf('#/')===0?location.hash.split('?')[0]:'',p=(location.pathname.replace(/\/index\.html$/,'/')||'/')+h,k='pv:'+p;if(sessionStorage.getItem(k)||/localhost|127\.0\.0\.1/.test(location.hostname))return;sessionStorage.setItem(k,'1');var n='projects/my-apps-33331/databases/(default)/documents/pageViews/'+Math.random().toString(36).slice(2)+Date.now().toString(36);fetch('https://firestore.googleapis.com/v1/projects/my-apps-33331/databases/(default)/documents:commit?key=AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:n,fields:{site:{stringValue:s},path:{stringValue:p.slice(0,120)}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})}).catch(function(){})}catch(e){}}f();addEventListener('hashchange',f)})();</script>
 </head>
@@ -2952,8 +2961,8 @@ html.night #rwSplash .rw-sp-name,#rwSplash.rw-dark .rw-sp-name{color:#ede8d9}
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.6.1 -->
-      <div class="side-version" data-build="5.6.1">Version 1.0</div>
+      <!-- build 5.6.3 -->
+      <div class="side-version" data-build="5.6.3">Version 1.0</div>
     </div>
   </aside>
 
@@ -7118,6 +7127,8 @@ async function sendFeedbackPayload(text, voiceBlob){
       else { tooBig=true; audioData=(typeof dataUrl==='string'&&dataUrl.length<=900000)?dataUrl:null; }
     }
     await db.collection('feedback').add(doc);
+    /* launcher badge: counter only (no contents); never blocks sending */
+    try{ await db.collection('notify').doc('counts').set({feedbackCount:firebase.firestore.FieldValue.increment(1), feedbackLatest:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}); }catch(e){}
     rememberSentFeedback({text:doc.text, ts:doc.ts, audio:doc.audio||null});
     appendChatMessage({from:'me', text:doc.text, audio:audioData, voiceNote:!!voiceBlob, ts:doc.ts});
     const inp=$('chatInput'); if(inp){ inp.value=''; inp.style.height='auto'; }
@@ -10865,7 +10876,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
       const row=body.querySelector('.rw-actions'); if(row) row.after(wrap); else body.appendChild(wrap);
       const nb=document.createElement('button'); nb.type='button'; nb.className='rw-next rw-next-'+state(c);
       const nt=nextText(c);
-      nb.innerHTML='<span class="rw-next-ic" aria-hidden="true">📅</span><span class="rw-next-t">'+(nt||'Plan the next visit')+'</span><span class="rw-next-go" aria-hidden="true">›</span>';
+      nb.innerHTML='<span class="rw-next-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="rw-next-t">'+(nt||'Plan the next visit')+'</span><span class="rw-next-go" aria-hidden="true">›</span>';
       nb.addEventListener('click',()=>openNextSheet(c));
       wrap.after(nb);
       /* the Visits card, after the notes */
