@@ -2830,6 +2830,16 @@ path.glow-line{filter:drop-shadow(0 0 2.5px rgba(238,212,138,.95)) drop-shadow(0
 #welcomeScreen:not(.rw-welcome){background:#fff !important; background-image:none !important}
 @keyframes rwFallbackShow{to{opacity:1}}
 #appScreen .topbar-logo img{visibility:hidden}
+
+/* v5.6.3 QA pass: chat windows centered, settings rows even, add-contact page cream, support buttons on the one green */
+.chat-window,#chatWindow,#helpWindow{left:0 !important;right:0 !important;margin-left:auto !important;margin-right:auto !important;width:min(396px,calc(100vw - 24px)) !important}
+.rw-set.rw-fold>h3{font-size:17px !important;font-weight:700 !important;padding:15px 16px !important}
+html:not(.night) #addOverlay.open{background:#f7f2e6 !important}
+#giveOnceBtn{background:#1b694a !important;border:1px solid #1b694a !important;box-shadow:0 4px 12px rgba(27,105,74,.25) !important}
+#spStartMonthly{background:#e7cf94 !important;border:1px solid #d3b36a !important;color:#4a3606 !important;box-shadow:none !important}
+.rw-next-ic svg{width:20px;height:20px;display:block}
+#tripResult .trip-result-item>div{min-width:0;flex:1 1 0}
+#tripResult .trip-result-item strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---------- opening animation ---------- */
 #rwSplash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background:radial-gradient(120% 90% at 50% 38%,#FFF9EA 0%,#F4EEDF 55%,#EADFC4 100%);animation:rwSplashOut .45s ease 1.85s forwards;pointer-events:auto}
@@ -2849,6 +2859,7 @@ html.night #rwSplash .rw-sp-name,#rwSplash.rw-dark .rw-sp-name{color:#ede8d9}
 @media (prefers-reduced-motion:reduce){#rwSplash{animation:rwSplashOut .2s ease .3s forwards}#rwSplash *{animation:none !important}}
 
 </style>
+<script>/*pv*/(function(){function f(){try{var s='waze',h=location.hash.indexOf('#/')===0?location.hash.split('?')[0]:'',p=(location.pathname.replace(/\/index\.html$/,'/')||'/')+h,k='pv:'+p;if(sessionStorage.getItem(k)||/localhost|127\.0\.0\.1/.test(location.hostname))return;sessionStorage.setItem(k,'1');var n='projects/my-apps-33331/databases/(default)/documents/pageViews/'+Math.random().toString(36).slice(2)+Date.now().toString(36);fetch('https://firestore.googleapis.com/v1/projects/my-apps-33331/databases/(default)/documents:commit?key=AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:n,fields:{site:{stringValue:s},path:{stringValue:p.slice(0,120)}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})}).catch(function(){})}catch(e){}}f();addEventListener('hashchange',f)})();</script>
 </head>
 <body><div id="rwSplash" aria-hidden="true"><div class="rw-sp-tile"><svg width="46" height="58" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 3C17.6 3 6 14.4 6 28.6 6 47 32 77 32 77s26-30 26-48.4C58 14.4 46.4 3 32 3Z" fill="none" stroke="#E2B957" stroke-width="5"/><circle cx="32" cy="28" r="9" fill="none" stroke="#E2B957" stroke-width="5"/></svg></div><div class="rw-sp-name">The Rebbe’s Waze</div><div class="rw-sp-he" lang="he" dir="rtl">נלכה באורחותיו</div></div><script>(function(){try{var m=localStorage.getItem("rg_theme")||"auto";var d=m==="night"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.getElementById("rwSplash").className="rw-dark";}catch(e){}})();</script>
 
@@ -2949,8 +2960,8 @@ html.night #rwSplash .rw-sp-name,#rwSplash.rw-dark .rw-sp-name{color:#ede8d9}
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.6.1 -->
-      <div class="side-version" data-build="5.6.1">Version 1.0</div>
+      <!-- build 5.6.4 -->
+      <div class="side-version" data-build="5.6.4">Version 1.0</div>
     </div>
   </aside>
 
@@ -7115,6 +7126,8 @@ async function sendFeedbackPayload(text, voiceBlob){
       else { tooBig=true; audioData=(typeof dataUrl==='string'&&dataUrl.length<=900000)?dataUrl:null; }
     }
     await db.collection('feedback').add(doc);
+    /* launcher badge: counter only (no contents); never blocks sending */
+    try{ await db.collection('notify').doc('counts').set({feedbackCount:firebase.firestore.FieldValue.increment(1), feedbackLatest:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}); }catch(e){}
     rememberSentFeedback({text:doc.text, ts:doc.ts, audio:doc.audio||null});
     appendChatMessage({from:'me', text:doc.text, audio:audioData, voiceNote:!!voiceBlob, ts:doc.ts});
     const inp=$('chatInput'); if(inp){ inp.value=''; inp.style.height='auto'; }
@@ -10862,7 +10875,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
       const row=body.querySelector('.rw-actions'); if(row) row.after(wrap); else body.appendChild(wrap);
       const nb=document.createElement('button'); nb.type='button'; nb.className='rw-next rw-next-'+state(c);
       const nt=nextText(c);
-      nb.innerHTML='<span class="rw-next-ic" aria-hidden="true">📅</span><span class="rw-next-t">'+(nt||'Plan the next visit')+'</span><span class="rw-next-go" aria-hidden="true">›</span>';
+      nb.innerHTML='<span class="rw-next-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="rw-next-t">'+(nt||'Plan the next visit')+'</span><span class="rw-next-go" aria-hidden="true">›</span>';
       nb.addEventListener('click',()=>openNextSheet(c));
       wrap.after(nb);
       /* the Visits card, after the notes */
@@ -13388,6 +13401,14 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchi
 /* sign-in screens in dark mode: readable title, buttons that stand out */
 html.night:not(#q1):not(#q2):not(#q3) body #rwWTitle{color:#ede8d9 !important}
 html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen .rw-wbtn-main,html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen #loginBtn,html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen #signupBtn,html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen .btn-green{background:#2f8a60 !important;color:#fff !important;border-color:#2f8a60 !important}
+/* an empty map area (tiles still loading) looks like the map, not grey or brown */
+html:not(#q1) body .leaflet-container{background:#EEEAE1 !important}
+html.night:not(#q1) body .leaflet-container{background:#1f2622 !important}
+.rw-net{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translate(-50%,-12px);z-index:100070;max-width:calc(100vw - 32px);padding:8px 14px;border-radius:18px;background:#1F6B4A;color:#fff;font:600 13.5px var(--rw-font);box-shadow:0 8px 22px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1);text-align:center}
+.rw-net.off{background:#5b4a1e}
+.rw-net.on{opacity:1;transform:translate(-50%,0)}
+html:not(#q1):not(#q2):not(#q3) body #settingsOverlay .sub-item>.sub-row{min-height:52px !important;box-sizing:border-box}
+#rwSplash{pointer-events:auto !important;cursor:pointer}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -13410,7 +13431,9 @@ html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen .rw-wbtn-main,html.nig
   (function splash(){
     const sp=$id('rwSplash'); if(!sp) return;
     const go=()=>{ if(sp.dataset.gone) return; sp.dataset.gone='1'; sp.classList.add('rw-gone'); setTimeout(()=>{ try{ sp.remove(); }catch(e){} },380); };
-    sp.addEventListener('click',()=>{ if(sp.classList.contains('rw-wait')||sp.dataset.skip) go(); else sp.dataset.skip='1'; });
+    /* a tap opens the app right away – no waiting for the animation */
+    const tapGo=e=>{ if(e&&e.cancelable) e.preventDefault(); go(); };
+    sp.addEventListener('pointerdown',tapGo); sp.addEventListener('touchstart',tapGo,{passive:false}); sp.addEventListener('click',tapGo);
     /* signed in → leaves by itself after a moment; not signed in → waits for a tap */
     const vis=id=>{ const e=$id(id); return !!(e&&e.style.display!=='none'&&getComputedStyle(e).display!=='none'); };
     function wait(){
@@ -14286,12 +14309,22 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
       const t=Date.now(); setTimeout(()=>{ if(document.visibilityState==='visible'&&Date.now()-t<2500&&document.body.contains(w)){ try{ toast('No email app opened – try Gmail, or tap the address to copy it'); }catch(e2){} } },1600); });
     w.querySelector('[data-a=gmail]').addEventListener('click',()=>setTimeout(close,300));
   }
-  window.rwContactUs=sheet;
-  /* every Contact us link or Email us button opens the sheet */
+  /* Contact us opens the email app straight away, like other apps (a mailto: link).
+     If no email app opens on this phone, the sheet with Gmail and copy appears. */
+  function direct(){
+    try{ closeSidePanel(); }catch(e){}
+    let left=false; const mark=()=>{ if(document.visibilityState==='hidden') left=true; };
+    document.addEventListener('visibilitychange',mark);
+    window.addEventListener('blur',()=>{ left=true; },{once:true});
+    try{ window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(SUBJ); }catch(e){}
+    setTimeout(()=>{ document.removeEventListener('visibilitychange',mark); if(!left&&document.visibilityState==='visible') sheet(); },1500);
+  }
+  window.rwContactUs=direct; window.rwContactSheet=sheet;
+  /* every Contact us link or Email us button works the same way */
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('a[href^="mailto:"]'); if(!a||a.closest('.rw-mailpick')) return;
     if(!/therebbeswaze\.app/i.test(a.getAttribute('href'))) return;
-    e.preventDefault(); e.stopPropagation(); sheet();
+    e.preventDefault(); e.stopPropagation(); direct();
   },true);
 })();
 
@@ -14387,6 +14420,8 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
       const dx=Math.abs(e.touches[0].clientX-(e.touches[0]._x0||e.touches[0].clientX));
       const atTop=inner.scrollTop<=0;
       if(fromGrab||(dy>0&&atTop)||(dy<0&&state!=='full'&&(near()||vis<topV()-2))) mode='sheet'; else { mode='none'; return; }
+      /* the map is full size under the sheet while it moves – no empty strip ever shows */
+      setMap(snaps().mini);
       y0=y; v0=vis;
     }
     e.preventDefault();
@@ -14411,7 +14446,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
   sheet.addEventListener('touchend',end,{passive:true});
   sheet.addEventListener('touchcancel',end,{passive:true});
   /* mouse: drag the handle */
-  grab.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; mode='sheet'; y0=lastY=e.clientY; v0=vis; lastT=performance.now(); vel=0; grab.setPointerCapture(e.pointerId);
+  grab.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; mode='sheet'; setMap(snaps().mini); y0=lastY=e.clientY; v0=vis; lastT=performance.now(); vel=0; grab.setPointerCapture(e.pointerId);
     const mv=ev=>{ const now=performance.now(); vel=(ev.clientY-lastY)/Math.max(1,now-lastT); lastY=ev.clientY; lastT=now; place(Math.max(minV(),Math.min(maxV(),v0-(ev.clientY-y0))),false); };
     const up=()=>{ grab.removeEventListener('pointermove',mv); grab.removeEventListener('pointerup',up); grab._moved=Math.abs(lastY-y0)>5; end(); };
     grab.addEventListener('pointermove',mv); grab.addEventListener('pointerup',up); });
@@ -15821,6 +15856,20 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     ['input','change','search'].forEach(ev=>inp.addEventListener(ev,sync)); btn.addEventListener('click',()=>setTimeout(sync,0)); sync();
     setInterval(sync,1500);
   });
+})();
+
+/* Round 31: a calm note when the phone loses signal, and when it is back */
+(function(){
+  let el=null;
+  function show(off){
+    if(!el){ el=document.createElement('div'); el.className='rw-net'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+    el.textContent=off?'You’re offline – changes will sync when you’re back online':'Back online';
+    el.classList.toggle('off',off); el.classList.add('on');
+    clearTimeout(show.t); if(!off) show.t=setTimeout(()=>el.classList.remove('on'),2200);
+  }
+  window.addEventListener('offline',()=>show(true));
+  window.addEventListener('online',()=>{ if(el&&el.classList.contains('on')) show(false); });
+  if(navigator.onLine===false) setTimeout(()=>show(true),1500);
 })();
 </script>
 </body>
