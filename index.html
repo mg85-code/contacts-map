@@ -2850,17 +2850,7 @@ html.night #rwSplash .rw-sp-name,#rwSplash.rw-dark .rw-sp-name{color:#ede8d9}
 #rwSplash.rw-gone{animation:rwSplashOut .3s ease forwards}
 @media (prefers-reduced-motion:reduce){#rwSplash{animation:rwSplashOut .2s ease .3s forwards}#rwSplash *{animation:none !important}}
 
-/* v5.6.3 QA pass: chat windows centered, settings rows even, add-contact page cream, support buttons on the one green */
-.chat-window,#chatWindow,#helpWindow{left:0 !important;right:0 !important;margin-left:auto !important;margin-right:auto !important;width:min(396px,calc(100vw - 24px)) !important}
-.rw-set.rw-fold>h3{font-size:17px !important;font-weight:700 !important;padding:15px 16px !important}
-html:not(.night) #addOverlay.open{background:#f7f2e6 !important}
-#giveOnceBtn{background:#1b694a !important;border:1px solid #1b694a !important;box-shadow:0 4px 12px rgba(27,105,74,.25) !important}
-#spStartMonthly{background:#e7cf94 !important;border:1px solid #d3b36a !important;color:#4a3606 !important;box-shadow:none !important}
-.rw-next-ic svg{width:20px;height:20px;display:block}
-#tripResult .trip-result-item>div{min-width:0;flex:1 1 0}
-#tripResult .trip-result-item strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
-<script>/*pv*/(function(){function f(){try{var s='waze',h=location.hash.indexOf('#/')===0?location.hash.split('?')[0]:'',p=(location.pathname.replace(/\/index\.html$/,'/')||'/')+h,k='pv:'+p;if(sessionStorage.getItem(k)||/localhost|127\.0\.0\.1/.test(location.hostname))return;sessionStorage.setItem(k,'1');var n='projects/my-apps-33331/databases/(default)/documents/pageViews/'+Math.random().toString(36).slice(2)+Date.now().toString(36);fetch('https://firestore.googleapis.com/v1/projects/my-apps-33331/databases/(default)/documents:commit?key=AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:n,fields:{site:{stringValue:s},path:{stringValue:p.slice(0,120)}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})}).catch(function(){})}catch(e){}}f();addEventListener('hashchange',f)})();</script>
 </head>
 <body><div id="rwSplash" aria-hidden="true"><div class="rw-sp-tile"><svg width="46" height="58" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 3C17.6 3 6 14.4 6 28.6 6 47 32 77 32 77s26-30 26-48.4C58 14.4 46.4 3 32 3Z" fill="none" stroke="#E2B957" stroke-width="5"/><circle cx="32" cy="28" r="9" fill="none" stroke="#E2B957" stroke-width="5"/></svg></div><div class="rw-sp-name">The Rebbe’s Waze</div><div class="rw-sp-he" lang="he" dir="rtl">נלכה באורחותיו</div></div><script>(function(){try{var m=localStorage.getItem("rg_theme")||"auto";var d=m==="night"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.getElementById("rwSplash").className="rw-dark";}catch(e){}})();</script>
 
@@ -2961,8 +2951,8 @@ html:not(.night) #addOverlay.open{background:#f7f2e6 !important}
       <div class="side-download">
         <button type="button" id="downloadBtnSide" class="btn btn-download btn-large" style="width:100%;font-size:17px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download the app</button>
       </div>
-      <!-- build 5.6.3 -->
-      <div class="side-version" data-build="5.6.3">Version 1.0</div>
+      <!-- build 5.6.1 -->
+      <div class="side-version" data-build="5.6.1">Version 1.0</div>
     </div>
   </aside>
 
@@ -7127,8 +7117,6 @@ async function sendFeedbackPayload(text, voiceBlob){
       else { tooBig=true; audioData=(typeof dataUrl==='string'&&dataUrl.length<=900000)?dataUrl:null; }
     }
     await db.collection('feedback').add(doc);
-    /* launcher badge: counter only (no contents); never blocks sending */
-    try{ await db.collection('notify').doc('counts').set({feedbackCount:firebase.firestore.FieldValue.increment(1), feedbackLatest:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}); }catch(e){}
     rememberSentFeedback({text:doc.text, ts:doc.ts, audio:doc.audio||null});
     appendChatMessage({from:'me', text:doc.text, audio:audioData, voiceNote:!!voiceBlob, ts:doc.ts});
     const inp=$('chatInput'); if(inp){ inp.value=''; inp.style.height='auto'; }
@@ -10876,7 +10864,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
       const row=body.querySelector('.rw-actions'); if(row) row.after(wrap); else body.appendChild(wrap);
       const nb=document.createElement('button'); nb.type='button'; nb.className='rw-next rw-next-'+state(c);
       const nt=nextText(c);
-      nb.innerHTML='<span class="rw-next-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="rw-next-t">'+(nt||'Plan the next visit')+'</span><span class="rw-next-go" aria-hidden="true">›</span>';
+      nb.innerHTML='<span class="rw-next-ic" aria-hidden="true">📅</span><span class="rw-next-t">'+(nt||'Plan the next visit')+'</span><span class="rw-next-go" aria-hidden="true">›</span>';
       nb.addEventListener('click',()=>openNextSheet(c));
       wrap.after(nb);
       /* the Visits card, after the notes */
@@ -13271,6 +13259,137 @@ html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .r
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li>span:first-child{flex:none !important;width:108px !important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li .rw-visits-ago{flex:none !important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visits.rw-tl li .rw-visit-x{margin-left:auto !important}
+/* a solid strip under the planner sheet while it is dragged, so the map never peeks */
+html:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet.rw-dragging{box-shadow:0 -6px 22px rgba(20,40,30,.12),0 360px 0 0 #F7F2E6,0 720px 0 0 #F7F2E6 !important;will-change:transform}
+html.night:not(#rwp) #tripOverlay.rw-plana #tripPanel:not(.trip-ready) .rw-tsheet.rw-dragging{box-shadow:0 -6px 22px rgba(0,0,0,.4),0 360px 0 0 #101511,0 720px 0 0 #101511 !important}
+/* ---------- contact page top: calmer ---------- */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-mapcard.rw-in-hero{background:transparent !important;box-shadow:none !important;border:0 !important;margin:4px auto 2px !important;padding:0 !important;max-width:100%;display:flex;justify-content:center}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .rw-addr-zone{background:transparent !important;box-shadow:none !important;border:0 !important;padding:2px 2px 2px 22px !important;min-height:0 !important;position:relative;display:inline-flex !important;max-width:100%}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .rw-addr-zone>svg,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .rw-addr-zone>span>svg{position:absolute !important;left:2px !important;top:50% !important;transform:translateY(-50%) !important;width:15px !important;height:15px !important;opacity:.75}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .rw-addr-zone>div{min-height:0 !important;gap:4px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .rw-addr-zone>div>div{font-size:14px !important;color:#4b5a51 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .copy-addr-btn{width:26px !important;height:26px !important;min-width:26px;background:transparent !important;border:0 !important;opacity:.7}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-gbtn{margin:0 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn{display:inline-flex !important;align-items:center !important;gap:5px !important;width:auto !important;height:28px !important;min-height:28px !important;padding:0 8px 0 10px !important;margin:0 !important;border-radius:14px !important;background:#FBF1D9 !important;border:1px solid #EAD7A4 !important;box-shadow:none !important;color:#6b5418 !important;font:600 13px var(--rw-font) !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn .rw-nb-ic{width:15px !important;height:15px !important;background:none !important;color:inherit !important;display:flex;align-items:center;justify-content:center}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn .rw-nb-ic svg{width:14px !important;height:14px !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn .rw-nb-t{font-size:13px !important;color:inherit !important;font-weight:600 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn .rw-nb-n{display:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn .rw-nb-chev{font-size:15px !important;line-height:1;color:inherit !important;opacity:.7;width:auto !important;height:auto !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .rw-addr-zone>div>div{color:#c9cdbf !important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn{background:#2a2a1e !important;border-color:#4a4430 !important;color:#E8CF8E !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-in-hero .rw-addr-zone::before{left:0 !important;width:16px !important;height:16px !important;top:50% !important;transform:translateY(-50%) !important;margin:0 !important;background-size:16px 16px !important;-webkit-mask-size:16px 16px !important;mask-size:16px 16px !important;opacity:.8}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn .rw-nb-ic::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn .rw-nb-ic::after{display:none !important}
+/* menu footer: Log out as a calm full-width row, the version small and centred under it */
+html:not(#r7):not(#q1):not(#q2) #sidePanel.rw-menu .side-footer{flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;gap:8px !important;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px)) !important}
+html:not(#r7):not(#q1):not(#q2) #sidePanel.rw-menu .rw-mlogout{width:100% !important;height:44px !important;border-radius:14px !important;background:transparent !important;border:1px solid #F0D2CC !important;color:#B5473A !important;font-size:15px !important;font-weight:600 !important;display:flex !important;align-items:center;justify-content:center;gap:8px}
+html.night:not(#r7):not(#q1):not(#q2) #sidePanel.rw-menu .rw-mlogout{background:transparent !important;border-color:#5a332d !important;color:#f0a497 !important}
+html:not(#r7):not(#q1):not(#q2) #sidePanel.rw-menu .side-version{text-align:center !important;font-size:11.5px !important;opacity:.8;letter-spacing:.02em !important}
+/* round avatars stay perfectly round, the gold ring even all round – on every phone */
+html:not(#q1):not(#q2):not(#q3) body .rw-prof-av{flex:0 0 46px !important;width:46px !important;height:46px !important;aspect-ratio:1/1;box-sizing:border-box !important;border:2px solid #E2B957 !important;box-shadow:none !important;align-self:center !important;display:flex !important;align-items:center !important;justify-content:center !important;line-height:1 !important;border-radius:50% !important}
+html:not(#q1):not(#q2):not(#q3) body #contactViewBody .cv-photo{flex:none !important;aspect-ratio:1/1;box-sizing:border-box}
+/* Ask: star and word centred, same spacing both sides */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #aiTopBtn,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .ai-top{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:5px !important;padding:0 12px 0 11px !important;line-height:1 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #aiTopBtn>svg,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .ai-top>svg{margin:0 !important;flex:none;display:block}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #aiTopBtn>span,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body .ai-top>span{margin:0 !important;display:block;line-height:1 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #appScreen #aiTopBtn,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #tripOverlay .ai-top,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #contactsOverlay .ai-top{padding:0 11.5px !important;gap:5px !important;height:32px !important;min-height:32px !important;width:auto !important;min-width:0 !important;letter-spacing:0 !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #appScreen #aiTopBtn>span,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body .ai-top>span{letter-spacing:0 !important}
+/* ---------- Round 28: CSV import ---------- */
+.rw-csv{background:#fff;border:1px solid #EDE5D2;border-radius:18px;padding:14px;margin-top:4px;font-family:var(--rw-font)}
+.rw-csv-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.rw-csv-h b{font-size:16.5px;color:#14432F}
+.rw-csv-x{width:30px;height:30px;border-radius:50%;border:0;background:#F1ECE0;color:#55635a;font-size:13px;cursor:pointer}
+.rw-csv-map{border-radius:14px;background:#F8F4EA;padding:10px 12px;margin-bottom:10px}
+.rw-csv-map summary{font-weight:600;font-size:14.5px;color:#14211A;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.rw-csv-map summary::-webkit-details-marker{display:none}
+.rw-csv-map summary span{font-weight:500;font-size:13px;color:#8A6514}
+.rw-csv-map summary::after{content:"›";font-size:18px;color:#9a8b66;transform:rotate(90deg);transition:transform .2s;margin-left:6px}
+.rw-csv-map[open] summary::after{transform:rotate(-90deg)}
+.rw-csv-hh{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0 6px;color:#4b5a51}
+.rw-csv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rw-csv-grid label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:#6b776f}
+.rw-csv-grid select{height:36px;border-radius:10px;border:1px solid #E3D9C2;background:#fff;font:500 14px var(--rw-font);color:#14211A;padding:0 8px;min-width:0}
+.rw-csv-note{font-size:13.5px;color:#8A6514;margin:4px 2px 8px}
+.rw-csv-all{font-size:14px;color:#4b5a51;margin:0 2px 6px}
+.rw-csv-all label,.rw-csv-row{display:flex;align-items:center;gap:10px;cursor:pointer}
+.rw-csv-list{max-height:46vh;overflow:auto;border-top:1px solid #EFE8D8;margin:0 -14px;padding:0 14px}
+.rw-csv-row{padding:9px 0;border-bottom:1px solid #EFE8D8}
+.rw-csv-row:last-child{border-bottom:0}
+.rw-csv-row input,.rw-csv-all input,.rw-csv-hh input{width:20px;height:20px;accent-color:#1F6B4A;flex:none}
+.rw-csv-row span{display:flex;flex-direction:column;min-width:0}
+.rw-csv-row b{font-size:15px;color:#14211A;font-weight:600}
+.rw-csv-row small{font-size:13px;color:#7b867f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-csv-row.dup b{color:#7b867f}
+.rw-csv-row em{font-style:normal;color:#8A6514}
+.rw-csv-go{display:block;width:100%;height:48px;margin-top:12px;border:0;border-radius:24px;background:#14432F;color:#fff;font:600 16px var(--rw-font);cursor:pointer}
+.rw-csv-go:disabled{opacity:.6}
+.rw-csv-prog{margin-top:10px}
+.rw-csv-prog i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,#D9A93F,#1F6B4A);width:0;transition:width .3s}
+.rw-csv-prog span{display:block;font-size:13px;color:#6b776f;margin-top:6px}
+.rw-csv-done{text-align:center;padding:20px 16px}
+.rw-csv-ok{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#1F6B4A;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center}
+.rw-csv-done b{font-size:18px;color:#14432F}
+.rw-csv-done p{font-size:14px;color:#6b776f;margin:6px 0 0}
+html.night .rw-csv{background:#1a221c;border-color:#2b362d}
+html.night .rw-csv-h b,html.night .rw-csv-done b{color:#ede8d9}
+html.night .rw-csv-map{background:#202a22}
+html.night .rw-csv-map summary,html.night .rw-csv-row b{color:#ede8d9}
+html.night .rw-csv-grid select{background:#141a15;border-color:#334036;color:#ede8d9}
+html.night .rw-csv-list,html.night .rw-csv-row{border-color:#2b362d}
+html.night .rw-csv-x{background:#243028;color:#cfe6d6}
+html.night .rw-csv-go{background:#2f8a60}
+.rw-sheet-wrap.rw-mailpick{z-index:2147483000 !important}
+/* ---------- Add contacts page ---------- */
+html:not(#q1):not(#q2) body #addOverlay{background:#F7F2E6 !important}
+html.night:not(#q1):not(#q2) body #addOverlay{background:#101511 !important}
+html:not(#q1):not(#q2) body #addOverlay .rw-addopt{background:#fff !important;border:1px solid #EDE5D2 !important;border-radius:18px !important;box-shadow:0 1px 2px rgba(20,40,30,.04) !important;min-height:72px}
+html.night:not(#q1):not(#q2) body #addOverlay .rw-addopt{background:#1a221c !important;border-color:#2b362d !important}
+html:not(#q1):not(#q2) body #addOverlay .rw-add-csv .rw-addic{background:var(--rw-mint,#E6F0EA) !important;color:#14432F;display:flex;align-items:center;justify-content:center}
+html:not(#q1):not(#q2) body #addOverlay .rw-add-csv .rw-addic svg{width:22px;height:22px}
+html.night:not(#q1):not(#q2) body #addOverlay .rw-add-csv .rw-addic{color:#9fd2b4}
+html:not(#q1):not(#q2) body #addOverlay .rw-add-hand{justify-content:flex-start !important;text-align:left !important}
+html:not(#q1):not(#q2) body #addOverlay .rw-add-tip{display:block !important;background:transparent !important;padding:6px 6px 0 !important;font-size:13.5px !important;line-height:1.45;color:#6b776f !important}
+html:not(#q1):not(#q2) body #addOverlay .rw-add-tip b{color:#8A6514}
+html:not(#q1):not(#q2) body #addOverlay .plain-back{font-weight:600}
+html:not(#q1):not(#q2) body #addOverlay .rw-addtitle{margin-top:6px !important}
+html:not(#q1):not(#q2):not(#q3) body #addOverlay .plain-topbar{background:#F7F2E6 !important;border-bottom:1px solid #EAE2CF !important;box-shadow:none !important}
+html:not(#q1):not(#q2):not(#q3) body #addOverlay .plain-topbar .plain-back{background:transparent !important;color:#14432F !important}
+html.night:not(#q1):not(#q2):not(#q3) body #addOverlay .plain-topbar{background:#101511 !important;border-color:#232c25 !important}
+html.night:not(#q1):not(#q2):not(#q3) body #addOverlay .plain-topbar .plain-back{color:#cfe6d6 !important}
+html:not(#q1):not(#q2):not(#q3) body #addOverlay #addSheetBody,html:not(#q1):not(#q2):not(#q3) body #addOverlay #addContactsPanel{background:transparent !important;box-shadow:none !important;border:0 !important}
+html.night:not(#q1):not(#q2):not(#q3) body #addOverlay .rw-addtitle{color:#ede8d9 !important}
+html.night:not(#q1):not(#q2):not(#q3) body #addOverlay .rw-addic{background-color:#DDEBE2 !important}
+html.night:not(#q1):not(#q2):not(#q3) body #addOverlay .rw-add-csv .rw-addic{color:#14432F !important}
+/* the driving "someone nearby" card in the app's own colours (no more blue) */
+html:not(#q1):not(#q2):not(#q3) body #alertBanner{border-top:4px solid #C9A447 !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner #alertCount{background:#FBF1D9 !important;color:#7A5A12 !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner #alertDistPill,html:not(#q1):not(#q2):not(#q3) body #alertBanner .alert-dist-pill{background:#1F6B4A !important;color:#fff !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner #alertCall{background:#14432F !important;color:#fff !important;border-color:#14432F !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner #alertDir{background:#E6F0EA !important;color:#14432F !important;border-color:#E6F0EA !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner #alertDir svg,html:not(#q1):not(#q2):not(#q3) body #alertBanner #alertCall svg{stroke:currentColor !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner .alert-link,html:not(#q1):not(#q2):not(#q3) body #alertBanner #nextAlert,html:not(#q1):not(#q2):not(#q3) body #alertBanner .alert-next{color:#1F6B4A !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner .avatar{border-color:#C9A447 !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner .rw-alertpill{background:#1F6B4A !important;border-color:#CFE3D6 !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner #dismissAlert{color:#1F6B4A !important;border-color:transparent !important}
+html:not(#q1):not(#q2):not(#q3) body #alertBanner #alertDist,html:not(#q1):not(#q2):not(#q3) body #alertBanner .alert-head-row b{color:#1F6B4A !important}
+html.night:not(#q1):not(#q2):not(#q3) body #alertBanner #dismissAlert,html.night:not(#q1):not(#q2):not(#q3) body #alertBanner #alertDist{color:#7fc79f !important}
+html.night:not(#q1):not(#q2):not(#q3) body #alertBanner #alertDir{background:#1f2c23 !important;color:#cfe6d6 !important;border-color:#1f2c23 !important}
+/* trip top card: the start shortens first, the destination stays whole */
+html:not(#q1):not(#q2):not(#q3) body .trip-collapsed-line .tcl-txt{min-width:0;flex:1 1 auto;overflow:hidden}
+html:not(#q1):not(#q2):not(#q3) body .trip-collapsed-line .tcl-txt>span{display:flex !important;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap}
+html:not(#q1):not(#q2):not(#q3) body .trip-collapsed-line .tcl-txt>span>span:first-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html:not(#q1):not(#q2):not(#q3) body .trip-collapsed-line .tcl-txt>span>span:nth-child(2){flex:none}
+html:not(#q1):not(#q2):not(#q3) body .trip-collapsed-line .tcl-txt>span>span:last-child{flex:0 0 auto;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+html:not(#q1):not(#q2):not(#q3) body .trip-collapsed-line .tcl-edit{flex:none;padding:0 12px !important;height:32px !important}
+html body .rw-hide-clear,html body .search-row .rw-hide-clear{display:none !important}
+/* the nearby list opens under the top section when the pill is tapped */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-nearby.rw-nb-moved:not(.open){display:none !important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-nearby.rw-nb-moved.open{display:block !important;animation:rwFadeIn .2s ease}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-hchips>.rw-nearby-btn.rw-nb-on .rw-nb-chev{transform:rotate(90deg)}
+/* sign-in screens in dark mode: readable title, buttons that stand out */
+html.night:not(#q1):not(#q2):not(#q3) body #rwWTitle{color:#ede8d9 !important}
+html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen .rw-wbtn-main,html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen #loginBtn,html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen #signupBtn,html.night:not(#q1):not(#q2):not(#q3) body #welcomeScreen .btn-green{background:#2f8a60 !important;color:#fff !important;border-color:#2f8a60 !important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -13609,7 +13728,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visi
     card.querySelector('.rw-start-add').addEventListener('click',()=>{ const t=document.querySelector('.tab-btn[data-tab=contacts]'); if(t) t.click(); setTimeout(()=>{ const a=$id('contactsAddBtn'); if(a) a.click(); },300); });
     card.querySelector('.rw-start-tour').addEventListener('click',()=>{ const b=$id('drawerTourBtn'); if(b) b.click(); });
     const es=$id('emptyState');
-    if(es){ es.classList.add('rw-empty'); es.innerHTML='<div class="rw-start-ic" aria-hidden="true">📍</div><div class="rw-start-t">No contacts yet</div><p>Add the people you visit, one by one, or bring them in from your phone’s contacts.</p><div class="rw-start-btns"><button type="button" class="rw-primary rw-empty-add">＋ Add a contact</button></div>';
+    if(es){ es.classList.add('rw-empty'); es.innerHTML='<div class="rw-start-ic" aria-hidden="true">📍</div><div class="rw-start-t">No contacts yet</div><p>Add the people you visit one by one, or bring them all in at once from a spreadsheet or your phone’s contacts.</p><div class="rw-start-btns"><button type="button" class="rw-primary rw-empty-add">＋ Add a contact</button></div>';
       es.querySelector('.rw-empty-add').addEventListener('click',()=>{ const a=$id('contactsAddBtn'); if(a) a.click(); }); }
     let ready=false; setTimeout(()=>{ ready=true; sync(); },2500);
     function sync(){ const zero=all().length===0; card.hidden=!(ready&&zero); const co=$id('contactsOverlay'); if(co) co.classList.toggle('rw-zero',zero); }
@@ -13809,7 +13928,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visi
       if(!panel.classList.contains('trip-ready')) return;
       let has=false; try{ has=!!tripDestPoint(); }catch(e){}
       if(has) return;
-      const rt=$id('tripReturn'); const label=(rt&&rt.checked)?'Back to start':'Last visit';
+      const rt=$id('tripReturn'); const label=(rt&&rt.checked)?'Back to start':'Last stop';
       const line=panel.querySelector('.trip-collapsed-line'); if(!line) return;
       const walk=document.createTreeWalker(line,NodeFilter.SHOW_TEXT);
       let n; while((n=walk.nextNode())){ if(n.nodeValue.trim()==='Destination') n.nodeValue=n.nodeValue.replace('Destination',label); }
@@ -13932,6 +14051,7 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #contactViewBody .rw-visi
     setTimeout(()=>{ drawCard(); try{ toast('Trip started'); }catch(e){} },500);
   }
   function next(){ return stops().find(s=>!done(s.c))||null; }
+  window.rwTripNextId=()=>{ try{ const n=tripMode&&next(); return n?n.c.id:null; }catch(e){ return null; } };
   function navBtns(c){
     const gm=(typeof GM_TILE_SVG!=='undefined')?GM_TILE_SVG:'', wz=(typeof WZ_TILE_SVG!=='undefined')?WZ_TILE_SVG:'';
     const gUrl=(typeof directionsUrl==='function')?directionsUrl(c):'https://www.google.com/maps/dir/?api=1&destination='+c.lat+'%2C'+c.lng;
@@ -14157,7 +14277,6 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
       '<div class="rw-mp-list">'+
         '<a class="rw-mp-row" data-a="mail" href="mailto:'+MAIL+'?subject='+encodeURIComponent(SUBJ)+'"><span class="rw-mp-ic">'+ICM+'</span><span>Open my email app</span></a>'+
         '<a class="rw-mp-row" data-a="gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent(SUBJ)+'"><span class="rw-mp-ic">'+ICG+'</span><span>Write in Gmail</span></a>'+
-        '<button type="button" class="rw-mp-row" data-a="copy"><span class="rw-mp-ic">'+ICC+'</span><span>Copy the address</span></button>'+
       '</div><button type="button" class="rw-link rw-mp-cancel">Close</button></div>';
     document.body.appendChild(w);
     const close=()=>w.remove();
@@ -14166,7 +14285,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
     const m=w.querySelector('[data-a=mail]');
     m.addEventListener('click',e=>{ e.preventDefault(); try{ window.location.href=m.href; }catch(err){}
       /* if nothing opened after a moment, say so */
-      const t=Date.now(); setTimeout(()=>{ if(document.visibilityState==='visible'&&Date.now()-t<2500&&document.body.contains(w)){ try{ toast('No email app opened – try Gmail, or copy the address'); }catch(e2){} } },1600); });
+      const t=Date.now(); setTimeout(()=>{ if(document.visibilityState==='visible'&&Date.now()-t<2500&&document.body.contains(w)){ try{ toast('No email app opened – try Gmail, or tap the address to copy it'); }catch(e2){} } },1600); });
     w.querySelector('[data-a=gmail]').addEventListener('click',()=>setTimeout(close,300));
   }
   window.rwContactUs=sheet;
@@ -14222,6 +14341,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
     let lastB=0; ['rw-start','openNearBtn','startDrivingTop','rw-duecard','tripMapActions'].forEach(k=>{ const e=document.getElementById(k)||inner.querySelector(':scope>.'+k); if(e&&e.offsetHeight) lastB=Math.max(lastB,e.offsetTop+e.offsetHeight); });
     const natural=Math.min(full,Math.max(mini+40,grab.offsetHeight+lastB+14));
     const sd=document.getElementById('startDrivingTop'); const must=sd&&sd.offsetHeight?grab.offsetHeight+sd.offsetTop+sd.offsetHeight+18:0;
+    if(near()) return {mini, peek:Math.round(Math.min(full,Math.max(mini+90,avail*0.34))), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
     return {mini, peek:Math.min(full,Math.max(must,Math.min(natural,Math.round(avail*0.62)))), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
   }
   function place(v,anim){
@@ -14240,7 +14360,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
     P.style.setProperty('--rw-map-h',h+'px'); requestAnimationFrame(refreshMap);
   }
   function snapTo(name,anim){
-    measure(); const s=snaps(); state=name; const v=s[name];
+    measure(); const s=snaps(); if(name==='top') s.top=topV(); state=name; const v=s[name]!=null?s[name]:s.peek;
     /* make the map bigger before the sheet slides down, smaller after it slides up – never a gap */
     if(v<vis||!anim) setMap(v);
     place(v,anim!==false);
@@ -14252,7 +14372,9 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
 
   /* ---- finger dragging ---- */
   let y0=0,t0=0,v0=0,mode=null,fromGrab=false,lastY=0,lastT=0,vel=0,raf=0,want=0;
-  const maxV=()=>full, minV=()=>snaps().mini;
+  /* with Who's near me closed, the sheet only grows as far as its buttons need – no empty space */
+  const topV=()=>{ const s=snaps(); return near()?s.full:Math.max(s.peek,Math.min(s.full,contentH()+8)); };
+  const maxV=()=>topV(), minV=()=>snaps().mini;
   sheet.addEventListener('touchstart',e=>{
     if(e.touches.length!==1){ mode='none'; return; }
     const t=e.target; if(t.closest&&t.closest('input,textarea,select')){ mode='none'; return; }
@@ -14266,7 +14388,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
       if(Math.abs(dy)<7) return;
       const dx=Math.abs(e.touches[0].clientX-(e.touches[0]._x0||e.touches[0].clientX));
       const atTop=inner.scrollTop<=0;
-      if(fromGrab||(dy>0&&atTop)||(dy<0&&(state==='mini'||(state==='half'&&near())))) mode='sheet'; else { mode='none'; return; }
+      if(fromGrab||(dy>0&&atTop)||(dy<0&&state!=='full'&&(near()||vis<topV()-2))) mode='sheet'; else { mode='none'; return; }
       y0=y; v0=vis;
     }
     e.preventDefault();
@@ -14278,15 +14400,14 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
   function end(){
     if(mode!=='sheet'){ mode=null; return; } mode=null;
     const s=snaps(); const proj=vis-vel*180;   /* a flick carries on */
-    let names=['mini','peek','half','full'];
+    let names=near()?['mini','peek','half','full']:['mini','peek'];
+    if(!near()&&topV()>s.peek+40){ s.top=topV(); names.push('top'); }
     let pick=names.reduce((a,b)=>Math.abs(s[b]-proj)<Math.abs(s[a]-proj)?b:a);
     if(Math.abs(vel)>0.5){ /* a quick flick always moves at least one step */
       const order=names.slice().sort((a,b)=>s[a]-s[b]); const i=order.indexOf(state);
       if(pick===state) pick=vel<0?order[Math.min(order.length-1,i+1)]:order[Math.max(0,i-1)];
     }
-    const wantsList=(pick==='half'||pick==='full');
-    if(wantsList&&!near()){ try{ openNearPage(); }catch(e){} }
-    if(!wantsList&&near()){ try{ closeNearPage(); }catch(e){} }
+    /* dragging only moves the sheet – Who's near me opens and closes from its own button */
     requestAnimationFrame(()=>snapTo(pick));
   }
   sheet.addEventListener('touchend',end,{passive:true});
@@ -14465,7 +14586,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
      faq('Who can see my list?','Your people are saved to your own account and protected by secure sign-in.')+
    '</div></section>'+
    '<section class="rwa-final rwa-rv"><h2>Ready when you are.</h2><p>It takes a minute to start.</p><div class="rwa-cta"><button type="button" class="rwa-btn rwa-btn-gold" data-go="signup">Create a free account</button><button type="button" class="rwa-btn rwa-btn-ghost" data-go="login">Log in</button></div><button type="button" class="rwa-mail" data-go="mail">'+ic.mail+'Info@therebbeswaze.app</button></section>'+
-   '<footer class="rwa-foot"><img src="icon-192.png" alt="" width="40" height="40"><b>The Rebbe’s Waze</b><span>נלכה באורחותיו · Find every Yid on your route.</span><nav><a href="/privacy/">Privacy policy</a><button type="button" data-go="mail">Contact us</button><button type="button" data-go="download">Download the app</button></nav><small>© '+new Date().getFullYear()+' The Rebbe’s Waze</small></footer>'+
+   '<footer class="rwa-foot"><img src="icon-192.png" alt="" width="40" height="40"><b>The Rebbe’s Waze</b><span>נלכה באורחותיו · Find every Yid on your route.</span><nav><a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a><button type="button" data-go="mail">Contact us</button><button type="button" data-go="download">Download the app</button></nav><small>© '+new Date().getFullYear()+' The Rebbe’s Waze</small></footer>'+
    '</main>';
   document.body.appendChild(a);
   /* the ☰ button on the front page */
@@ -14826,14 +14947,26 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   function clear(){ top=null; sh.style.removeProperty('top'); sh.style.removeProperty('transition'); }
   window.rwPlanSheetTop=()=>sh.getBoundingClientRect().top;
   window.rwPlanSheetSet=v=>setTop(v,true);
-  let y0=0, t0=0, drag=false, moved=false;
-  g.addEventListener('pointerdown',e=>{ if(!live()) return; e.stopImmediatePropagation(); drag=true; moved=false; y0=e.clientY; t0=sh.getBoundingClientRect().top; try{ g.setPointerCapture(e.pointerId); }catch(_){} },true);
-  g.addEventListener('pointermove',e=>{ if(!drag) return; e.stopImmediatePropagation(); const dy=e.clientY-y0; if(!moved&&Math.abs(dy)<4) return; moved=true; setTop(t0+dy,false); },true);
+  /* while dragging only the sheet's position changes (smooth on any phone); a solid
+     strip under it keeps the map from showing. On release the new height is set. */
+  let y0=0, t0=0, drag=false, moved=false, cur=0, raf=0, lastY=0, lastT=0, vel=0, L0=null;
+  const paint=()=>{ raf=0; sh.style.setProperty('transform','translate3d(0,'+cur+'px,0)','important'); };
+  g.addEventListener('pointerdown',e=>{ if(!live()) return; e.stopImmediatePropagation(); drag=true; moved=false; y0=lastY=e.clientY; lastT=performance.now(); vel=0; t0=sh.getBoundingClientRect().top; L0=limits(); cur=0; try{ g.setPointerCapture(e.pointerId); }catch(_){} },true);
+  g.addEventListener('pointermove',e=>{ if(!drag) return; e.stopImmediatePropagation(); const dy=e.clientY-y0; if(!moved&&Math.abs(dy)<4) return;
+    if(!moved){ moved=true; sh.classList.add('rw-dragging'); sh.style.setProperty('transition','none','important'); }
+    const now=performance.now(); vel=0.7*vel+0.3*((e.clientY-lastY)/Math.max(1,now-lastT)); lastY=e.clientY; lastT=now;
+    let t=t0+dy; if(t<L0.hi) t=L0.hi-(L0.hi-t)*0.3; if(t>L0.lo) t=L0.lo+(t-L0.lo)*0.3;
+    cur=t-t0; if(!raf) raf=requestAnimationFrame(paint); },true);
   const end=e=>{ if(!drag) return; e.stopImmediatePropagation(); drag=false;
-    if(!moved){ const L=limits(), cur=sh.getBoundingClientRect().top, mid=Math.round((L.hi+L.lo)/2);
+    if(!moved){ const L=limits(), c=sh.getBoundingClientRect().top, mid=Math.round((L.hi+L.lo)/2);
       /* a tap: small or middle → tall, tall → middle */
-      setTop(cur-L.hi<20?mid:L.hi,true); }
-    else sh.style.setProperty('transition','none','important'); };
+      setTop(c-L.hi<20?mid:L.hi,true); return; }
+    if(raf){ cancelAnimationFrame(raf); raf=0; }
+    /* a flick carries on a little, then it stays */
+    const L=limits(); let fin=Math.max(L.hi,Math.min(L.lo,t0+cur+Math.max(-160,Math.min(160,vel*140))));
+    sh.style.setProperty('transition','transform .26s cubic-bezier(.2,.85,.25,1)','important');
+    sh.style.setProperty('transform','translate3d(0,'+(fin-t0)+'px,0)','important');
+    setTimeout(()=>{ sh.style.setProperty('transition','none','important'); setTop(fin,false); sh.style.removeProperty('transform'); sh.classList.remove('rw-dragging'); },270); };
   g.addEventListener('pointerup',end,true); g.addEventListener('pointercancel',end,true);
   g.addEventListener('click',e=>e.stopImmediatePropagation(),true);
   /* fresh each time the planner opens */
@@ -14974,7 +15107,7 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     {hi:'#openNearBtn', t:'Who’s near me', x:'See who is close to where you are right now.', ic:'near', tryit:true},
     {hi:'#startDrivingTop', t:'Driving mode', x:'Start driving and the app quietly tells you when you pass someone to visit.', ic:'car'},
     {hi:'#tabBar .tab-btn[data-tab="trip"]', t:'Plan a trip', x:'Pick who to visit – it finds the best order, with arrival times.', ic:'route'},
-    {hi:'#tabBar .tab-btn[data-tab="contacts"]', t:'All your contacts', x:'Add people one by one, or bring them in from your phone.', ic:'people'},
+    {hi:'#tabBar .tab-btn[data-tab="contacts"]', t:'All your contacts', x:'Add people one by one, or bring them all in from a spreadsheet or your phone.', ic:'people'},
     {demo:'copy', t:'Tap an address to copy it', x:'Anywhere in the app, tap an address and it’s copied – ready to paste into a message. Try it:', ic:'copy'},
     {hi:'#aiTopBtn', t:'Ask for help', x:'Any question about the app – ask in plain words.', ic:'spark'},
     {hi:'#menuBtnTop', t:'The menu', x:'Settings, your account and more. You can also swipe in from the left edge.', ic:'menu'},
@@ -15105,7 +15238,7 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   const html=document.documentElement;
   const grid=()=>panel.querySelector(':scope>.settings-grid');
   const grab=document.createElement('div'); grab.className='rw-tgrab2'; grab.setAttribute('role','button'); grab.setAttribute('aria-label','Drag the trip up or down'); grab.innerHTML='<span></span>';
-  document.body.appendChild(grab);
+  ov.appendChild(grab);   /* inside the trip screen – it can never float over Driving or other screens */
   let on=false, state='half', vis=0, H=0, T=58, B=64, avail=600;
   function measure(){
     const hd=ov.querySelector('.contacts-head'); T=hd&&hd.offsetHeight?hd.getBoundingClientRect().bottom:58;
@@ -15123,7 +15256,7 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     const tr=anim?'transform .36s cubic-bezier(.2,.85,.25,1)':'none';
     g.style.transition=tr; grab.style.transition=tr;
     g.style.transform='translate3d(0,'+y+'px,0)'; grab.style.transform='translate3d(0,'+y+'px,0)';
-    html.style.setProperty('--rw-tsh-vis',Math.round(v)+'px'); window.__rwTSheetVis=v;
+    window.__rwTSheetVis=v; if(anim!=='drag') html.style.setProperty('--rw-tsh-vis',Math.round(v)+'px');
   }
   function snapTo(name,anim){
     if(!on) return; measure(); const s=snaps(); if(name==='free'){ freeAt(Math.max(s.mini,Math.min(s.full,vis))); return; } state=name; const v=s[name];
@@ -15177,14 +15310,15 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
       y0=y; v0=vis;
     }
     e.preventDefault();
-    const now=performance.now(); vel=(y-lastY)/Math.max(1,now-lastT); lastY=y; lastT=now;
+    const now=performance.now(); vel=0.7*vel+0.3*((y-lastY)/Math.max(1,now-lastT)); lastY=y; lastT=now;
     const s=snaps(); let v=v0-(y-y0); if(v>s.full) v=s.full+(v-s.full)*0.25; if(v<s.mini) v=s.mini-(s.mini-v)*0.25;
-    want=v; if(!raf) raf=requestAnimationFrame(()=>{ raf=0; place(want,false); });
+    want=v; if(!raf) raf=requestAnimationFrame(()=>{ raf=0; place(want,'drag'); });
   }
   function end(){
     if(mode!=='sheet'){ mode=null; return; } mode=null;
-    /* it stays exactly where you let go */
-    const s=snaps(); let v=Math.max(s.mini,Math.min(s.full,vis)); freeAt(v);
+    if(raf){ cancelAnimationFrame(raf); raf=0; }
+    /* it stays where you let go; a flick carries it on a little */
+    const s=snaps(); let v=Math.max(s.mini,Math.min(s.full,vis-Math.max(-160,Math.min(160,vel*140)))); freeAt(v);
   }
   function freeAt(v){
     const s=snaps(); state=v>=s.full-4?'full':v<=s.mini+4?'mini':'free';
@@ -15381,12 +15515,15 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   const setH=(h,anim)=>{ const L=lim(); h=Math.max(L.lo,Math.min(L.hi,h));
     panel.style.setProperty('transition',anim?'height .28s cubic-bezier(.2,.85,.25,1)':'none','important'); panel.style.setProperty('height',h+'px','important'); };
   let y0=0,h0=0,drag=false,moved=false,src=null;
-  const down=e=>{ if(e.target.closest('.rw-dstop')) return; e.stopImmediatePropagation(); drag=true; moved=false; src=e.currentTarget; y0=e.clientY; h0=panel.getBoundingClientRect().height; try{ src.setPointerCapture(e.pointerId); }catch(_){} };
-  const move=e=>{ if(!drag) return; e.stopImmediatePropagation(); const dy=e.clientY-y0; if(!moved&&Math.abs(dy)<4) return; moved=true; setH(h0-dy,false); };
-  const up=e=>{ if(!drag) return; e.stopImmediatePropagation(); drag=false;
+  const down=e=>{ if(e.target.closest('.rw-dstop')) return; if(e.currentTarget===g) e.stopImmediatePropagation(); drag=true; moved=false; src=e.currentTarget; y0=e.clientY; h0=panel.getBoundingClientRect().height; };
+  const move=e=>{ if(!drag) return; const dy=e.clientY-y0; if(!moved&&Math.abs(dy)<8) return;
+    if(!moved){ moved=true; try{ src.setPointerCapture(e.pointerId); }catch(_){} }
+    e.stopImmediatePropagation(); setH(h0-dy,false); };
+  const up=e=>{ if(!drag) return; drag=false; if(!moved&&src!==g) return; e.stopImmediatePropagation();
+    if(moved&&src!==g){ const blk=ev=>{ ev.stopImmediatePropagation(); ev.preventDefault(); }; src.addEventListener('click',blk,{capture:true,once:true}); setTimeout(()=>src.removeEventListener('click',blk,true),400); }
     if(!moved&&src===g){ const L=lim(), cur=panel.getBoundingClientRect().height; setH(cur>L.hi-30?Math.round(innerHeight*0.4):L.hi,true); }
     setTimeout(()=>window.dispatchEvent(new Event('resize')),300); };
-  [g,bar].forEach(t=>{ if(!t) return; t.style.touchAction='none'; t.addEventListener('pointerdown',down,true); t.addEventListener('pointermove',move,true); t.addEventListener('pointerup',up,true); t.addEventListener('pointercancel',up,true); });
+  [g,bar].forEach(t=>{ if(!t) return; t.style.touchAction=t===g?'none':'pan-x'; t.addEventListener('pointerdown',down,true); t.addEventListener('pointermove',move,true); t.addEventListener('pointerup',up,true); t.addEventListener('pointercancel',up,true); });
   g.addEventListener('click',e=>e.stopImmediatePropagation(),true);
   /* fresh height each time you start driving */
   new MutationObserver(()=>{ if(!ov.classList.contains('open')){ panel.style.removeProperty('height'); panel.style.removeProperty('transition'); } }).observe(ov,{attributes:true,attributeFilter:['class']});
@@ -15403,6 +15540,25 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     const v=body.querySelector('.rw-visits'); if(v){ const p=v.querySelector(':scope>p'); const empty=!!p&&!v.querySelector('li,.rw-visit-item,.rw-vrow,table')&&(p.dataset.rw==='1'||/no visits yet/i.test(p.textContent));
       v.classList.toggle('rw-empty',empty); if(empty&&!p.dataset.rw){ p.dataset.rw='1'; p.textContent='None yet'; } }
     if(v&&!v.classList.contains('rw-empty')) timeline(v);
+    /* a calmer top: the address sits under the phone number, and Nearby is a small
+       pill next to the group – no more full-width boxes up there */
+    const hero=body.querySelector('.rw-hero');
+    if(hero){
+      const mc=body.querySelector(':scope>.rw-mapcard'); const lv=hero.querySelector(':scope>.rw-lastv');
+      if(mc&&mc.parentElement!==hero){ mc.classList.add('rw-in-hero'); hero.insertBefore(mc,lv||null); }
+      let row=hero.querySelector(':scope>.rw-hchips');
+      if(!row){ row=document.createElement('div'); row.className='rw-hchips'; hero.appendChild(row); }
+      const gb=hero.querySelector(':scope>.rw-gbtn'); if(gb) row.appendChild(gb);
+      const nbs=body.querySelector(':scope>.rw-nearby'); const nb=nbs&&nbs.querySelector('.rw-nearby-btn');
+      if(nb&&nb.parentElement!==row){ row.appendChild(nb); }
+      if(nbs) nbs.classList.add('rw-nb-moved');
+      if(nb) nb.classList.toggle('rw-nb-on',!!(nbs&&nbs.classList.contains('open')));
+      if(nb&&!nb.dataset.rwc){ nb.dataset.rwc='1'; nb.addEventListener('click',()=>setTimeout(()=>{ const sec=body.querySelector(':scope>.rw-nearby'); nb.classList.toggle('rw-nb-on',!!(sec&&sec.classList.contains('open'))); },40)); }
+      if(nb){ const n=nb.querySelector('.rw-nb-n'); const t=n?n.textContent:''; const m=t.match(/(\d+)/);
+        const ic=nb.querySelector('.rw-nb-ic'); if(ic&&!ic.querySelector('svg')) ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="8"/></svg>';
+        const lab=m?m[1]+' nearby':'Nearby'; const tt=nb.querySelector('.rw-nb-t'); if(tt&&tt.textContent!==lab) tt.textContent=lab;
+        if(n&&!nb.getAttribute('aria-label')) nb.setAttribute('aria-label','Nearby: '+t); }
+    }
     const n=body.querySelector('.cv-notes-card'); if(n) n.classList.toggle('rw-empty',!!n.querySelector('.cvn-empty'));
     body.querySelectorAll('.rw-next').forEach(b=>{ const over=/overdue/i.test(b.textContent||''); if(b.classList.contains('rw-next-over')!==over) b.classList.toggle('rw-next-over',over); });
   }
@@ -15428,6 +15584,245 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   /* lists: an overdue line reads in the same soft red */
   const lists=()=>document.querySelectorAll('.rw-lastline').forEach(l=>{ const over=/overdue/i.test(l.textContent||''); if(l.classList.contains('rw-over')!==over) l.classList.toggle('rw-over',over); });
   setInterval(lists,1500); lists();
+})();
+
+/* ==========================================================
+   Round 28: Add contacts – import from a spreadsheet (CSV).
+   Works with exports from Excel, Google Sheets, Google Contacts, Outlook
+   and most phones. It guesses which column is which, lets you fix that,
+   shows who will be added (people already in your contacts are left
+   unticked), then adds them and finds each address on the map.
+   ========================================================== */
+(function(){
+  const fileLabel=document.getElementById('vcfInput')&&document.getElementById('vcfInput').closest('label'); if(!fileLabel) return;
+  /* ---- the option card ---- */
+  const lab=document.createElement('label'); lab.className='btn btn-outline btn-large rw-a rw-addopt rw-add-csv'; lab.style.cursor='pointer';
+  lab.innerHTML='<span class="rw-addic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 3.5v17"/></svg></span><span class="rw-addtx"><b>From a spreadsheet</b><small>A .csv file from Excel, Google Sheets or Google Contacts</small></span><span class="rw-addgo" aria-hidden="true">›</span><input type="file" id="rwCsvInput" accept=".csv,text/csv,.txt,text/plain" hidden>';
+  fileLabel.parentNode.insertBefore(lab,fileLabel);
+  const review=document.createElement('div'); review.id='rwCsvReview'; lab.after(review);
+  const input=lab.querySelector('input');
+
+  /* ---- reading a CSV (quotes, commas inside quotes, new lines, ; or tab) ---- */
+  function parseCSV(text){
+    text=text.replace(/^﻿/,'');
+    const first=(text.split(/\r?\n/).find(l=>l.trim())||'');
+    const count=ch=>{ let n=0,q=false; for(const c of first){ if(c==='"') q=!q; else if(c===ch&&!q) n++; } return n; };
+    const d=[',',';','\t'].sort((a,b)=>count(b)-count(a))[0];
+    const rows=[]; let row=[], f='', q=false;
+    for(let i=0;i<text.length;i++){ const c=text[i];
+      if(q){ if(c==='"'){ if(text[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; continue; }
+      if(c==='"') q=true; else if(c===d){ row.push(f); f=''; } else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; } else f+=c; }
+    if(f!==''||row.length){ row.push(f); rows.push(row); }
+    return rows.map(r=>r.map(x=>x.trim())).filter(r=>r.some(x=>x));
+  }
+  /* ---- which column is which ---- */
+  const FIELDS=[
+    ['name','Full name',/^(full ?name|name|display ?name|contact( name)?|שם)$/i],
+    ['first','First name',/^(first( name)?|given ?name|first_name|fname)$/i],
+    ['last','Last name',/^(last( name)?|family ?name|surname|last_name|lname)$/i],
+    ['phone','Phone',/(phone|mobile|cell|tel|טלפון)/i],
+    ['street','Street address',/^(street|address( ?1| line ?1)?|home (street|address)|address 1 - street|street address|כתובת)$/i],
+    ['city','City',/(city|town|address 1 - city|home city)/i],
+    ['state','State',/(^state$|province|region|address 1 - region|home state)/i],
+    ['zip','Zip',/(zip|postal|postcode|address 1 - postal code)/i],
+    ['notes','Notes',/^(notes?|comments?|remarks?)$/i]
+  ];
+  function guess(head){
+    const map={}; const used=new Set();
+    FIELDS.forEach(([k,,re])=>{ const i=head.findIndex((h,ix)=>!used.has(ix)&&re.test(h.trim())); if(i>=0){ map[k]=i; used.add(i); } });
+    /* Google Contacts: "Phone 1 - Value" is the number, not the label */
+    const pv=head.findIndex(h=>/phone 1 - value/i.test(h)); if(pv>=0) map.phone=pv;
+    const fa=head.findIndex(h=>/address 1 - formatted/i.test(h)); if(fa>=0&&map.street==null) map.street=fa;
+    return map;
+  }
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const digits=s=>String(s||'').replace(/\D/g,'').slice(-10);
+  let rows=[], head=[], map={}, hasHead=true;
+  function person(r){
+    const g=k=>map[k]!=null?(r[map[k]]||'').trim():'';
+    let name=g('name'); if(!name) name=[g('first'),g('last')].filter(Boolean).join(' ');
+    let street=g('street'), city=g('city'), state=g('state'), zip=g('zip');
+    /* a full address in one column already has the town – don't say it twice */
+    const low=street.toLowerCase();
+    if(city&&low.includes(city.toLowerCase())) city='';
+    if(state&&state.length<=3&&new RegExp('\\b'+state+'\\b','i').test(street)) state='';
+    if(zip&&street.includes(zip)) zip='';
+    return {name, phone:g('phone'), street, city, state, zip, notes:g('notes')};
+  }
+  function dupOf(p){ try{ return (contacts||[]).find(c=>(digits(p.phone)&&digits(c.phone)===digits(p.phone))||(p.name&&c.name&&c.name.trim().toLowerCase()===p.name.trim().toLowerCase())); }catch(e){ return null; } }
+  function draw(){
+    const data=(hasHead?rows.slice(1):rows).map(person).filter(p=>p.name||p.phone);
+    const cols=head.map((h,i)=>'<option value="'+i+'">'+esc(hasHead?(h||'Column '+(i+1)):'Column '+(i+1)+(h?' ('+h.slice(0,14)+')':''))+'</option>').join('');
+    const sel=k=>'<select data-k="'+k+'"><option value="">—</option>'+cols+'</select>';
+    const dupN=data.filter(dupOf).length;
+    review.innerHTML='<div class="rw-csv">'+
+      '<div class="rw-csv-h"><b>'+data.length+' '+(data.length===1?'person':'people')+' found</b><button type="button" class="rw-csv-x" aria-label="Cancel">✕</button></div>'+
+      '<details class="rw-csv-map"'+(map.name==null&&map.first==null?' open':'')+'><summary>Columns <span>check which column is which</span></summary>'+
+        '<label class="rw-csv-hh"><input type="checkbox" '+(hasHead?'checked':'')+'> The first row has column names</label>'+
+        '<div class="rw-csv-grid">'+FIELDS.map(([k,t])=>'<label><span>'+t+'</span>'+sel(k)+'</label>').join('')+'</div></details>'+
+      (dupN?'<p class="rw-csv-note">'+dupN+' already in your contacts – left unticked.</p>':'')+
+      '<div class="rw-csv-all"><label><input type="checkbox" class="rw-csv-tall" checked> Select all</label></div>'+
+      '<div class="rw-csv-list">'+data.map((p,i)=>{ const d=dupOf(p); const addr=[p.street,p.city,p.state,p.zip].filter(Boolean).join(', ');
+        return '<label class="rw-csv-row'+(d?' dup':'')+'"><input type="checkbox" data-i="'+i+'" '+(d?'':'checked')+'><span><b>'+esc(p.name||'No name')+'</b><small>'+esc([p.phone,addr].filter(Boolean).join(' · ')||'No phone or address')+(d?' · <em>already added</em>':'')+'</small></span></label>'; }).join('')+'</div>'+
+      '<button type="button" class="rw-csv-go">Add ticked people</button><div class="rw-csv-prog" hidden><i></i><span></span></div></div>';
+    review.querySelectorAll('select[data-k]').forEach(s=>{ const k=s.dataset.k; s.value=map[k]!=null?String(map[k]):''; s.onchange=()=>{ if(s.value==='') delete map[k]; else map[k]=+s.value; draw(); review.querySelector('.rw-csv-map').open=true; }; });
+    review.querySelector('.rw-csv-hh input').onchange=e=>{ hasHead=e.target.checked; draw(); review.querySelector('.rw-csv-map').open=true; };
+    review.querySelector('.rw-csv-x').onclick=()=>{ review.innerHTML=''; };
+    const all=review.querySelector('.rw-csv-tall'); all.onchange=()=>review.querySelectorAll('.rw-csv-row input').forEach(c=>c.checked=all.checked);
+    const go=review.querySelector('.rw-csv-go');
+    go.onclick=async()=>{
+      const pick=[...review.querySelectorAll('.rw-csv-row input:checked')].map(c=>data[+c.dataset.i]).filter(p=>p.name);
+      if(!pick.length){ toast('Tick at least one person with a name'); return; }
+      go.disabled=true; const prog=review.querySelector('.rw-csv-prog'); prog.hidden=false; const bar=prog.querySelector('i'), txt=prog.querySelector('span');
+      let ok=0, approx=0, none=0;
+      for(let i=0;i<pick.length;i++){ const p=pick[i]; txt.textContent='Adding '+(i+1)+' of '+pick.length+' – '+p.name; bar.style.width=Math.round(i/pick.length*100)+'%';
+        try{ const base={name:p.name,phone:p.phone,street:p.street,city:p.city,state:p.state,zip:p.zip,onMap:true}; if(p.notes) base.notes=[{t:p.notes,ts:Date.now()}];
+          const g=await geocodeForSave(base); await addContactToFirestore({...base,lat:g.lat,lng:g.lng,geocodeStatus:g.geocodeStatus}); ok++;
+          if(g.geocodeStatus==='approximate') approx++; if(g.geocodeStatus==='not_found') none++; }catch(e){}
+      }
+      bar.style.width='100%';
+      review.innerHTML='<div class="rw-csv rw-csv-done"><div class="rw-csv-ok">✓</div><b>'+ok+' '+(ok===1?'person':'people')+' added</b>'+
+        (approx||none?'<p>'+(approx?approx+' placed by town only':'')+(approx&&none?' · ':'')+(none?none+' not found on the map – open them to fix the address':'')+'</p>':'<p>Everyone is on the map.</p>')+
+        '<button type="button" class="rw-csv-go rw-csv-see">See my contacts</button></div>';
+      review.querySelector('.rw-csv-see').onclick=()=>{ review.innerHTML=''; try{ document.getElementById('closeAddSheetBtn').click(); }catch(e){} };
+      toast(ok+' added');
+    };
+  }
+  input.addEventListener('change',async e=>{
+    const f=e.target.files[0]; e.target.value=''; if(!f) return;
+    let text=''; try{ text=await f.text(); }catch(err){ toast('Could not read that file'); return; }
+    rows=parseCSV(text);
+    if(rows.length<1){ review.innerHTML='<p class="rw-csv-note">No rows found in that file. Try saving it again as CSV.</p>'; return; }
+    head=rows[0]; map=guess(head);
+    hasHead=Object.keys(map).length>0;
+    if(!hasHead){ /* no names on top: guess by what the cells look like */
+      const r=rows[0]; map={}; r.forEach((v,i)=>{
+        if(map.zip==null&&/^\d{5}(-\d{4})?$/.test(v)) map.zip=i;
+        else if(map.phone==null&&/^[\d\s()+.-]{7,}$/.test(v)&&v.replace(/\D/g,'').length>=7) map.phone=i;
+        else if(map.state==null&&/^[A-Z]{2}$/.test(v)) map.state=i;
+        else if(map.street==null&&/^\d+\s+\S+/.test(v)) map.street=i;
+        else if(map.name==null&&/[A-Za-z֐-׿]/.test(v)&&!/\d/.test(v)) map.name=i;
+        else if(map.city==null&&map.street!=null&&/^[A-Za-z .'-]+$/.test(v)) map.city=i; }); }
+    draw(); review.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  window.rwParseCSV=parseCSV;
+})();
+
+/* Round 29: "Visit saved" – one clear way on: Continue to next stop */
+(function(){
+  new MutationObserver(()=>{ const v=document.querySelector('.rw-vsaved:not([data-r29])'); if(!v) return; v.dataset.r29='1';
+    const a=v.querySelector('.rw-vs-next'), back=v.querySelector('.rw-vs-close'), done=v.querySelector('.rw-vs-done');
+    if(a){
+      const who=(a.querySelector('span')||{}).textContent||''; const name=who.replace(/^Next:\s*/,'');
+      const b=document.createElement('button'); b.type='button'; b.className='rw-primary rw-vs-next rw-vs-cont';
+      b.innerHTML='<span>Continue to next stop</span><small>'+name.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</small>';
+      a.replaceWith(b);
+      b.addEventListener('click',()=>{ if(back) back.click(); else v.remove(); });
+      if(back) back.style.display='none';
+    } else if(done){ done.textContent='Finish the trip'; if(back) back.style.display='none'; }
+  }).observe(document.body,{childList:true});
+})();
+
+/* Round 29b: dragging a stop to a new place never opens his card */
+(function(){
+  const tr=document.getElementById('tripResult'); if(!tr) return;
+  let y0=null, x0=0, dragged=0;
+  tr.addEventListener('pointerdown',e=>{ y0=e.clientY; x0=e.clientX; },true);
+  document.addEventListener('pointermove',e=>{ if(y0!=null&&(Math.abs(e.clientY-y0)>8||Math.abs(e.clientX-x0)>8)&&e.target.closest&&(e.target.closest('#tripResult')||document.querySelector('#tripResult .dragging'))) dragged=Date.now(); },true);
+  document.addEventListener('pointerup',()=>{ if(document.querySelector('#tripResult .dragging')) dragged=Date.now(); y0=null; },true);
+  tr.addEventListener('click',e=>{ if(Date.now()-dragged<450){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+})();
+
+/* ==========================================================
+   Round 30: come back to your trip.
+   While a trip is planned, it is remembered. If the phone reloads the app
+   (common after Google Maps or Waze), the same trip opens again on the
+   Trip page, so you can mark the visit and go on to the next stop.
+   Ending the trip forgets it. Older than 16 hours is forgotten too.
+   ========================================================== */
+(function(){
+  const K='rw_trip_live', panel=document.getElementById('tripPanel'); if(!panel) return;
+  function save(){
+    try{
+      if(!panel.classList.contains('trip-ready')||!tripStart) return;
+      const o={t:Date.now(), start:tripStart, destId:tripDestId||'', destCustom:tripDestCustom||null, stops:[...tripStopIds], order:Array.isArray(tripPlanOrder)?tripPlanOrder:[],
+        startText:(document.getElementById('tripStartAddr')||{}).value||'', destText:(document.getElementById('tripDestSearch')||{}).value||'',
+        driving:!!document.querySelector('#drivingOverlay.open')};
+      localStorage.setItem(K,JSON.stringify(o));
+    }catch(e){}
+  }
+  const forget=()=>{ try{ localStorage.removeItem(K); }catch(e){} };
+  window.rwForgetTrip=forget;
+  /* keep it fresh while the trip is on screen and just before leaving the app */
+  new MutationObserver(()=>{ if(panel.classList.contains('trip-ready')) save(); else setTimeout(()=>{ try{ if(!panel.classList.contains('trip-ready')&&!tripStart&&!(tripStopIds&&tripStopIds.size)) forget(); }catch(e){} },300); }).observe(panel,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') save(); });
+  window.addEventListener('pagehide',save);
+  setInterval(()=>{ if(panel.classList.contains('trip-ready')) save(); },15000);
+  /* Ending the trip forgets it */
+  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#tripResetBtn,.rw-endtrip')) setTimeout(()=>{ if(!panel.classList.contains('trip-ready')) forget(); },400); },true);
+  /* when the app opens again: bring the trip back */
+  let tries=0;
+  const tick=setInterval(()=>{
+    tries++; if(tries>40){ clearInterval(tick); return; }
+    let o=null; try{ o=JSON.parse(localStorage.getItem(K)||'null'); }catch(e){}
+    if(!o){ clearInterval(tick); return; }
+    if(Date.now()-o.t>16*3600e3){ forget(); clearInterval(tick); return; }
+    const as=document.getElementById('appScreen');
+    if(!as||as.style.display==='none'||typeof contacts==='undefined'||!contacts||!contacts.length) return;   /* wait for sign-in and contacts */
+    clearInterval(tick);
+    if(panel.classList.contains('trip-ready')) return;
+    try{
+      tripStart=o.start; tripDestId=o.destId||''; tripDestCustom=o.destCustom||null;
+      tripStopIds=new Set((o.stops||[]).filter(id=>contacts.some(c=>c.id===id)));
+      if(!tripStopIds.size&&!tripDestId){ forget(); return; }
+      const sa=document.getElementById('tripStartAddr'); if(sa&&o.startText) sa.value=o.startText;
+      const ds=document.getElementById('tripDestSearch'); if(ds&&o.destText) ds.value=o.destText;
+      const tb=document.querySelector('#tabBar .tab-btn[data-tab="trip"]'); if(tb) tb.click();
+      setTimeout(()=>{ try{ renderTripPlanner(); }catch(e){}
+        setTimeout(()=>{ const pb=document.getElementById('planTripBtn'); if(pb) pb.click();
+          /* keep the order you set */
+          setTimeout(()=>{ try{ if(o.order&&o.order.length&&o.order.every(id=>tripStopIds.has(id))){ tripPlanOrder=o.order.slice(); renderTripRouteCard&&renderTripRouteCard(); renderTripResult(); } }catch(e){}
+            try{ toast('Back to your trip'); }catch(e){} },1200); },300); },500);
+    }catch(e){}
+  },500);
+})();
+
+/* Round 28b: the Add contacts page – same look as the rest of the app */
+(function(){
+  const ov=document.getElementById('addOverlay'); if(!ov) return;
+  const hand=document.getElementById('toggleManualBtn');
+  const dressHand=()=>{ if(!hand||hand.querySelector('.rw-addtx')) return; hand.classList.add('rw-addopt','rw-add-hand');
+    hand.innerHTML='<span class="rw-addic" aria-hidden="true"></span><span class="rw-addtx"><b>Type it in</b><small>Name, phone and address</small></span><span class="rw-addgo" aria-hidden="true">›</span>'; };
+  dressHand(); if(hand) new MutationObserver(dressHand).observe(hand,{childList:true});
+  /* instead of the grey "not available" box: a short tip */
+  const un=document.getElementById('phonePickUnsupported');
+  if(un&&!un.dataset.rw){ un.dataset.rw='1'; un.classList.add('rw-add-tip');
+    un.innerHTML='<b>Tip:</b> on an iPhone, open Contacts, pick people, tap Share and save them as a file – then choose “From a contacts file”.'; }
+  /* move the tip under the choices */
+  const list=hand&&hand.parentElement; if(un&&list&&un.parentElement===list) list.appendChild(un);
+})();
+
+
+/* Round 30b: on a trip, no "someone nearby" pop-up for the person who is
+   already your next stop – the trip card shows him */
+(function(){
+  if(typeof window.displayAlertBanner!=='function') return;
+  const orig=window.displayAlertBanner;
+  window.displayAlertBanner=function(c){
+    try{ if(c&&window.rwTripNextId&&window.rwTripNextId()===c.id){ if(typeof showNextAlert==='function'){ alertShowingId=null; showNextAlert(); } return; } }catch(e){}
+    return orig.apply(this,arguments);
+  };
+})();
+
+
+/* Clear shows only when there is something to clear */
+(function(){
+  [['contactsSearchInput','clearContactsSearch'],['searchInput','clearSearch']].forEach(([i,b])=>{
+    const inp=document.getElementById(i), btn=document.getElementById(b); if(!inp||!btn) return;
+    const sync=()=>{ btn.classList.toggle('rw-hide-clear',!inp.value); };
+    ['input','change','search'].forEach(ev=>inp.addEventListener(ev,sync)); btn.addEventListener('click',()=>setTimeout(sync,0)); sync();
+    setInterval(sync,1500);
+  });
 })();
 </script>
 </body>
