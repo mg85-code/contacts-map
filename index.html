@@ -4488,7 +4488,8 @@ function renderSearchResults(){
 function renderList(){
   /* The Contacts page shows everyone - its search box narrows it, and it can sort by name (default) or by distance from you right now */
   const q=contactsSearchTerm.trim().toLowerCase();
-  let list=q?contacts.filter(c=>((c.name||'')+' '+(c.phone||'')+' '+fullAddress(c)).toLowerCase().includes(q)):contacts.slice();
+  const _qd=/^[\d\s()+.-]+$/.test(q)?q.replace(/\D/g,''):'';
+  let list=q?contacts.filter(c=>((c.name||'')+' '+(c.phone||'')+' '+fullAddress(c)).toLowerCase().includes(q)||(_qd.length>=3&&(c.phone||'').replace(/\D/g,'').includes(_qd))):contacts.slice();
   const refLoc=myLoc;
   if(contactsSortMode==='distance'){
     list=list.map(c=>{ let d=null; if(refLoc&&c.lat!=null&&c.lng!=null) d=haversineMiles(refLoc.lat,refLoc.lng,c.lat,c.lng); return Object.assign({},c,{_sortDist:d}); });
@@ -6077,7 +6078,8 @@ function renderTripPlanner(){
    Only contacts with a place on the map can be a start or a destination. */
 function contactMatches(q){
   const s=(q||'').trim().toLowerCase(); if(!s) return [];
-  return contacts.filter(c=>c.lat!=null&&c.lng!=null&&(((c.name||'')+' '+(c.city||'')+' '+fullAddress(c)+' '+(c.phone||'')).toLowerCase().indexOf(s)>-1)).slice(0,8);
+  const sd=/^[\d\s()+.-]+$/.test(s)?s.replace(/\D/g,''):'';
+  return contacts.filter(c=>c.lat!=null&&c.lng!=null&&((((c.name||'')+' '+(c.city||'')+' '+fullAddress(c)+' '+(c.phone||'')).toLowerCase().indexOf(s)>-1)||(sd.length>=3&&(c.phone||'').replace(/\D/g,'').includes(sd)))).slice(0,8);
 }
 function wireContactSearch(inputId, boxId, onPick){
   const inp=$(inputId), box=$(boxId); if(!inp||!box) return;
@@ -13411,6 +13413,15 @@ html.night:not(#q1) body .leaflet-container{background:#1f2622 !important}
 .rw-net.on{opacity:1;transform:translate(-50%,0)}
 html:not(#q1):not(#q2):not(#q3) body #settingsOverlay .sub-item>.sub-row{min-height:52px !important;box-sizing:border-box}
 #rwSplash{pointer-events:auto !important;cursor:pointer}
+/* the Save contact bar matches the page */
+html:not(#q1):not(#q2):not(#q3) body #addOverlay .form-actions-bar,html:not(#q1):not(#q2):not(#q3) body #editOverlay .form-actions-bar{background:rgba(247,242,230,.96) !important;border-top:1px solid #EAE2CF !important;box-shadow:0 -6px 16px rgba(20,40,30,.06) !important;backdrop-filter:blur(6px)}
+html.night:not(#q1):not(#q2):not(#q3) body #addOverlay .form-actions-bar,html.night:not(#q1):not(#q2):not(#q3) body #editOverlay .form-actions-bar{background:rgba(16,21,17,.96) !important;border-top-color:#232c25 !important}
+/* the bottom tab bar is solid – nothing shows through it */
+html:not(#x1):not(#x2):not(#x3) body nav#tabBar{background:#FCF8EF !important;backdrop-filter:none !important}
+html.night:not(#x1):not(#x2):not(#x3) body nav#tabBar{background:#141a15 !important}
+/* chat windows: the header grows to fit its line of text, messages never run behind it */
+html:not(#q1):not(#q2):not(#q3) body #chatWindow .chat-head,html:not(#q1):not(#q2):not(#q3) body #helpWindow .chat-head{height:auto !important;min-height:0 !important;max-height:none !important;flex:none !important;position:relative;z-index:2;overflow:visible !important}
+html:not(#q1):not(#q2):not(#q3) body #chatWindow .chat-thread,html:not(#q1):not(#q2):not(#q3) body #helpWindow .chat-thread{position:relative;z-index:1}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -14373,9 +14384,9 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
     /* normal size: down to the last button (Start driving, or a welcome / due card) */
     let lastB=0; ['rw-start','openNearBtn','startDrivingTop','rw-duecard','tripMapActions'].forEach(k=>{ const e=document.getElementById(k)||inner.querySelector(':scope>.'+k); if(e&&e.offsetHeight) lastB=Math.max(lastB,e.offsetTop+e.offsetHeight); });
     const natural=Math.min(full,Math.max(mini+40,grab.offsetHeight+lastB+14));
-    const sd=document.getElementById('startDrivingTop'); const must=sd&&sd.offsetHeight?grab.offsetHeight+sd.offsetTop+sd.offsetHeight+18:0;
+    const sd=document.getElementById('startDrivingTop'); const must=sd&&sd.offsetHeight?grab.offsetHeight+sd.offsetTop+sd.offsetHeight-12:0;
     if(near()) return {mini, peek:Math.round(Math.min(full,Math.max(mini+90,avail*0.34))), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
-    return {mini, peek:Math.min(full,Math.max(must,Math.min(natural,Math.round(avail*0.62)))), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
+    return {mini, peek:Math.min(full,must>0?must:Math.min(natural,Math.round(avail*0.62))), half:Math.round(Math.min(full,Math.max(avail*0.52,mini+120))), full};
   }
   function place(v,anim){
     vis=v;
@@ -15072,6 +15083,7 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
       paint(); return has;
     };
   }
+  window.rwSnack=(t,l,f)=>showSnack(t,l,f);
   function showSnack(text,label,fn){
     let el=document.querySelector('.rw-snack');
     if(!el){ el=document.createElement('div'); el.className='rw-snack'; el.setAttribute('role','status'); document.body.appendChild(el); }
@@ -15872,6 +15884,65 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   window.addEventListener('offline',()=>show(true));
   window.addEventListener('online',()=>{ if(el&&el.classList.contains('on')) show(false); });
   if(navigator.onLine===false) setTimeout(()=>show(true),1500);
+})();
+
+/* Round 32: next visit – one tap on "In 2 weeks" (or any quick choice) saves it.
+   "Pick a date" still uses Save. */
+(function(){
+  new MutationObserver(()=>{
+    document.querySelectorAll('.rw-nextopts:not([data-r32])').forEach(box=>{ box.dataset.r32='1';
+      const sh=box.closest('.rw-sheet-wrap')||box.parentElement; const save=sh&&sh.querySelector('.rw-nextsave'); if(!save) return;
+      box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{ if(!save.disabled) save.click(); },180)));
+    });
+  }).observe(document.body,{childList:true});
+})();
+
+/* After editing a contact from his page, you land back on his page */
+(function(){
+  const eo=document.getElementById('editOverlay'); if(!eo) return;
+  let back=null;
+  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#contactViewBody .cv-edit-btn')){ const id=(document.getElementById('editId')||{}).value; setTimeout(()=>{ back=(document.getElementById('editId')||{}).value||id||null; },50); } },true);
+  new MutationObserver(()=>{ if(eo.classList.contains('open')||!back) return; const id=back; back=null;
+    setTimeout(()=>{ try{ if(contacts.some(c=>c.id===id)&&!document.querySelector('#contactViewOverlay.open')) openContactView(id); }catch(e){} },120); }).observe(eo,{attributes:true,attributeFilter:['class']});
+})();
+
+
+/* Deleting a contact can be undone for a few seconds */
+(function(){
+  document.addEventListener('click',e=>{
+    const y=e.target.closest&&e.target.closest('#contactViewBody .cv-del-yes'); if(!y) return;
+    let snap=null, id=null;
+    try{ const nm=(document.querySelector('#contactViewBody .rw-hero')||{}).textContent||''; const ed=document.querySelector('#contactViewBody .cv-edit-btn');
+      const label=ed?ed.getAttribute('aria-label')||'':''; const c=(contacts||[]).find(x=>label==='Edit '+x.name)||(contacts||[]).find(x=>nm.includes(x.name));
+      if(c){ id=c.id; snap=JSON.parse(JSON.stringify(c)); delete snap.id; } }catch(err){}
+    if(!snap) return;
+    /* one message, with Undo – not two */
+    try{ const t0=window.toast; if(typeof t0==='function'&&!t0.__rw){ const w=function(m){ if(/^Contact deleted$/.test(m)&&Date.now()-(w.at||0)<3000) return; return t0.apply(this,arguments); }; w.__rw=1; w.at=Date.now(); window.toast=w; } else if(t0&&t0.__rw) t0.at=Date.now(); }catch(err){}
+    setTimeout(()=>{ if(!window.rwSnack) return;
+      window.rwSnack((snap.name||'Contact')+' deleted','Undo',async()=>{
+        try{ await contactsCol().doc(id).set(snap); toast((snap.name||'Contact')+' is back'); }catch(err){ try{ toast('Could not undo – please add him again'); }catch(e2){} }
+      }); },350);
+  },true);
+})();
+
+/* Sign in: a mistyped email gets a clear message before anything is sent */
+(function(){
+  const chk=e=>{ const em=document.getElementById('emailInput'), er=document.getElementById('authError'); if(!em) return;
+    const v=(em.value||'').trim(); if(!v) return;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ e.preventDefault(); e.stopImmediatePropagation();
+      if(er){ er.textContent='That doesn’t look like an email address – please check it.'; er.style.display='block'; } try{ em.focus(); }catch(_){} } };
+  ['loginBtn','createBtn'].forEach(id=>{ const b=document.getElementById(id); if(b) b.addEventListener('click',chk,true); });
+})();
+
+/* Chat times read naturally: "Today · 2:47 AM" instead of "12/8/2026, 2:47:04 AM" */
+(function(){
+  const RE=/^(\d{1,2})\/(\d{1,2})\/(\d{4}),\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)$/;
+  function nice(el){ const t=(el.textContent||'').trim(), m=t.match(RE); if(!m) return;
+    const d=new Date(+m[3],+m[1]-1,+m[2]); const today=new Date(); today.setHours(0,0,0,0); const diff=Math.round((today-d)/864e5);
+    const day=diff===0?'Today':diff===1?'Yesterday':d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+(d.getFullYear()!==today.getFullYear()?', '+d.getFullYear():'');
+    el.textContent=day+' · '+(+m[4])+':'+m[5]+' '+m[6]; el.title=t; }
+  const run=root=>root.querySelectorAll('*').forEach(e=>{ if(e.children.length===0) nice(e); });
+  ['chatThread','helpThread'].forEach(id=>{ const t=document.getElementById(id); if(!t) return; run(t); new MutationObserver(()=>run(t)).observe(t,{childList:true,subtree:true}); });
 })();
 </script>
 </body>
