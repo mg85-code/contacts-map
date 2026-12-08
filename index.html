@@ -13422,6 +13422,12 @@ html.night:not(#x1):not(#x2):not(#x3) body nav#tabBar{background:#141a15 !import
 /* chat windows: the header grows to fit its line of text, messages never run behind it */
 html:not(#q1):not(#q2):not(#q3) body #chatWindow .chat-head,html:not(#q1):not(#q2):not(#q3) body #helpWindow .chat-head{height:auto !important;min-height:0 !important;max-height:none !important;flex:none !important;position:relative;z-index:2;overflow:visible !important}
 html:not(#q1):not(#q2):not(#q3) body #chatWindow .chat-thread,html:not(#q1):not(#q2):not(#q3) body #helpWindow .chat-thread{position:relative;z-index:1}
+
+/* Contact us card: one Email us button, address taps to copy */
+html body .rw-contact-btns.rw-one{display:block!important}
+html body .rw-contact-btns.rw-one .rw-primary{display:flex!important;width:100%!important;justify-content:center;align-items:center}
+html body .rw-mail-copy{cursor:pointer}
+html body .rw-mail-copy em{font-style:normal;opacity:.65}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -14155,7 +14161,9 @@ html:not(#q1):not(#q2):not(#q3) body #chatWindow .chat-thread,html:not(#q1):not(
   const MAIL='Info@therebbeswaze.app';
   const href='mailto:'+MAIL+'?subject='+encodeURIComponent("The Rebbe's Waze");
   const ico='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
-  function copy(){ try{ navigator.clipboard.writeText(MAIL); toast('Email address copied'); }catch(e){} }
+  function copy(){ const done=()=>{ try{ toast('Email address copied'); }catch(e){} };
+    const fb=()=>{ try{ const t=document.createElement('textarea'); t.value=MAIL; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }catch(e){} done(); };
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(MAIL).then(done,fb); return; } }catch(e){} fb(); }
   /* menu: add a "Contact us" row after "Share the app" each time the menu is built */
   const sp=document.getElementById('sidePanel');
   function addRow(){
@@ -14171,8 +14179,8 @@ html:not(#q1):not(#q2):not(#q3) body #chatWindow .chat-thread,html:not(#q1):not(
   /* a small card used in Settings and Support */
   function card(){
     const s=document.createElement('section'); s.className='rw-set rw-contact';
-    s.innerHTML='<h3>Contact us</h3><div class="rw-contact-box"><span class="rw-contact-ic">'+ico+'</span><span class="rw-contact-txt"><b>Questions or ideas?</b><small>'+MAIL+'</small></span></div><div class="rw-contact-btns"><a class="rw-primary" href="'+href+'">Email us</a><button type="button" class="rw-secondary">Copy address</button></div>';
-    s.querySelector('button').addEventListener('click',copy);
+    s.innerHTML='<h3>Contact us</h3><div class="rw-contact-box"><span class="rw-contact-ic">'+ico+'</span><span class="rw-contact-txt"><b>Questions or ideas?</b><small class="rw-mail-copy" role="button" tabindex="0">'+MAIL+' <em>· tap to copy</em></small></span></div><div class="rw-contact-btns rw-one"><a class="rw-primary" href="'+href+'">Email us</a></div>';
+    s.querySelector('.rw-mail-copy').addEventListener('click',copy);
     return s;
   }
   const appear=document.querySelector('#settingsOverlay .rw-set-appear');
