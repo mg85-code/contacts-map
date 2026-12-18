@@ -13428,6 +13428,38 @@ html body .rw-contact-btns.rw-one{display:block!important}
 html body .rw-contact-btns.rw-one .rw-primary{display:flex!important;width:100%!important;justify-content:center;align-items:center}
 html body .rw-mail-copy{cursor:pointer}
 html body .rw-mail-copy em{font-style:normal;opacity:.65}
+
+/* Speed: with hundreds of contacts, the phone only lays out the rows you can see */
+#contactList>.contact-card,#driveList>.near-item,#tripStops>*,#nearList>*,.rw-bs-scroll .near-item{content-visibility:auto;contain-intrinsic-size:auto 96px}
+
+/* APK: Google sign-in explainer - a calm card at the bottom */
+.rw-apk-gsi{position:fixed;inset:0;z-index:2147483000;background:rgba(20,28,24,.45);display:flex;align-items:flex-end;justify-content:center;animation:rwApkIn .18s ease}
+@keyframes rwApkIn{from{opacity:0}to{opacity:1}}
+.rw-apk-card{width:100%;max-width:520px;box-sizing:border-box;background:#FFFDF7;color:#1d2a24;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.rw-apk-card h3{margin:0 0 10px;font-size:19px;color:#1E5B43}
+.rw-apk-card p{margin:0 0 10px;font-size:15px;line-height:1.45;color:#4d5651}
+.rw-apk-em{width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1.5px solid #E2D6B5;padding:0 14px;font-size:16px;background:#fff;color:#1d2a24;margin:4px 0 6px;outline:none}
+.rw-apk-em:focus{border-color:#1E5B43}
+.rw-apk-card .rw-apk-msg{min-height:20px;margin:0 0 12px;font-size:14px;color:#1E5B43}
+.rw-apk-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rw-apk-btns button{height:48px;border-radius:14px;font-size:15px;font-weight:600;border:0;margin:0;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.rw-apk-send{background:#1E5B43;color:#fff}
+.rw-apk-send:disabled{opacity:.6}
+.rw-apk-close{background:#F1EBDC;color:#1E5B43}
+html.night .rw-apk-card{background:#1d2622;color:#eef2ef}
+html.night .rw-apk-card h3{color:#9fd3b6}
+html.night .rw-apk-card p{color:#b9c3bd}
+html.night .rw-apk-em{background:#141b18;border-color:#35423b;color:#eef2ef}
+html.night .rw-apk-card .rw-apk-msg{color:#9fd3b6}
+html.night .rw-apk-send{background:#2E7D5B}
+html.night .rw-apk-close{background:#2a3530;color:#dfe8e3}
+
+/* "New version ready" pill */
+.rw-upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top));z-index:100050;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;border:1px solid #E2B957;background:#FFFDF7;color:#1d2a24;font:500 14px/1 inherit;box-shadow:0 6px 20px rgba(0,0,0,.14);white-space:nowrap;animation:rwApkIn .2s ease}
+.rw-upd b{background:#1E5B43;color:#fff;border-radius:999px;padding:7px 12px;font-weight:600}
+.rw-upd i{font-style:normal;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#6b736e;font-size:18px}
+html.night .rw-upd{background:#1d2622;color:#eef2ef;border-color:#8a7440}
+html.night .rw-upd b{background:#2E7D5B}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -15951,6 +15983,136 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     el.textContent=day+' · '+(+m[4])+':'+m[5]+' '+m[6]; el.title=t; }
   const run=root=>root.querySelectorAll('*').forEach(e=>{ if(e.children.length===0) nice(e); });
   ['chatThread','helpThread'].forEach(id=>{ const t=document.getElementById(id); if(!t) return; run(t); new MutationObserver(()=>run(t)).observe(t,{childList:true,subtree:true}); });
+})();
+
+/* Speed: big lists rest off the page while their screen is closed.
+   With hundreds of contacts, the Contacts list, the driving list and the trip
+   planner's people list made every tap slower even while hidden. Their rows are
+   now kept aside (with everything attached to them) while the screen is closed
+   and put back the instant it opens, before the phone draws it. */
+(function(){
+  function park(listId, overlayId){
+    const list=document.getElementById(listId), ov=document.getElementById(overlayId); if(!list||!ov) return;
+    const kept=document.createDocumentFragment(); let busy=false;
+    const isOpen=()=>ov.classList.contains('open');
+    function sync(){
+      if(busy) return; busy=true;
+      try{
+        if(isOpen()){ if(kept.firstChild){ const now=[...list.childNodes]; if(!now.length) list.appendChild(kept); else while(kept.firstChild) kept.firstChild.remove(); } }
+        else if(list.firstChild){ while(kept.firstChild) kept.firstChild.remove(); while(list.firstChild) kept.appendChild(list.firstChild); }
+      }catch(e){}
+      Promise.resolve().then(()=>{ busy=false; });
+    }
+    new MutationObserver(sync).observe(ov,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(()=>{ if(!isOpen()) sync(); }).observe(list,{childList:true});
+    sync();
+    return {restore(){ if(kept.firstChild&&!list.firstChild) list.appendChild(kept); }};
+  }
+  window.rwParked={
+    contacts:park('contactList','contactsOverlay'),
+    drive:park('driveList','drivingOverlay'),
+    trip:park('tripStops','tripOverlay')
+  };
+})();
+
+/* Speed: the Contacts page opens at once with the list it already has, and
+   brings it up to date a moment later (usually nothing visibly changes). */
+(function(){
+  if(typeof window.openContactsPage!=='function') return;
+  const orig=window.openContactsPage; let pend=0;
+  window.openContactsPage=function(){
+    const o=document.getElementById('contactsOverlay'), list=document.getElementById('contactList');
+    const p=window.rwParked&&window.rwParked.contacts;
+    if(!o||!list||!p||typeof renderList!=='function') return orig.apply(this,arguments);
+    const realRender=window.renderList; let hadRows=false;
+    window.renderList=function(){ try{ p.restore(); }catch(e){} hadRows=!!list.querySelector('.contact-card'); if(hadRows) return; return realRender.apply(this,arguments); };
+    try{ orig.apply(this,arguments); } finally{ window.renderList=realRender; }
+    if(!hadRows){ try{ realRender(); }catch(e){} return; }
+    const my=++pend;
+    requestAnimationFrame(()=>setTimeout(()=>{ if(my!==pend||!o.classList.contains('open')) return; const y=o.scrollTop; try{ window.renderList(); }catch(e){} if(o.scrollTop!==y) o.scrollTop=y; },0));
+  };
+})();
+
+/* Inside the Android app (APK): Google does not allow its sign-in page inside
+   apps that show a website in a built-in view, so "Continue with Google" can't
+   work there. Instead of a broken Google page, explain it kindly and offer the
+   way that works: email and password - and for people who signed up with Google,
+   a one-tap email to set a password for the same account. */
+(function(){
+  if(!/RebbesWazeAndroid/i.test(navigator.userAgent||'')) return;
+  document.documentElement.classList.add('rw-apk');
+  function sheet(){
+    document.querySelectorAll('.rw-apk-gsi').forEach(e=>e.remove());
+    const w=document.createElement('div'); w.className='rw-apk-gsi';
+    const em=(document.getElementById('emailInput')||{}).value||'';
+    w.innerHTML='<div class="rw-apk-card" role="dialog" aria-modal="true" aria-label="Signing in with Google">'+
+      '<h3>Google sign-in opens outside the app</h3>'+
+      '<p>Google doesn’t allow its sign-in page inside apps like this one. Please log in with your <b>email and password</b>.</p>'+
+      '<p>Signed up with Google and never made a password? Type your Gmail below and we’ll email you a link to set one. It’s the same account, with all your contacts.</p>'+
+      '<input type="email" class="rw-apk-em" placeholder="Your Gmail address" autocomplete="email" value="'+String(em).replace(/"/g,'&quot;')+'">'+
+      '<p class="rw-apk-msg" aria-live="polite"></p>'+
+      '<div class="rw-apk-btns"><button type="button" class="rw-apk-send">Email me a link</button><button type="button" class="rw-apk-close">Use my password</button></div></div>';
+    document.body.appendChild(w);
+    const close=()=>w.remove();
+    w.addEventListener('click',e=>{ if(e.target===w) close(); });
+    w.querySelector('.rw-apk-close').addEventListener('click',()=>{ close(); const i=document.getElementById('emailInput'); if(i&&i.offsetParent) i.focus(); });
+    const msg=w.querySelector('.rw-apk-msg'), inp=w.querySelector('.rw-apk-em'), send=w.querySelector('.rw-apk-send');
+    send.addEventListener('click',async()=>{
+      const v=inp.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.textContent='Please type your email address.'; inp.focus(); return; }
+      if(typeof auth==='undefined'||!auth){ msg.textContent='Not available right now. Try again in a moment.'; return; }
+      send.disabled=true; msg.textContent='Sending…';
+      try{ let ok=false; try{ ok=(typeof mailerCall==='function')&&(await mailerCall('/reset',{email:v}))===true; }catch(_){} if(!ok) await auth.sendPasswordResetEmail(v); msg.textContent='Sent. Open the email, choose a password, then log in here with '+v+'.'; const i=document.getElementById('emailInput'); if(i) i.value=v; }
+      catch(e){ msg.textContent=(e&&e.code==='auth/invalid-email')?'That email doesn’t look right.':'Couldn’t send it. Check the email and try again.'; }
+      send.disabled=false;
+    });
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('.rw-gsi-btn'); if(!b) return;
+    e.preventDefault(); e.stopImmediatePropagation(); sheet();
+  },true);
+})();
+
+/* Always the newest version - on the website and in the Android app.
+   Every so often (and whenever you come back to the app) it asks the server only
+   "when did the app last change?" - a tiny request, not a download. If there is
+   a newer version: when you're on the map with nothing open, it refreshes quietly
+   while you're in another app; otherwise a small "New version ready" pill shows.
+   It never interrupts driving, a trip in progress, or something you're typing. */
+(function(){
+  const base=Date.parse(document.lastModified); if(isNaN(base)) return;
+  let ready=false, last=0;
+  const busy=()=>{
+    try{
+      if(document.querySelector('#drivingOverlay.open')) return true;
+      if(localStorage.getItem('rw_trip_live')) return true;
+      const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+      if(document.querySelector('[id$="Overlay"].open,#sidePanel.open,.rw-sheet-wrap,.rw-apk-gsi,#verifyScreen.open')) return true;
+    }catch(e){}
+    return false;
+  };
+  function pill(){
+    if(document.querySelector('.rw-upd')) return;
+    const b=document.createElement('button'); b.type='button'; b.className='rw-upd';
+    b.innerHTML='<span>New version ready</span><b>Refresh</b><i aria-label="Not now" role="button">×</i>';
+    b.addEventListener('click',e=>{ if(e.target.tagName==='I'){ b.remove(); return; } location.reload(); });
+    document.body.appendChild(b);
+  }
+  async function check(force){
+    if(ready||(navigator.onLine===false)) return;
+    const now=Date.now(); if(!force&&now-last<4*60e3) return; last=now;
+    try{
+      const r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});
+      const lm=Date.parse(r.headers.get('last-modified')||'');
+      if(r.ok&&!isNaN(lm)&&lm>base+2000){ ready=true; if(document.visibilityState==='visible') pill(); }
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible') check();
+    else if(ready&&!busy()) location.reload();
+  });
+  setTimeout(()=>check(true),45e3); setInterval(check,15*60e3);
+  window.rwCheckUpdate=()=>check(true);
 })();
 </script>
 </body>
