@@ -5658,7 +5658,7 @@ function renderDriveList(){
     /* The address is already printed in the row, so there is no "Show
        address" button here - the small copy icon sits right beside the
        address text instead. Call and Directions stay. */
-    div.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="display:flex;gap:12px;align-items:center;min-width:0">${avatarHtml(c)}<div><strong style="font-size:20px">${escapeHtml(c.name)}</strong><div class="muted" style="font-size:15px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span> • ${addr?escapeHtml(addr):'No address saved yet'}${addr?` <button type="button" class="copy-addr-btn copy-inline" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}${within?' • <b style="color:#92400e">Nearby!</b>':''}</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn btn-green call-drive" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-drive" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold dir-drive" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}<span class="dir-label">Directions</span></a></div></div>`;
+    div.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="display:flex;gap:12px;align-items:center;min-width:0">${avatarHtml(c)}<div><strong style="font-size:20px">${escapeHtml(c.name)}</strong><div class="muted" style="font-size:15px"><span style="color:var(--gold2);font-weight:700">${c._dist.toFixed(1)} miles</span> • ${addr?escapeHtml(addr):'No address saved yet'}${addr?` <button type="button" class="copy-addr-btn copy-inline" aria-label="Copy address of ${escapeHtml(c.name||'contact')}" title="Copy address">${COPY_ICON_SVG}</button>`:''}${within?' <b class="rw-nbtag" style="color:#8A6514">Nearby</b>':''}</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn btn-green call-drive" href="tel:${escapeHtml(c.phone||'')}" aria-label="Call ${escapeHtml(c.name||'contact')}" title="Call">${PHONE_SVG}</a>${c.phone?`<a class="wa-btn wa-drive" target="_blank" rel="noopener" href="${whatsappUrl(c)}" aria-label="WhatsApp ${escapeHtml(c.name||'contact')}" title="WhatsApp">${WHATSAPP_SVG}</a>`:''}<a class="btn btn-gold dir-drive" target="_blank" rel="noopener" href="${directionsUrl(c)}" aria-label="Directions to ${escapeHtml(c.name||'contact')}" title="Directions">${DIRECTIONS_SVG}<span class="dir-label">Directions</span></a></div></div>`;
     const copyBtn=div.querySelector('.copy-addr-btn');
     if(copyBtn) copyBtn.addEventListener('click',()=>copyTextToClipboard(addr,copyBtn));
     el.appendChild(div);
@@ -13461,6 +13461,131 @@ html.night .rw-apk-close{background:#2a3530;color:#dfe8e3}
 .rw-upd i{font-style:normal;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#6b736e;font-size:18px}
 html.night .rw-upd{background:#1d2622;color:#eef2ef;border-color:#8a7440}
 html.night .rw-upd b{background:#2E7D5B}
+
+/* Front page: the cream curve now grows and shrinks with what's on it ("Learn more"
+   included), so its edge never crosses a button, on any phone size. Short screens
+   get tighter spacing; very short ones (or sideways) can scroll. */
+html body #welcomeScreen.rw-welcome{overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+html body #welcomeScreen.rw-welcome .rw-whero{padding-bottom:46px!important;padding-top:calc(56px + env(safe-area-inset-top,0px))!important;flex:1 0 auto;justify-content:center;max-height:none}
+html body #welcomeScreen.rw-welcome .rw-whero .rw-wcurve{height:100%!important;top:0;left:0}
+html body #welcomeScreen.rw-welcome .rw-whero .rw-learn{margin:16px auto 0!important;z-index:1}
+html body #welcomeScreen.rw-welcome .rw-wactions{flex:none}
+@media (max-height:760px){
+  html body #welcomeScreen.rw-welcome .rw-whero{padding-top:calc(44px + env(safe-area-inset-top,0px))!important}
+  html body #welcomeScreen.rw-welcome .rw-wtile{width:82px;height:82px;border-radius:23px}
+  html body #welcomeScreen.rw-welcome .rw-wtitle{font-size:30px;margin-top:16px}
+}
+@media (max-height:660px){
+  html body #welcomeScreen.rw-welcome .rw-whero{padding-top:calc(38px + env(safe-area-inset-top,0px))!important;padding-bottom:40px!important}
+  html body #welcomeScreen.rw-welcome .rw-wtile{width:68px;height:68px;border-radius:19px}
+  html body #welcomeScreen.rw-welcome .rw-wtile svg{width:34px;height:42px}
+  html body #welcomeScreen.rw-welcome .rw-wtitle{font-size:27px;margin-top:12px}
+  html body #welcomeScreen.rw-welcome .rw-whe{font-size:18px;margin-top:2px}
+  html body #welcomeScreen.rw-welcome .rw-wsub{font-size:15px;margin-top:6px}
+  html body #welcomeScreen.rw-welcome #promoOpenBtn.rw-wpromo{margin-top:12px!important;height:38px}
+  html body #welcomeScreen.rw-welcome .rw-whero .rw-learn{margin-top:8px!important}
+  html body #welcomeScreen.rw-welcome .rw-wactions{padding-top:12px!important;gap:8px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+  html body #welcomeScreen.rw-welcome .rw-wbtn{height:50px}
+}
+@media (max-height:500px){
+  html body #welcomeScreen.rw-welcome .rw-whero{padding-top:calc(18px + env(safe-area-inset-top,0px))!important}
+  html body #welcomeScreen.rw-welcome .rw-wtile{width:54px;height:54px;border-radius:16px}
+  html body #welcomeScreen.rw-welcome .rw-wtile svg{width:28px;height:34px}
+  html body #welcomeScreen.rw-welcome .rw-wtitle{font-size:24px;margin-top:8px}
+}
+
+/* ===== Tour, plainer: left-aligned text, quiet step dots, no decorations ===== */
+html body .rwt .rwt-card{border-radius:18px;padding:18px 18px 14px;box-shadow:0 14px 40px rgba(0,0,0,.22)}
+html body .rwt .rwt-pulse{animation:none;border:2px solid rgba(255,255,255,.9);inset:-3px;border-radius:20px}
+html body .rwt .rwt-top{display:flex;align-items:center;margin:0 0 6px}
+html body .rwt .rwt-count{flex:1;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#7b827d}
+html body .rwt .rwt-x{width:32px;height:32px;margin:-6px -8px -6px 0;border-radius:8px;background:none;color:#7b827d;display:flex;align-items:center;justify-content:center;padding:0}
+html body .rwt .rwt-x svg{width:18px;height:18px}
+html body .rwt .rwt-card h3{font-size:19px;line-height:1.25;color:#17241d;margin:0 0 6px}
+html body .rwt .rwt-card p{font-size:15.5px;line-height:1.45;color:#56605a}
+html body .rwt .rwt-try{display:block;margin-top:6px;color:#1E5B43;font-weight:600}
+html body .rwt .rwt-btns{display:flex;align-items:center;gap:6px;margin-top:16px;justify-content:flex-start}
+html body .rwt .rwt-dots{display:flex;gap:4px;flex:1;align-items:center}
+html body .rwt .rwt-dots i{width:6px;height:6px;border-radius:3px;background:#DED7C6;transition:width .25s,background .25s}
+html body .rwt .rwt-dots i.on{width:16px;background:#1E5B43}
+html body .rwt .rwt-sp{flex:1}
+html body .rwt .rwt-btns .main{height:42px;padding:0 18px;border-radius:12px;background:#1E5B43;font-weight:600;box-shadow:none}
+html body .rwt .rwt-btns .link{height:42px;padding:0 12px;color:#1E5B43;font-weight:600}
+html body .rwt .rwt-intro.rwt-plain{text-align:left;padding:2px 2px 0}
+html body .rwt .rwt-intro.rwt-plain h2{margin:0 0 6px;font-size:22px;font-weight:800;color:#17241d}
+html body .rwt .rwt-intro.rwt-plain p{margin:0}
+html body .rwt .rwt-intro.rwt-plain .rwt-btns{margin-top:18px}
+html body .rwt .rwt-intro.rwt-plain .rwt-btns .link{padding-left:0;color:#6a716c}
+html body .rwt .rwt-demo{border:1px solid #E4DCC8!important;border-style:solid!important;background:#fff!important;border-radius:12px!important}
+html body .rwt .rwt-bar,html body .rwt .rwt-ic,html body .rwt .rwt-art,html body .rwt .rwt-check{display:none!important}
+html.night body .rwt .rwt-card h3,html.night body .rwt .rwt-intro.rwt-plain h2{color:#eef2ef}
+html.night body .rwt .rwt-card p{color:#b4bdb7}
+html.night body .rwt .rwt-count,html.night body .rwt .rwt-x{color:#9aa49e}
+html.night body .rwt .rwt-x{background:none}
+html.night body .rwt .rwt-dots i{background:#38443d}
+html.night body .rwt .rwt-dots i.on{background:#9fd3b6}
+html.night body .rwt .rwt-btns .main{background:#2E7D5B}
+html.night body .rwt .rwt-btns .link,html.night body .rwt .rwt-try{color:#9fd3b6}
+html.night body .rwt .rwt-intro.rwt-plain .rwt-btns .link{color:#9aa49e}
+html.night body .rwt .rwt-demo{background:#141b18!important;border-color:#35423b!important}
+
+/* ===== Support page, plainer ===== */
+html body #supportOverlay .rw-sup-old{display:none!important}
+html body #supportOverlay .rw-give{padding:6px 4px 4px}
+html body #supportOverlay .rw-give h2{margin:0 0 8px;font:800 25px/1.2 var(--rw-font,inherit);color:#17241d;letter-spacing:-.01em}
+html body #supportOverlay .rw-give-lead{margin:0 0 20px;font-size:16px;line-height:1.5;color:#56605a}
+html body #supportOverlay .rw-give-tabs{display:grid;grid-template-columns:1fr 1fr;background:#EFE9DC;border-radius:12px;padding:3px;margin-bottom:14px}
+html body #supportOverlay .rw-give-tabs button{height:40px;border:0;border-radius:10px;background:none;font:600 15px var(--rw-font,inherit);color:#56605a;cursor:pointer}
+html body #supportOverlay .rw-give-tabs button.on{background:#fff;color:#17241d;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+html body #supportOverlay .rw-give-amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+html body #supportOverlay .rw-give-amts button{height:68px;border-radius:14px;border:1.5px solid #E2DACA;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-family:var(--rw-font,inherit);color:#17241d}
+html body #supportOverlay .rw-give-amts button b{font-size:21px;font-weight:700}
+html body #supportOverlay .rw-give-amts button span{font-size:12.5px;color:#7b827d}
+html body #supportOverlay .rw-give-amts button.on{border-color:#1E5B43;background:#F2F7F4;box-shadow:inset 0 0 0 1px #1E5B43}
+html body #supportOverlay .rw-give-note{margin:4px 0 14px;font-size:15px;color:#56605a}
+html body #supportOverlay .rw-give-go{width:100%;height:52px;border:0;border-radius:14px;background:#1E5B43;color:#fff;font:700 16.5px var(--rw-font,inherit);cursor:pointer}
+html body #supportOverlay .rw-give-go:active{transform:scale(.985)}
+html body #supportOverlay .rw-give-fine{margin:12px 0 22px;font-size:13.5px;color:#7b827d;text-align:center}
+html.night body #supportOverlay .rw-give h2{color:#eef2ef}
+html.night body #supportOverlay .rw-give-lead,html.night body #supportOverlay .rw-give-note{color:#b4bdb7}
+html.night body #supportOverlay .rw-give-tabs{background:#222c27}
+html.night body #supportOverlay .rw-give-tabs button{color:#b4bdb7}
+html.night body #supportOverlay .rw-give-tabs button.on{background:#33413a;color:#eef2ef}
+html.night body #supportOverlay .rw-give-amts button{background:#1b2320;border-color:#35423b;color:#eef2ef}
+html.night body #supportOverlay .rw-give-amts button.on{border-color:#9fd3b6;background:#203229;box-shadow:inset 0 0 0 1px #9fd3b6}
+html.night body #supportOverlay .rw-give-go{background:#2E7D5B}
+html.night body #supportOverlay .rw-give-fine{color:#8f9993}
+
+/* the occasional "a small request" prompt */
+html body #donateAsk.rw-ask>div{text-align:left!important;border-radius:18px!important;padding:22px 20px 16px!important}
+html body #donateAsk.rw-ask>div>div:first-child{font:800 21px/1.25 var(--rw-font,inherit)!important;color:#17241d}
+html body #donateAsk.rw-ask>div>p{color:#56605a;line-height:1.45}
+html body #donateAsk.rw-ask #donateAskYes{width:100%;height:50px;border-radius:14px!important;background:#1E5B43!important;background-image:none!important;box-shadow:none!important;font-weight:700}
+html body #donateAsk.rw-ask #donateAskNo{height:48px;border-radius:14px!important}
+html body #donateAsk.rw-ask #donateAskNever{text-align:center}
+html.night body #donateAsk.rw-ask>div>div:first-child{color:#eef2ef}
+html.night body #donateAsk.rw-ask>div>p{color:#b4bdb7}
+
+/* Easier to tap: small buttons get an invisible extra margin that also counts as a
+   tap (looks unchanged). In driving mode the Call / WhatsApp / Directions buttons
+   are bigger, since they're used in the car. */
+:where(.rw-prof-x,.rw-gplus,.rw-aplus,.rw-gbtn,.rw-nearby-btn,.sort-bar .dist-btn,#areaChips .chip,.rw-gchips .rw-gchip,.alert-btns .btn,.leaflet-control-zoom a,.rw-act){position:relative}
+html body :is(.rw-prof-x,.rw-gplus,.rw-aplus)::after{content:'';position:absolute;inset:-8px}
+html body :is(.rw-gbtn,.rw-nearby-btn,.sort-bar .dist-btn,#areaChips .chip:not(.rw-aplus),.rw-gchips .rw-gchip:not(.rw-gplus),.alert-btns .btn,.rw-act)::after{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+html body .leaflet-control-zoom a::after{content:'';position:absolute;top:0;bottom:0;left:-5px;right:-5px}
+html body :is(#drivingOverlay,#driveList) .rw-act-call,html body :is(#drivingOverlay,#driveList) .rw-act-wa{width:42px!important;height:42px!important;min-width:42px}
+html body :is(#drivingOverlay,#driveList) .rw-act-dir{height:42px!important}
+html body :is(#drivingOverlay,#driveList) .rw-act svg{width:20px;height:20px}
+
+/* driving list "Nearby" tag, in the app's colours (an old blue rule is overridden) */
+html body #driveList .near-item b.rw-nbtag{display:inline-block;color:#8A6514!important;background:#FBF1D9;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;margin-left:2px;white-space:nowrap}
+html.night body #driveList .near-item b.rw-nbtag{color:#E2B957!important;background:#3a3220}
+html body #bonusesOverlay .beta-pill{background:#FBF1D9!important;color:#8A6514!important}
+
+/* contact page: a long address shows on up to two lines instead of being cut off */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody .rw-in-hero .rw-addr-zone>div>div{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35!important}
+/* no phone number: Call / WhatsApp stay dimmed but keep their icons */
+html body #contactViewBody .rw-act.rw-nophone{opacity:.45!important;cursor:default}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -15164,7 +15289,9 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   const b=document.createElement('button'); b.type='button'; b.className='rw-learn';
   b.innerHTML='<span>Learn more</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const login=[...W.querySelectorAll('button')].find(x=>/^Log in$/.test(x.textContent.trim()));
-  const box=login&&login.parentNode; if(box) box.parentNode.insertBefore(b,box); else W.appendChild(b);
+  const hero=W.querySelector('.rw-whero');
+  if(hero){ hero.appendChild(b); const cp=hero.querySelector('.rw-wcurve path'); if(cp) cp.setAttribute('d','M0 0H390V506C290 566 100 566 0 506Z'); }
+  else { const box=login&&login.parentNode; if(box) box.parentNode.insertBefore(b,box); else W.appendChild(b); }
   b.addEventListener('click',()=>{ if(window.rwOpenAbout) window.rwOpenAbout(); });
   const old=W.querySelector('.rwa-open'); if(old) old.style.display='none';
 })();
@@ -15255,19 +15382,16 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     const total=steps.length-2, n=i;
     let html='';
     if(s.intro){
-      html='<div class="rwt-intro"><div class="rwt-art" aria-hidden="true"><span class="rwt-art-pin"></span><span class="rwt-art-r r1"></span><span class="rwt-art-r r2"></span><span class="rwt-art-d d1"></span><span class="rwt-art-d d2"></span><span class="rwt-art-d d3"></span></div>'+
-        '<h2>Welcome to The Rebbe’s Waze</h2><p>A one-minute look around. Tap Next, or swipe the card.</p>'+
-        '<div class="rwt-btns col"><button type="button" class="rwt-next main">Start the tour</button><button type="button" class="rwt-end link">Not now</button></div></div>';
+      html='<div class="rwt-intro rwt-plain"><h2>Welcome</h2><p>Here’s a quick look at what the app can do. It takes about a minute.</p>'+
+        '<div class="rwt-btns"><button type="button" class="rwt-end link">Skip</button><span class="rwt-sp"></span><button type="button" class="rwt-next main">Show me around</button></div></div>';
     } else if(s.done){
-      html='<div class="rwt-intro"><div class="rwt-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#1F6B4A" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="#1F6B4A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
-        '<h2>You’re all set</h2><p>Take this tour again any time from the menu.</p>'+
-        '<div class="rwt-btns col"><button type="button" class="rwt-end main">Start using the app</button></div></div>';
+      html='<div class="rwt-intro rwt-plain"><h2>That’s the tour</h2><p>You can see it again anytime from the menu.</p>'+
+        '<div class="rwt-btns"><span class="rwt-sp"></span><button type="button" class="rwt-end main">Start</button></div></div>';
     } else {
-      html='<div class="rwt-top"><span class="rwt-ic">'+svg(s.ic)+'</span><span class="rwt-count">'+n+' of '+total+'</span><button type="button" class="rwt-x rwt-end" aria-label="End the tour">✕</button></div>'+
+      html='<div class="rwt-top"><span class="rwt-count">'+n+' of '+total+'</span><button type="button" class="rwt-x rwt-end" aria-label="End the tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
         '<h3>'+s.t+'</h3><p>'+s.x+(s.tryit?'<span class="rwt-try"> Try it – tap the highlighted button.</span>':'')+'</p>'+
         (s.demo==='copy'?'<button type="button" class="rwt-demo"><span class="rwt-demo-pin">'+svg('pin')+'</span><span class="rwt-demo-a">770 Eastern Pkwy, Brooklyn</span><span class="rwt-demo-c">Tap</span></button>':'')+
-        '<div class="rwt-bar"><i style="width:'+Math.round(n/total*100)+'%"></i></div>'+
-        '<div class="rwt-btns"><button type="button" class="rwt-back link">Back</button><button type="button" class="rwt-next main">'+(n===total?'Finish':'Next')+'</button></div>';
+        '<div class="rwt-btns"><span class="rwt-dots" aria-hidden="true">'+Array.from({length:total},(_,j)=>'<i class="'+(j+1===n?'on':'')+'"></i>').join('')+'</span><button type="button" class="rwt-back link">Back</button><button type="button" class="rwt-next main">'+(n===total?'Done':'Next')+'</button></div>';
     }
     card.classList.remove('in-f','in-b'); card.innerHTML=html; void card.offsetWidth; card.classList.add(dir<0?'in-b':'in-f');
     const dm=card.querySelector('.rwt-demo'); if(dm) dm.onclick=()=>{ dm.classList.add('ok'); dm.querySelector('.rwt-demo-c').textContent='✓ Copied'; try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} };
@@ -16169,6 +16293,93 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   mo.observe(document.body,{childList:true});
   document.addEventListener('click',soon,true);
   window.rwBackSync=sync;
+})();
+
+/* Old Android copy: people who installed the early, small Android app (it calls
+   itself RebbesWazeAndroid) get a gentle note to switch to the official app.
+   The official app and the website never see this. */
+(function(){
+  if(!/RebbesWazeAndroid/i.test(navigator.userAgent||'')) return;
+  let snooze=0; try{ snooze=+localStorage.getItem('rw_oldapk_snooze')||0; }catch(e){}
+  if(Date.now()<snooze) return;
+  const URL='https://therebbeswaze.app/TheRebbesWaze.apk';
+  function show(){
+    if(document.querySelector('.rw-oldapk')) return;
+    const w=document.createElement('div'); w.className='rw-apk-gsi rw-oldapk';
+    w.innerHTML='<div class="rw-apk-card" role="dialog" aria-modal="true" aria-label="New app available">'+
+      '<h3>Please switch to the new app</h3>'+
+      '<p>This is an early copy of The Rebbe’s Waze. The new app is faster, and Google sign-in works in it.</p>'+
+      '<p><b>1.</b> Open <b>therebbeswaze.app</b> in Chrome and tap <b>Download for Android</b>.<br><b>2.</b> Install it, then delete this old copy.<br>Your contacts are saved in your account, so nothing is lost.</p>'+
+      '<p class="rw-apk-msg" aria-live="polite"></p>'+
+      '<div class="rw-apk-btns"><button type="button" class="rw-apk-send">Copy download link</button><button type="button" class="rw-apk-close">Later</button></div></div>';
+    document.body.appendChild(w);
+    const msg=w.querySelector('.rw-apk-msg');
+    w.querySelector('.rw-apk-send').addEventListener('click',()=>{
+      const ok=()=>{ msg.textContent='Link copied. Paste it into Chrome.'; };
+      const fb=()=>{ try{ const t=document.createElement('textarea'); t.value=URL; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); ok(); }catch(e){ msg.textContent=URL; } };
+      try{ navigator.clipboard.writeText(URL).then(ok,fb); }catch(e){ fb(); }
+    });
+    const later=()=>{ try{ localStorage.setItem('rw_oldapk_snooze',String(Date.now()+2*864e5)); }catch(e){} w.remove(); };
+    w.querySelector('.rw-apk-close').addEventListener('click',later);
+    w.addEventListener('click',e=>{ if(e.target===w) later(); });
+  }
+  setTimeout(show,2500);
+})();
+
+/* Support page, redone plainly: a short note, one choice between monthly and one
+   time, and one button. Same Stripe links as before. */
+(function(){
+  const ov=document.getElementById('supportOverlay'); if(!ov) return;
+  const box=ov.querySelector(':scope > div:not(.contacts-head)'); if(!box) return;
+  const onceA=document.getElementById('giveOnceBtn');
+  const onceURL=onceA?onceA.getAttribute('href'):'';
+  const tiers=[...box.querySelectorAll('.sp-tier')].map(b=>({url:b.dataset.url,label:(b.textContent||'').trim()}));
+  if(!onceURL||tiers.length<3) return;
+  [...box.children].forEach(c=>{ if(!c.classList.contains('rw-contact-sup')&&c.tagName!=='STYLE') c.classList.add('rw-sup-old'); });
+  const amt=t=>(t.label.match(/\$\d+/)||[''])[0];
+  const el=document.createElement('section'); el.className='rw-give';
+  el.innerHTML='<h2>Keep it free for everyone</h2>'+
+    '<p class="rw-give-lead">The Rebbe’s Waze has no ads and no fees. It runs on gifts from the people who use it, and helps keep mivtzoim rounds, the Dvar Torah and free access for shluchim going.</p>'+
+    '<div class="rw-give-tabs" role="tablist"><button type="button" role="tab" class="on" data-m="monthly" aria-selected="true">Monthly</button><button type="button" role="tab" data-m="once" aria-selected="false">One time</button></div>'+
+    '<div class="rw-give-p" data-p="monthly"><div class="rw-give-amts" role="radiogroup" aria-label="Amount per month">'+
+      tiers.map((t,k)=>'<button type="button" role="radio" aria-checked="'+(k===1)+'" class="'+(k===1?'on':'')+'" data-k="'+k+'"><b>'+amt(t)+'</b><span>a month</span></button>').join('')+
+    '</div><button type="button" class="rw-give-go" data-go="monthly">Give '+amt(tiers[1])+' a month</button></div>'+
+    '<div class="rw-give-p" data-p="once" hidden><p class="rw-give-note">You’ll choose any amount on the next page.</p><button type="button" class="rw-give-go" data-go="once">Give once</button></div>'+
+    '<p class="rw-give-fine">Payments are handled securely by Stripe. Thank you.</p>';
+  box.insertBefore(el,box.firstChild);
+  let k=1;
+  const go=el.querySelector('[data-go=monthly]');
+  el.querySelectorAll('.rw-give-amts button').forEach(b=>b.addEventListener('click',()=>{
+    k=+b.dataset.k; el.querySelectorAll('.rw-give-amts button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); });
+    go.textContent='Give '+amt(tiers[k])+' a month';
+  }));
+  el.querySelectorAll('.rw-give-tabs button').forEach(b=>b.addEventListener('click',()=>{
+    el.querySelectorAll('.rw-give-tabs button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });
+    el.querySelectorAll('.rw-give-p').forEach(p=>p.hidden=p.dataset.p!==b.dataset.m);
+  }));
+  const open=u=>{ try{ window.open(u,'_blank','noopener'); }catch(e){ location.href=u; } };
+  go.addEventListener('click',()=>open(tiers[k].url));
+  el.querySelector('[data-go=once]').addEventListener('click',()=>open(onceURL));
+  /* the occasional "support the app" prompt: plainer words */
+  const ask=document.getElementById('donateAsk');
+  if(ask){ ask.classList.add('rw-ask'); const card=ask.firstElementChild; const h=card&&card.querySelector('div'), p=card&&card.querySelector('p');
+    if(h) h.textContent='A small request'; if(p) p.textContent='If the app helps you on your rounds, a small gift keeps it free for everyone.';
+    const no=document.getElementById('donateAskNever'); if(no) no.textContent='Don’t ask again'; }
+})();
+
+/* Contact page without a phone number: the WhatsApp button keeps its icon, and a
+   tap on the dimmed Call / WhatsApp buttons says how to add a number. */
+(function(){
+  const body=document.getElementById('contactViewBody'); if(!body) return;
+  const WA='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.8c0 3.3 2.9 6.2 6.2 6.2l1.2-1.6-2.1-1-1 .9a4.4 4.4 0 0 1-2.6-2.6l.9-1-1-2.1z"/></svg>';
+  function fix(){
+    body.querySelectorAll('.rw-actions .rw-act:is(.rw-act-call,.rw-act-wa)').forEach(b=>{
+      if(b.classList.contains('rw-act-wa')){ const ic=b.querySelector('.rw-ic'); if(ic&&!ic.innerHTML.trim()) ic.innerHTML=WA; }
+      if(b.disabled){ b.disabled=false; b.setAttribute('aria-disabled','true'); b.classList.add('rw-nophone');
+        b.addEventListener('click',e=>{ e.preventDefault(); e.stopImmediatePropagation(); try{ toast('No phone number yet. Tap Edit to add one.'); }catch(_){} },true); }
+    });
+  }
+  new MutationObserver(fix).observe(body,{childList:true,subtree:true}); fix();
 })();
 </script>
 </body>
