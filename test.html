@@ -16196,6 +16196,35 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   },true);
 })();
 
+/* Instant opening: the app is kept on the phone and opens from there at once,
+   while a fresh copy downloads quietly for next time (see sw.js). Live data -
+   contacts, sign-in, payments, map tiles - always comes from the internet.
+   Safety switch: opening the site with ?nosw=1 turns this off on that phone. */
+window.rwFreshReload=async function(){
+  try{
+    if(window.caches&&navigator.serviceWorker&&navigator.serviceWorker.controller){
+      const u=location.origin+location.pathname;
+      const r=await fetch(u,{cache:'no-store'});
+      if(r.ok){ const c=await caches.open('rw-pages-v1'); await c.put(new Request(u),r); }
+    }
+  }catch(e){}
+  location.reload();
+};
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  if(!(location.protocol==='https:'||location.hostname==='localhost')) return;
+  if(/[?&]nosw=1/.test(location.search)){
+    navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});
+    try{ caches.keys().then(ks=>ks.forEach(k=>/^rw-/.test(k)&&caches.delete(k))); }catch(e){}
+    return;
+  }
+  const go=()=>navigator.serviceWorker.register('/sw.js').then(()=>{
+    /* keep a copy of this page right away, so even the next opening is instant */
+    try{ const u=location.origin+location.pathname; caches.open('rw-pages-v1').then(c=>c.match(u).then(m=>m||c.add(u))).catch(()=>{}); }catch(e){}
+  }).catch(()=>{});
+  if(document.readyState==='complete') setTimeout(go,1500); else window.addEventListener('load',()=>setTimeout(go,1500));
+})();
+
 /* Always the newest version - on the website and in the Android app.
    Every so often (and whenever you come back to the app) it asks the server only
    "when did the app last change?" - a tiny request, not a download. If there is
@@ -16218,7 +16247,7 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
     if(document.querySelector('.rw-upd')) return;
     const b=document.createElement('button'); b.type='button'; b.className='rw-upd';
     b.innerHTML='<span>New version ready</span><b>Refresh</b><i aria-label="Not now" role="button">×</i>';
-    b.addEventListener('click',e=>{ if(e.target.tagName==='I'){ b.remove(); return; } location.reload(); });
+    b.addEventListener('click',e=>{ if(e.target.tagName==='I'){ b.remove(); return; } rwFreshReload(); });
     document.body.appendChild(b);
   }
   async function check(force){
@@ -16232,7 +16261,7 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   }
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState==='visible') check();
-    else if(ready&&!busy()) location.reload();
+    else if(ready&&!busy()) rwFreshReload();
   });
   setTimeout(()=>check(true),45e3); setInterval(check,15*60e3);
   window.rwCheckUpdate=()=>check(true);
