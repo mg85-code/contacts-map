@@ -13815,6 +13815,66 @@ html.night:not(#q1):not(#q2):not(#q3) body #installModal .dl-chip{background:#24
 html.night:not(#q1):not(#q2):not(#q3) body #installModal .dl-chip svg{color:#CFEBDA!important;stroke:currentColor}
 /* My account: "Edit name" gentle in dark mode */
 html.night:not(#q1):not(#q2):not(#q3) body #accountOverlay #acctEditBtn{background:#243029!important;color:#dfe8e3!important;border:1px solid #35423b!important}
+
+/* Support page: short, broken-up intro */
+html body #supportOverlay .rw-give-lead{margin:0 0 12px!important;font-size:16px!important;color:#56605a!important}
+html body #supportOverlay .rw-give-lead b{display:block;font-size:17px;font-weight:800;color:#1E5B43;margin-bottom:2px}
+html body #supportOverlay .rw-give-for{margin:0 0 20px}
+html body #supportOverlay .rw-give-forl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A6514;margin-bottom:8px}
+html body #supportOverlay .rw-give-tags{display:flex;flex-wrap:wrap;gap:6px}
+html body #supportOverlay .rw-give-tags i{font-style:normal;font-size:13.5px;font-weight:600;color:#5c4a17;background:#FBF1D9;border:1px solid #F0DFB0;border-radius:999px;padding:5px 11px}
+html body #supportOverlay .rw-give-one{grid-template-columns:1fr!important}
+html body #supportOverlay .rw-give-one button{cursor:default}
+html.night body #supportOverlay .rw-give-lead{color:#b4bdb7!important}
+html.night body #supportOverlay .rw-give-lead b{color:#9fd3b6}
+html.night body #supportOverlay .rw-give-forl{color:#E2B957}
+html.night body #supportOverlay .rw-give-tags i{color:#f0dca4;background:#3a3220;border-color:#4d4228}
+
+/* ===== "Learn more" page: clearer and calmer, still lively ===== */
+/* the four facts become one light line under the opening */
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-facts{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px 14px!important;padding:6px 20px 4px!important;margin:0 auto!important;grid-template-columns:none!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-fact{flex-direction:row!important;align-items:center!important;gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;font-size:13.5px!important;font-weight:600!important;color:#3d4a42!important;width:auto!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-fact span{width:22px!important;height:22px!important;min-width:22px!important;border-radius:50%!important;background:#E8F2EC!important;color:#1E5B43!important;display:inline-flex!important;align-items:center;justify-content:center;margin:0!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-fact span svg{width:13px!important;height:13px!important}
+/* the main feature tile: soft, not bold dark green */
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big{background:#E3F0E8!important;color:#17241d!important;border:1px solid #CFE3D7!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big :is(h3,p){color:#17241d!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big p{color:#4d5a52!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big .rwa-fic{background:#fff!important;color:#1E5B43!important}
+/* one moving row of who it's for, not two */
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-marq2{display:none!important}
+/* "Your list is yours" is already answered in the questions */
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-priv{display:none!important}
+/* the closing invitation: soft and calm instead of a dark green block */
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final{background:linear-gradient(160deg,#EAF4EE,#F7F1E2)!important;color:#17241d!important;border:1px solid #DCE9E0!important;box-shadow:0 10px 30px rgba(30,91,67,.08)!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final h2{color:#17241d!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final p{color:#56605a!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final .rwa-btn-gold{background:#DDEEE4!important;color:#17492F!important;border:1px solid #C3DCCD!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final .rwa-btn-ghost{background:#fff!important;color:#1E5B43!important;border:1px solid #DCE9E0!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final .rwa-mail{color:#1E5B43!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-fact{color:#cfd6d1!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-fact span{background:#203229!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big{background:#203229!important;border-color:#2f4a3b!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big :is(h3,p){color:#eef2ef!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big p{color:#b4bdb7!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.big .rwa-fic{background:#2a3f33!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final{background:linear-gradient(160deg,#1f2e27,#231f17)!important;border-color:#2f3b35!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final h2{color:#eef2ef!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final p{color:#b4bdb7!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final .rwa-btn-gold{background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final .rwa-btn-ghost{background:transparent!important;color:#cfe3d6!important;border-color:#35423b!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-final .rwa-mail{color:#9fd3b6!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-facts{gap:6px 10px!important;padding:4px 0!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-fact{font-size:13px!important}
+/* tapped feature tile: gentle green instead of dark */
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on{background:#DDEEE4!important;border-color:#BFDACB!important;box-shadow:0 10px 24px rgba(30,91,67,.10)!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on h3{color:#14432F!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on p{color:#3f5a4b!important}
+html:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on .rwa-fic{background:#fff!important;color:#1E5B43!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on{background:#24392D!important;border-color:#36533F!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on h3{color:#eef2ef!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on p{color:#b9cdbf!important}
+html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on .rwa-fic{background:#2f4a3b!important;color:#CFEBDA!important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -15003,14 +15063,10 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
      '</div><div class="rwa-demo-cap"><b>See who’s due – and tick them off</b></div></div>'+
    '</div></section>'+
    '<section class="rwa-sec rwa-sec-tint"><div class="rwa-kicker rwa-rv">Everything in one place</div><h2 class="rwa-rv">Made for the way you go out.</h2><div class="rwa-grid">'+
-     feat('bell','Who’s near me','While you drive, the app lets you know who lives close by – with a distance, a Call button and directions.','big')+
-     feat('route','Trip planner','Pick the people, and it puts them in the best order with arrival times. Start the trip and go stop by stop.')+
-     feat('check','Visits & reminders','See when you last visited, set the next visit, and get a list of who’s due.')+
-     feat('pin','Your areas','Crown Heights, Flatbush, your own groups – show just the people you need on the map.')+
-     feat('note','Notes on every person','Remember what matters: family, simchas, a yahrzeit, what you spoke about.')+
-     feat('spark','Ask for help','A built-in helper answers any question about the app, in plain words.')+
-     feat('moon','Day & night','A calm look in the day and a dark one at night – or let your phone decide.')+
-     feat('route','Google Maps or Waze','Directions open in the app you already use. Choose one, or keep both.')+
+     feat('bell','Who’s near me','While you drive, it lets you know who lives close by – with a Call button and directions.','big')+
+     feat('route','Trip planner','Pick the people. It puts them in the best order, with arrival times.')+
+     feat('check','Visits & notes','See who’s due next, mark visits, and keep notes on every person.')+
+     feat('pin','Your map app','Google Maps, Waze or Apple Maps.')+
    '</div></section>'+
    '<section class="rwa-sec"><div class="rwa-kicker rwa-rv">Who uses it</div><h2 class="rwa-rv">For anyone who goes out to people.</h2>'+
      '<div class="rwa-marq" aria-label="'+who.join(', ')+'"><div class="rwa-marq-in">'+who.concat(who).map(w=>'<span>'+w+'</span>').join('')+'</div></div>'+
@@ -15021,7 +15077,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
    '<section class="rwa-sec"><div class="rwa-kicker rwa-rv">Questions</div><h2 class="rwa-rv">Good to know</h2><div class="rwa-faqs">'+
      faq('Is it free?','Yes. The Rebbe’s Waze is free to use. If it helps you, you can support it from the menu inside the app.')+
      faq('Does it work on iPhone?','Yes. Open therebbeswaze.app in Safari and add it to your Home Screen – it opens like an app. There is also an app for Android.')+
-     faq('Do I need Waze?','No. Directions open in Google Maps or Waze – whichever you use. You can pick one in Settings.')+
+     faq('Do I need Waze?','No. Directions open in Google Maps, Waze or Apple Maps – whichever you use. Pick one in Settings.')+
      faq('Can I bring in the contacts I already have?','Yes – from your phone’s contacts, a contact card (vCard) or a spreadsheet (CSV).')+
      faq('Who can see my list?','Your people are saved to your own account and protected by secure sign-in.')+
    '</div></section>'+
@@ -15283,7 +15339,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
   const facts=['Free','No ads','Any phone','Private']; qa('.rwa-fact').forEach((f,i)=>{ const ic=f.querySelector('span'); f.textContent=''; if(ic) f.appendChild(ic); f.appendChild(document.createTextNode(facts[i]||'')); });
   const steps=[['Add your people','Type an address, or import your contacts.'],['See them on the map','Tap anyone to call, WhatsApp or get directions.'],['Drive and visit','An alert when you’re close. Mark the visit.']];
   qa('.rwa-steps li').forEach((li,i)=>{ const h=li.querySelector('h3'), p=li.querySelector('p'); if(steps[i]){ h.textContent=steps[i][0]; p.textContent=steps[i][1]; } });
-  const feats=[['Who’s near me','Alerts when you pass someone.'],['Trip planner','Best order, with arrival times.'],['Visits','See who’s due next.'],['Your areas','Just the people you need.'],['Notes','Remember what matters.'],['Ask for help','Answers in plain words.'],['Day & night','Easy on the eyes.'],['Google Maps or Waze','Directions in your app.']];
+  const feats=[['Who’s near me','While you drive, an alert when you’re close to someone.'],['Trip planner','Best order, with arrival times.'],['Visits & notes','See who’s due. Remember what matters.'],['Your map app','Google Maps, Waze or Apple Maps.']];
   qa('.rwa-grid .rwa-feat').forEach((f,i)=>{ if(!feats[i]) return; f.querySelector('h3').textContent=feats[i][0]; f.querySelector('p').textContent=feats[i][1]; });
   const priv=q('.rwa-priv p'); if(priv) priv.textContent='Saved to your own account, behind a secure sign-in. No ads, ever.';
   const h=qa('.rwa-sec h2'); h.forEach(x=>{ if(/Plan in seconds/.test(x.textContent)) x.textContent='Plan in seconds.'; if(/Made for the way/.test(x.textContent)) x.textContent='Everything you need.'; if(/For anyone who goes out/.test(x.textContent)) x.textContent='For everyone who goes out.'; });
@@ -16552,6 +16608,12 @@ window.rwFreshReload=async function(){
   mo.observe(document.body,{childList:true});
   document.addEventListener('click',soon,true);
   window.rwBackSync=sync;
+  /* On a computer, Escape closes what is on top, just like the phone's Back button */
+  window.rwCloseTop=function(){ const c=topLayer(); if(!c) return false; try{ c(); }catch(e){} setTimeout(sync,200); return true; };
+  window.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||e.defaultPrevented) return;
+    if(window.rwCloseTop()){ e.preventDefault(); e.stopImmediatePropagation(); }
+  },true);
 })();
 
 /* Old Android copy: people who installed the early, small Android app (it calls
@@ -16598,12 +16660,13 @@ window.rwFreshReload=async function(){
   const amt=t=>(t.label.match(/\$\d+/)||[''])[0];
   const el=document.createElement('section'); el.className='rw-give';
   el.innerHTML='<h2>Keep it free for everyone</h2>'+
-    '<p class="rw-give-lead">The Rebbe’s Waze has no ads and no fees. It runs on gifts from the people who use it, and helps keep mivtzoim rounds, the Dvar Torah and free access for shluchim going.</p>'+
+    '<p class="rw-give-lead"><b>No ads. No fees.</b> The app runs on gifts from the people who use it.</p>'+
+    '<div class="rw-give-for"><span class="rw-give-forl">Your gift supports</span><span class="rw-give-tags"><i>Mivtzoim rounds</i><i>The daily Dvar Torah</i><i>Free for shluchim</i></span></div>'+
     '<div class="rw-give-tabs" role="tablist"><button type="button" role="tab" class="on" data-m="monthly" aria-selected="true">Monthly</button><button type="button" role="tab" data-m="once" aria-selected="false">One time</button></div>'+
     '<div class="rw-give-p" data-p="monthly"><div class="rw-give-amts" role="radiogroup" aria-label="Amount per month">'+
       tiers.map((t,k)=>'<button type="button" role="radio" aria-checked="'+(k===1)+'" class="'+(k===1?'on':'')+'" data-k="'+k+'"><b>'+amt(t)+'</b><span>a month</span></button>').join('')+
     '</div><button type="button" class="rw-give-go" data-go="monthly">Give '+amt(tiers[1])+' a month</button></div>'+
-    '<div class="rw-give-p" data-p="once" hidden><p class="rw-give-note">You’ll choose any amount on the next page.</p><button type="button" class="rw-give-go" data-go="once">Give once</button></div>'+
+    '<div class="rw-give-p" data-p="once" hidden><div class="rw-give-amts rw-give-one"><button type="button" class="on" aria-checked="true" role="radio" tabindex="-1"><b>$10</b><span>one time</span></button></div><button type="button" class="rw-give-go" data-go="once">Give $10 once</button></div>'+
     '<p class="rw-give-fine">Payments are handled securely by Stripe. Thank you.</p>';
   box.insertBefore(el,box.firstChild);
   let k=1;
