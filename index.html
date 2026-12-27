@@ -13586,6 +13586,211 @@ html body #bonusesOverlay .beta-pill{background:#FBF1D9!important;color:#8A6514!
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody .rw-in-hero .rw-addr-zone>div>div{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35!important}
 /* no phone number: Call / WhatsApp stay dimmed but keep their icons */
 html body #contactViewBody .rw-act.rw-nophone{opacity:.45!important;cursor:default}
+
+/* ===== Map sheet: the old page footer never shows inside it ===== */
+html body .rw-bs-in>.footer{display:none!important}
+
+/* ===== Contact card from Who's near me ===== */
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2{border-radius:22px 22px 0 0!important;padding:10px 18px calc(16px + env(safe-area-inset-bottom,0px))!important;background:#FFFDF8!important;box-shadow:0 -10px 30px rgba(0,0,0,.16)!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:#DED6C4;margin:0 auto 4px}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-head{position:absolute!important;top:12px;right:12px;margin:0!important;padding:0!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-kicker{display:none!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-x{width:34px!important;height:34px!important;border-radius:50%!important;background:#F1EBDC!important;color:#5f6762!important;font-size:21px!important;line-height:1!important;border:0!important;display:flex!important;align-items:center;justify-content:center;padding:0!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-who{display:flex!important;align-items:center!important;gap:12px!important;margin:14px 44px 0 0!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psAvatar .avatar{width:48px!important;height:48px!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-name{font-size:20px!important;font-weight:800!important;color:#17241d!important;line-height:1.2!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-addr{font-size:14.5px!important;color:#5f6762!important;margin-top:2px!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-meta{display:inline-flex!important;margin:10px 0 0 60px!important;padding:4px 10px!important;border-radius:999px!important;background:#E8F2EC!important;color:#1E5B43!important;font-size:13px!important;font-weight:600!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-meta:empty{display:none!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;margin-top:18px!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-btn{gap:7px!important;color:#2c3a32!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-btn b{font-size:12.5px!important;font-weight:600!important;color:#2c3a32!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-btn>span{width:52px!important;height:52px!important;border-radius:50%!important;background:#fff!important;border:1px solid #E4DCC8!important;color:#1E5B43!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psCall>span{background:#1E5B43!important;border-color:#1E5B43!important;color:#fff!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psCall>span svg{stroke:#fff!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .rw-ps-addb.in>span{background:#E8F2EC!important;border-color:#BFDCCB!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psMore{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:48px!important;margin:18px 0 0!important;border-radius:14px!important;background:#F3EEE2!important;color:#1E5B43!important;font:600 15.5px var(--rw-font,inherit)!important;text-decoration:none!important;border:0!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2{background:#1b2420!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2::before{background:#3a4740}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-x{background:#2a3530!important;color:#b4bdb7!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-name{color:#eef2ef!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-addr{color:#b4bdb7!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-meta{background:#203229!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-btn b{color:#cfd6d1!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-btn>span{background:#243029!important;border-color:#35423b!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psCall>span{background:#2E7D5B!important;border-color:#2E7D5B!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psMore{background:#243029!important;color:#9fd3b6!important}
+
+/* ===== Map pin bubble ===== */
+html body .leaflet-popup-content-wrapper{border-radius:18px!important;padding:0!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important;background:#FFFDF8!important}
+html body .leaflet-popup-content{margin:14px 14px 12px!important;width:248px!important;max-width:none!important;font-size:14px!important}
+html body .leaflet-popup-tip{background:#FFFDF8!important}
+html body .leaflet-container a.leaflet-popup-close-button{top:8px!important;right:8px!important;width:26px!important;height:26px!important;border-radius:50%;color:#7b827d!important;font:400 20px/26px sans-serif!important}
+html body .rwp-top{display:flex;align-items:center;gap:10px;padding-right:22px}
+html body .rwp-av{flex:none;width:42px;height:42px;border-radius:50%;background:#1E5B43;color:#F4D995;display:flex;align-items:center;justify-content:center;font:700 15px var(--rw-font,inherit);overflow:hidden;border:2px solid #E2B957}
+html body .rwp-av img{width:100%;height:100%;object-fit:cover}
+html body .rwp-who{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+html body .rwp-name{font-size:16.5px;font-weight:800;color:#17241d;line-height:1.2}
+html body .rwp-addr{all:unset;cursor:copy;font-size:13.5px;line-height:1.3;color:#5f6762;margin-top:2px}
+html body .rwp-off{margin-top:8px;font-size:12.5px;font-weight:600;color:#8A6514}
+html body .rwp-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
+html body .rwp-b{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-decoration:none!important}
+html body .rwp-b>span{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #E4DCC8;color:#1E5B43;display:flex;align-items:center;justify-content:center}
+html body .rwp-b>b{font-size:11.5px;font-weight:600;color:#2c3a32}
+html body .rwp-call>span{background:#1E5B43;border-color:#1E5B43;color:#fff}
+html body .leaflet-popup-content .rwp-add{display:block!important;width:100%!important;height:40px!important;margin:12px 0 0!important;border-radius:12px!important;background:#F3EEE2!important;color:#1E5B43!important;border:0!important;font:600 14px var(--rw-font,inherit)!important;box-shadow:none!important}
+html body .leaflet-popup-content .rwp-add.in{background:#E8F2EC!important}
+html.night body .leaflet-popup-content-wrapper,html.night body .leaflet-popup-tip{background:#1b2420!important}
+html.night body .rwp-name{color:#eef2ef}
+html.night body .rwp-addr{color:#b4bdb7}
+html.night body .rwp-b>span{background:#243029;border-color:#35423b;color:#9fd3b6}
+html.night body .rwp-b>b{color:#cfd6d1}
+html.night body .rwp-call>span{background:#2E7D5B;border-color:#2E7D5B;color:#fff}
+html.night body .leaflet-popup-content .rwp-add{background:#243029!important;color:#9fd3b6!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-head::before,html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-head::after,html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psMore::after,html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 #psMore::before{content:none!important;display:none!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions .ps-btn>span,html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions .rw-ps-addb>span{background:#fff!important;border:1px solid #E4DCC8!important;color:#1E5B43!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions .ps-btn>span svg{stroke:currentColor!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions a#psCall>span{background:#1E5B43!important;border-color:#1E5B43!important;color:#fff!important}
+html:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions .rw-ps-addb.in>span{background:#E8F2EC!important;border-color:#BFDCCB!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions .ps-btn>span,html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions .rw-ps-addb>span{background:#243029!important;border-color:#35423b!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions a#psCall>span{background:#2E7D5B!important;border-color:#2E7D5B!important;color:#fff!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions .ps-btn>span svg{stroke:#9fd3b6!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #personSheet.rw-ps2 .ps-actions a#psCall>span svg{stroke:#fff!important;color:#fff!important}
+
+/* ===== Contact page, tidier (option B) ===== */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb :is(.rw-lastv,.rw-visit-wrap,.rw-next,.cv-note-btn,.rw-hchips .rw-gbtn,.rw-visits.rw-empty,.rw-switch-row,.cv-del-row){display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-hchips{justify-content:center!important;margin-top:10px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions{display:flex!important;justify-content:center!important;gap:20px!important;margin:16px 0 18px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;grid-template-columns:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act{all:unset;box-sizing:border-box;display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;cursor:pointer;width:auto!important;height:auto!important;min-height:0!important;min-width:0!important;flex:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-decoration:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act .rw-ic{width:56px!important;height:56px!important;border-radius:50%!important;background:#fff!important;border:1px solid #E4DCC8!important;color:#1E5B43!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important;margin:0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act .rw-ic svg{width:22px!important;height:22px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act>span:not(.rw-ic){font:600 12.5px var(--rw-font,inherit)!important;color:#2c3a32!important;display:block!important;white-space:nowrap}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-call .rw-ic{background:#1E5B43!important;border-color:#1E5B43!important;color:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit .rw-ic{background:#fff!important;border:2px solid #1F6B4A!important;color:#1F6B4A!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit.done .rw-ic{background:#1F6B4A!important;color:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit.done>.rw-vl{color:#1F6B4A!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvcard{background:#fff;border-radius:16px;overflow:hidden;margin:0 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvrow{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;padding:15px 16px;cursor:pointer;border-top:1px solid #EFE9DC;font:600 15.5px var(--rw-font,inherit);color:#17241d}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvrow:first-child{border-top:0}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvl{flex:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvv{flex:1;text-align:right;color:#1E5B43;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvv.gold{color:#8A6514}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvc{color:#9aa19c;font-size:18px;line-height:1}
+html body #contactViewOverlay .rw-cvmore{position:fixed;right:16px;bottom:calc(var(--rw-tabh,64px) + 18px + env(safe-area-inset-bottom,0px));z-index:30;width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid #E6DECB;color:#14432F;box-shadow:0 4px 14px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+html body #contactViewOverlay:not(.open) .rw-cvmore{display:none}
+html body .rw-cvsheet{position:fixed;inset:0;z-index:2147482000;background:rgba(20,28,24,.42);display:flex;align-items:flex-end;justify-content:center;animation:rwApkIn .18s ease}
+html body .rw-cvs-card{width:100%;max-width:560px;background:#FFFDF8;border-radius:22px 22px 0 0;padding:10px 18px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.16)}
+html body .rw-cvs-grab{display:block;width:38px;height:5px;border-radius:3px;background:#DED6C4;margin:0 auto 8px}
+html body .rw-cvs-row{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 4px;border-bottom:1px solid #EFE9DC;font:600 16px var(--rw-font,inherit);color:#17241d;cursor:pointer}
+html body .rw-cvs-del{color:#B23A3A}
+html body .rw-cvs-cancel{border-bottom:0;justify-content:center;color:#5f6762;margin-top:4px}
+html body .rw-cvs-sw{flex:none;width:46px;height:28px;border-radius:14px;background:#CFC8B8;position:relative;transition:background .2s}
+html body .rw-cvs-sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}
+html body .rw-cvs-map.on .rw-cvs-sw{background:#1E5B43}
+html body .rw-cvs-map.on .rw-cvs-sw i{left:21px}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act .rw-ic{background:#243029!important;border-color:#35423b!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act>span:not(.rw-ic){color:#cfd6d1!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-call .rw-ic{background:#2E7D5B!important;border-color:#2E7D5B!important;color:#fff!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit .rw-ic{background:transparent!important;border:2px solid #6FBF95!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit.done .rw-ic{background:#2E7D5B!important;border-color:#2E7D5B!important;color:#fff!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit.done>.rw-vl{color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvcard{background:#1d2622}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvrow{color:#eef2ef;border-top-color:#2c3832}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvv{color:#9fd3b6}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #contactViewBody.rw-cvb .rw-cvv.gold{color:#E2B957}
+html.night body #contactViewOverlay .rw-cvmore{background:#243029;border-color:#35423b;color:#cfe3d6}
+html.night body .rw-cvs-card{background:#1b2420}
+html.night body .rw-cvs-grab{background:#3a4740}
+html.night body .rw-cvs-row{color:#eef2ef;border-bottom-color:#2c3832}
+html.night body .rw-cvs-del{color:#f0a497}
+html.night body .rw-cvs-cancel{color:#b4bdb7}
+html.night body .rw-cvs-sw{background:#3a4740}
+html.night body .rw-cvs-map.on .rw-cvs-sw{background:#2E7D5B}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #contactViewBody.rw-cvb .rw-actions .rw-act-notes{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #contactViewBody.rw-cvb .rw-actions .rw-act>span:not(.rw-ic){position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0!important;padding:0!important;white-space:nowrap!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #contactViewBody.rw-cvb .rw-actions .rw-act-dir .rw-ic svg [fill]:not([fill="none"]):not([fill="#fff"]):not([fill="#FFF"]):not([fill="white"]){fill:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #contactViewBody.rw-cvb .rw-actions .rw-act-dir .rw-ic svg{color:#9fd3b6!important}
+
+/* trip planner: the "Set where you start and where you finish..." hint is gone */
+html body #tripStep4Hint{display:none!important}
+
+/* ===== Gentler buttons: no big, bold dark-green buttons anywhere ===== */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body :is(#startDrivingTop,#planTripBtn,.rw-give-go,.rw-primary,#donateAskYes,#editOverlay .btn-green,#addOverlay .btn-green,.form-actions-bar .btn-green,#addNoteBtn,#saveNoteBtn,.rwt .rwt-btns .main,.rw-wbtn-main,.rw-apk-send,.btn.btn-green.btn-large,.rw-vs-cont,.rw-upd b){background:#DDEEE4!important;background-image:none!important;color:#17492F!important;border:1px solid #C3DCCD!important;box-shadow:none!important;text-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body :is(#startDrivingTop,#planTripBtn,.rw-give-go,.rw-primary,#donateAskYes,#editOverlay .btn-green,#addOverlay .btn-green,.form-actions-bar .btn-green,#addNoteBtn,#saveNoteBtn,.rwt .rwt-btns .main,.rw-wbtn-main,.rw-apk-send,.btn.btn-green.btn-large,.rw-vs-cont) :is(svg,span,b){color:inherit!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #startDrivingTop .mp-ic,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #startDrivingTop>span:first-child{background:rgba(255,255,255,.7)!important;color:#17492F!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body :is(#startDrivingTop,#planTripBtn,.rw-give-go,.rw-primary,#donateAskYes,#editOverlay .btn-green,#addOverlay .btn-green,.form-actions-bar .btn-green,#addNoteBtn,#saveNoteBtn,.rwt .rwt-btns .main,.rw-wbtn-main,.rw-apk-send,.btn.btn-green.btn-large,.rw-vs-cont,.rw-upd b){background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #startDrivingTop .mp-ic,html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #startDrivingTop>span:first-child{background:rgba(255,255,255,.08)!important;color:#CFEBDA!important}
+/* round "Call" and ticked "Visited" circles: a lighter, softer green */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body #contactViewBody.rw-cvb .rw-actions .rw-act-call .rw-ic,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit.done .rw-ic{background:#3E8B66!important;border-color:#3E8B66!important;color:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body #contactViewBody.rw-cvb .rw-actions .rw-act-visit .rw-ic{border-color:#3E8B66!important;color:#3E8B66!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6) body #personSheet.rw-ps2 .ps-actions a#psCall>span,html body .rwp-call>span{background:#3E8B66!important;border-color:#3E8B66!important}
+
+/* ===== Pages: the old site footer no longer floats at the bottom of pages ===== */
+html body [id$="Overlay"]>.footer{display:none!important}
+
+/* ===== Admin dashboard ===== */
+html body #inboxOverlay .rw-dash-t{color:#17241d!important;-webkit-text-fill-color:#17241d!important;opacity:1!important}
+html.night body #inboxOverlay .rw-dash-t{color:#eef2ef!important;-webkit-text-fill-color:#eef2ef!important}
+html.night body #inboxOverlay :is(.feedback-item,.empty){background:#1d2622!important;border-color:#2f3b35!important;color:#dfe8e3!important}
+html.night body #inboxOverlay :is(.feedback-item,.empty) *{color:inherit!important}
+html.night body #inboxOverlay .feedback-item strong,html.night body #inboxOverlay .feedback-item b{color:#eef2ef!important}
+
+/* ===== Notes pop-up ===== */
+html:not(#q1):not(#q2):not(#q3) body #notesModal .install-card{border-radius:20px!important;padding:20px 18px 16px!important;background:#FFFDF8!important;text-align:left!important;box-shadow:0 14px 40px rgba(0,0,0,.2)!important}
+html:not(#q1):not(#q2):not(#q3) body #notesModal #notesTitle{font-size:19px!important;font-weight:800!important;color:#17241d!important;margin:4px 0 0!important}
+html:not(#q1):not(#q2):not(#q3) body #notesModal #closeNotes{width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:50%!important;background:#F1EBDC!important;border:0!important;color:#5f6762!important;display:flex!important;align-items:center;justify-content:center;flex:none}
+html:not(#q1):not(#q2):not(#q3) body #notesModal #closeNotes svg{width:16px;height:16px;stroke:currentColor!important}
+html:not(#q1):not(#q2):not(#q3) body #notesModal #notesList p.muted{background:none!important;padding:0!important;border:0!important;color:#6a716c!important;font-size:15px!important;margin:10px 0 4px!important}
+html:not(#q1):not(#q2):not(#q3) body #notesModal .btn-outline{background:#F3EEE2!important;border:0!important;color:#1E5B43!important;border-radius:14px!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3) body #notesModal #addNoteBtn,html:not(#q1):not(#q2):not(#q3) body #notesModal #saveNoteBtn{border-radius:14px!important}
+html.night:not(#q1):not(#q2):not(#q3) body #notesModal .install-card{background:#1b2420!important}
+html.night:not(#q1):not(#q2):not(#q3) body #notesModal #notesTitle{color:#eef2ef!important}
+html.night:not(#q1):not(#q2):not(#q3) body #notesModal #closeNotes{background:#2a3530!important;color:#b4bdb7!important}
+html.night:not(#q1):not(#q2):not(#q3) body #notesModal #notesList p.muted{color:#a9b3ad!important}
+html.night:not(#q1):not(#q2):not(#q3) body #notesModal .btn-outline{background:#243029!important;color:#cfe3d6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #notesModal .note-textarea{background:#141b18!important;color:#eef2ef!important;border-color:#35423b!important}
+
+/* ===== Ask for help: the "AI" tag in dark mode ===== */
+html.night body .ai-pill{background:#2a3530!important;color:#E2B957!important;border-color:#3a4740!important}
+
+/* ===== Edit contact in dark mode ===== */
+html.night:not(#q1):not(#q2):not(#q3) body #editOverlay #closeEditSheetBtn{background:transparent!important;color:#9fd3b6!important;border:0!important;box-shadow:none!important}
+html.night:not(#q1):not(#q2):not(#q3) body #editOverlay #closeEditSheetBtn svg{stroke:currentColor!important;color:inherit!important}
+html.night:not(#q1):not(#q2):not(#q3) body #editOverlay #cancelEdit{background:#243029!important;color:#dfe8e3!important;border:1px solid #35423b!important}
+
+/* ===== Driving list: tidy rows with three matching round buttons ===== */
+html:not(#q1):not(#q2):not(#q3) body #driveList .near-item strong{font-size:17px!important}
+html:not(#q1):not(#q2):not(#q3) body #driveList .near-item .muted{font-size:14px!important;line-height:1.4!important}
+html:not(#q1):not(#q2):not(#q3) body #driveList .near-item>div>div:last-child{flex-wrap:nowrap!important;gap:8px!important}
+html:not(#q1):not(#q2):not(#q3) body #driveList .near-item :is(.call-drive,.wa-drive,.dir-drive){width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;background-image:none!important;border:1px solid #E4DCC8!important;color:#1E5B43!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3) body #driveList .near-item .call-drive{background:#3E8B66!important;border-color:#3E8B66!important;color:#fff!important}
+html:not(#q1):not(#q2):not(#q3) body #driveList .near-item :is(.call-drive,.wa-drive,.dir-drive) svg{width:19px!important;height:19px!important;margin:0!important}
+html:not(#q1):not(#q2):not(#q3) body #driveList .near-item .dir-drive .dir-label{display:none!important}
+html.night:not(#q1):not(#q2):not(#q3) body #driveList .near-item :is(.wa-drive,.dir-drive){background:#243029!important;border-color:#35423b!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3) body #driveList .near-item .call-drive{background:#2E7D5B!important;border-color:#2E7D5B!important}
+html body #sidePanel .side-scroll.rw-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
+html body #sidePanel .side-scroll .rw-appear{margin-top:6px}
+/* driving list: the Directions icon shows */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #driveList .near-item .dir-drive svg{display:block!important;width:19px!important;height:19px!important;fill:currentColor!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #driveList .near-item>div>div:first-child{flex:1 1 auto!important;min-width:0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #driveList .near-item>div>div:last-child{flex:none!important}
+/* Start driving: its icon clearly visible on the gentle button */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #startDrivingTop svg{color:#17492F!important;stroke:currentColor}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body #startDrivingTop svg{color:#CFEBDA!important}
+/* driving alert card: Call gentle too */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body .alert-btns .btn-green{background:#DDEEE4!important;background-image:none!important;color:#17492F!important;border:1px solid #C3DCCD!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body .alert-btns .btn-green svg{color:#17492F!important;stroke:currentColor}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body .alert-btns .btn-green{background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body .alert-btns .btn-green svg{color:#CFEBDA!important}
+/* Edit / Add contact in dark mode: dark page, dark top bar, readable title */
+html.night:not(#q1):not(#q2):not(#q3) body :is(#editOverlay,#addOverlay){background:#121812!important}
+html.night:not(#q1):not(#q2):not(#q3) body :is(#editOverlay,#addOverlay) .plain-topbar{background:#1b2420!important;border-color:#2c3832!important}
+html.night:not(#q1):not(#q2):not(#q3) body :is(#editOverlay,#addOverlay) #formTitle{color:#eef2ef!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #driveList .near-item>div>div:last-child{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap!important;gap:8px!important;width:auto!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body .alert-btns #alertCall{background:#DDEEE4!important;background-image:none!important;color:#17492F!important;border:1px solid #C3DCCD!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body .alert-btns #alertCall svg{color:#17492F!important;stroke:currentColor}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body .alert-btns #alertCall{background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body .alert-btns #alertCall svg{color:#CFEBDA!important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -14583,7 +14788,7 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
   /* ---- finger dragging ---- */
   let y0=0,t0=0,v0=0,mode=null,fromGrab=false,lastY=0,lastT=0,vel=0,raf=0,want=0;
   /* with Who's near me closed, the sheet only grows as far as its buttons need – no empty space */
-  const topV=()=>{ const s=snaps(); return near()?s.full:Math.max(s.peek,Math.min(s.full,contentH()+8)); };
+  const topV=()=>{ const s=snaps(); return near()?s.full:s.peek; };
   const maxV=()=>topV(), minV=()=>snaps().mini;
   sheet.addEventListener('touchstart',e=>{
     if(e.touches.length!==1){ mode='none'; return; }
@@ -14613,7 +14818,6 @@ window.RW_APPLE_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
     if(mode!=='sheet'){ mode=null; return; } mode=null;
     const s=snaps(); const proj=vis-vel*180;   /* a flick carries on */
     let names=near()?['mini','peek','half','full']:['mini','peek'];
-    if(!near()&&topV()>s.peek+40){ s.top=topV(); names.push('top'); }
     let pick=names.reduce((a,b)=>Math.abs(s[b]-proj)<Math.abs(s[a]-proj)?b:a);
     if(Math.abs(vel)>0.5){ /* a quick flick always moves at least one step */
       const order=names.slice().sort((a,b)=>s[a]-s[b]); const i=order.indexOf(state);
@@ -16291,6 +16495,7 @@ window.rwFreshReload=async function(){
     const tour=document.querySelector('.rwt.on .rwt-card'); if(tour&&vis(tour)) return ()=>{ const b=tour.querySelector('.rwt-end'); if(b) b.click(); else tour.remove(); };
     const tip=document.querySelector('.rw-tip.on'); if(tip&&vis(tip)) return ()=>{ const b=tip.querySelector('.rw-tip-ok')||tip.querySelector('.rw-tip-x2'); if(b) b.click(); else tip.remove(); };
     const apk=document.querySelector('.rw-apk-gsi'); if(apk) return ()=>apk.remove();
+    const cvs=document.querySelector('.rw-cvsheet'); if(cvs) return ()=>cvs.remove();
     const sheets=[...document.querySelectorAll('.rw-sheet-wrap')].filter(vis);
     if(sheets.length){ const s=sheets[sheets.length-1]; return ()=>{ const b=s.querySelector('.rw-close,.rw-cancel,[data-act="close"],[aria-label="Close"],.rw-x'); if(b) b.click(); else s.remove(); }; }
     for(const id of MODALS){ const m=$(id); if(m&&(m.classList.contains('open')||(m.style.display&&m.style.display!=='none'&&vis(m)))) return ()=>{ const b=m.querySelector('[id$="CloseBtn"],[id$="Close"],.close-btn,[aria-label="Close"]'); if(b) b.click(); else { m.classList.remove('open'); m.style.display='none'; } }; }
@@ -16409,6 +16614,181 @@ window.rwFreshReload=async function(){
     });
   }
   new MutationObserver(fix).observe(body,{childList:true,subtree:true}); fix();
+})();
+
+/* Contact card from Who's near me: plain words, a clear way to the full page */
+(function(){
+  const more=document.getElementById('psMore'); if(more) more.textContent='Open contact page';
+  const sh=document.getElementById('personSheet'); if(sh) sh.classList.add('rw-ps2');
+})();
+
+/* Map pin bubble, redone: name and address (tap to copy), four round buttons
+   (Call, WhatsApp, Directions, Open), and Add to trip underneath. */
+(function(){
+  if(typeof window.popupHtml!=='function') return;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const I={
+    call:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.8c0 3.3 2.9 6.2 6.2 6.2l1.2-1.6-2.1-1-1 .9a4.4 4.4 0 0 1-2.6-2.6l.9-1-1-2.1z"/></svg>',
+    dir:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9 13v-2.5h5M12 8l2.5 2.5L12 13"/></svg>',
+    open:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
+  };
+  window.popupHtml=function(c){
+    try{
+      const id=esc(c.id), name=esc(c.name||'');
+      const addr=(typeof fullAddress==='function')?fullAddress(c):'';
+      const ini=String(c.name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+      const av=(typeof hasPhoto==='function'&&hasPhoto(c))?'<img src="'+esc(c.photo)+'" alt="">':esc(ini);
+      let dir=''; try{ dir=directionsUrl(c); }catch(e){}
+      const off=(typeof routeOffText==='function')?routeOffText(c):'';
+      const btn=(tag,cls,lab,ic,extra)=>'<'+tag+' class="rwp-b '+cls+'" '+extra+'><span>'+ic+'</span><b>'+lab+'</b></'+tag+'>';
+      let acts='';
+      if(c.phone){
+        acts+=btn('a','rwp-call','Call',I.call,'href="tel:'+esc(c.phone)+'" aria-label="Call '+name+'"');
+        acts+=btn('a','rwp-wa','WhatsApp',I.wa,'href="'+esc(whatsappUrl(c))+'" target="_blank" rel="noopener" aria-label="WhatsApp '+name+'"');
+      }
+      if(dir) acts+=btn('a','rwp-dir','Directions',I.dir,'href="'+esc(dir)+'" target="_blank" rel="noopener" aria-label="Directions to '+name+'"');
+      acts+=btn('button','rwp-open','Open',I.open,'type="button" onclick="openContactFromMap(\''+id+'\')" aria-label="Open '+name+'"');
+      return '<div class="rwp"><div class="rwp-top"><span class="rwp-av">'+av+'</span><div class="rwp-who"><b class="rwp-name">'+name+'</b>'+
+        (addr?'<button type="button" class="rwp-addr" onclick="copyPopupAddress(\''+id+'\')" title="Tap to copy">'+esc(addr)+'</button>':'')+'</div></div>'+
+        (off?'<div class="rwp-off">'+esc(off)+'</div>':'')+
+        '<div class="rwp-acts">'+acts+'</div>'+
+        '<button type="button" class="rw-pop-add rwp-add" data-add-trip="'+id+'">＋ Add to trip</button></div>';
+    }catch(e){ return ''; }
+  };
+  try{ if(typeof renderMarkers==='function') renderMarkers(); }catch(e){}
+})();
+
+/* Contact page, tidier (option B): four round buttons - Call, WhatsApp, Directions
+   and Visited (an empty circle until you tick it, then green; tap again to undo) -
+   one card for Next visit / Group / Notes, the visits list, and a round ⋯ button at
+   the bottom right for "Show on my map" and "Delete contact". Every button still
+   does exactly what it did before. */
+(function(){
+  const B=document.getElementById('contactViewBody'), OV=document.getElementById('contactViewOverlay'); if(!B||!OV) return;
+  B.classList.add('rw-cvb');
+  const CHK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const clean=t=>String(t||'').replace(/›/g,'').replace(/\s+/g,' ').trim();
+  let busy=false, mo;
+  function row(cls,label,value,gold,onTap){
+    const r=document.createElement('button'); r.type='button'; r.className='rw-cvrow '+cls;
+    r.innerHTML='<span class="rw-cvl"></span><span class="rw-cvv'+(gold?' gold':'')+'"></span><span class="rw-cvc" aria-hidden="true">›</span>';
+    r.querySelector('.rw-cvl').textContent=label; r.querySelector('.rw-cvv').textContent=value;
+    r.setAttribute('aria-label',label+': '+value);
+    r.addEventListener('click',onTap); return r;
+  }
+  function build(){
+    if(busy) return; busy=true; if(mo) mo.disconnect();
+    try{
+      const acts=B.querySelector('.rw-actions'), vb=B.querySelector('.rw-visit-btn');
+      if(acts&&vb){
+        let v=acts.querySelector('.rw-act-visit');
+        if(!v){
+          v=document.createElement('button'); v.type='button'; v.className='rw-act rw-act-visit';
+          v.innerHTML='<span class="rw-ic">'+CHK+'</span><span class="rw-vl"></span>'; acts.appendChild(v);
+          v.addEventListener('click',e=>{ e.preventDefault(); const b=B.querySelector('.rw-visit-btn'), u=B.querySelector('.rw-visit-undo'); if(b&&b.classList.contains('done')&&u) u.click(); else if(b) b.click(); });
+        }
+        const done=vb.classList.contains('done');
+        const setA=(el,k,val)=>{ if(el.getAttribute(k)!==val) el.setAttribute(k,val); };
+        if(v.classList.contains('done')!==done) v.classList.toggle('done',done);
+        const vl=v.querySelector('.rw-vl'), want=done?'Visited':'Visited?'; if(vl.textContent!==want) vl.textContent=want;
+        setA(v,'aria-pressed',String(done)); setA(v,'aria-label',done?'Visited today. Tap to undo':'Mark as visited today');
+      }
+      const next=B.querySelector('.rw-next'), notes=B.querySelector('.cv-note-btn'), gb=B.querySelector('.rw-hchips .rw-gbtn');
+      if(next||notes){
+        const rows=[];
+        if(next){
+          const t=clean((next.querySelector('.rw-next-t')||next).textContent);
+          const set=/^next visit/i.test(t);
+          rows.push(['rw-cv-next','Next visit',set?clean(t.replace(/^next visit/i,'').replace(/\(.*?\)/g,'')):'Plan',set,()=>B.querySelector('.rw-next').click()]);
+        }
+        if(gb){
+          const t=clean(gb.textContent); const has=t&&!/add to a group/i.test(t);
+          rows.push(['rw-cv-group','Group',has?t:'Add',false,()=>B.querySelector('.rw-hchips .rw-gbtn').click()]);
+        }
+        if(notes){
+          rows.push(['rw-cv-notes','Notes',clean((notes.querySelector('.cvn-open')||notes).textContent)||'Add a note',false,()=>B.querySelector('.cv-note-btn').click()]);
+        }
+        const sig=rows.map(r=>r.slice(0,4).join('|')).join('/');
+        let card=B.querySelector('.rw-cvcard');
+        const at=next||notes;
+        if(!card){ card=document.createElement('div'); card.className='rw-cvcard'; at.parentNode.insertBefore(card,at); }
+        else if(card.nextElementSibling!==at&&at.parentNode===card.parentNode&&card.parentNode.querySelector(':scope>.rw-cvcard')===card){ /* keep it just above the original rows */ at.parentNode.insertBefore(card,at); }
+        if(card.dataset.sig!==sig){ card.innerHTML=''; rows.forEach(r=>card.appendChild(row(r[0],r[1],r[2],r[3],r[4]))); card.dataset.sig=sig; }
+      }
+      let more=OV.querySelector('.rw-cvmore');
+      if(!more){
+        more=document.createElement('button'); more.type='button'; more.className='rw-cvmore'; more.setAttribute('aria-label','More options');
+        more.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+        more.addEventListener('click',openMore); OV.appendChild(more);
+      }
+    }catch(e){}
+    busy=false; if(mo) mo.observe(B,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
+  }
+  function openMore(){
+    document.querySelectorAll('.rw-cvsheet').forEach(e=>e.remove());
+    const inp=B.querySelector('.rw-switch-row input[type=checkbox]'), del=B.querySelector('.cv-del-btn');
+    const w=document.createElement('div'); w.className='rw-cvsheet';
+    w.innerHTML='<div class="rw-cvs-card" role="dialog" aria-modal="true" aria-label="More options"><i class="rw-cvs-grab" aria-hidden="true"></i>'+
+      (inp?'<button type="button" class="rw-cvs-row rw-cvs-map"><span>Show on my map and in driving alerts</span><span class="rw-cvs-sw" aria-hidden="true"><i></i></span></button>':'')+
+      (del?'<button type="button" class="rw-cvs-row rw-cvs-del">Delete contact</button>':'')+
+      '<button type="button" class="rw-cvs-row rw-cvs-cancel rw-close">Close</button></div>';
+    document.body.appendChild(w);
+    const sw=w.querySelector('.rw-cvs-map');
+    const sync=()=>{ if(sw&&inp){ sw.classList.toggle('on',inp.checked); sw.setAttribute('aria-pressed',String(inp.checked)); } };
+    sync();
+    if(sw) sw.addEventListener('click',()=>{ inp.click(); setTimeout(sync,60); });
+    const close=()=>w.remove();
+    const d=w.querySelector('.rw-cvs-del'); if(d) d.addEventListener('click',()=>{ close(); del.click(); });
+    w.querySelector('.rw-cvs-cancel').addEventListener('click',close);
+    w.addEventListener('click',e=>{ if(e.target===w) close(); });
+  }
+  mo=new MutationObserver(()=>{ clearTimeout(build._t); build._t=setTimeout(build,0); });
+  build();
+  new MutationObserver(()=>{ if(!OV.classList.contains('open')) document.querySelectorAll('.rw-cvsheet').forEach(e=>e.remove()); }).observe(OV,{attributes:true,attributeFilter:['class']});
+})();
+
+/* Menu: a section heading (like "Admin") only shows when something is under it */
+(function(){
+  const sp=document.getElementById('sidePanel'); if(!sp) return;
+  function tidy(){
+    sp.querySelectorAll('.rw-mtitle').forEach(t=>{
+      const c=t.nextElementSibling;
+      const empty=!c||!c.classList.contains('rw-mcard')||![...c.children].some(x=>x.offsetParent!==null||getComputedStyle(x).display!=='none'&&x.getClientRects().length);
+      t.style.display=empty?'none':''; if(c&&c.classList.contains('rw-mcard')) c.style.display=empty?'none':'';
+    });
+  }
+  new MutationObserver(()=>{ if(sp.classList.contains('open')) setTimeout(tidy,30); }).observe(sp,{attributes:true,attributeFilter:['class']});
+})();
+
+/* Admin dashboard: give its title a proper colour in light and dark */
+(function(){
+  const ov=document.getElementById('inboxOverlay'); if(!ov) return;
+  const mark=()=>{ const t=[...ov.querySelectorAll('*')].find(e=>[...e.childNodes].some(n=>n.nodeType===3&&/Dashboard/.test(n.textContent))); if(t&&!t.classList.contains('rw-dash-t')) t.classList.add('rw-dash-t'); };
+  new MutationObserver(()=>{ if(ov.classList.contains('open')) mark(); }).observe(ov,{attributes:true,attributeFilter:['class']}); mark();
+})();
+
+/* Driving list: just the street (no city/state/zip) so each person fits neatly */
+(function(){
+  const list=document.getElementById('driveList'); if(!list) return;
+  function trim(){
+    list.querySelectorAll('.near-item .muted').forEach(m=>{
+      m.childNodes.forEach(n=>{ if(n.nodeType===3&&/•.*,/.test(n.textContent)){ const t=n.textContent.replace(/•\s*([^,]+),.*$/,'· $1 '); if(t!==n.textContent) n.textContent=t; } });
+    });
+  }
+  new MutationObserver(trim).observe(list,{childList:true,subtree:true}); trim();
+})();
+
+/* Menu: Appearance moves into the scrolling list (only Log out stays pinned), and a
+   soft fade at the bottom shows when there's more to scroll to. */
+(function(){
+  const sp=document.getElementById('sidePanel'); if(!sp) return;
+  const sc=sp.querySelector('.side-scroll'), ap=sp.querySelector('.rw-appear'); if(!sc) return;
+  if(ap&&ap.parentElement!==sc) sc.appendChild(ap);
+  const upd=()=>sc.classList.toggle('rw-more',sc.scrollTop+sc.clientHeight<sc.scrollHeight-6);
+  sc.addEventListener('scroll',upd,{passive:true});
+  new MutationObserver(()=>{ if(sp.classList.contains('open')) setTimeout(upd,60); }).observe(sp,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',upd); upd();
 })();
 </script>
 </body>
