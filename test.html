@@ -13789,6 +13789,32 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) bod
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body .alert-btns #alertCall svg{color:#17492F!important;stroke:currentColor}
 html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body .alert-btns #alertCall{background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
 html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8) body .alert-btns #alertCall svg{color:#CFEBDA!important}
+
+/* behind the map panel's rounded corners: map colour, not cream */
+html body .panel{background:#EEEAE1!important}
+html.night body .panel{background:#1f2622!important}
+
+/* sign-up and the info page: gentle buttons too */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body :is(#createBtn,#loginBtn,.rwa-btn-main){background:#DDEEE4!important;background-image:none!important;color:#17492F!important;border:1px solid #C3DCCD!important;box-shadow:none!important;text-shadow:none!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7) body :is(#createBtn,#loginBtn,.rwa-btn-main){background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+/* after a visit: the "Visit saved" heading readable in dark mode */
+html.night body .rw-saved-t{color:#eef2ef!important}
+html.night body .rw-saved-s{color:#b4bdb7!important}
+/* small notes that pop up (like "Set your start first"): light and calm, not dark green */
+html:not(#q1):not(#q2):not(#q3) body #toast{background:#FFFDF8!important;color:#17241d!important;border:1px solid #E4DCC8!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important}
+html.night:not(#q1):not(#q2):not(#q3) body #toast{background:#243029!important;color:#eef2ef!important;border-color:#35423b!important}
+/* contact page on a computer: the ⋯ button sits at the corner of the contact column */
+@media (min-width:700px){ html body #contactViewOverlay .rw-cvmore{right:max(16px,calc(50% - 290px))} }
+/* trip stop cards in dark mode: Call and Directions icons clearly visible */
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #tripResult :is(.call-trip,.rw-stopdir){background:#243029!important;border-color:#35423b!important;color:#9fd3b6!important}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #tripResult :is(.call-trip,.rw-stopdir) svg{color:#9fd3b6!important;stroke:currentColor}
+html.night:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #tripResult .rw-stopdir svg [fill]:not([fill="none"]):not([fill="#fff"]):not([fill="white"]){fill:#9fd3b6!important}
+/* Get the app (dark mode): readable title and buttons */
+html.night:not(#q1):not(#q2):not(#q3) body #installModal .dl-title{color:#eef2ef!important}
+html.night:not(#q1):not(#q2):not(#q3) body #installModal .dl-chip{background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+html.night:not(#q1):not(#q2):not(#q3) body #installModal .dl-chip svg{color:#CFEBDA!important;stroke:currentColor}
+/* My account: "Edit name" gentle in dark mode */
+html.night:not(#q1):not(#q2):not(#q3) body #accountOverlay #acctEditBtn{background:#243029!important;color:#dfe8e3!important;border:1px solid #35423b!important}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -16494,6 +16520,7 @@ window.rwFreshReload=async function(){
     const tip=document.querySelector('.rw-tip.on'); if(tip&&vis(tip)) return ()=>{ const b=tip.querySelector('.rw-tip-ok')||tip.querySelector('.rw-tip-x2'); if(b) b.click(); else tip.remove(); };
     const apk=document.querySelector('.rw-apk-gsi'); if(apk) return ()=>apk.remove();
     const cvs=document.querySelector('.rw-cvsheet'); if(cvs) return ()=>cvs.remove();
+    const ps=document.getElementById('personSheet'); if(ps&&!ps.hidden) return ()=>{ try{ closePersonSheet(); }catch(e){ ps.classList.remove('open'); } };
     const sheets=[...document.querySelectorAll('.rw-sheet-wrap')].filter(vis);
     if(sheets.length){ const s=sheets[sheets.length-1]; return ()=>{ const b=s.querySelector('.rw-close,.rw-cancel,[data-act="close"],[aria-label="Close"],.rw-x'); if(b) b.click(); else s.remove(); }; }
     for(const id of MODALS){ const m=$(id); if(m&&(m.classList.contains('open')||(m.style.display&&m.style.display!=='none'&&vis(m)))) return ()=>{ const b=m.querySelector('[id$="CloseBtn"],[id$="Close"],.close-btn,[aria-label="Close"]'); if(b) b.click(); else { m.classList.remove('open'); m.style.display='none'; } }; }
@@ -16521,7 +16548,7 @@ window.rwFreshReload=async function(){
     if(close){ try{ close(); }catch(err){} setTimeout(sync,200); }
   });
   const mo=new MutationObserver(soon);
-  [...PAGES,'contactViewOverlay','drivingOverlay','sidePanel',...MODALS].forEach(id=>{ const e=$(id); if(e) mo.observe(e,{attributes:true,attributeFilter:['class','style']}); });
+  [...PAGES,'contactViewOverlay','drivingOverlay','sidePanel','personSheet',...MODALS].forEach(id=>{ const e=$(id); if(e) mo.observe(e,{attributes:true,attributeFilter:['class','style','hidden']}); });
   mo.observe(document.body,{childList:true});
   document.addEventListener('click',soon,true);
   window.rwBackSync=sync;
@@ -16787,6 +16814,25 @@ window.rwFreshReload=async function(){
   sc.addEventListener('scroll',upd,{passive:true});
   new MutationObserver(()=>{ if(sp.classList.contains('open')) setTimeout(upd,60); }).observe(sp,{attributes:true,attributeFilter:['class']});
   window.addEventListener('resize',upd); upd();
+})();
+
+/* Wide screens (computer, tablet): the map runs all the way down behind the bottom
+   panel, so there are no cream strips beside the panel. */
+(function(){
+  const m=document.getElementById('map'), tb=document.getElementById('tabBar'); if(!m||!tb) return;
+  let busy=false;
+  function fit(){
+    if(busy) return;
+    const bs=document.querySelector('.rw-bs');
+    const wide=bs&&bs.getBoundingClientRect().width<innerWidth-40;
+    const want=wide?Math.round(tb.getBoundingClientRect().top-m.getBoundingClientRect().top):null;
+    const cur=m.style.getPropertyPriority('height')==='important'?parseInt(m.style.height):null;
+    if(wide&&want>200&&cur!==want){ busy=true; m.style.setProperty('height',want+'px','important'); try{ map.invalidateSize({pan:false}); }catch(e){} busy=false; }
+    else if(!wide&&cur!==null){ busy=true; m.style.removeProperty('height'); try{ map.invalidateSize({pan:false}); }catch(e){} busy=false; }
+  }
+  new MutationObserver(()=>setTimeout(fit,0)).observe(m,{attributes:true,attributeFilter:['style']});
+  window.addEventListener('resize',()=>setTimeout(fit,50));
+  setTimeout(fit,800);
 })();
 </script>
 </body>
