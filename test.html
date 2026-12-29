@@ -4207,14 +4207,15 @@ function initGoogleMap(){
 function gRenderMarkers(){
   if(!gMap) return;
   const GM=defineGMarker();
-  gMarkers.forEach(m=>{ try{ m.setMap(null); }catch(e){} }); gMarkers=[];
+  gMarkers.forEach(m=>{ try{ m.setMap(null); }catch(e){} }); gMarkers=[]; try{ window.rwClusterGClear&&window.rwClusterGClear(); }catch(e){}
   const list=filteredContacts().filter(c=>c.onMap!==false && c.lat!=null && c.lng!=null);
   list.forEach(c=>{
     const pos={lat:c.lat,lng:c.lng};
     const m=new GM(new google.maps.LatLng(pos.lat,pos.lng), photoMarkerHtml(c), ()=>{ gOpenCid=c.id; gOpenPopup(gInfo,gMap,c,pos); });
-    m._cid=c.id; m.setMap(gMap); gMarkers.push(m);
+    m._cid=c.id; gMarkers.push(m);
     if(gOpenCid&&c.id===gOpenCid) gOpenPopup(gInfo,gMap,c,pos);
   });
+  if(typeof window.rwClusterG==='function'){ try{ window.rwClusterG(); }catch(e){ gMarkers.forEach(m=>{ if(!m.getMap()) m.setMap(gMap); }); } } else gMarkers.forEach(m=>m.setMap(gMap));
   $('mapCount').textContent=list.length+' on map';
   if(list.length && !myLoc && !initialFitDone){
     initialFitDone=true;
@@ -4391,13 +4392,14 @@ function renderMarkers(){
   /* Remember whose address popup is open so rebuilding the pins never closes it */
   let openCid=null;
   markers.forEach(m=>{ try{ if(m.isPopupOpen()) openCid=m._cid; }catch(e){} });
-  markers.forEach(m=>map.removeLayer(m)); markers=[];
+  markers.forEach(m=>map.removeLayer(m)); markers=[]; try{ window.rwClusterClear&&window.rwClusterClear(); }catch(e){}
   const list=filteredContacts().filter(c=>c.onMap!==false && c.lat!=null && c.lng!=null);
   list.forEach((c,i)=>{
-    const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).addTo(map).bindPopup(()=>popupHtml(c)); m._cid=c.id;
+    const m=L.marker([c.lat,c.lng],{icon:photoIcon(c)}).bindPopup(()=>popupHtml(c)); m._cid=c.id;
     markers.push(m);
-    if(openCid && c.id===openCid){ try{ m.openPopup(); }catch(e){} }
   });
+  if(typeof window.rwCluster==='function'){ try{ window.rwCluster(openCid); }catch(e){ markers.forEach(m=>{ if(!m._map) m.addTo(map); }); } } else markers.forEach(m=>m.addTo(map));
+  if(openCid){ const om=markers.find(m=>m._cid===openCid); if(om&&om._map){ try{ om.openPopup(); }catch(e){} } }
   $('mapCount').textContent=list.length+' on map';
   if(list.length && !myLoc && !initialFitDone){ initialFitDone=true; try{ map.fitBounds(L.latLngBounds(list.map(c=>[c.lat,c.lng])).pad(0.2)); }catch(e){} }
 }
@@ -5584,7 +5586,7 @@ document.addEventListener('click',e=>{
 /* v5.4.18: plain X inside the Destination box clears it (replaces the separate Clear pill). */
 (function(){
   const inp=document.getElementById('tripDestSearch'), x=document.getElementById('tripDestX'); if(!inp||!x) return;
-  const sync=()=>{ x.hidden=!(inp.value||tripDestId||tripDestCustom); };
+  const sync=()=>{ const h=!(inp.value||tripDestId||tripDestCustom); if(x.hidden!==h) x.hidden=h; };
   inp.addEventListener('input',sync);
   x.addEventListener('click',()=>{
     if(tripDestId){ const b=document.getElementById('tripDestClearContactBtn'); if(b) b.click(); }
@@ -7999,7 +8001,7 @@ async function startHelpVoiceRecord(){
 (function(){
   document.addEventListener('mousedown',function(e){ if(e.target.closest&&e.target.closest('.suggest')) e.preventDefault(); },true);
   const inp=document.getElementById('tripStartAddr'), x=document.getElementById('tripStartX'); if(!inp||!x) return;
-  const sync=function(){ x.hidden=!(inp.value||tripStart); if(!inp.value){ const l=document.getElementById('tripStartLabel'); if(l&&!tripStart) l.textContent=''; } };
+  const sync=function(){ const h=!(inp.value||tripStart); if(x.hidden!==h) x.hidden=h; if(!inp.value){ const l=document.getElementById('tripStartLabel'); if(l&&!tripStart&&l.textContent) l.textContent=''; } };
   inp.addEventListener('input',sync); inp.addEventListener('focus',sync);
   setInterval(sync,700);
   x.addEventListener('click',function(){
@@ -11342,7 +11344,7 @@ html:not(#rwt) #tripResult .rw-rowfoot .trip-vt{flex:none}
     bar.innerHTML='<span class="rw-dbar-t"><span class="rw-dot" aria-hidden="true"></span><span class="rw-dbar-txt">Driving</span></span><button type="button" class="rw-dstop"><span class="rw-dstop-ic" aria-hidden="true"></span>Stop</button>';
     panel.insertBefore(bar,panel.firstChild); panel.insertBefore(grab,panel.firstChild);
     const txt=bar.querySelector('.rw-dbar-txt');
-    const upd=()=>{ try{ txt.textContent='Driving · alerts within '+(typeof alertMiles!=='undefined'?alertMiles:2)+' mi'; }catch(e){} };
+    const upd=()=>{ try{ { const _t='Driving · alerts within '+(typeof alertMiles!=='undefined'?alertMiles:2)+' mi'; if(txt.textContent!==_t) txt.textContent=_t; } }catch(e){} };
     setInterval(upd,2000); upd();
     bar.querySelector('.rw-dstop').addEventListener('click',()=>{ const b=stopDriveBtn(); if(b) b.click(); });
     const ORDER=['low','mid','high']; let h='mid';
@@ -13875,6 +13877,65 @@ html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on{background:#243
 html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on h3{color:#eef2ef!important}
 html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on p{color:#b9cdbf!important}
 html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on .rwa-fic{background:#2f4a3b!important;color:#CFEBDA!important}
+
+/* contact page: each round button keeps its own tap area (the Visited? tap area was covering Call, WhatsApp and Directions) */
+html body #contactViewOverlay .rw-actions .rw-act{position:relative!important}
+
+/* Driving list: distance (and "Nearby") on one line, the street with its copy button on the next */
+html body #driveList .near-item .muted.rw-dmuted{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 8px!important;line-height:1.35!important}
+html body #driveList .near-item .muted.rw-dmuted>span:first-child{order:1}
+html body #driveList .near-item .muted.rw-dmuted>.rw-nbtag{order:2;margin:0!important}
+html body #driveList .near-item .muted.rw-dmuted::after{content:"";order:3;flex-basis:100%;height:0}
+html body #driveList .near-item .muted.rw-dmuted>.rw-dst{order:4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:calc(100% - 40px)}
+html body #driveList .near-item .muted.rw-dmuted>.copy-addr-btn{order:5;margin:0!important}
+
+/* App keys + Dashboard: same calm page colour as the other pages, readable title, dark-mode card */
+html:not(#q1):not(#q2) body :is(#keysOverlay,#inboxOverlay){background:#F7F2E6!important}
+html:not(#q1):not(#q2) body #keysOverlay .contacts-head{color:#14432F!important}
+html:not(#q1):not(#q2) body #keysOverlay .contacts-head :is(div,span,h1,h2){color:#14432F!important}
+html.night:not(#q1):not(#q2) body :is(#keysOverlay,#inboxOverlay){background:#121812!important}
+html.night:not(#q1):not(#q2) body #keysOverlay .contacts-head,html.night:not(#q1):not(#q2) body #keysOverlay .contacts-head :is(div,span,h1,h2){color:#eef2ef!important}
+html.night:not(#q1):not(#q2) body #keysOverlay>div:not(.contacts-head)>div[style*="background"]{background:#1b2420!important;border-color:#2c3832!important;color:#dfe6e1!important}
+html.night:not(#q1):not(#q2) body #keysOverlay input{background:#121812!important;color:#eef2ef!important;border-color:#35423b!important}
+html.night:not(#q1):not(#q2) body #keysOverlay :is(label,b,strong,.muted,p){color:#c9d2cc!important}
+html body #tripOverlay .rw-mapcol{transition:opacity .2s ease}
+html body #tripOverlay .rw-mapcol.rw-colhide{opacity:0!important;pointer-events:none!important}
+
+/* Chat send buttons (Ask and Feedback): the same gentle green as the rest of the app */
+html:not(#q1):not(#q2):not(#q3) body .chat-round-btn.chat-send{background:#DDEEE4!important;color:#17492F!important;border:1px solid #C3DCCD!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3) body .chat-round-btn.chat-send svg{stroke:currentColor!important}
+html:not(#q1):not(#q2):not(#q3) body .chat-round-btn.chat-send:disabled{opacity:.55!important}
+html.night:not(#q1):not(#q2):not(#q3) body .chat-round-btn.chat-send{background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+
+/* Paragraphs avoid a lonely last word */
+html body :is(p,.muted,.rw-give-lead,.rwa p){text-wrap:pretty}
+html body #driveList .near-item .muted.rw-dmuted{gap:2px 6px!important}
+html body #driveList .near-item .muted.rw-dmuted>.rw-nbtag{font-size:12px!important;padding:1px 7px!important;line-height:1.4!important}
+html body #driveList .near-item .muted.rw-dmuted>.rw-dst{max-width:calc(100% - 32px)}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #driveList .near-item :is(.call-drive,.wa-drive,.dir-drive){width:40px!important;height:40px!important;min-width:40px!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #driveList .near-item .call-drive{margin:0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #driveList .near-item div:has(>.call-drive){gap:6px!important}
+
+html body #driveList .near-item .muted.rw-dmuted>.rw-dline{order:4;display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 100%}
+html body #driveList .near-item .muted.rw-dmuted>.rw-dline>.rw-dst{min-width:0;max-width:none;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #driveList .near-item .muted.rw-dmuted>.rw-dline>.copy-addr-btn{flex:none;margin:0!important}
+
+/* "Check your email": gentle main button like the rest of the app */
+html:not(#q1):not(#q2):not(#q3) body #vfDone{background:#DDEEE4!important;color:#17492F!important;border:1px solid #C3DCCD!important;box-shadow:none!important}
+html.night:not(#q1):not(#q2):not(#q3) body #vfDone{background:#24392D!important;color:#CFEBDA!important;border-color:#36533F!important}
+
+/* While the log-in / sign-up sheet is up, short messages show at the top so they never cover its buttons */
+html body:has(.rw-wsheet.in) #toast{top:calc(env(safe-area-inset-top,0px) + 18px)!important;bottom:auto!important}
+/* Trip planner (planning, small map): zoom + / − on the left so the round buttons on the right have room, even on small phones */
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel:not(.trip-ready) #tripRouteMap:not(.tp-full) .leaflet-top.leaflet-left{left:0!important;right:auto!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) body #tripPanel:not(.trip-ready) #tripRouteMap:not(.tp-full) .leaflet-top.leaflet-left .leaflet-control{margin-left:10px!important;margin-right:0!important}
+
+/* Numbered circle for a group of nearby pins: same family as the photo pins, number dead centre */
+.rw-clu-wrap{background:none!important;border:0!important}
+.rw-clu{box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1E5B43;border:3px solid #D9A93F;color:#fff;box-shadow:0 0 0 6px rgba(217,169,63,.22),0 3px 10px rgba(20,40,30,.28);cursor:pointer;transition:transform .15s ease}
+.rw-clu b{font:700 15px/1 inherit;font-family:inherit;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.rw-clu-wrap:hover .rw-clu,.rw-clu-wrap:active .rw-clu{transform:scale(1.07)}
+html.night .rw-clu{background:#2E7D5B;border-color:#E2B957;box-shadow:0 0 0 6px rgba(226,185,87,.18),0 3px 10px rgba(0,0,0,.45)}
 </style>
 <script id="redesign-2026-r7-js">
 /* ==========================================================
@@ -14563,7 +14624,7 @@ html.night:not(#q1):not(#q2):not(#q3) body #rwAbout .rwa-feat.on .rwa-fic{backgr
       '<div class="rw-ns-addr">'+esc([n.c.street,n.c.city].filter(Boolean).join(', '))+'</div>'+
       navBtns(n.c)+'<button type="button" class="rw-secondary rw-ns-visit">✓ Visited '+esc(String(n.c.name||'').split(' ')[0])+'</button>';
     card.querySelector('.rw-ns-visit').onclick=()=>{ const b=n.row.querySelector('.rw-tvisit'); if(b) b.click(); setTimeout(drawCard,900); };
-    const t=dp.querySelector('.rw-dbar-txt'); if(t) t.textContent='Trip · '+k+' of '+list.length+' visited';
+    const t=dp.querySelector('.rw-dbar-txt'); const tt='Trip · '+k+' of '+list.length+' visited'; if(t&&t.textContent!==tt) t.textContent=tt;
   }
   const dov=$id('drivingOverlay');
   if(dov) new MutationObserver(()=>{ if(!dov.classList.contains('open')) tripMode=false; setTimeout(drawCard,80); }).observe(dov,{attributes:true,attributeFilter:['class']});
@@ -15495,8 +15556,8 @@ window.__rwSwap=function(list,el,other,up,ev,setSy){
   let badge=null;
   if(tab){ badge=document.createElement('span'); badge.className='rw-tripbadge'; badge.setAttribute('aria-hidden','true'); tab.style.position='relative'; tab.appendChild(badge); }
   function paint(){ if(!badge) return; let n=0; try{ n=tripStopIds.size; }catch(e){}
-    const show=n>0&&!ready(); badge.textContent=n; badge.classList.toggle('on',show);
-    if(tab) tab.setAttribute('aria-label','Trip'+(show?', '+n+' '+(n===1?'person':'people')+' waiting to be planned':'')); }
+    const show=n>0&&!ready(); if(badge.textContent!==String(n)) badge.textContent=n; if(badge.classList.contains('on')!==show) badge.classList.toggle('on',show);
+    if(tab){ const al='Trip'+(show?', '+n+' '+(n===1?'person':'people')+' waiting to be planned':''); if(tab.getAttribute('aria-label')!==al) tab.setAttribute('aria-label',al); } }
   setInterval(paint,800); paint();
   /* fit a new person in at the cheapest spot of a planned trip */
   function bestSpot(order,id){
@@ -16585,6 +16646,7 @@ window.rwFreshReload=async function(){
     if(isOpen('sidePanel')) return ()=>{ try{ closeSidePanel(); }catch(e){} };
     if(isOpen('drivingOverlay')) return null;
     for(const id of PAGES) if(isOpen(id)) return ()=>{ const b=$(id).querySelector('.back-btn'); if(b&&vis(b)) b.click(); else { const t=document.querySelector('.tab-btn[data-tab=map]'); if(t) t.click(); else try{ closeSiblingPages('none'); }catch(e){} } };
+    const pop=document.querySelector('#map .leaflet-popup'); if(pop&&vis(pop)) return ()=>{ try{ map.closePopup(); }catch(e){ pop.remove(); } };
     return null;
   }
   let guarded=false, eat=0, t=0;
@@ -16861,7 +16923,10 @@ window.rwFreshReload=async function(){
   const list=document.getElementById('driveList'); if(!list) return;
   function trim(){
     list.querySelectorAll('.near-item .muted').forEach(m=>{
-      m.childNodes.forEach(n=>{ if(n.nodeType===3&&/•.*,/.test(n.textContent)){ const t=n.textContent.replace(/•\s*([^,]+),.*$/,'· $1 '); if(t!==n.textContent) n.textContent=t; } });
+      if(m.querySelector('.rw-dline')) return;
+      [...m.childNodes].forEach(n=>{ if(n.nodeType===3&&/•.*,/.test(n.textContent)){ const sp=document.createElement('span'); sp.className='rw-dst'; sp.textContent=n.textContent.replace(/^[\s•·]*([^,]+),.*$/,'$1').trim(); n.replaceWith(sp); } });
+      const dst=m.querySelector('.rw-dst');
+      if(dst){ const line=document.createElement('span'); line.className='rw-dline'; dst.replaceWith(line); line.appendChild(dst); const cp=m.querySelector(':scope>.copy-addr-btn'); if(cp) line.appendChild(cp); m.classList.add('rw-dmuted'); }
     });
   }
   new MutationObserver(trim).observe(list,{childList:true,subtree:true}); trim();
@@ -16896,6 +16961,135 @@ window.rwFreshReload=async function(){
   new MutationObserver(()=>setTimeout(fit,0)).observe(m,{attributes:true,attributeFilter:['style']});
   window.addEventListener('resize',()=>setTimeout(fit,50));
   setTimeout(fit,800);
+})();
+
+/* A map bubble closes when the map gets smaller or another view takes over, so it is never left cut off under the top bar */
+(function(){
+  const shut=()=>{ try{ if(typeof map!=='undefined'&&map&&map.closePopup) map.closePopup(); }catch(e){} };
+  document.addEventListener('click',e=>{ if(e.target.closest('#openNearBtn,#startDrivingTop,.tab-btn,#menuBtnTop,#aiTopBtn,.rw-sheet-grab')) shut(); },true);
+  const hook=()=>{ try{ if(typeof map!=='undefined'&&map&&map.on&&!map._rwPopHook){ map._rwPopHook=1; map.on('popupopen popupclose',()=>{ try{ window.rwBackSync&&rwBackSync(); }catch(e){} }); } }catch(e){} };
+  hook(); setTimeout(hook,1500); setTimeout(hook,5000);
+})();
+
+/* Trip planner: the round map buttons always sit fully above the bottom panel */
+(function(){
+  const tp=document.getElementById('tripOverlay'); if(!tp) return;
+  let raf=0;
+  function fit(){
+    raf=0;
+    const col=tp.querySelector('.rw-mapcol'), sh=tp.querySelector('.rw-tsheet');
+    if(!col||!sh||!col.getClientRects().length) return;
+    const cur=+(col.dataset.rwShift||0);
+    const natural=col.getBoundingClientRect().bottom+cur, st=sh.getBoundingClientRect().top;
+    let want=Math.max(0,Math.round(natural-(st-10)));
+    const ft=tp.querySelector('.rw-fromto'), natTop=col.getBoundingClientRect().top+cur;
+    const room=ft&&ft.getClientRects().length?Math.round(natTop-(ft.getBoundingClientRect().bottom+8)):999;
+    const hide=want>room;
+    if(hide) want=cur;
+    if(col.classList.contains('rw-colhide')!==hide) col.classList.toggle('rw-colhide',hide);
+    if(want===cur) return;
+    col.dataset.rwShift=want;
+    if(want) col.style.setProperty('transform','translateY('+(-want)+'px)','important'); else col.style.removeProperty('transform');
+  }
+  const go=()=>{ if(!raf) raf=requestAnimationFrame(fit); };
+  new MutationObserver(go).observe(tp,{attributes:true,subtree:true,attributeFilter:['class','style']});
+  addEventListener('resize',go); go();
+})();
+
+/* Map pins: when a list is big (40+ on the map), pins that crowd together become one
+   numbered circle. Tap it, or zoom in, and it opens up into the separate pins.
+   The highlighted person and an open bubble always stay as their own pin. */
+(function(){
+  const MIN=40, R=46, MAXZ=17;
+  const keepIds=extra=>{ const s=new Set(); try{ if(typeof hlCid!=='undefined'&&hlCid) s.add(hlCid); }catch(e){} if(extra) s.add(extra); return s; };
+  function group(pts,ids,keep){
+    const n=pts.length, used=new Uint8Array(n), grid=new Map(), K=(x,y)=>x+'|'+y;
+    pts.forEach((p,i)=>{ const k=K(Math.floor(p.x/R),Math.floor(p.y/R)); let a=grid.get(k); if(!a){ a=[]; grid.set(k,a); } a.push(i); });
+    const singles=[], groups=[];
+    for(let i=0;i<n;i++){
+      if(used[i]) continue; used[i]=1;
+      if(keep.has(ids[i])){ singles.push(i); continue; }
+      const g=[i], gx=Math.floor(pts[i].x/R), gy=Math.floor(pts[i].y/R);
+      for(let dx=-1;dx<=1;dx++) for(let dy=-1;dy<=1;dy++){ const a=grid.get(K(gx+dx,gy+dy)); if(!a) continue;
+        for(const j of a){ if(used[j]||keep.has(ids[j])) continue; const ex=pts[j].x-pts[i].x, ey=pts[j].y-pts[i].y; if(ex*ex+ey*ey<=R*R){ used[j]=1; g.push(j); } } }
+      if(g.length===1) singles.push(i); else groups.push(g);
+    }
+    /* circles that would touch or overlap merge into one, and a lone pin sitting on a circle joins it */
+    const ctr=g=>{ let x=0,y=0; g.forEach(i=>{ x+=pts[i].x; y+=pts[i].y; }); return {x:x/g.length,y:y/g.length}; };
+    const rad=g=>(g.length<2?18:size(g.length)/2+6);
+    let changed=true, guard=0;
+    while(changed&&guard++<30){ changed=false;
+      for(let a=0;a<groups.length&&!changed;a++){ const ca=ctr(groups[a]);
+        for(let b=a+1;b<groups.length;b++){ const cb=ctr(groups[b]); const d=Math.hypot(ca.x-cb.x,ca.y-cb.y);
+          if(d<rad(groups[a])+rad(groups[b])){ groups[a]=groups[a].concat(groups[b]); groups.splice(b,1); changed=true; break; } }
+        if(changed) break;
+        for(let k=singles.length-1;k>=0;k--){ const i=singles[k]; if(keep.has(ids[i])) continue; const d=Math.hypot(pts[i].x-ca.x,pts[i].y-ca.y);
+          if(d<rad(groups[a])+14){ groups[a].push(i); singles.splice(k,1); changed=true; } }
+      } }
+    return {singles,groups};
+  }
+  const size=n=>n<10?40:n<50?46:52;
+  const html=n=>{ const s=size(n); return '<div class="rw-clu" style="width:'+s+'px;height:'+s+'px"><b>'+n+'</b></div>'; };
+  const label=n=>n+' people here. Tap to zoom in';
+
+  /* ---- free map (Leaflet) ---- */
+  let clu=[];
+  window.rwClusterClear=function(){ try{ clu.forEach(k=>map.removeLayer(k)); }catch(e){} clu=[]; };
+  const openNow=()=>{ try{ const m=markers.find(x=>x.isPopupOpen&&x.isPopupOpen()); return m?m._cid:null; }catch(e){ return null; } };
+  function run(openCid){
+    if(typeof map==='undefined'||!map||typeof markers==='undefined') return;
+    if(!map._rwCluHook){ map._rwCluHook=1; map.on('zoomend',()=>{ try{ run(openNow()); }catch(e){} }); }
+    window.rwClusterClear();
+    const ms=markers.slice(), z=map.getZoom();
+    if(ms.length<MIN||!map._loaded||z>=MAXZ){ ms.forEach(m=>{ if(!m._map) m.addTo(map); }); return; }
+    const pts=ms.map(m=>map.project(m.getLatLng(),z)), ids=ms.map(m=>m._cid);
+    const {singles,groups}=group(pts,ids,keepIds(openCid));
+    singles.forEach(i=>{ if(!ms[i]._map) ms[i].addTo(map); });
+    groups.forEach(g=>{
+      const mem=g.map(i=>ms[i]); mem.forEach(m=>{ if(m._map) map.removeLayer(m); });
+      const lat=mem.reduce((a,m)=>a+m.getLatLng().lat,0)/mem.length, lng=mem.reduce((a,m)=>a+m.getLatLng().lng,0)/mem.length, s=size(mem.length);
+      const k=L.marker([lat,lng],{icon:L.divIcon({className:'rw-clu-wrap',html:html(mem.length),iconSize:[s,s],iconAnchor:[s/2,s/2]}),title:label(mem.length),alt:label(mem.length),zIndexOffset:500,riseOnHover:true});
+      k.on('click',()=>{ const b=L.latLngBounds(mem.map(m=>m.getLatLng()));
+        if(b.getNorthEast().distanceTo(b.getSouthWest())<15) map.setView(b.getCenter(),Math.min(MAXZ,z+3));
+        else map.fitBounds(b,{padding:[56,56],maxZoom:MAXZ}); });
+      k.addTo(map); clu.push(k);
+    });
+  }
+  window.rwCluster=run;
+
+  /* ---- Google map ---- */
+  let gclu=[], gt=0;
+  window.rwClusterGClear=function(){ gclu.forEach(k=>{ try{ k.setMap(null); }catch(e){} }); gclu=[]; };
+  function runG(){
+    if(typeof gMap==='undefined'||!gMap||typeof gMarkers==='undefined') return;
+    if(!gMap._rwCluHook){ gMap._rwCluHook=1; gMap.addListener('zoom_changed',()=>{ clearTimeout(gt); gt=setTimeout(()=>{ try{ runG(); }catch(e){} },120); }); }
+    window.rwClusterGClear();
+    const ms=gMarkers.slice(), z=gMap.getZoom(), proj=gMap.getProjection();
+    if(ms.length<MIN||!proj||z>=MAXZ){ ms.forEach(m=>{ if(!m.getMap()) m.setMap(gMap); }); if(!proj&&!gMap._rwCluProj){ gMap._rwCluProj=1; google.maps.event.addListenerOnce(gMap,'projection_changed',()=>{ try{ runG(); }catch(e){} }); } return; }
+    const sc=Math.pow(2,z), pts=ms.map(m=>{ const p=proj.fromLatLngToPoint(m.pos); return {x:p.x*sc,y:p.y*sc}; }), ids=ms.map(m=>m._cid);
+    let open=null; try{ open=typeof gOpenCid!=='undefined'?gOpenCid:null; }catch(e){}
+    const {singles,groups}=group(pts,ids,keepIds(open));
+    singles.forEach(i=>{ if(!ms[i].getMap()) ms[i].setMap(gMap); });
+    const GM=defineGMarker();
+    groups.forEach(g=>{
+      const mem=g.map(i=>ms[i]); mem.forEach(m=>{ if(m.getMap()) m.setMap(null); });
+      const lat=mem.reduce((a,m)=>a+m.pos.lat(),0)/mem.length, lng=mem.reduce((a,m)=>a+m.pos.lng(),0)/mem.length;
+      const k=new GM(new google.maps.LatLng(lat,lng),'<div class="rw-clu-wrap" role="button" aria-label="'+label(mem.length)+'">'+html(mem.length)+'</div>',()=>{
+        const b=new google.maps.LatLngBounds(); mem.forEach(m=>b.extend(m.pos));
+        const ne=b.getNorthEast(), sw=b.getSouthWest();
+        if(Math.abs(ne.lat()-sw.lat())<0.0002&&Math.abs(ne.lng()-sw.lng())<0.0002){ gMap.setCenter(b.getCenter()); gMap.setZoom(Math.min(MAXZ,z+3)); }
+        else gMap.fitBounds(b,56); });
+      k.setMap(gMap); gclu.push(k);
+    });
+  }
+  window.rwClusterG=runG;
+
+  /* the person whose card is open always gets their own pin */
+  if(typeof window.setPinHighlight==='function'){
+    const o=window.setPinHighlight;
+    window.setPinHighlight=function(){ const r=o.apply(this,arguments);
+      try{ if(typeof mapEngine!=='undefined'&&mapEngine==='google') runG(); else run(openNow()); applyPinHighlight(); }catch(e){} return r; };
+  }
 })();
 </script>
 </body>
